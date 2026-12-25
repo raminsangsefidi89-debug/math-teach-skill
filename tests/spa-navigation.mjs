@@ -1,0 +1,223 @@
+/**
+ * آزمون ناوبری بدون رفرش (SPA) با Playwright
+ *
+ * ده بار رفت‌وبرگشت بین مبحث‌ها، در دسکتاپ و موبایل، با شمارش خطاهای کنسول.
+ * نتیجه در tests/spa-tests/ نوشته می‌شود تا در CI روی شاخه‌ی render-artifacts منتشر شود.
+ */
+
+import { chromium, devices } from "playwright";
+import { mkdir } from "node:fs/promises";
+import path from "node:path";
+
+const BASE = process.env.SPA_BASE_URL || "http://127.0.0.1:8123/math-teach-skill/";
+const OUT = process.env.SPA_OUT_DIR || path.resolve("tests/spa-tests");
+const ROUND_TRIPS = 10;
+
+const results = {
+  base: BASE,
+  startedAt: new Date().toISOString(),
+  runs: [],
+  errors: [],
+  ok: true,
+};
+
+function recordError(runName, kind, detail) {
+  results.errors.push({ run: runName, kind, detail: String(detail) });
+  results.ok = false;
+}
+
+async function collectErrors(page, bucket) {
+  page.on("console", (message) => {
+    if (message.type() === "error") {
+      const location = message.location ? message.location() : {};
+      bucket.push({
+        kind: "console",
+        text: location.url ? `${message.text()} @ ${location.url}` : message.text(),
+      });
+    }
+  });
+  page.on("pageerror", (error) => bucket.push({ kind: "pageerror", text: error.message }));
+  page.on("requestfailed", (request) => {
+    const failure = request.failure();
+    bucket.push({
+      kind: "requestfailed",
+      text: `${request.url()} — ${failure ? failure.errorText : "unknown"}`,
+    });
+  });
+}
+
+async function waitForPage(page) {
+  await page.waitForFunction(() => document.body && document.body.dataset.page, null, {
+    timeout: 15000,
+  });
+  await page.waitForTimeout(120);
+}
+
+async function runSuite(browser, name, contextOptions) {
+  const context = await browser.newContext(contextOptions);
+  const page = await context.newPage();
+  const bucket = [];
+  await collectErrors(page, bucket);
+  const run = { name, viewport: contextOptions.viewport, checks: [], roundTrips: 0 };
+  const check = (label, pass, detail = "") => {
+    run.checks.push({ label, pass, detail });
+    if (!pass) recordError(name, "check", `${label} ${detail}`);
+  };
+
+  try {
+    await page.goto(BASE, { waitUntil: "domcontentloaded" });
+    await waitForPage(page);
+    check("صفحه‌ی فهرست بارگذاری شد", (await page.getAttribute("body", "data-page")) === "catalog");
+
+    const catalogMarker = await page.evaluate(() => {
+      window.__spaMarker = "catalog-first-load";
+      return document.title;
+    });
+
+    // ده بار رفت‌وبرگشت بین فهرست و درس، بدون رفرش کامل
+    for (let i = 0; i < ROUND_TRIPS; i += 1) {
+      const target = page.locator('a[href$="quadratic-vertex.html"]').first();
+      await target.click();
+      await page.waitForFunction(
+        () => document.body.dataset.page === "lesson",
+        null,
+        { timeout: 15000 },
+      );
+      await waitForPage(page);
+      run.roundTrips += 1;
+
+      if (i === 0) {
+        const marker = await page.evaluate(() => window.__spaMarker);
+        check("ناوبری بدون رفرش کامل انجام شد", marker === "catalog-first-load", String(marker));
+        check(
+          "ویژگی‌های صفحه‌ی درس روی body نشست",
+          (await page.getAttribute("body", "data-lesson-slug")) === "quadratic-vertex",
+        );
+        check(
+          "آدرس با pushState عوض شد",
+          page.url().includes("/lessons/quadratic-vertex.html"),
+          page.url(),
+        );
+        const focusOk = await page.evaluate(() => {
+          const active = document.activeElement;
+          if (!active) return false;
+          return active.tagName === "H1" || active.closest("main") !== null;
+        });
+        check("فوکوس به محتوای صفحه‌ی تازه رفت", focusOk);
+        const scrollInfo = await page.evaluate(() => ({
+          y: window.scrollY,
+          top: (document.scrollingElement || document.documentElement).scrollTop,
+        }));
+        check("اسکرول به بالا برگشت", scrollInfo.y < 40, JSON.stringify(scrollInfo));
+        await page.screenshot({
+          path: path.join(OUT, `${name}-lesson.png`),
+          fullPage: false,
+        });
+      }
+
+      await page.goBack();
+      await page.waitForFunction(
+        () => document.body.dataset.page === "catalog",
+        null,
+        { timeout: 15000 },
+      );
+      await waitForPage(page);
+
+      if (i === 0) {
+        const afterBack = await page.evaluate(() => window.__spaMarker);
+        check("دکمه‌ی بازگشت مرورگر کار کرد", afterBack === "catalog-first-load", String(afterBack));
+        const svgCount = await page.evaluate(
+          () => document.querySelectorAll("[data-graph] svg").length,
+        );
+        check("تخته‌ی JSXGraph صفحه‌ی درس آزاد شد", svgCount === 0, String(svgCount));
+        const videoPaused = await page.evaluate(() => {
+          const video = document.querySelector("main video");
+          if (!video) return "no-video";
+          return video.paused ? "paused" : "playing";
+        });
+        check(
+          "پخش‌کننده‌ی صفحه‌ی اصلی دوباره ساخته شد",
+          videoPaused === "no-video" || videoPaused === "paused",
+          videoPaused,
+        );
+      }
+    }
+
+    // بازکردن مستقیم یک آدرس با رفرش کامل
+    await page.goto(`${BASE}lessons/quadratic-vertex.html`, { waitUntil: "domcontentloaded" });
+    await waitForPage(page);
+    check(
+      "بازکردن مستقیم آدرس درس کار کرد",
+      (await page.getAttribute("body", "data-lesson-slug")) === "quadratic-vertex",
+    );
+
+    // فهرست تازه بارگذاری شد؛ مارکر قبلی نباید وجود داشته باشد
+    const markerAfterReload = await page.evaluate(() => window.__spaMarker);
+    check("رفرش کامل واقعاً رفرش بود", markerAfterReload === undefined, String(markerAfterReload));
+    void catalogMarker;
+
+    await page.goto(BASE, { waitUntil: "domcontentloaded" });
+    await waitForPage(page);
+    await page.screenshot({ path: path.join(OUT, `${name}-catalog.png`), fullPage: false });
+
+    // جست‌وجو در فهرست بعد از جابه‌جایی‌ها باید کار کند
+    if (name === "desktop") {
+      await page.fill("#lesson-search-input", "سهمی");
+      await page.waitForTimeout(200);
+      const cards = await page.locator("#lesson-catalog-grid article").count();
+      check("جست‌وجوی زنده بعد از جابه‌جایی کار می‌کند", cards >= 1, String(cards));
+      await page.fill("#lesson-search-input", "چیزی که نیست");
+      await page.waitForTimeout(200);
+      const empty = await page.locator("#catalog-empty").isVisible();
+      check("حالت «پیدا نشد» کار می‌کند", empty);
+    }
+
+    // کاور به‌جای پخش خودکار در حالت کاهش حرکت
+    if (name === "reduced-motion") {
+      const state = await page.evaluate(() => {
+        const video = document.querySelector("main video");
+        if (!video) return "no-video";
+        return video.paused ? "paused" : "playing";
+      });
+      check("در حالت کاهش حرکت ویدیو خودکار پخش نمی‌شود", state !== "playing", state);
+    }
+  } catch (error) {
+    recordError(name, "exception", error && error.stack ? error.stack : error);
+  } finally {
+    for (const item of bucket) {
+      // درخواست‌های لغوشده هنگام ناوبری سریع، خطای واقعی نیستند
+      if (item.kind === "requestfailed" && /ERR_ABORTED|net::ERR_ABORTED/.test(item.text)) continue;
+      recordError(name, item.kind, item.text);
+    }
+    run.consoleErrors = bucket.length;
+    results.runs.push(run);
+    await context.close();
+  }
+}
+
+async function main() {
+  await mkdir(OUT, { recursive: true });
+  const browser = await chromium.launch();
+  try {
+    await runSuite(browser, "desktop", { viewport: { width: 1366, height: 900 }, locale: "fa-IR" });
+    await runSuite(browser, "mobile", {
+      ...devices["iPhone 13"],
+      locale: "fa-IR",
+    });
+    await runSuite(browser, "reduced-motion", {
+      viewport: { width: 1280, height: 860 },
+      locale: "fa-IR",
+      reducedMotion: "reduce",
+    });
+  } finally {
+    await browser.close();
+  }
+
+  results.finishedAt = new Date().toISOString();
+  const fs = await import("node:fs/promises");
+  await fs.writeFile(path.join(OUT, "report.json"), JSON.stringify(results, null, 2), "utf-8");
+  console.log(JSON.stringify({ ok: results.ok, errors: results.errors.length }, null, 2));
+  if (!results.ok) process.exitCode = 1;
+}
+
+main();

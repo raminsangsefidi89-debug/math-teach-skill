@@ -2197,3 +2197,508 @@ html[data-reduce-motion="true"] *::after {
     gap: var(--space-4);
   }
 }
+
+/* ==========================================================================
+   ویدیوی معرفی صفحه‌ی اصلی + پخش‌کننده (قانون ۵) + المان‌های تصویری
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   نوار بارگذاری ناوبری بدون رفرش
+   -------------------------------------------------------------------------- */
+
+.route-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 3px;
+  z-index: 120;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms linear;
+}
+
+.route-progress.is-active {
+  opacity: 1;
+}
+
+.route-progress__bar {
+  display: block;
+  height: 100%;
+  width: 45%;
+  transform: translateX(-110%);
+  background: linear-gradient(90deg, transparent, var(--accent-primary) 40%, var(--warm-accent));
+  box-shadow: 0 0 10px rgba(43, 92, 89, 0.35);
+  animation: route-slide 1.2s var(--ease-out) infinite;
+}
+
+.route-progress.is-done .route-progress__bar {
+  animation: none;
+  width: 100%;
+  transform: none;
+  opacity: 0;
+  transition: opacity 320ms 100ms linear;
+}
+
+@keyframes route-slide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(240%);
+  }
+}
+
+/* انتقال نرم صفحه (View Transitions؛ در مرورگرهای پشتیبان) */
+::view-transition-old(root) {
+  animation: page-out 170ms var(--ease-out) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 260ms var(--ease-out) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+html[data-reduce-motion="true"] ::view-transition-old(root),
+html[data-reduce-motion="true"] ::view-transition-new(root) {
+  animation: none;
+}
+
+/* --------------------------------------------------------------------------
+   بخش ویدیوی معرفی
+   -------------------------------------------------------------------------- */
+
+.intro-video {
+  position: relative;
+  background-color: var(--bg-surface);
+  background-image:
+    radial-gradient(circle at 8% 0%, rgba(43, 92, 89, 0.07), transparent 46%),
+    radial-gradient(circle at 96% 96%, rgba(138, 79, 32, 0.06), transparent 46%);
+  border: 1px solid var(--border-subtle);
+  border-radius: calc(var(--radius-lg) + 0.25rem);
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+html[data-theme="dark"] .intro-video {
+  background-image:
+    radial-gradient(circle at 8% 0%, rgba(126, 184, 177, 0.1), transparent 48%),
+    radial-gradient(circle at 96% 96%, rgba(224, 166, 110, 0.07), transparent 48%);
+}
+
+.intro-video__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.intro-video__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+}
+
+.intro-video__eyebrow .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.intro-video__title {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.intro-video__lead {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: var(--text-secondary);
+  max-width: 46rem;
+}
+
+.intro-video__frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #0f0d0b;
+  border: 1px solid var(--border-strong);
+}
+
+.intro-video__caption {
+  margin: var(--space-3) 0 0;
+  font-size: 0.78rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   پخش‌کننده (مشترک برای صفحه‌ی اصلی و درس‌ها)
+   -------------------------------------------------------------------------- */
+
+.player {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #0f0d0b;
+  color: #f6f1e7;
+}
+
+.player__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f0d0b;
+}
+
+.player__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #0f0d0b;
+  cursor: pointer;
+}
+
+.player__bigplay {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  width: 3.6rem;
+  height: 3.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 249, 243, 0.55);
+  background: rgba(15, 13, 11, 0.55);
+  color: #fcf9f3;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: transform var(--duration-fast) var(--ease-out), background var(--duration-fast) linear;
+}
+
+.player__bigplay svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-inline-start: 2px;
+}
+
+.player__bigplay:hover {
+  background: rgba(43, 92, 89, 0.8);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.player__note {
+  position: absolute;
+  inset-block-end: var(--space-3);
+  inset-inline: var(--space-3);
+  margin: 0;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 13, 11, 0.78);
+  color: #f6f1e7;
+  font-size: 0.78rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.player__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.6rem;
+  background: linear-gradient(180deg, rgba(15, 13, 11, 0.94), rgba(15, 13, 11, 1));
+  border-block-start: 1px solid rgba(252, 249, 243, 0.08);
+  flex-wrap: wrap;
+}
+
+.player__btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.35rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: #f6f1e7;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--duration-fast) linear, color var(--duration-fast) linear;
+}
+
+.player__btn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.player__btn:hover,
+.player__btn:focus-visible {
+  background: rgba(252, 249, 243, 0.14);
+}
+
+.player__btn.is-active {
+  background: var(--accent-primary);
+  color: var(--on-accent);
+}
+
+.player__btn--speed {
+  min-width: 2.6rem;
+  letter-spacing: 0.02em;
+}
+
+.player__seek-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 10rem;
+  min-width: 8rem;
+}
+
+.player__seek,
+.player__volume {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 0.28rem;
+  border-radius: 999px;
+  background: rgba(252, 249, 243, 0.24);
+  cursor: pointer;
+}
+
+.player__seek {
+  flex: 1;
+}
+
+.player__volume {
+  width: 4.2rem;
+  flex: 0 0 auto;
+}
+
+.player__seek::-webkit-slider-thumb,
+.player__volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 999px;
+  background: var(--warm-accent);
+  border: 2px solid #fcf9f3;
+}
+
+.player__seek::-moz-range-thumb,
+.player__volume::-moz-range-thumb {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 999px;
+  background: var(--warm-accent);
+  border: 2px solid #fcf9f3;
+}
+
+.player__time {
+  font-size: 0.72rem;
+  color: rgba(246, 241, 231, 0.82);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.player__stage video::cue {
+  font-family: var(--font-sans);
+  font-size: 92%;
+  line-height: 1.7;
+  color: #fcf9f3;
+  background: rgba(15, 13, 11, 0.78);
+  direction: rtl;
+}
+
+.player.is-unavailable .player__video {
+  filter: saturate(0.9) brightness(0.94);
+}
+
+.player.is-unavailable .player__bar {
+  opacity: 0.62;
+}
+
+.player.is-unavailable .player__btn:not([data-act="full"]) {
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   المان‌های تصویری (لوازم تزئینی تولیدشده با تصویرساز)
+   -------------------------------------------------------------------------- */
+
+.hero-decor {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.catalog-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-decor--corner {
+  inset-block-start: -0.4rem;
+  inset-inline-end: -0.6rem;
+  width: clamp(7rem, 22vw, 12rem);
+  opacity: 0.5;
+  transform: rotate(0deg);
+}
+
+.hero-decor--corner-2 {
+  inset-block-end: -0.8rem;
+  inset-inline-start: -0.7rem;
+  width: clamp(6rem, 18vw, 10rem);
+  opacity: 0.34;
+  transform: rotate(180deg);
+}
+
+.hero-decor--tile {
+  inset: 0;
+  background-image: url("../assets/decor/pattern-tile.webp");
+  background-size: 22rem;
+  background-position: center;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+}
+
+html[data-theme="dark"] .hero-decor--tile {
+  opacity: 0.05;
+  mix-blend-mode: screen;
+}
+
+html[data-theme="dark"] .hero-decor--corner,
+html[data-theme="dark"] .hero-decor--corner-2 {
+  opacity: 0.22;
+}
+
+.hero-decor--medallion {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: 3.2rem;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 6px 14px rgba(43, 92, 89, 0.25));
+}
+
+.intro-decor {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .intro-video__head {
+    position: relative;
+    padding-inline-end: 15rem;
+  }
+
+  .intro-decor {
+    display: block;
+    position: absolute;
+    inset-block-start: 0.2rem;
+    inset-inline-end: 0;
+    width: 14rem;
+    max-width: 40%;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+}
+
+.hero-pill-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: 0 0 auto;
+  border-radius: var(--radius-xs);
+}
+
+.site-footer__divider {
+  display: block;
+  width: min(16rem, 60%);
+  height: auto;
+  margin: 0 auto var(--space-3);
+  opacity: 0.75;
+}
+
+html[data-focus-mode="true"] .hero-decor,
+html[data-focus-mode="true"] .intro-decor,
+html[data-focus-mode="true"] .site-footer__divider {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .player__volume {
+    display: none;
+  }
+
+  .player__bar {
+    gap: 0.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-progress__bar {
+    animation: none;
+    transform: none;
+    width: 100%;
+    opacity: 0.8;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   چیدمان پایدار پخش‌کننده و کاورِ جایگزین (تا وقتی فایل تصویری منتشر نشده)
+   -------------------------------------------------------------------------- */
+
+.player__stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background-color: #0f0d0b;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(43, 92, 89, 0.55), rgba(15, 13, 11, 0.98) 68%),
+    url("../assets/logo/logo-mark-96.png");
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, center 42%;
+  background-size: auto, 4.6rem;
+}
+
+.player__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+
+.player__video[data-has-poster="false"] {
+  background: transparent;
+}

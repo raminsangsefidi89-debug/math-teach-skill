@@ -1,0 +1,80 @@
+name: Publish site (release YT ➜ /media ➜ Pages)
+
+# قانون انتشار AGENTS.md:
+# - ویدیوها فقط در ریلیز GitHub با تگ/نام YT منتشر می‌شوند و در ریپو commit نمی‌شوند.
+# - هنگام انتشار سایت، همان فایل‌ها از ریلیز YT دانلود و در خروجی سایت در media/ کپی می‌شوند.
+#
+# توجه: این جریان با «GitHub Actions» به‌عنوان منبع Pages کار می‌کند. تغییر منبع
+# Pages از حالت فعلی (branch) به Actions یک تغییر تنظیمات است و فقط با اجازه‌ی
+# کاربر انجام می‌شود؛ به همین دلیل این جریان فقط دستی (workflow_dispatch) اجرا می‌شود.
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "برچسب ریلیز برای برداشتن ویدیوها"
+        default: "YT"
+        required: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: دریافت ریپو
+        uses: actions/checkout@v4
+
+      - name: کپی سایت در پوشه‌ی انتشار
+        run: |
+          mkdir -p dist
+          rsync -a --exclude .git --exclude .github --exclude .venv --exclude .cache \
+            --exclude node_modules --exclude video --exclude tests --exclude docs \
+            ./ dist/
+
+      - name: دانلود ویدیوهای ریلیز YT
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist/media
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release download "$TAG" --pattern "*.mp4" --pattern "*.webm" --pattern "*.vtt" \
+              --pattern "poster*.webp" --dir dist/media --clobber
+            echo "فایل‌های ریلیز $TAG دانلود شد:"
+            ls -la dist/media
+          else
+            echo "ریلیز $TAG وجود ندارد؛ سایت بدون ویدیو منتشر می‌شود."
+          fi
+
+      - name: بررسی سقف ۱ گیگابایت
+        run: |
+          SIZE_KB=$(du -sk dist | cut -f1)
+          echo "حجم خروجی سایت: ${SIZE_KB} کیلوبایت"
+          if [ "$SIZE_KB" -gt 1048576 ]; then
+            echo "::error::حجم سایت از ۱ گیگابایت گذشت"
+            exit 1
+          fi
+
+      - name: بارگذاری artifact صفحات
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: انتشار
+        id: deployment
+        uses: actions/deploy-pages@v4
