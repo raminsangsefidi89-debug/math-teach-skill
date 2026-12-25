@@ -59,8 +59,11 @@ jobs:
       - name: تعیین مرحله
         id: stage
         run: |
+          TOPIC="${{ github.event.inputs.topic || 'absolute-value-geometry' }}"
           if [ -n "${{ github.event.inputs.stage }}" ]; then
             STAGE="${{ github.event.inputs.stage }}"
+          elif [ -f "video/$TOPIC/STAGE" ]; then
+            STAGE="$(cat "video/$TOPIC/STAGE" | tr -d '[:space:]')"
           else
             STAGE="final"
           fi
