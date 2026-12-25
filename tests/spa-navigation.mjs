@@ -298,6 +298,7 @@ async function main() {
       reducedMotion: "reduce",
     });
     await runResponsiveProbe(browser);
+    await runMediaProbe(browser);
   } finally {
     await browser.close();
   }
@@ -307,6 +308,134 @@ async function main() {
   await fs.writeFile(path.join(OUT, "report.json"), JSON.stringify(results, null, 2), "utf-8");
   console.log(JSON.stringify({ ok: results.ok, errors: results.errors.length }, null, 2));
   if (!results.ok) process.exitCode = 1;
+}
+
+/* شرط پایانی رسانه: روی هر صفحه‌ی درسی که تخته‌ی JSXGraph یا ویدیو دارد،
+   تخته باید رسم شده باشد و فایل ویدیو باید واقعاً بار و پخش شود.
+   فهرست صفحه‌ها از روی فایل‌ها ساخته می‌شود، پس درس تازه خودکار پوشش می‌گیرد. */
+async function runMediaProbe(browser) {
+  const fs = await import("node:fs/promises");
+  const dir = path.resolve("lessons");
+  let files = [];
+  try {
+    files = (await fs.readdir(dir)).filter((f) => f.endsWith(".html"));
+  } catch (error) {
+    recordError("media", "exception", String(error));
+    return;
+  }
+
+  const targets = [];
+  for (const file of files) {
+    const text = await fs.readFile(path.join(dir, file), "utf-8");
+    if (text.includes("data-graph") || text.includes("data-video-player")) {
+      targets.push(file);
+    }
+  }
+
+  const run = { name: "media", viewport: { width: 1360, height: 900 }, checks: [], roundTrips: 0 };
+  const context = await browser.newContext({ viewport: run.viewport, locale: "fa-IR" });
+  const page = await context.newPage();
+  const bucket = [];
+  await collectErrors(page, bucket);
+  const check = (label, pass, detail = "") => {
+    run.checks.push({ label, pass, detail });
+    if (!pass) recordError("media", "check", `${label} ${detail}`);
+  };
+
+  try {
+    check("صفحه‌های دارای رسانه پیدا شد", targets.length >= 2, targets.join(", "));
+
+    for (const file of targets) {
+      const label = file.replace(".html", "");
+      await page.goto(`${BASE}lessons/${file}`, { waitUntil: "load" });
+      await page.waitForFunction(
+        () => document.body && document.body.dataset.page === "lesson",
+        null,
+        { timeout: 20000 },
+      );
+      // کمی فرصت برای ساخت تخته و بارگذاری metadata ویدیو
+      await page.waitForTimeout(2200);
+
+      const graph = await page.evaluate(() => {
+        const host = document.querySelector("[data-graph]");
+        if (!host) return { none: true };
+        const svg = host.querySelector("svg");
+        const loader = document.querySelector(".graph-loading");
+        return {
+          type: host.getAttribute("data-graph-type"),
+          svg: !!svg,
+          nodes: svg ? svg.querySelectorAll("line,path,circle,polygon,text").length : 0,
+          box: svg ? (() => { const b = svg.getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)]; })() : null,
+          loaderShown: loader ? getComputedStyle(loader).display !== "none" : null,
+        };
+      });
+      if (graph.none) {
+        check(`${label}: تخته‌ی تعاملی رسم شد`, false, "میز نمودار پیدا نشد");
+      } else {
+        check(
+          `${label}: تخته‌ی ${graph.type} رسم شد`,
+          graph.svg && graph.nodes > 8 && graph.box[0] > 120 && graph.box[1] > 80,
+          `گره‌ها ${graph.nodes}، اندازه ${graph.box.join("×")}`,
+        );
+        check(
+          `${label}: پیام «در حال آماده‌سازی» پنهان است`,
+          graph.loaderShown === false,
+          `shown=${graph.loaderShown}`,
+        );
+      }
+
+      const video = await page.evaluate(async () => {
+        const v = document.querySelector("main video:not([data-hero-video])") || document.querySelector("main video");
+        if (!v || !v.querySelector("source")) return { none: true };
+        const before = { src: v.currentSrc, ready: v.readyState, error: v.error ? v.error.code : null };
+        try {
+          v.muted = true;
+          await v.play();
+          await new Promise((r) => setTimeout(r, 1500));
+          v.pause();
+        } catch (err) {
+          before.playException = String(err && err.message ? err.message : err).slice(0, 160);
+        }
+        return {
+          none: false,
+          src: v.currentSrc,
+          readyBefore: before.ready,
+          readyAfter: v.readyState,
+          time: v.currentTime,
+          duration: v.duration,
+          errorCode: v.error ? v.error.code : null,
+          playException: before.playException || null,
+        };
+      });
+      if (video.none) {
+        check(`${label}: پلیر ویدیو ساخته شد`, false, "ویدیویی با source پیدا نشد");
+      } else {
+        const names = { 1: "ABORTED", 2: "NETWORK", 3: "DECODE", 4: "SRC_NOT_SUPPORTED" };
+        check(
+          `${label}: فایل ویدیو بار می‌شود و پخش می‌شود`,
+          video.errorCode === null && (video.readyAfter || 0) >= 2 && (video.time || 0) > 0.2,
+          `error=${video.errorCode ? names[video.errorCode] || video.errorCode : "none"} ready=${video.readyAfter} t=${(video.time || 0).toFixed(2)}`,
+        );
+        check(
+          `${label}: آدرس ویدیو هم‌ریشه است (نه لینک ریلیز)`,
+          /\/media\//.test(video.src || ""),
+          video.src || "خالی",
+        );
+      }
+
+      await page.screenshot({ path: path.join(OUT, `media-${label}.png`), fullPage: false });
+    }
+  } catch (error) {
+    recordError("media", "exception", error && error.stack ? error.stack : String(error));
+  } finally {
+    for (const item of bucket) {
+      if (item.kind === "requestfailed" && /ERR_ABORTED/.test(item.text)) continue;
+      recordError("media", item.kind, item.text);
+    }
+    run.consoleErrors = bucket.length;
+    results.runs.push(run);
+    await context.close();
+  }
 }
 
 main();

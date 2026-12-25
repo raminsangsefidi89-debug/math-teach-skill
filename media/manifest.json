@@ -15,13 +15,14 @@
   },
   "absoluteValueGeometry": {
     "available": true,
-    "mp4": "https://github.com/raminsangsefidi89-debug/math-teach-skill/releases/download/YT/absolute-value-geometry.mp4",
+    "mp4": "./media/absolute-value-geometry.mp4",
     "vtt": "./media/absolute-value-geometry.fa.vtt",
     "poster": "./media/absolute-value-geometry-poster.webp",
     "siteFile": "./media/absolute-value-geometry.mp4",
     "duration": "4:41",
-    "size": "19.2MB",
+    "size": "9MB (720p) · 19MB (1080p در ریلیز)",
     "language": "fa",
-    "note": "نسخه‌ی ۱۹.۲ مگابایتی برای commit در ریپو سنگین است، پس از دارایی ریلیز YT پخش می‌شود. اگر فایل را در media/ گذاشتید، مقدار mp4 را با siteFile عوض کنید."
+    "note": "فایل ۷۲۰p در همین پوشه commit شده تا مرورگر مستقیم پخشش کند؛ نسخهٔ ۱۰۸۰p در دارایی‌های ریلیز YT بایگانی شده (کلید archive) و به‌دلیل Content-Disposition: attachment برای پخش در صفحه مناسب نیست.",
+    "archive": "https://github.com/raminsangsefidi89-debug/math-teach-skill/releases/download/YT/absolute-value-geometry.mp4"
   }
 }

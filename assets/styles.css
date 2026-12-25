@@ -1704,6 +1704,17 @@ html[data-theme="dark"] .hero-stage__logo {
   display: none;
 }
 
+/* وقتی ساخت نمودار ممکن نشود: پیام honest، فقط یک نوار پایین، تا اگر چیزی
+   رسم شده بود، پشت رنگ یکدست نرود. */
+.graph-loading--error {
+  inset: auto 0 0 0;
+  justify-content: flex-start;
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-subtle);
+}
+
 .graph-caption {
   direction: rtl;
   font-size: 0.88rem;

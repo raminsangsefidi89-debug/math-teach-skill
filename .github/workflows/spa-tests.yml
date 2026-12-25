@@ -54,6 +54,11 @@ jobs:
           npm install --no-audit --no-fund playwright@1.49.1
           npx playwright install --with-deps chromium
 
+      - name: دودِ تخته‌ها و ویدیو (JSXGraph واقعی روی HTTP)
+        env:
+          SMOKE_BASE_URL: "http://127.0.0.1:8123/math-teach-skill/"
+        run: node tests/graph-smoke.mjs
+
       - name: اجرای آزمون‌ها
         env:
           SPA_BASE_URL: "http://127.0.0.1:8123/math-teach-skill/"

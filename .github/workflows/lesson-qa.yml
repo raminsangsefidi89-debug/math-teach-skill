@@ -1,0 +1,133 @@
+name: Lesson QA in real browser
+
+# با Chromium واقعی (Playwright) بررسی می‌کند که انیمیشن JSXGraph ساخته و خودش
+# جلو می‌رود، و فایل ویدیو در مرورگر پخش می‌شود. هم روی نسخه‌ی محلی ریپو و هم روی
+# آدرس زنده‌ی Pages اجرا می‌شود؛ نتیجه در شاخه‌ی render-artifacts/lesson-qa می‌نشیند.
+
+on:
+  push:
+    branches:
+      - "arena/**"
+      - main
+    paths:
+      - "assets/**"
+      - "lessons/**"
+      - "media/manifest.json"
+      - "tests/live-lesson-qa.mjs"
+      - ".github/workflows/lesson-qa.yml"
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "آدرس پایه‌ی سایت برای بررسی (خالی = نسخه‌ی محلی)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lesson-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: دریافت ریپو
+        uses: actions/checkout@v4
+
+      - name: نود
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: نصب Playwright
+        run: |
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+
+      - name: سرور محلی با پیشوند ریپو (مثل GitHub Pages)
+        run: |
+          mkdir -p /tmp/site
+          rsync -a --exclude .git --exclude .venv --exclude .cache --exclude node_modules \
+            "$GITHUB_WORKSPACE"/ /tmp/site/math-teach-skill/
+          cd /tmp/site
+          nohup python3 -m http.server 8124 --bind 127.0.0.1 > /tmp/qa-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf -o /dev/null http://127.0.0.1:8124/math-teach-skill/index.html; then
+              echo "سرور آماده است"; break
+            fi
+            sleep 1
+          done
+
+      - name: بررسی‌های سریع (بدون مرورگر)
+        run: |
+          node --check assets/app.js
+          node tests/static-check.mjs
+          node tests/dom-qa.mjs
+          SMOKE_BASE_URL="http://127.0.0.1:8124/math-teach-skill/" node tests/graph-smoke.mjs
+
+      - name: بررسی نسخه‌ی محلی
+        env:
+          QA_BASE_URL: "http://127.0.0.1:8124/math-teach-skill/"
+          QA_OUT_DIR: "tests/qa/local"
+        run: |
+          set -o pipefail
+          node tests/live-lesson-qa.mjs 2>&1 | tee /tmp/qa-local.log
+
+      - name: بررسی نسخه‌ی زنده‌ی Pages
+        if: always()
+        continue-on-error: true
+        env:
+          QA_BASE_URL: "${{ github.event.inputs.base_url || 'https://raminsangsefidi89-debug.github.io/math-teach-skill/' }}"
+          QA_OUT_DIR: "tests/qa/live"
+        run: |
+          node tests/live-lesson-qa.mjs 2>&1 | tee /tmp/qa-live.log || \
+            echo "::warning title=live-pages::نسخه‌ی زنده هنوز build نشده یا خطا دارد؛ نتیجه در artifact است."
+
+      - name: انتشار گزارش
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p tests/qa
+          cp /tmp/qa-local.log tests/qa/local.log 2>/dev/null || true
+          cp /tmp/qa-live.log tests/qa/live.log 2>/dev/null || true
+          cp /tmp/qa-server.log tests/qa/server.log 2>/dev/null || true
+          bash .github/scripts/publish-artifacts.sh "lesson-qa" tests/qa 2>&1 | tee /tmp/publish.log
+          if [ "${PIPESTATUS[0]}" != "0" ]; then
+            echo "::error title=publish::$(tail -c 700 /tmp/publish.log | tr '\n' '|' | sed 's/%/%25/g')"
+            exit 1
+          fi
+
+      - name: خلاصه
+        if: always()
+        run: |
+          {
+            echo "### بررسی زنده‌ی درس (Chromium)"
+            echo ""
+            for f in tests/qa/local/report.json tests/qa/live/report.json; do
+              [ -f "$f" ] || continue
+              echo "<details open><summary>${f}</summary>"
+              echo ""
+              echo '```json'
+              python3 - "$f" <<'PY'
+          import json, sys
+          d = json.load(open(sys.argv[1]))
+          print("url:", d.get("url"))
+          print("ok:", d.get("ok"))
+          for c in d.get("checks", []):
+              print(("PASS " if c["pass"] else "FAIL ") + c["name"] + (" | " + c["detail"] if c["detail"] else ""))
+          print("video:", json.dumps(d.get("video", {}), ensure_ascii=False)[:400])
+          print("graph:", json.dumps(d.get("graph", {}), ensure_ascii=False)[:400])
+          print("failed requests:", json.dumps(d.get("failedRequests", []))[:300])
+          print("404+:", json.dumps(d.get("badStatus", []))[:300])
+          print("console:", json.dumps(d.get("consoleErrors", []))[:300])
+          PY
+              echo '```'
+              echo "</details>"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -2365,13 +2365,25 @@
     }
 
     /* توقف وقتی نمودار بیرون از دید است */
+    var autoRan = false;
     if (typeof IntersectionObserver === "function") {
       var io = new IntersectionObserver(
         function (entries) {
           for (var n = 0; n < entries.length; n++) {
             inView = entries[n].isIntersecting;
           }
-          if (!inView && playing) setPlaying(false);
+          if (!inView) {
+            if (playing) setPlaying(false);
+            return;
+          }
+          /* بار اول که نمودار داخل دید می‌آید انیمیشن خودش اجرا می‌شود؛
+             در حالت «کاهش حرکت» یا وقتی کاربر دستی جلو رفته، بی‌حرکت می‌ماند. */
+          if (!autoRan && !manual && !prefersReducedMotion()) {
+            autoRan = true;
+            window.setTimeout(function () {
+              if (inView && !playing && !manual) setPlaying(true);
+            }, 520);
+          }
         },
         { threshold: 0.12 }
       );
@@ -2434,6 +2446,9 @@
             : null;
           var graphType = host.getAttribute("data-graph-type");
 
+          /* اگر ساخت یک نمودار خطا بدهد، جای آن پیام می‌نشیند و بقیه‌ی صفحه
+             (و نمودارهای دیگر) سالم می‌مانند. */
+          try {
           if (graphType === "quadratic-vertex") {
             initQuadraticVertexGraph(JXG, host);
           } else if (graphType === "absolute-value-geometry") {
@@ -2451,7 +2466,17 @@
             window.initCustomMathGraph(customCtx.board, host, JXG);
           }
 
-          if (loader) loader.hidden = true;
+            if (loader) loader.hidden = true;
+          } catch (graphError) {
+            if (loader) {
+              loader.textContent =
+                "ساخت این نمودار در این مرورگر ممکن نشد؛ متن و مراحل درس کامل است.";
+              loader.classList.add("graph-loading--error");
+            }
+            if (window.console && typeof window.console.warn === "function") {
+              window.console.warn("graph init failed: " + graphType, graphError);
+            }
+          }
         }
 
         bindGraphThemeListener();

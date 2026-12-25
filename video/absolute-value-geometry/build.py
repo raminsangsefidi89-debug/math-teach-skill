@@ -1466,6 +1466,41 @@ def encode_video(rend: Render, audio_wav: Path, out_mp4: Path, preset: str, crf:
     log(f"ویدیو ساخته شد: {out_mp4} ({out_mp4.stat().st_size / 1e6:.1f} MB)")
 
 
+def compress_site_copy(src: Path, dst: Path, crf: int = 30, height: int = 720) -> bool:
+    """نسخه‌ی سبک‌تر برای commit در media/ (همان‌جا که مرورگر از آن پخش می‌کند).
+
+    لینک دارایی ریلیز GitHub با Content-Disposition: attachment تمام می‌شود و در
+    تگ <video> کار نمی‌کند، پس فایل باید از خودِ سایت سرو شود. اگر خروجی بزرگ‌تر
+    از منبع شد، همان منبع کپی می‌شود (بدون افت بی‌جهت).
+    """
+    if not src.exists():
+        log(f"هشدار: فایل {src} برای نسخه‌ی سایت پیدا نشد")
+        return False
+    cmd = [
+        ffmpeg_bin(), "-hide_banner", "-loglevel", "error", "-y",
+        "-i", str(src),
+        "-vf", f"scale=-2:{height}:flags=lanczos",
+        "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
+        "-profile:v", "main", "-level", "4.0", "-pix_fmt", "yuv420p",
+        "-movflags", "+faststart",
+        "-c:a", "aac", "-b:a", "96k", "-ac", "2",
+        str(dst),
+    ]
+    log(f"ساخت نسخه‌ی سایت ({height}p) در {dst}")
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0:
+        log("خطای ffmpeg در فشرده‌سازی: " + (res.stderr or "")[-400:])
+        return False
+    if dst.stat().st_size >= src.stat().st_size:
+        shutil.copyfile(src, dst)
+        log("نسخه‌ی فشرده بزرگ‌تر از منبع بود؛ منبع کپی شد")
+    log(
+        f"نسخه‌ی سایت: {dst.name} = {dst.stat().st_size / 1024 / 1024:.1f}MB "
+        f"(منبع {src.stat().st_size / 1024 / 1024:.1f}MB)"
+    )
+    return True
+
+
 def make_poster(rend: Render, out_dir: Path) -> None:
     img = background().copy()
     d = ImageDraw.Draw(img, "RGBA")
@@ -1486,6 +1521,9 @@ def main() -> None:
     ap.add_argument("--preset", default="medium")
     ap.add_argument("--crf", type=int, default=20)
     ap.add_argument("--no-audio", action="store_true")
+    ap.add_argument("--site-out", default=str(ROOT / "media"), help="پوشه‌ی نسخه‌ی سایت (media/)")
+    ap.add_argument("--site-crf", type=int, default=30)
+    ap.add_argument("--no-site-copy", action="store_true", help="نسخه‌ی 720p داخل media/ نساز")
     args = ap.parse_args()
 
     ensure_fonts()
@@ -1551,11 +1589,27 @@ def main() -> None:
         build_audio(timeline, audio_wav)
 
     # ۴) رندر و کدگذاری
-    encode_video(rend, audio_wav, out_dir / f"{SLUG}.mp4", args.preset, args.crf)
+    full_mp4 = out_dir / f"{SLUG}.mp4"
+    encode_video(rend, audio_wav, full_mp4, args.preset, args.crf)
     make_poster(rend, out_dir)
+
+    # ۵) نسخه‌ی سایت: همان فایل باید در media/ commit شود تا مرورگر پخشش کند
+    site_size = None
+    if not args.no_site_copy:
+        site_dir = Path(args.site_out)
+        site_dir.mkdir(parents=True, exist_ok=True)
+        site_mp4 = site_dir / f"{SLUG}.mp4"
+        if compress_site_copy(full_mp4, site_mp4, crf=args.site_crf):
+            for name in (f"{SLUG}.fa.vtt", f"{SLUG}-poster.webp"):
+                for src in (out_dir / name, ROOT / "media" / name):
+                    if src.exists() and src.resolve() != (site_dir / name).resolve():
+                        shutil.copyfile(src, site_dir / name)
+                        break
+            site_size = round(site_mp4.stat().st_size / 1024 / 1024, 1)
 
     report = {
         "slug": SLUG,
+        "siteCopyMB": site_size,
         "seconds": round(total, 2),
         "fps": FPS,
         "size": W,
