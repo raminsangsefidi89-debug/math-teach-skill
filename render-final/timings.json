@@ -1,0 +1,44 @@
+[
+  {
+    "key": "s1",
+    "text": "همه‌چیز از یک نقطه شروع می‌شود.",
+    "start": 0.45,
+    "duration": 3.0,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s1.mp3"
+  },
+  {
+    "key": "s2",
+    "text": "یک دایره، یک موج می‌سازد.",
+    "start": 4.55,
+    "duration": 2.568,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s2.mp3"
+  },
+  {
+    "key": "s3",
+    "text": "تغییر را می‌شود دید.",
+    "start": 9.55,
+    "duration": 2.28,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s3.mp3"
+  },
+  {
+    "key": "s4",
+    "text": "فرمول را حفظ نکن، ببینش.",
+    "start": 15.55,
+    "duration": 2.76,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s4.mp3"
+  },
+  {
+    "key": "s5",
+    "text": "مبحثت را انتخاب کن و با آن بازی کن.",
+    "start": 21.45,
+    "duration": 3.36,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s5.mp3"
+  },
+  {
+    "key": "s6",
+    "text": "ریاضی را تماشا کن.",
+    "start": 25.6,
+    "duration": 2.28,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s6.mp3"
+  }
+]
