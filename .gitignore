@@ -1,0 +1,20 @@
+# وابستگی‌ها و کش محلی
+.venv/
+.cache/
+__pycache__/
+*.pyc
+
+# ویدیوهای ریلیز (از ریلیز YT دانلود می‌شوند؛ commit نمی‌شوند)
+media/*.mp4
+media/*.webm
+media/*.mkv
+media/*.gif
+
+# خروجی‌های میانی Manim
+.media/
+
+# فونت‌های تبدیل‌شده و خروجی‌های رندر (در CI ساخته می‌شوند)
+video/intro/fonts/
+out/
+node_modules/
+tests/spa-tests/

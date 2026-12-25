@@ -219,8 +219,18 @@
     }
   }
 
+  var comfortModeBound = false;
+
   function initComfortMode() {
     applySettings(currentSettings, false);
+
+    /* سربرگ و پنجره‌ی تنظیمات بیرون از <main> هستند و با جابه‌جایی صفحه عوض نمی‌شوند؛
+       پس شنونده‌ها فقط یک بار بسته می‌شوند. */
+    if (comfortModeBound) {
+      syncComfortControls();
+      return;
+    }
+    comfortModeBound = true;
 
     var dialog = document.getElementById("comfort-dialog");
 
@@ -956,6 +966,42 @@
 
   var jsxGraphPromise = null;
   var activeGraphRenderers = [];
+  var activeBoards = [];
+  var themeListenerBound = false;
+  var graphGeneration = 0;
+
+  /* با تغییر تم، همه‌ی نمودارهای صفحه‌ی جاری رنگ می‌گیرند. این شنونده یک بار
+     و برای همیشه بسته می‌شود؛ فهرست رندررها با هر جابه‌جایی صفحه خالی می‌شود. */
+  function bindGraphThemeListener() {
+    if (themeListenerBound) return;
+    themeListenerBound = true;
+    window.addEventListener("math:themechange", function () {
+      for (var r = 0; r < activeGraphRenderers.length; r++) {
+        try {
+          activeGraphRenderers[r]();
+        } catch (_) {}
+      }
+    });
+  }
+
+  /* آزادسازی تخته‌های JSXGraph صفحه‌ی قبلی (جلوگیری از نشتی حافظه) */
+  function releaseGraphs() {
+    for (var i = 0; i < activeBoards.length; i++) {
+      var board = activeBoards[i];
+      try {
+        if (board && board._mathResizeObserver) {
+          board._mathResizeObserver.disconnect();
+          board._mathResizeObserver = null;
+        }
+        if (board && typeof JXG !== "undefined" && JXG.JSXGraph && JXG.JSXGraph.freeBoard) {
+          JXG.JSXGraph.freeBoard(board);
+        }
+      } catch (_) {}
+    }
+    activeBoards = [];
+    activeGraphRenderers = [];
+    graphGeneration += 1;
+  }
 
   function loadJsxGraphAssets() {
     if (window.JXG) return Promise.resolve(window.JXG);
@@ -1110,7 +1156,10 @@
       container._lastW = width;
       container._lastH = height;
       ro.observe(container);
+      board._mathResizeObserver = ro;
     }
+
+    activeBoards.push(board);
 
     return {
       board: board,
@@ -1487,8 +1536,12 @@
       return;
     }
 
+    var generation = graphGeneration;
+
     loadJsxGraphAssets()
       .then(function (JXG) {
+        /* اگر کاربر پیش از پایان بارگذاری صفحه را عوض کرده باشد، کاری نکن */
+        if (generation !== graphGeneration) return;
         for (var i = 0; i < hosts.length; i++) {
           var host = hosts[i];
           var loader = host.parentElement
@@ -1514,11 +1567,7 @@
           if (loader) loader.hidden = true;
         }
 
-        window.addEventListener("math:themechange", function () {
-          for (var r = 0; r < activeGraphRenderers.length; r++) {
-            activeGraphRenderers[r]();
-          }
-        });
+        bindGraphThemeListener();
       })
       .catch(function () {
         for (var j = 0; j < hosts.length; j++) {
@@ -1535,15 +1584,757 @@
   }
 
   /* ------------------------------------------------------------------------
-     راه‌اندازی مشترک
+     ۶. چرخه‌ی عمر صفحه و ناوبری بدون رفرش (SPA)
      ------------------------------------------------------------------------ */
 
-  function boot() {
-    initComfortMode();
+  var pageCleanups = [];
+  var routeCache = {};
+  var routeCacheKeys = [];
+  var navigateSeq = 0;
+  var routerBound = false;
+
+  function prefersReducedMotion() {
+    if (document.documentElement.getAttribute("data-reduce-motion") === "true") {
+      return true;
+    }
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  /* نوار بارگذاری بالای صفحه */
+  var progressEl = null;
+  var progressTimer = null;
+
+  function ensureProgressBar() {
+    if (progressEl && progressEl.parentNode) return progressEl;
+    progressEl = document.createElement("div");
+    progressEl.className = "route-progress";
+    progressEl.setAttribute("aria-hidden", "true");
+    progressEl.innerHTML = '<span class="route-progress__bar"></span>';
+    document.body.appendChild(progressEl);
+    return progressEl;
+  }
+
+  function startProgress() {
+    var el = ensureProgressBar();
+    if (progressTimer) {
+      window.clearTimeout(progressTimer);
+      progressTimer = null;
+    }
+    el.classList.remove("is-done");
+    /* اجازه بده مرورگر پیش از افزودن کلاس، چیدمان را ثبت کند */
+    void el.offsetWidth;
+    el.classList.add("is-active");
+  }
+
+  function finishProgress() {
+    if (!progressEl) return;
+    progressEl.classList.add("is-done");
+    progressEl.classList.remove("is-active");
+    progressTimer = window.setTimeout(function () {
+      if (progressEl) progressEl.classList.remove("is-done");
+      progressTimer = null;
+    }, 460);
+  }
+
+  /* پاک‌سازی صفحه‌ی جاری: نمودارها آزاد، ویدیوها متوقف، شنونده‌های اختصاصی حذف */
+  function runPageCleanups() {
+    releaseGraphs();
+
+    var videos = document.querySelectorAll("main video");
+    for (var v = 0; v < videos.length; v++) {
+      try {
+        videos[v].pause();
+        videos[v].removeAttribute("src");
+        var sources = videos[v].querySelectorAll("source");
+        for (var k = 0; k < sources.length; k++) sources[k].removeAttribute("src");
+        videos[v].load();
+      } catch (_) {}
+    }
+
+    var list = pageCleanups.slice();
+    pageCleanups = [];
+    for (var i = list.length - 1; i >= 0; i--) {
+      try {
+        list[i]();
+      } catch (_) {}
+    }
+  }
+
+  function onPageCleanup(fn) {
+    if (typeof fn === "function") pageCleanups.push(fn);
+  }
+
+  /* راه‌اندازی محتوای صفحه (برای بارگذاری اول و برای هر جابه‌جایی) */
+  function initPageContent() {
     renderMathIn(document);
     initLessonModules();
     initCatalogPage();
     initMathGraphs();
+    initMediaPlayers();
+  }
+
+  function isHtmlPageUrl(url) {
+    if (!url || url.origin !== window.location.origin) return false;
+    if (url.protocol !== "http:" && url.protocol !== "https:") return false;
+    /* فقط صفحه‌های HTML واقعی: با .html یا با / پایانی */
+    return /\.html?$/i.test(url.pathname) || /\/$/.test(url.pathname);
+  }
+
+  /* آدرسی که ارزش ناوبری بدون رفرش دارد، وگرنه null */
+  function getNavigableUrl(anchor) {
+    if (!anchor || anchor.getAttribute("data-spa") === "off") return null;
+    if (anchor.target && anchor.target !== "_self") return null;
+    if (anchor.hasAttribute("download")) return null;
+    var rel = anchor.getAttribute("rel") || "";
+    if (rel && rel.indexOf("external") !== -1) return null;
+
+    var href = anchor.getAttribute("href");
+    if (!href || /^(mailto:|tel:|javascript:)/i.test(href)) return null;
+
+    var url;
+    try {
+      url = new URL(href, window.location.href);
+    } catch (_) {
+      return null;
+    }
+    if (!isHtmlPageUrl(url)) return null;
+
+    var here = new URL(window.location.href);
+    if (url.pathname === here.pathname && url.search === here.search) return null;
+
+    return url;
+  }
+
+  function fetchPage(url) {
+    var key = url.href;
+    if (Object.prototype.hasOwnProperty.call(routeCache, key)) {
+      return Promise.resolve(routeCache[key]);
+    }
+    return fetch(key, {
+      credentials: "same-origin",
+      headers: { Accept: "text/html" }
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        var type = res.headers.get("content-type") || "";
+        if (type && type.indexOf("text/html") === -1) {
+          throw new Error("not html");
+        }
+        return res.text();
+      })
+      .then(function (html) {
+        routeCache[key] = html;
+        routeCacheKeys.push(key);
+        while (routeCacheKeys.length > 6) {
+          var oldest = routeCacheKeys.shift();
+          delete routeCache[oldest];
+        }
+        return html;
+      });
+  }
+
+  function collectBodyData(bodyEl) {
+    var data = {};
+    if (!bodyEl) return data;
+    for (var i = 0; i < bodyEl.attributes.length; i++) {
+      var attr = bodyEl.attributes[i];
+      if (attr.name.indexOf("data-") === 0) {
+        data[attr.name] = attr.value;
+      }
+    }
+    return data;
+  }
+
+  function parsePageDocument(html) {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    var main = doc.querySelector("main");
+    if (!main) return null;
+    var titleEl = doc.querySelector("title");
+    var descEl = doc.querySelector('meta[name="description"]');
+    return {
+      main: main,
+      title: titleEl ? titleEl.textContent : document.title,
+      description: descEl ? descEl.getAttribute("content") : "",
+      root: doc.documentElement.getAttribute("data-root") || "./",
+      bodyClass: doc.body ? doc.body.getAttribute("class") || "" : "",
+      bodyData: collectBodyData(doc.body)
+    };
+  }
+
+  /* جابه‌جایی همگام DOM؛ عمداً بدون await تا با View Transitions سازگار بماند */
+  function applyPage(page, url, opts) {
+    var oldMain = document.querySelector("main");
+    if (!oldMain) {
+      window.location.assign(url.href);
+      return;
+    }
+
+    runPageCleanups();
+
+    document.title = page.title;
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta && page.description) meta.setAttribute("content", page.description);
+
+    /* پیشوند ریپو (مثل /math-teach-skill/) از خود صفحه‌ی مقصد می‌آید */
+    document.documentElement.setAttribute("data-root", page.root);
+
+    var body = document.body;
+    var names = [];
+    for (var i = 0; i < body.attributes.length; i++) {
+      var name = body.attributes[i].name;
+      if (name === "class" || name.indexOf("data-") === 0) names.push(name);
+    }
+    for (var j = 0; j < names.length; j++) body.removeAttribute(names[j]);
+    if (page.bodyClass) body.setAttribute("class", page.bodyClass);
+    for (var key in page.bodyData) {
+      if (Object.prototype.hasOwnProperty.call(page.bodyData, key)) {
+        body.setAttribute(key, page.bodyData[key]);
+      }
+    }
+
+    var newMain = document.importNode(page.main, true);
+    oldMain.parentNode.replaceChild(newMain, oldMain);
+
+    initPageContent();
+
+    var target = null;
+    if (url.hash) {
+      var id = url.hash.slice(1);
+      try {
+        id = decodeURIComponent(id);
+      } catch (_) {}
+      target = id ? document.getElementById(id) : null;
+    }
+
+    if (target) {
+      target.scrollIntoView({ block: "start", behavior: "auto" });
+    } else if (typeof opts.scrollY === "number") {
+      window.scrollTo(0, opts.scrollY);
+    } else {
+      window.scrollTo(0, 0);
+    }
+
+    /* انتقال فوکوس به تیتر صفحه‌ی تازه برای صفحه‌خوان و کاربر کیبورد */
+    var focusTarget = newMain.querySelector("h1") || newMain;
+    if (focusTarget) {
+      if (!focusTarget.hasAttribute("tabindex")) {
+        focusTarget.setAttribute("tabindex", "-1");
+      }
+      try {
+        focusTarget.focus({ preventScroll: true });
+      } catch (_) {
+        focusTarget.focus();
+      }
+    }
+  }
+
+  function navigateTo(url, opts) {
+    opts = opts || {};
+    var seq = ++navigateSeq;
+    startProgress();
+
+    return fetchPage(url)
+      .then(function (html) {
+        if (seq !== navigateSeq) return;
+        var page = parsePageDocument(html);
+        if (!page) throw new Error("main not found");
+
+        var commit = function () {
+          applyPage(page, url, opts);
+          if (!opts.skipHistory) {
+            var state = { spa: true, scrollY: 0, seq: seq };
+            if (opts.replace) history.replaceState(state, "", url.href);
+            else history.pushState(state, "", url.href);
+          }
+        };
+
+        if (document.startViewTransition && !prefersReducedMotion() && !opts.skipTransition) {
+          var transition = document.startViewTransition(commit);
+          return transition.updateCallbackDone || transition.finished || undefined;
+        }
+        commit();
+        return undefined;
+      })
+      .catch(function () {
+        if (seq !== navigateSeq) return;
+        /* شکست fetch: لینک مثل یک لینک معمولی باز می‌شود */
+        routeCache = {};
+        routeCacheKeys = [];
+        window.location.assign(url.href);
+      })
+      .then(function () {
+        if (seq === navigateSeq) finishProgress();
+      });
+  }
+
+  function rememberScroll() {
+    if (!window.history || !history.replaceState) return;
+    try {
+      history.replaceState(
+        { spa: true, scrollY: window.scrollY || 0, url: window.location.href },
+        "",
+        window.location.href
+      );
+    } catch (_) {}
+  }
+
+  function onDocumentClick(ev) {
+    if (ev.defaultPrevented || ev.button !== 0) return;
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var node = ev.target;
+    var anchor = node && node.closest ? node.closest("a[href]") : null;
+    if (!anchor) return;
+    var url = getNavigableUrl(anchor);
+    if (!url) return;
+    ev.preventDefault();
+    rememberScroll();
+    navigateTo(url, {});
+  }
+
+  function onPopState(ev) {
+    var url = new URL(window.location.href);
+    if (!isHtmlPageUrl(url)) {
+      window.location.reload();
+      return;
+    }
+    var state = ev.state || {};
+    navigateTo(url, {
+      skipHistory: true,
+      skipTransition: true,
+      scrollY: typeof state.scrollY === "number" ? state.scrollY : 0
+    });
+  }
+
+  function onPointerOver(ev) {
+    var node = ev.target;
+    var anchor = node && node.closest ? node.closest("a[href]") : null;
+    if (!anchor) return;
+    var url = getNavigableUrl(anchor);
+    if (!url) return;
+    if (Object.prototype.hasOwnProperty.call(routeCache, url.href)) return;
+    fetchPage(url).catch(function () {});
+  }
+
+  function initRouter() {
+    if (routerBound) return;
+    routerBound = true;
+
+    document.addEventListener("click", onDocumentClick);
+    window.addEventListener("popstate", onPopState);
+    document.addEventListener("mouseover", onPointerOver);
+    document.addEventListener("focusin", onPointerOver);
+
+    /* صفحه‌ی اول هم باید state داشته باشد تا برگشت به آن اسکرول درست بدهد */
+    try {
+      history.replaceState(
+        { spa: true, scrollY: window.scrollY || 0, url: window.location.href },
+        "",
+        window.location.href
+      );
+    } catch (_) {}
+  }
+
+  /* ------------------------------------------------------------------------
+     ۷. پخش‌کننده‌ی ویدیو (صفحه‌ی اصلی و درس‌ها)
+     ------------------------------------------------------------------------ */
+
+  var VIDEO_PROGRESS_KEY = "math-teach-video-progress-v1";
+
+  var PLAYER_ICONS = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zm5 0h3v14h-3z" fill="currentColor" stroke="none"/></svg>',
+    back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 4 12l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    fwd: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    volume: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor" stroke="none"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    muted: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor" stroke="none"/><path d="M16 9l5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    subs: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 14h4m3 0h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    pip: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12" y="12" width="7" height="5" rx="1.5" fill="currentColor"/></svg>',
+    full: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    download: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+  };
+
+  function readVideoStart(src) {
+    try {
+      var raw = window.localStorage.getItem(VIDEO_PROGRESS_KEY);
+      var map = raw ? JSON.parse(raw) : {};
+      var value = Number(map[src] || 0);
+      return isFinite(value) && value > 0 ? value : 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function writeVideoProgress(src, time) {
+    if (!src) return;
+    try {
+      var raw = window.localStorage.getItem(VIDEO_PROGRESS_KEY);
+      var map = raw ? JSON.parse(raw) : {};
+      map[src] = Math.round(time * 10) / 10;
+      window.localStorage.setItem(VIDEO_PROGRESS_KEY, JSON.stringify(map));
+    } catch (_) {}
+  }
+
+  function formatClock(seconds) {
+    if (!isFinite(seconds) || seconds < 0) seconds = 0;
+    var total = Math.floor(seconds);
+    var m = Math.floor(total / 60);
+    var s = total % 60;
+    return toFaDigits(m) + ":" + (s < 10 ? "۰" + toFaDigits(s) : toFaDigits(s));
+  }
+
+  function setupPlayer(host) {
+    if (!host || host.getAttribute("data-player-ready") === "true") return;
+    var video = host.querySelector("video");
+    if (!video) return;
+    host.setAttribute("data-player-ready", "true");
+
+    var mp4Source = video.querySelector('source[type="video/mp4"]');
+    var downloadHref = mp4Source
+      ? mp4Source.getAttribute("src") || mp4Source.getAttribute("data-src") || ""
+      : "";
+    var subsTrack = video.querySelector('track[kind="subtitles"]');
+    var reduceMotion = prefersReducedMotion();
+    var manifestUrl = video.getAttribute("data-manifest");
+
+    /* منبع‌ها فقط وقتی به ویدیو چسبانده می‌شوند که فایل واقعاً منتشر شده باشد؛
+       این‌طور تا زمان انتشار، مرورگر هیچ درخواست ۴۰۴ نمی‌فرستد و کاور می‌ماند. */
+    function attachMediaSources() {
+      var lazySources = video.querySelectorAll("source[data-src]");
+      for (var i = 0; i < lazySources.length; i++) {
+        lazySources[i].setAttribute("src", lazySources[i].getAttribute("data-src"));
+      }
+      var lazyTracks = video.querySelectorAll("track[data-src]");
+      for (var j = 0; j < lazyTracks.length; j++) {
+        lazyTracks[j].setAttribute("src", lazyTracks[j].getAttribute("data-src"));
+      }
+      try {
+        video.load();
+      } catch (_) {}
+    }
+
+    var wrapper = document.createElement("div");
+    wrapper.className = "player";
+    wrapper.innerHTML =
+      '<div class="player__stage">' +
+      '<button type="button" class="player__bigplay" data-act="toggle" aria-label="پخش ویدیو">' +
+      PLAYER_ICONS.play +
+      "</button>" +
+      '<p class="player__note" hidden></p>' +
+      "</div>" +
+      '<div class="player__bar">' +
+      '<button type="button" class="player__btn" data-act="toggle" aria-label="پخش">' +
+      PLAYER_ICONS.play +
+      "</button>" +
+      '<button type="button" class="player__btn" data-act="back" aria-label="۱۰ ثانیه عقب">' +
+      PLAYER_ICONS.back +
+      "</button>" +
+      '<button type="button" class="player__btn" data-act="fwd" aria-label="۱۰ ثانیه جلو">' +
+      PLAYER_ICONS.fwd +
+      "</button>" +
+      '<div class="player__seek-wrap">' +
+      '<input type="range" class="player__seek" min="0" max="1000" value="0" step="1" aria-label="نوار زمان ویدیو">' +
+      '<span class="player__time"><span data-time-current>۰:۰۰</span> / <span data-time-total>۰:۰۰</span></span>' +
+      "</div>" +
+      '<button type="button" class="player__btn" data-act="mute" aria-label="صدا" aria-pressed="false">' +
+      PLAYER_ICONS.volume +
+      "</button>" +
+      '<input type="range" class="player__volume" min="0" max="100" value="100" step="1" aria-label="میزان صدا">' +
+      '<button type="button" class="player__btn" data-act="subs" aria-label="زیرنویس" aria-pressed="false" hidden>' +
+      PLAYER_ICONS.subs +
+      "</button>" +
+      '<button type="button" class="player__btn player__btn--speed" data-act="speed" aria-label="سرعت پخش">۱×</button>' +
+      '<button type="button" class="player__btn" data-act="pip" aria-label="تصویر در تصویر" hidden>' +
+      PLAYER_ICONS.pip +
+      "</button>" +
+      '<button type="button" class="player__btn" data-act="full" aria-label="تمام‌صفحه">' +
+      PLAYER_ICONS.full +
+      "</button>" +
+      (downloadHref
+        ? '<a class="player__btn" href="' + downloadHref + '" download aria-label="دانلود ویدیو">' + PLAYER_ICONS.download + "</a>"
+        : "") +
+      "</div>";
+
+    var stage = wrapper.querySelector(".player__stage");
+    stage.insertBefore(video, stage.firstChild);
+    host.appendChild(wrapper);
+
+    video.classList.add("player__video");
+
+    var bigPlay = wrapper.querySelector(".player__bigplay");
+    var toggleBtns = wrapper.querySelectorAll('[data-act="toggle"]');
+    var seek = wrapper.querySelector(".player__seek");
+    var timeCurrent = wrapper.querySelector("[data-time-current]");
+    var timeTotal = wrapper.querySelector("[data-time-total]");
+    var muteBtn = wrapper.querySelector('[data-act="mute"]');
+    var volume = wrapper.querySelector(".player__volume");
+    var subsBtn = wrapper.querySelector('[data-act="subs"]');
+    var speedBtn = wrapper.querySelector('[data-act="speed"]');
+    var pipBtn = wrapper.querySelector('[data-act="pip"]');
+    var fullBtn = wrapper.querySelector('[data-act="full"]');
+    var note = wrapper.querySelector(".player__note");
+
+    var speeds = [1, 1.25, 1.5, 0.75, 2];
+    var speedIndex = 0;
+    var subsOn = false;
+    var startAt = video.loop ? 0 : readVideoStart(downloadHref || video.currentSrc);
+    var resumed = false;
+
+    if (subsTrack) {
+      subsBtn.hidden = false;
+      subsTrack.mode = "hidden";
+    } else {
+      subsBtn.hidden = true;
+    }
+
+    if (document.pictureInPictureEnabled && typeof video.requestPictureInPicture === "function") {
+      pipBtn.hidden = false;
+    }
+
+    /* کاور تا وقتی ویدیو واقعاً موجود است */
+    function markUnavailable() {
+      host.classList.add("is-unavailable");
+      wrapper.classList.add("is-unavailable");
+      note.hidden = false;
+      note.textContent = "ویدیوی معرفی هنوز منتشر نشده است؛ به‌زودی همین‌جا پخش می‌شود.";
+      bigPlay.hidden = true;
+    }
+
+    function markAvailable() {
+      host.classList.remove("is-unavailable");
+      wrapper.classList.remove("is-unavailable");
+      note.hidden = true;
+    }
+
+    video.addEventListener("loadedmetadata", function () {
+      markAvailable();
+      timeTotal.textContent = formatClock(video.duration);
+      if (startAt > 2 && startAt < video.duration - 2) {
+        video.currentTime = startAt;
+        resumed = true;
+      }
+    });
+
+    video.addEventListener("error", function () {
+      if (video.error) markUnavailable();
+    });
+
+    var sources = video.querySelectorAll("source");
+    for (var s = 0; s < sources.length; s++) {
+      sources[s].addEventListener("error", function () {
+        if (video.networkState === 3) markUnavailable();
+      });
+    }
+
+    function syncPlayState() {
+      var paused = video.paused;
+      for (var i = 0; i < toggleBtns.length; i++) {
+        toggleBtns[i].innerHTML = paused ? PLAYER_ICONS.play : PLAYER_ICONS.pause;
+        toggleBtns[i].setAttribute("aria-label", paused ? "پخش" : "مکث");
+      }
+      bigPlay.hidden = !paused || host.classList.contains("is-unavailable");
+    }
+
+    function toggle() {
+      if (video.paused) {
+        var p = video.play();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+      } else {
+        video.pause();
+      }
+    }
+
+    for (var t = 0; t < toggleBtns.length; t++) {
+      toggleBtns[t].addEventListener("click", toggle);
+    }
+
+    wrapper.querySelector('[data-act="back"]').addEventListener("click", function () {
+      video.currentTime = Math.max(0, video.currentTime - 10);
+    });
+
+    wrapper.querySelector('[data-act="fwd"]').addEventListener("click", function () {
+      if (!isFinite(video.duration)) return;
+      video.currentTime = Math.min(video.duration - 0.1, video.currentTime + 10);
+    });
+
+    seek.addEventListener("input", function () {
+      if (!isFinite(video.duration)) return;
+      video.currentTime = (Number(seek.value) / 1000) * video.duration;
+    });
+
+    video.addEventListener("timeupdate", function () {
+      if (isFinite(video.duration) && video.duration > 0) {
+        seek.value = String(Math.round((video.currentTime / video.duration) * 1000));
+        timeCurrent.textContent = formatClock(video.currentTime);
+      }
+    });
+
+    video.addEventListener("play", syncPlayState);
+    video.addEventListener("pause", function () {
+      syncPlayState();
+      if (!video.loop) writeVideoProgress(downloadHref || video.currentSrc, video.currentTime);
+    });
+    video.addEventListener("ended", function () {
+      host.classList.remove("is-playing");
+      syncPlayState();
+      if (!video.loop) writeVideoProgress(downloadHref || video.currentSrc, video.currentTime);
+    });
+
+    video.addEventListener("click", toggle);
+    video.addEventListener("dblclick", function () {
+      toggleFull();
+    });
+
+    function syncVolume() {
+      var muted = video.muted || video.volume === 0;
+      muteBtn.innerHTML = muted ? PLAYER_ICONS.muted : PLAYER_ICONS.volume;
+      muteBtn.setAttribute("aria-pressed", muted ? "true" : "false");
+      muteBtn.setAttribute("aria-label", muted ? "باصدا کردن" : "بی‌صدا کردن");
+      volume.value = String(Math.round((video.muted ? 0 : video.volume) * 100));
+    }
+
+    muteBtn.addEventListener("click", function () {
+      video.muted = !video.muted;
+      if (!video.muted && video.volume === 0) video.volume = 0.8;
+      syncVolume();
+    });
+
+    volume.addEventListener("input", function () {
+      var value = Number(volume.value) / 100;
+      video.volume = value;
+      video.muted = value === 0;
+      syncVolume();
+    });
+
+    video.addEventListener("volumechange", syncVolume);
+
+    if (subsTrack) {
+      subsBtn.addEventListener("click", function () {
+        subsOn = !subsOn;
+        subsTrack.mode = subsOn ? "showing" : "hidden";
+        subsBtn.setAttribute("aria-pressed", subsOn ? "true" : "false");
+        subsBtn.classList.toggle("is-active", subsOn);
+        if (subsOn && video.paused && !video.loop) {
+          /* زیرنویس فقط وقتی متن روی تصویر دیده می‌شود که پخش جریان داشته باشد */
+          var p = video.play();
+          if (p && typeof p.catch === "function") p.catch(function () {});
+        }
+      });
+    }
+
+    var speedLabels = ["۱×", "۱٫۲۵×", "۱٫۵×", "۰٫۷۵×", "۲×"];
+    speedBtn.addEventListener("click", function () {
+      speedIndex = (speedIndex + 1) % speeds.length;
+      video.playbackRate = speeds[speedIndex];
+      speedBtn.textContent = speedLabels[speedIndex];
+      speedBtn.setAttribute("aria-label", "سرعت پخش: " + speedLabels[speedIndex]);
+    });
+
+    if (!pipBtn.hidden) {
+      pipBtn.addEventListener("click", function () {
+        if (document.pictureInPictureElement) {
+          document.exitPictureInPicture().catch(function () {});
+        } else {
+          video.requestPictureInPicture().catch(function () {});
+        }
+      });
+    }
+
+    function toggleFull() {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(function () {});
+        return;
+      }
+      if (typeof wrapper.requestFullscreen === "function") {
+        wrapper.requestFullscreen().catch(function () {});
+      } else if (typeof video.webkitEnterFullscreen === "function") {
+        video.webkitEnterFullscreen();
+      }
+    }
+
+    fullBtn.addEventListener("click", toggleFull);
+
+    function tryAutoplay() {
+      if (reduceMotion) return;
+      var playing = video.play();
+      if (playing && typeof playing.catch === "function") {
+        playing.catch(function () {
+          /* مرورگر پخش خودکار را نپذیرفت؛ کاور با دکمه‌ی پخش می‌ماند */
+          bigPlay.hidden = false;
+        });
+      }
+    }
+
+    /* حالت کاهش حرکت: فقط کاور */
+    if (reduceMotion) {
+      video.removeAttribute("autoplay");
+      video.autoplay = false;
+      video.pause();
+      host.classList.add("is-reduced");
+    }
+
+    if (manifestUrl) {
+      fetch(manifestUrl, { credentials: "same-origin" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("manifest");
+          return res.json();
+        })
+        .then(function (manifest) {
+          var entry = (manifest && manifest.intro) || null;
+          if (!entry || !entry.available) {
+            markUnavailable();
+            return;
+          }
+          if (entry.poster) video.setAttribute("poster", entry.poster);
+          attachMediaSources();
+          tryAutoplay();
+        })
+        .catch(function () {
+          markUnavailable();
+        });
+    } else {
+      tryAutoplay();
+    }
+
+    if (resumed) {
+      note.hidden = false;
+      note.textContent = "از آخرین نقطه‌ای که دیده بودید ادامه یافت.";
+      window.setTimeout(function () {
+        if (!host.classList.contains("is-unavailable")) note.hidden = true;
+      }, 4000);
+    }
+
+    /* توقف پخش وقتی ویدیو از دید خارج می‌شود (صرفه‌جویی باتری و تمرکز) */
+    if (typeof IntersectionObserver === "function" && !video.loop) {
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (!entries[i].isIntersecting && !video.paused) video.pause();
+        }
+      }, { threshold: 0.15 });
+      io.observe(wrapper);
+      onPageCleanup(function () {
+        io.disconnect();
+      });
+    }
+
+    syncPlayState();
+    syncVolume();
+  }
+
+  function initMediaPlayers() {
+    var hosts = document.querySelectorAll("[data-video-player]");
+    for (var i = 0; i < hosts.length; i++) {
+      setupPlayer(hosts[i]);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     ۸. راه‌اندازی مشترک
+     ------------------------------------------------------------------------ */
+
+  function boot() {
+    initComfortMode();
+    initPageContent();
+    initRouter();
   }
 
   if (document.readyState === "loading") {

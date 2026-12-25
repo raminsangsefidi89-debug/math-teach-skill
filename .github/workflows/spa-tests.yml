@@ -1,0 +1,77 @@
+name: SPA navigation tests
+
+# آزمون شرط پایانی: ده بار رفت‌وبرگشت بین مبحث‌ها در موبایل و دسکتاپ بدون خطای کنسول.
+on:
+  push:
+    branches:
+      - "arena/**"
+      - main
+    paths:
+      - "assets/**"
+      - "lessons/**"
+      - "index.html"
+      - "tests/**"
+      - ".github/workflows/spa-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spa-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  spa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: دریافت ریپو
+        uses: actions/checkout@v4
+
+      - name: نود
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: راه‌اندازی سرور محلی با پیشوند ریپو (مثل GitHub Pages)
+        run: |
+          mkdir -p /tmp/site
+          rsync -a --exclude .git --exclude .venv --exclude .cache --exclude node_modules \
+            "$GITHUB_WORKSPACE"/ /tmp/site/math-teach-skill/
+          cd /tmp/site
+          nohup python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf -o /dev/null http://127.0.0.1:8123/math-teach-skill/index.html; then
+              echo "سرور آماده است"; break
+            fi
+            sleep 1
+          done
+
+      - name: نصب Playwright
+        run: |
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+
+      - name: اجرای آزمون‌ها
+        env:
+          SPA_BASE_URL: "http://127.0.0.1:8123/math-teach-skill/"
+          SPA_OUT_DIR: "tests/spa-tests"
+        run: |
+          set -o pipefail
+          node tests/spa-navigation.mjs 2>&1 | tee /tmp/spa.log
+
+      - name: انتشار گزارش
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p tests/spa-tests
+          cp /tmp/spa.log tests/spa-tests/run.log 2>/dev/null || true
+          cp /tmp/server.log tests/spa-tests/server.log 2>/dev/null || true
+          bash .github/scripts/publish-artifacts.sh "spa-tests" tests/spa-tests
+
+      - name: خلاصه
+        if: always()
+        run: python3 .github/scripts/spa-summary.py tests/spa-tests/report.json >> "$GITHUB_STEP_SUMMARY"

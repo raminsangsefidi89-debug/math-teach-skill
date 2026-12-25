@@ -1,0 +1,12 @@
+{
+  "updated": "2026-12-25",
+  "intro": {
+    "available": false,
+    "webm": "./media/intro.webm",
+    "mp4": "./media/intro.mp4",
+    "verticalMp4": "./media/intro-vertical.mp4",
+    "vtt": "./media/intro.fa.vtt",
+    "poster": "./media/poster.webp",
+    "verticalPoster": "./media/poster-vertical.webp"
+  }
+}

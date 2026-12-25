@@ -97,7 +97,50 @@
 
   <!-- محتوای اصلی فهرست -->
   <main class="container catalog-main">
+    <!-- ویدیوی معرفی: از یک نقطه تا فرمول، حدود سی ثانیه -->
+    <section class="intro-video" aria-labelledby="intro-video-title">
+      <div class="intro-video__head">
+        <span class="intro-video__eyebrow">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none"></path>
+          </svg>
+          تماشای ریاضی
+        </span>
+        <h2 id="intro-video-title" class="intro-video__title">ریاضی را تماشا کن</h2>
+        <p class="intro-video__lead">
+          سی ثانیه از یک نقطه تا فرمول: دایره، موج سینوسی، خط مماس و اثبات فیثاغورس؛ همه با رنگ و فونت همین سایت و با گویندگی فارسی.
+        </p>
+        <img class="intro-decor" src="./assets/decor/dot-to-sine.webp" alt="" width="700" height="355" loading="lazy" decoding="async">
+      </div>
+
+      <div class="intro-video__frame" data-video-player>
+        <video
+          class="intro-video__media"
+          poster="./media/poster.webp"
+          data-manifest="./media/manifest.json"
+          muted
+          loop
+          playsinline
+          autoplay
+          preload="metadata"
+          aria-label="ویدیوی معرفی آموزش ریاضی فارسی"
+        >
+          <source data-src="./media/intro.webm" type="video/webm">
+          <source data-src="./media/intro.mp4" type="video/mp4">
+          <track kind="subtitles" data-src="./media/intro.fa.vtt" srclang="fa" label="فارسی" default>
+        </video>
+      </div>
+
+      <p class="intro-video__caption">
+        نسخه‌ی افقی ۱۹۲۰×۱۰۸۰ برای رایانه و نسخه‌ی عمودی ۱۰۸۰×۱۹۲۰ برای موبایل. زیرنویس فارسی همراه ویدیو منتشر می‌شود.
+      </p>
+    </section>
+
     <section class="catalog-hero" aria-labelledby="catalog-heading">
+      <span class="hero-decor hero-decor--tile" aria-hidden="true"></span>
+      <img class="hero-decor hero-decor--corner" src="./assets/decor/ornament-corner.webp" alt="" width="520" height="501" loading="lazy" decoding="async">
+      <img class="hero-decor hero-decor--corner-2" src="./assets/decor/ornament-corner.webp" alt="" width="520" height="501" loading="lazy" decoding="async">
       <div class="catalog-hero__grid">
         <div class="catalog-hero__copy">
           <span class="catalog-hero__eyebrow">آموزش تعاملی و روان ریاضی</span>
@@ -129,24 +172,15 @@
 
           <ul class="catalog-hero__pills" aria-label="ویژگی‌های سایت">
             <li class="catalog-hero__pill">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 11l3 3L22 4"></path>
-                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-              </svg>
+              <img class="hero-pill-icon" src="./assets/decor/icon-steps.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
               <span>حل گام‌به‌گام</span>
             </li>
             <li class="catalog-hero__pill">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 3v18h18"></path>
-                <path d="M7 15c2-6 4-8 6-8s4 2 5 6"></path>
-              </svg>
+              <img class="hero-pill-icon" src="./assets/decor/icon-graph.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
               <span>نمودار زنده و قابل تغییر</span>
             </li>
             <li class="catalog-hero__pill">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
-              </svg>
+              <img class="hero-pill-icon" src="./assets/decor/icon-practice.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
               <span>حالت راحتی مطالعه</span>
             </li>
           </ul>
@@ -233,6 +267,7 @@
   <!-- پاورقی -->
   <footer class="site-footer">
     <div class="container site-footer__inner">
+      <img class="site-footer__divider" src="./assets/decor/ornament-divider.webp" alt="" width="700" height="241" loading="lazy" decoding="async">
       <span>آموزش ریاضی فارسی · یادگیری ساده و قدم‌به‌قدم</span>
       <a href="./lessons/_template.html">مشاهده قالب پایه درس</a>
     </div>
