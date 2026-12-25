@@ -87,6 +87,15 @@ def register_vazirmatn() -> None:
 register_vazirmatn()
 
 
+def place(mobject, point) -> Mobject:
+    """جابه‌جایی مقاوم: اگر آبجکت خالی باشد رندر نمی‌شکند."""
+    try:
+        mobject.move_to(np.array(point, dtype=float))
+    except Exception as exc:  # pragma: no cover
+        print(f"[warn] جابه‌جایی ناموفق: {exc}")
+    return mobject
+
+
 def fa_text(text: str, size: int = 40, color: str = INK, weight: str = "NORMAL") -> Text:
     """متن فارسی با فونت سایت (Pango خودش اتصال حروف و راست‌چینی را انجام می‌دهد)."""
     return Text(text, font=FONT_NAME, font_size=size, color=color, weight=weight)
@@ -610,19 +619,25 @@ class Intro(Scene):
                 fill_color=TEAL_SOFT if ready else "#efe8da",
                 fill_opacity=1.0,
             )
-            badge.move_to(card.get_top() + DOWN * 0.36 + LEFT * 0.72)
+            place(badge, card.get_top() + DOWN * 0.36 + LEFT * 0.72)
             badge_text = fa_text(topic, size=15, color=TEAL if ready else "#6e6256")
-            badge_text.move_to(badge.get_center())
-            title_text = fa_text(title, size=21, color=INK, weight="BOLD")
-            title_text.set_max_width(2.7)
-            title_text.next_to(badge, DOWN, buff=0.24).align_to(card, RIGHT).shift(LEFT * 0.2)
-            state = fa_text(
+            place(badge_text, badge.get_center())
+
+            title_text = fa_text(title, size=20, color=INK, weight="BOLD")
+            try:
+                if title_text.width > 2.7:
+                    title_text.scale_to_fit_width(2.7)
+            except Exception as exc:  # pragma: no cover
+                print(f"[warn] تنظیم عرض عنوان ناموفق: {exc}")
+            place(title_text, card.get_center() + UP * 0.12)
+
+            state_text = fa_text(
                 "آماده‌ی مطالعه" if ready else "به‌زودی",
                 size=14,
                 color=SIENNA if ready else "#6e6256",
             )
-            state.next_to(title_text, DOWN, buff=0.18).align_to(title_text, RIGHT)
-            return VGroup(card, badge, badge_text, title_text, state)
+            place(state_text, card.get_bottom() + UP * 0.34)
+            return VGroup(card, badge, badge_text, title_text, state_text)
 
         cards = VGroup(
             make_card("معادله درجه دوم و رأس سهمی", "جبر و توابع", True),
