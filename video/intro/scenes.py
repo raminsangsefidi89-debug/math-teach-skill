@@ -62,6 +62,15 @@ def sine_point(theta: float) -> np.ndarray:
     return np.array([SINE_X0 + theta * SINE_XS, SINE_Y0 + SINE_AMP * np.sin(theta), 0.0])
 
 
+def ramp(t: float) -> float:
+    """آرام شروع می‌شود و انتهای انیمیشن تند می‌شود (ease-in).
+
+    خواستهٔ کارفرما: حرکت‌ها نرم شروع شوند و «یهو» سرعت بگیرند؛ این تابع همان
+    حس را به همهٔ انیمیشن‌ها می‌دهد و برخلاف linear هیچ پرشی در شروع ندارد.
+    """
+    return float(np.clip(t, 0.0, 1.0)) ** 1.8
+
+
 def register_vazirmatn() -> None:
     """فونت وزیرمتن را به Pango معرفی می‌کند (در CI از woff2 ساخته می‌شود)."""
     try:
@@ -136,9 +145,17 @@ class Intro(Scene):
         self.clock = 0.0
         self.watermark_ready = False
 
-    def anim(self, *anims, run_time: float = 1.0, **kwargs):
-        self.play(*anims, run_time=run_time, **kwargs)
-        self.clock += run_time
+    def tempo(self) -> float:
+        """ضریب سرعت: صحنه‌های اول آرام، هرچه به آخر می‌رسیم تندتر."""
+        progress = min(1.0, max(0.0, self.clock / SCENE_WINDOWS[-1][1]))
+        return 0.95 - 0.4 * progress
+
+    def anim(self, *anims, run_time: float = 1.0, rate_func=None, **kwargs):
+        rt = max(0.18, run_time * self.tempo())
+        kw = dict(kwargs)
+        kw["rate_func"] = ramp if rate_func is None else rate_func
+        self.play(*anims, run_time=rt, **kw)
+        self.clock += rt
 
     def wait_to(self, moment: float) -> None:
         """تا لحظه‌ی مشخص‌شده از تایم‌لاین صبر می‌کند."""
@@ -164,6 +181,41 @@ class Intro(Scene):
         group = VGroup(halo, core, spark)
         group.set_z_index(5)
         return group
+
+    def attach_dot_breath(
+        self,
+        sway: float = 0.16,
+        sway_hz: float = 1.5,
+        pulse: float = 0.055,
+        pulse_hz: float = 2.1,
+    ) -> None:
+        """نقطهٔ زرد نفس می‌کشد و آرام تاب می‌خورد.
+
+        از مقیاس و جابه‌جایی نسبی استفاده می‌کند تا با بزرگ/کوچک‌شدن‌های بعدی
+        نقطه و با updaterهای موقعیت در صحنه‌های ۲ و ۳ تعارض نداشته باشد.
+        """
+        state = getattr(self, "_breath", None)
+        if state is None:
+            state = {"t": 0.0}
+            self._breath = state
+        parts = list(self.dot.submobjects)
+        w1 = 2 * PI * sway_hz
+        w2 = 2 * PI * pulse_hz
+
+        def updater(mob, dt):
+            prev_t = state["t"]
+            t = prev_t + dt
+            state["t"] = t
+            ratio = (1.0 + pulse * np.sin(t * w2)) / (1.0 + pulse * np.sin(prev_t * w2))
+            for part in parts:
+                part.scale(ratio)
+            dx = sway * (np.sin(t * w1) - np.sin(prev_t * w1))
+            dy = 0.55 * sway * (
+                np.sin(t * w1 * 1.37 + 1.0) - np.sin(prev_t * w1 * 1.37 + 1.0)
+            )
+            mob.shift(RIGHT * dx + UP * dy)
+
+        self.dot.add_updater(updater)
 
     def add_watermark(self) -> None:
         """لوگو و آدرس سایت، کوچک و همیشگی، پایین سمت چپ فریم."""
@@ -239,6 +291,7 @@ class Intro(Scene):
         self.dot = self.glow(GOLD)
         self.dot.move_to(ORIGIN).scale(0.25).set_opacity(0.05)
         self.add(self.dot)
+        self.attach_dot_breath()
         # روشن شدن آرام نقطه در تاریکی
         self.anim(self.dot.animate.scale(4.0).set_opacity(1.0), run_time=1.0)
 
@@ -310,6 +363,7 @@ class Intro(Scene):
         # چرخش کامل شعاع: موج دقیقاً تصویر عمودی همان دوران است
         self.anim(theta.animate.set_value(2 * PI), run_time=2.6, rate_func=linear)
         self.dot.clear_updaters()
+        self.attach_dot_breath(sway=0.1)
 
         caption = self.show_caption(fa_text("یک دایره، یک موج می‌سازد", size=42, weight="BOLD"))
         self.wait_to(SCENE_WINDOWS[1][1])
@@ -415,8 +469,9 @@ class Intro(Scene):
 
         self.dot.add_updater(lambda mob: mob.move_to(sine_point(x0.get_value())))
         self.add(tangent_line, slope_label)
-        self.anim(x0.animate.set_value(2 * PI - 0.45), run_time=2.5, rate_func=smooth)
+        self.anim(x0.animate.set_value(2 * PI - 0.45), run_time=2.5)
         self.dot.clear_updaters()
+        self.attach_dot_breath()
 
         caption = self.show_caption(fa_text("تغییر را می‌شود دید", size=42, weight="BOLD"))
         self.wait_to(SCENE_WINDOWS[2][1])

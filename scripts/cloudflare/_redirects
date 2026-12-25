@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects
+# مسیرهای بدون .html به نسخهٔ واقعی فایل هدایت می‌شوند (لینک‌های قدیمی هم کار کنند)
+/lessons/quadratic-vertex    /lessons/quadratic-vertex.html   301

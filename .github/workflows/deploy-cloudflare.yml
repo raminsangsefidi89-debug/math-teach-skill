@@ -1,0 +1,68 @@
+name: Deploy to Cloudflare Pages
+
+# انتشار سایت روی Cloudflare Pages. بدون رازهای لازم، فقط dist ساخته می‌شود.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "404.html"
+      - "lessons/**"
+      - "assets/**"
+      - "vendor/**"
+      - "media/**"
+      - "scripts/build-site.sh"
+      - "scripts/cloudflare/**"
+      - "wrangler.toml"
+      - ".github/workflows/deploy-cloudflare.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: دریافت ریپو
+        uses: actions/checkout@v4
+
+      - name: بررسی وجود رازها
+        id: guard
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "${CF_TOKEN}" ] || [ -z "${CF_ACCOUNT}" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=cloudflare-skip::CLOUDFLARE_API_TOKEN و CLOUDFLARE_ACCOUNT_ID تنظیم نشده‌اند؛ dist ساخته می‌شود ولی انتشار انجام نمی‌شود."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: ساخت پوشهٔ انتشار
+        run: bash scripts/build-site.sh dist
+
+      - name: انتشار روی Cloudflare Pages
+        if: steps.guard.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: >-
+            pages deploy dist
+            --project-name=${{ vars.CLOUDFLARE_PROJECT || 'math-teach-skill' }}
+            --branch=${{ github.ref_name }}
+
+      - name: یادآوری بدون راز
+        if: steps.guard.outputs.ready != 'true'
+        run: |
+          echo "### Cloudflare Pages" >> "$GITHUB_STEP_SUMMARY"
+          echo "برای انتشار خودکار، دو راز مخزن را تنظیم کن: \`CLOUDFLARE_API_TOKEN\` و \`CLOUDFLARE_ACCOUNT_ID\` (و اختیاری متغیر \`CLOUDFLARE_PROJECT\`)." >> "$GITHUB_STEP_SUMMARY"
