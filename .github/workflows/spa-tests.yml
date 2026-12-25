@@ -54,6 +54,9 @@ jobs:
           npm install --no-audit --no-fund playwright@1.49.1
           npx playwright install --with-deps chromium
 
+      - name: پیش‌نیاز تست‌های node (jsdom)
+        run: npm install --no-audit --no-fund jsdom@31
+
       - name: دودِ تخته‌ها و ویدیو (JSXGraph واقعی روی HTTP)
         env:
           SMOKE_BASE_URL: "http://127.0.0.1:8123/math-teach-skill/"

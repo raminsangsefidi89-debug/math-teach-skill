@@ -62,20 +62,55 @@ jobs:
             sleep 1
           done
 
-      - name: بررسی‌های سریع (بدون مرورگر)
-        run: |
-          node --check assets/app.js
-          node tests/static-check.mjs
-          node tests/dom-qa.mjs
-          SMOKE_BASE_URL="http://127.0.0.1:8124/math-teach-skill/" node tests/graph-smoke.mjs
+      - name: پیش‌نیاز تست‌های node (jsdom)
+        run: npm install --no-audit --no-fund jsdom@31
 
-      - name: بررسی نسخه‌ی محلی
+      - name: بررسی‌های سریع (بدون مرورگر)
+        continue-on-error: true
+        run: |
+          : > /tmp/fast.fails
+          run_check() {
+            echo "== $*"
+            "$@" > /tmp/fast.last.log 2>&1 || { echo "  ✗ شکست خورد"; echo "$*" >> /tmp/fast.fails; }
+            tail -n 14 /tmp/fast.last.log
+          }
+          run_check node --check assets/app.js
+          run_check node tests/static-check.mjs
+          run_check node tests/dom-qa.mjs
+          SMOKE_BASE_URL="http://127.0.0.1:8124/math-teach-skill/" run_check node tests/graph-smoke.mjs
+          cp /tmp/fast.fails tests/fast.fails 2>/dev/null || true
+
+      - name: بررسی در Chromium (نسخه‌ی محلی)
+        continue-on-error: true
         env:
           QA_BASE_URL: "http://127.0.0.1:8124/math-teach-skill/"
           QA_OUT_DIR: "tests/qa/local"
+        run: node tests/live-lesson-qa.mjs 2>&1 | tee /tmp/qa-local.log
+
+      - name: درِ نتیجه (سریع + Chromium محلی)
         run: |
-          set -o pipefail
-          node tests/live-lesson-qa.mjs 2>&1 | tee /tmp/qa-local.log
+          if [ -s tests/fast.fails ]; then
+            while IFS= read -r line; do echo "::error title=check::${line}"; done < tests/fast.fails
+          fi
+          if [ ! -s tests/qa/local/report.json ]; then
+            echo "::error title=chromium::گزارش tests/qa/local/report.json نوشته نشد (خودِ اجرای مرورگر شکست خورد)"
+            [ -f /tmp/qa-local.log ] && tail -n 40 /tmp/qa-local.log
+            exit 1
+          fi
+          python3 - <<'PY2'
+          import json, pathlib
+          fast = pathlib.Path("tests/fast.fails").read_text().splitlines() if pathlib.Path("tests/fast.fails").exists() else []
+          d = json.load(open("tests/qa/local/report.json"))
+          bad = [c for c in d["checks"] if not c["pass"]]
+          print("checks:", len(d["checks"]), "| failed:", len(bad), "| fast failures:", len(fast))
+          for c in d["checks"]:
+              print(("PASS " if c["pass"] else "FAIL ") + c["name"] + (" | " + c["detail"] if c["detail"] else ""))
+          for c in bad:
+              print("::error title=" + c["name"] + "::" + c["detail"].replace("\n", " ")[:280])
+          for f in fast:
+              print("::error title=fast::" + f)
+          raise SystemExit(1 if (bad or fast or not d["ok"]) else 0)
+          PY2
 
       - name: بررسی نسخه‌ی زنده‌ی Pages
         if: always()
@@ -96,6 +131,7 @@ jobs:
           mkdir -p tests/qa
           cp /tmp/qa-local.log tests/qa/local.log 2>/dev/null || true
           cp /tmp/qa-live.log tests/qa/live.log 2>/dev/null || true
+          cp /tmp/fast.last.log tests/qa/fast-last.log 2>/dev/null || true
           cp /tmp/qa-server.log tests/qa/server.log 2>/dev/null || true
           bash .github/scripts/publish-artifacts.sh "lesson-qa" tests/qa 2>&1 | tee /tmp/publish.log
           if [ "${PIPESTATUS[0]}" != "0" ]; then
