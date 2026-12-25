@@ -68,6 +68,21 @@ def run(cmd: list[str], **kwargs) -> subprocess.CompletedProcess:
     return subprocess.run([str(part) for part in cmd], check=True, **kwargs)
 
 
+def run_captured(cmd: list[str], **kwargs) -> subprocess.CompletedProcess:
+    """اجرا با گرفتن خروجی؛ در خطا، متن خطا در لاگ چاپ می‌شود."""
+    log("$ " + " ".join(str(part) for part in cmd))
+    result = subprocess.run([str(part) for part in cmd], capture_output=True, text=True, **kwargs)
+    if result.stdout:
+        print(result.stdout)
+    if result.stderr:
+        print(result.stderr)
+    if result.returncode != 0:
+        print("[error] خروجی خطای دستور:")
+        print((result.stderr or "")[-4000:])
+        raise SystemExit(result.returncode)
+    return result
+
+
 def ffmpeg_bin() -> str:
     found = shutil.which("ffmpeg")
     if found:
@@ -258,7 +273,7 @@ def render_scene(media_dir: Path, resolution: str, fps: int) -> Path:
         "-v",
         "WARNING",
     ]
-    run(cmd, cwd=str(ROOT))
+    run_captured(cmd, cwd=str(ROOT))
     found = sorted(
         media_dir.glob("videos/**/intro.mp4"),
         key=lambda item: item.stat().st_mtime,

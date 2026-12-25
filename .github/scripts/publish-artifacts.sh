@@ -7,6 +7,8 @@ set -euo pipefail
 
 FOLDER="${1:?نام پوشه لازم است}"
 SOURCE="${2:?پوشه‌ی منبع لازم است}"
+# مسیر مطلق، چون در ادامه به پوشه‌ی موقت می‌رویم
+SOURCE="$(cd "$SOURCE" && pwd)"
 REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 BRANCH="render-artifacts"
 
