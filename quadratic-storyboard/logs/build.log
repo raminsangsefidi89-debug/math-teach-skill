@@ -2,6 +2,6 @@
 [quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m manim render /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/scenes.py BallHook -o ball-hook.mp4 --media_dir out/manim-media-storyboard -r 854x480 --fps 15 -v WARNING
 Manim Community v0.22.1
 
-[12/25/26 17:49:44] ERROR    Resolution option is invalid. render_options.py:129
+[12/25/26 17:51:49] ERROR    Resolution option is invalid. render_options.py:129
 
 خروجی Manim صحنه‌ی BallHook پیدا نشد
