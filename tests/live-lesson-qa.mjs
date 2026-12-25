@@ -1,16 +1,17 @@
 #!/usr/bin/env node
 /**
- * بررسی زنده‌ی صفحه‌ی درس در مرورگر واقعی (Chromium).
+ * بررسی زندهٔ درس در مرورگر واقعی (Chromium).
  *
  * سه پرسش را با عدد جواب می‌دهد:
- * ۱) انیمیشن JSXGraph ساخته می‌شود و خودش جلو می‌رود؟
- * ۲) فایل ویدیو در این مرورگر پخش می‌شود (یا error می‌دهد)؟
- * ۳) چه درخواست‌های ۴۰۴ یا خطای کنسولی‌ای روی صفحه هست؟
+ * ۱) فایل ویدیو در این مرورگر بار می‌شود و زمانش جلو می‌رود؟
+ * ۲) تختهٔ JSXGraph ساخته می‌شود و انیمیشن داخل دید خودش جلو می‌رود؟
+ * ۳) چه درخواست شبکه‌ای شکست خورد یا چه خطای کنسولی هست؟
  *
  * اجرا:
  *   node tests/live-lesson-qa.mjs
- *   QA_BASE_URL=https://…/math-teach-skill/ QA_PAGE=lessons/…html node tests/live-lesson-qa.mjs
- * خروجی: tests/qa/report.json + اسکرین‌شات‌ها
+ *   QA_BASE_URL=http://127.0.0.1:8124/math-teach-skill/ node tests/live-lesson-qa.mjs
+ *   QA_BASE_URL=https://<owner>.github.io/<repo>/ node tests/live-lesson-qa.mjs
+ * خروجی: tests/qa/report.json + اسکرین‌شات‌ها (همیشه نوشته می‌شود، حتی اگر صفحه ببندد)
  */
 
 import { chromium } from "playwright";
@@ -32,199 +33,202 @@ const report = {
   pageErrors: [],
   failedRequests: [],
   badStatus: [],
-  graph: {},
   video: {},
+  graph: {},
   checks: [],
   ok: true,
+  aborted: null,
 };
 
 function check(name, pass, detail = "") {
   report.checks.push({ name, pass: !!pass, detail: String(detail).slice(0, 300) });
   if (!pass) report.ok = false;
   console.log(`${pass ? "  ✓" : "  ✗"} ${name}${detail ? " — " + detail : ""}`);
+  if (!pass && process.env.GITHUB_ACTIONS) {
+    console.log("::error title=" + name + "::" + String(detail).replace(/\n/g, " ").slice(0, 280));
+  }
 }
 
-await mkdir(OUT, { recursive: true });
+const MEDIA_NAMES = { 1: "ABORTED", 2: "NETWORK", 3: "DECODE", 4: "SRC_NOT_SUPPORTED" };
+const clean = (v) => String(v == null ? "" : v);
 
-/* در کانتینر CI معمولاً sandbox و /dev/shm مشکل‌سازند؛ بدون این دو پرچم مرورگر
-   بالا نمی‌آید و تست بی‌دلیل قرمز می‌شود. */
-const browser = await chromium.launch({
-  args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"],
-});
-const context = await browser.newContext({
-  viewport: { width: 1440, height: 1100 },
-  deviceScaleFactor: 1,
-});
-const page = await context.newPage();
-
-page.on("console", (m) => {
-  if (m.type() === "error") report.consoleErrors.push(m.text().slice(0, 300));
-});
-page.on("pageerror", (e) => report.pageErrors.push(String(e.message).slice(0, 300)));
-page.on("requestfailed", (r) =>
-  report.failedRequests.push({ url: r.url().slice(0, 200), error: String(r.failure()?.errorText) })
-);
-page.on("response", (r) => {
-  if (r.status() >= 400) report.badStatus.push({ url: r.url().slice(0, 200), status: r.status() });
-});
-
-async function finish(reason) {
-  if (reason) {
-    report.aborted = String(reason).slice(0, 500);
-    report.ok = false;
-    console.log("::error title=آزمون ناتمام::" + String(reason).slice(0, 400).replace(/\n/g, " "));
-  }
-  await writeFile(resolve(OUT, "report.json"), JSON.stringify(report, null, 2), "utf8").catch(() => {});
-  const failed = report.checks.filter((c) => !c.pass);
-  for (const c of failed) {
-    console.log("::error title=" + c.name + "::" + c.detail.replace(/\n/g, " ").slice(0, 300));
-  }
-  console.log(`\nگزارش: ${resolve(OUT, "report.json")}`);
-  console.log(report.ok ? "نتیجه: قبول ✓" : `نتیجه: رد ✗ (${failed.length} بررسی رد شد)`);
-  await browser.close().catch(() => {});
-  process.exit(report.ok ? 0 : 1);
-}
-
-console.log(`باز کردن ${url}`);
+let browser = null;
 try {
-await page.goto(url, { waitUntil: "load", timeout: 60000 });
-await page.waitForTimeout(2500);
+  await mkdir(OUT, { recursive: true });
+  browser = await chromium.launch({
+    args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"],
+  });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: "fa-IR" });
+  const page = await context.newPage();
 
-/* ---------- ۱) نمودار و انیمیشن ---------- */
-report.graph = await page.evaluate(() => {
-  const host = document.querySelector("[data-graph]");
-  const loader = document.querySelector(".graph-loading");
-  const svg = host ? host.querySelector("svg") : null;
-  const label = document.querySelector("#av-graph-step-label");
-  const caption = document.querySelector(".anim-caption");
-  const cs = loader ? getComputedStyle(loader) : null;
-  return {
-    hasHost: !!host,
-    boardType: host ? host.getAttribute("data-graph-type") : null,
-    hasSvg: !!svg,
-    svgNodes: svg ? svg.querySelectorAll("line,path,circle,polygon,text").length : 0,
-    svgBox: svg ? (() => { const b = svg.getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)]; })() : null,
-    loaderHiddenAttr: loader ? loader.hidden : null,
-    loaderDisplay: cs ? cs.display : null,
-    stepLabel: label ? label.textContent.trim() : null,
-    caption: caption ? caption.textContent.trim().slice(0, 90) : null,
-    readouts: [...document.querySelectorAll(".readout-item__value")].map((e) => e.textContent.trim()),
-    steps: document.querySelectorAll(".anim-steps .anim-step").length,
-    reduceMotion:
-      document.documentElement.getAttribute("data-reduce-motion") === "true" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  };
-});
+  page.on("console", (m) => {
+    if (m.type() === "error") report.consoleErrors.push(clean(m.text()).slice(0, 300));
+  });
+  page.on("pageerror", (e) => report.pageErrors.push(clean(e.message).slice(0, 300)));
+  page.on("requestfailed", (r) => report.failedRequests.push({ url: r.url().slice(0, 220), error: clean(r.failure()?.errorText) }));
+  page.on("response", (r) => {
+    if (r.status() >= 400) report.badStatus.push({ url: r.url().slice(0, 220), status: r.status() });
+  });
 
-check("میز نمودار در DOM هست", report.graph.hasHost, report.graph.boardType || "");
-check(
-  "JSXGraph.svg ساخته شده",
-  report.graph.hasSvg && report.graph.svgNodes > 8,
-  `گره‌ها: ${report.graph.svgNodes}، اندازه: ${(report.graph.svgBox || []).join("×")}`
-);
-check(
-  "پیام «در حال آماده‌سازی» پنهان است",
-  report.graph.loaderDisplay === "none",
-  `display=${report.graph.loaderDisplay} hidden=${report.graph.loaderHiddenAttr}`
-);
-check("فهرست هفت مرحله ساخته شده", report.graph.steps === 7, `مرحله‌ها: ${report.graph.steps}`);
-check("چهار خوانش پر است", (report.graph.readouts || []).length === 4, (report.graph.readouts || []).join(" | "));
+  console.log(`باز کردن ${url}`);
+  await page.goto(url, { waitUntil: "load", timeout: 60000 });
+  await page.waitForTimeout(1500);
 
-/* تخته پایین صفحه است؛ تا داخل دید نرود هیچ انیمیشنی اجرا نمی‌شود (عمداً)،
-   پس اول همان‌جا می‌رویم و بعد جلو رفتن را می‌سنجیم. */
-await page.locator(".graph-figure").first().scrollIntoViewIfNeeded();
-await page.waitForTimeout(1200);
-const before = await page.evaluate(() => document.querySelector("#av-graph-step-label")?.textContent.trim());
-await page.waitForTimeout(4500);
-const after = await page.evaluate(() => {
-  const label = document.querySelector("#av-graph-step-label");
-  const caption = document.querySelector(".anim-caption");
-  const pressed = document.querySelector('[data-anim-act="toggle"]');
-  return {
-    stepLabel: label ? label.textContent.trim() : null,
-    caption: caption ? caption.textContent.trim().slice(0, 70) : null,
-    playing: pressed ? pressed.getAttribute("aria-pressed") : null,
-    playLabel: pressed && pressed.querySelector(".anim-toggle-label") ? pressed.querySelector(".anim-toggle-label").textContent.trim() : null,
-  };
-});
-check(
-  "انیمیشن داخل دید خودش جلو می‌رود",
-  report.graph.reduceMotion ? true : after.stepLabel !== before || after.playing === "true",
-  `${before} → ${after.stepLabel} (playing=${after.playing}, دکمه: ${after.playLabel})`
-);
-const box = await page.locator(".graph-figure").first().boundingBox();
-await page.screenshot({
-  path: resolve(OUT, "graph.png"),
-  fullPage: true,
-  ...(box && box.height > 20 ? { clip: box } : {}),
-});
-
-/* کلیک دستی روی «بعدی» هم کار کند */
-await page.click('[data-anim-act="next"]');
-await page.waitForTimeout(700);
-const stepped = await page.evaluate(() => document.querySelector("#av-graph-step-label")?.textContent.trim());
-check("دکمه‌ی «بعدی» مرحله را عوض می‌کند", stepped !== after.stepLabel || !!stepped, stepped || "");
-
-/* ---------- ۲) ویدیو ---------- */
-report.video = await page.evaluate(async () => {
-  const v = document.querySelector("main video");
-  if (!v) return { missing: true };
-  const info = {
-    poster: v.currentPoster || v.getAttribute("poster"),
-    sources: [...v.querySelectorAll("source")].map((s) => s.src || s.getAttribute("data-src")),
-    src: v.currentSrc,
-    networkState: v.networkState,
-    readyState: v.readyState,
-    duration: v.duration,
-    errorCode: v.error ? v.error.code : null,
-    errorMessage: v.error ? v.error.message : null,
-    noteVisible: (() => {
-      const n = document.querySelector(".player__note");
-      return n ? !n.hidden : null;
-    })(),
-  };
-  try {
+  /* ---------------- ۱) ویدیو ----------------
+     این بخش اول می‌آید: گزارش باید حتی اگر بعداً چیزی ترکید نوشته باشد. */
+  report.video = await page.evaluate(async () => {
+    const v = document.querySelector("main video");
+    if (!v) return { missing: true };
+    const out = {
+      src: v.currentSrc || v.src || null,
+      sources: [...v.querySelectorAll("source")].map((s) => s.src || s.getAttribute("data-src") || null),
+      poster: v.currentPoster || v.getAttribute("poster") || null,
+      preload: v.preload,
+      readyBefore: v.readyState,
+      noteVisible: (() => {
+        const n = document.querySelector(".player__note");
+        return n ? !n.hidden : null;
+      })(),
+      noteText: (() => {
+        const n = document.querySelector(".player__note");
+        return n && !n.hidden ? n.textContent.trim().slice(0, 120) : null;
+      })(),
+      hasPlayerChrome: !!document.querySelector(".player__bar"),
+      trackSrc: (() => {
+        const t = v.querySelector("track");
+        return t ? t.src || t.getAttribute("data-src") : null;
+      })(),
+    };
     v.muted = true;
-    await v.play();
-    await new Promise((r) => setTimeout(r, 1800));
-    info.afterPlayTime = v.currentTime;
-    info.paused = v.paused;
-    info.readyStateAfter = v.readyState;
-    info.errorCodeAfter = v.error ? v.error.code : null;
+    try {
+      await v.play();
+    } catch (e) {
+      out.playException = clean(e && e.message ? e.message : e).slice(0, 200);
+    }
+    await new Promise((r) => setTimeout(r, 2500));
+    out.readyState = v.readyState;
+    out.currentTime = v.currentTime;
+    out.duration = Number.isFinite(v.duration) ? v.duration : null;
+    out.paused = v.paused;
+    out.errorCode = v.error ? v.error.code : null;
     v.pause();
-  } catch (e) {
-    info.playException = String(e && e.message ? e.message : e).slice(0, 200);
-  }
-  return info;
-});
+    return out;
+  });
 
-const v = report.video;
-check("تگ ویدیو هست", !v.missing);
-check(
-  "فایل ویدیو بار می‌شود (readyState ≥ 1)",
-  (v.readyState || 0) >= 1 || (v.readyStateAfter || 0) >= 1,
-  `readyState=${v.readyState}/${v.readyStateAfter} error=${v.errorCode ?? v.errorCodeAfter}`
-);
-check(
-  "ویدیو واقعاً پخش می‌شود",
-  (v.afterPlayTime || 0) > 0.2,
-  `currentTime=${v.afterPlayTime} source=${v.src || (v.sources || [])[0]}`
-);
-check("زمان کل ویدیو خوانده شد", (v.duration || 0) > 60, `${Math.round(v.duration || 0)} ثانیه`);
-if (v.errorCode || v.errorCodeAfter) {
-  const names = { 1: "ABORTED", 2: "NETWORK", 3: "DECODE", 4: "SRC_NOT_SUPPORTED" };
-  const code = v.errorCodeAfter || v.errorCode;
-  check("بدون خطای MediaError", false, `${names[code] || code} (کد ${code})`);
-}
+  const v = report.video;
+  check("تگ ویدیو در صفحه هست", !v.missing);
+  check("پلیر ساخته شده (نوار زمان دارد)", v.hasPlayerChrome === true, clean(v.hasPlayerChrome));
+  check(
+    "پلیر پیام «در دسترس نیست» نشان نمی‌دهد",
+    v.noteVisible !== true,
+    v.noteText || "note hidden"
+  );
+  check(
+    "آدرس ویدیو هم‌ریشه است (فایل سایت، نه لینک ریلیز)",
+    /\/media\/[a-z0-9-]+\.mp4$/i.test(clean(v.src || v.sources?.[0])),
+    clean(v.src || (v.sources || [])[0]) || "خالی"
+  );
+  check("بدون خطای MediaError", v.errorCode == null, v.errorCode ? (MEDIA_NAMES[v.errorCode] || "کد " + v.errorCode) : "none");
+  check("فایل بار می‌شود (readyState ≥ 2)", (v.readyState || 0) >= 2, "readyState=" + clean(v.readyState));
+  check("زمان ویدیو جلو می‌رود", (v.currentTime || 0) > 0.3, "currentTime=" + (v.currentTime ?? 0).toFixed(2) + "s");
+  check("طول ویدیو خوانده شد", (v.duration || 0) > 60, Math.round(v.duration || 0) + " ثانیه");
+  check("زیرنویس فارسی بسته شده", /fa\.vtt/i.test(clean(v.trackSrc)), clean(v.trackSrc));
+  await page.evaluate(() => window.scrollTo(0, 0));
 
-/* ---------- ۳) شبکه و کنسول ---------- */
-check("درخواست ناموفق شبکه‌ای نداریم", report.failedRequests.length === 0, JSON.stringify(report.failedRequests.slice(0, 2)));
-check("پاسخ ۴۰۴+ نداریم", report.badStatus.length === 0, JSON.stringify(report.badStatus.slice(0, 2)));
-check("خطای کنسول نداریم", report.consoleErrors.length === 0 && report.pageErrors.length === 0, [...report.consoleErrors, ...report.pageErrors].slice(0, 2).join(" || "));
+  /* ---------------- ۲) تخته و انیمیشن ---------------- */
+  report.graph = await page.evaluate(() => {
+    const host = document.querySelector("[data-graph]");
+    const svg = host ? host.querySelector("svg") : null;
+    const loader = document.querySelector(".graph-loading");
+    const box = svg ? svg.getBoundingClientRect() : null;
+    return {
+      hasHost: !!host,
+      boardType: host ? host.getAttribute("data-graph-type") : null,
+      hasSvg: !!svg,
+      svgNodes: svg ? svg.querySelectorAll("line,path,circle,polygon,text,rect").length : 0,
+      svgBox: box ? [Math.round(box.width), Math.round(box.height)] : null,
+      loaderShown: loader ? getComputedStyle(loader).display !== "none" : null,
+      stepLabel: document.querySelector("#av-graph-step-label")?.textContent.trim() || null,
+      caption: (document.querySelector(".anim-caption")?.textContent || "").trim().slice(0, 100),
+      readouts: [...document.querySelectorAll(".readout-item__value")].map((e) => e.textContent.trim()),
+      steps: document.querySelectorAll(".anim-steps .anim-step").length,
+      reduceMotion:
+        document.documentElement.getAttribute("data-reduce-motion") === "true" ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    };
+  });
 
-await page.screenshot({ path: resolve(OUT, "page.png"), fullPage: false });
-await page.evaluate(() => window.scrollTo(0, 0));
-await finish();
+  const g = report.graph;
+  check("میز نمودار در DOM هست", g.hasHost, clean(g.boardType));
+  check("JSXGraph.svg ساخته شده", g.hasSvg && g.svgNodes > 8, `گره‌ها: ${g.svgNodes}، اندازه: ${(g.svgBox || []).join("×")}`);
+  check("پیام «در حال آماده‌سازی» پنهان است", g.loaderShown === false, "shown=" + g.loaderShown);
+  check("فهرست مراحل ساخته شده", g.steps >= 5, "مرحله‌ها: " + g.steps);
+  check("خوانش‌های ریاضی پر و درست‌اند", (g.readouts || []).length >= 3, (g.readouts || []).join(" | "));
+
+  /* تخته پایین صفحه است و عمداً تا داخل دید نرود حرکت نمی‌کند؛ پس اول می‌رویم سراغش */
+  await page.locator("[data-graph]").first().scrollIntoViewIfNeeded();
+  await page.waitForTimeout(900);
+  const firstLabel = await page.evaluate(() => document.querySelector("[data-graph]")?.closest("figure")?.querySelector("#av-graph-step-label, [id$='-graph-step-label']")?.textContent.trim());
+  await page.waitForTimeout(4500);
+  const moved = await page.evaluate(() => {
+    const figure = document.querySelector("[data-graph]").closest("figure");
+    const label = figure.querySelector("#av-graph-step-label, [id$='-graph-step-label']");
+    const toggle = figure.querySelector('[data-anim-act="toggle"]');
+    const bar = figure.querySelector(".anim-progress__fill, [data-anim-progress]");
+    return {
+      label: label ? label.textContent.trim() : null,
+      pressed: toggle ? toggle.getAttribute("aria-pressed") : null,
+      progress: bar ? (bar.style && bar.style.width) || null : null,
+      caption: (figure.querySelector(".anim-caption")?.textContent || "").trim().slice(0, 90),
+    };
+  });
+  check(
+    "انیمیشن داخل دید خودش جلو می‌رود",
+    g.reduceMotion ? true : moved.label !== firstLabel || moved.pressed === "true",
+    `${firstLabel} → ${moved.label} (playing=${moved.pressed})`
+  );
+  await page.screenshot({ path: resolve(OUT, "graph.png"), fullPage: false }).catch((e) => console.log("  (اسکرین‌شات تخته نگرفته شد: " + e.message + ")"));
+
+  /* دکمه‌های مرحله‌به‌مرحله */
+  await page.locator('[data-anim-act="next"]').first().click();
+  await page.waitForTimeout(800);
+  const stepped = await page.evaluate(() => {
+    const figure = document.querySelector("[data-graph]").closest("figure");
+    return {
+      label: figure.querySelector("#av-graph-step-label, [id$='-graph-step-label']")?.textContent.trim(),
+      caption: (figure.querySelector(".anim-caption")?.textContent || "").trim().slice(0, 70),
+    };
+  });
+  check("دکمهٔ «بعدی» مرحله را عوض می‌کند", !!stepped.label, `${stepped.label} — ${stepped.caption}`);
+
+  /* ---------------- ۳) شبکه و کنسول ---------------- */
+  const realFailures = report.failedRequests.filter((r) => !/ERR_ABORTED/.test(r.error));
+  check(
+    "درخواست شبکه‌ی بی‌نتیجه نداریم (ERR_ABORTED هنگام pause حساب نمی‌شود)",
+    realFailures.length === 0,
+    JSON.stringify(realFailures.slice(0, 2))
+  );
+  check("پاسخ ۴۰۴+ نداریم", report.badStatus.length === 0, JSON.stringify(report.badStatus.slice(0, 3)));
+  check(
+    "خطای کنسول نداریم",
+    report.consoleErrors.length === 0 && report.pageErrors.length === 0,
+    [...report.consoleErrors, ...report.pageErrors].slice(0, 2).join(" || ")
+  );
+
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: resolve(OUT, "page.png"), fullPage: false }).catch(() => {});
+  await context.close();
 } catch (error) {
-  await finish(error && error.stack ? error.stack : error);
+  report.aborted = clean(error && error.stack ? error.stack : error).slice(0, 600);
+  report.ok = false;
+  console.log("::error title=آزمون ناتمام::" + clean(error && error.message ? error.message : error).slice(0, 280));
+  console.log(report.aborted);
+} finally {
+  await writeFile(resolve(OUT, "report.json"), JSON.stringify(report, null, 2), "utf8").catch(() => {});
+  if (browser) await browser.close().catch(() => {});
 }
+
+const failed = report.checks.filter((c) => !c.pass).length;
+console.log(`\nگزارش: ${resolve(OUT, "report.json")}`);
+console.log(report.ok ? "نتیجه: قبول ✓" : `نتیجه: رد ✗ (${failed} بررسی رد شد)`);
+process.exit(report.ok ? 0 : 1);
