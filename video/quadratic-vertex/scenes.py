@@ -453,7 +453,7 @@ class ShortcutDelta(QuadraticBase):
             card(r"\Delta = 0", "مماس، روی رأس", SIENNA),
             card(r"\Delta < 0", "هیچ برخوردی", INK_SOFT),
         ).arrange(RIGHT, buff=0.35)
-        cards.to_edge(DOWN, buff=0.45).shift(RIGHT * 1.7)
+        cards.to_edge(DOWN, buff=0.45).shift(RIGHT * 2.0)
 
         self.play(FadeIn(title), FadeIn(full_axes(axes)), run_time=0.8)
         self.play(Create(curve), FadeIn(vertex), FadeIn(root_dots), run_time=1.8)
@@ -487,13 +487,13 @@ class ReverseBall(QuadraticBase):
         ball.set_z_index(6)
         vertex = self.vertex_dot(axes, 3, 4)
         v_label = math_tex(r"(3,\ 4)", size=38, color=SIENNA)
-        v_label.next_to(vertex, DL, buff=0.35)
+        v_label.next_to(vertex, UL, buff=0.3)
         root_dots = VGroup(
             Dot(axes.c2p(1, 0), radius=0.11, color=GOLD),
             Dot(axes.c2p(5, 0), radius=0.11, color=GOLD),
         )
         hk = math_tex(r"h = 3 ,\quad k = 4", size=42)
-        hk.to_corner(UR, buff=0.55)
+        hk.next_to(formula, DOWN, buff=0.4)
 
         self.play(FadeIn(title), FadeIn(full_axes(axes)), FadeIn(ball), run_time=0.8)
         self.play(FadeIn(formula), run_time=0.8)
