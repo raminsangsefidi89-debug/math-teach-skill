@@ -1029,20 +1029,49 @@
         return;
       }
 
-      var script = existingScript || document.createElement("script");
+      /* تگ اسکریپت ممکن است از ناوبری پیشین در head مانده باشد بی آنکه JXG ساخته
+         شده باشد (فایل ۴۰۴ شده یا اجرا نشده). چنین تگی دیگر onload/onerror نمی‌دهد؛
+         پس اگر گوش نمی‌دادیم پیام «در حال آماده‌سازی نمودار…» تا ابد می‌ماند —
+         همان چیزی که یک بار روی سایت زنده دیدیم. تگ قدیمی را برمی‌داریم و تازه‌اش
+         را می‌گذاریم تا بارگذاری واقعی و رویدادش حتمی باشد. */
+      if (existingScript && existingScript.parentNode) {
+        existingScript.parentNode.removeChild(existingScript);
+      }
+
+      var script = document.createElement("script");
       script.id = "jsxgraph-vendor-js";
-      script.src = root + "vendor/jsxgraph/jsxgraphcore.js";
       script.async = true;
+
+      var settled = false;
+      var guard = null;
+      function finish(ok, value) {
+        if (settled) return;
+        settled = true;
+        if (guard !== null) window.clearTimeout(guard);
+        if (ok) resolve(value);
+        else reject(value);
+      }
+
       script.onload = function () {
-        if (window.JXG) resolve(window.JXG);
-        else reject(new Error("JXG not found"));
+        if (window.JXG) finish(true, window.JXG);
+        else finish(false, new Error("JXG not found"));
       };
       script.onerror = function () {
-        reject(new Error("Failed to load JSXGraph"));
+        finish(false, new Error("Failed to load JSXGraph"));
       };
-      if (!existingScript) {
-        document.head.appendChild(script);
-      }
+
+      /* مهلت: هیچ رویدادی نیاید، Promise معلق نمی‌ماند */
+      guard = window.setTimeout(function () {
+        finish(false, new Error("JSXGraph در ۱۵ ثانیه بارگذاری نشد"));
+      }, 15000);
+
+      script.src = root + "vendor/jsxgraph/jsxgraphcore.js";
+      document.head.appendChild(script);
+    });
+
+    jsxGraphPromise.then(null, function () {
+      /* اگر یک بار شکست خورد، کش را پاک کن تا ناوبری بعدی دوباره تلاش کند */
+      jsxGraphPromise = null;
     });
 
     return jsxGraphPromise;

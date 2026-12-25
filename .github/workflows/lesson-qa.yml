@@ -134,7 +134,6 @@ jobs:
         # با dispatch می‌توان فقط نسخه‌ی محلی را خواست.
         if: always() && github.event.inputs.live != 'false'
         continue-on-error: true
-        continue-on-error: true
         env:
           QA_BASE_URL: "${{ github.event.inputs.base_url || 'https://raminsangsefidi89-debug.github.io/math-teach-skill/' }}"
           QA_OUT_DIR: "tests/qa/live"

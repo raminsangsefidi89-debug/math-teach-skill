@@ -262,6 +262,80 @@ async function probeVideoFile(label, src) {
   }
 }
 
+/* سناریوی «JSXGraph نیامد»: اگر بارگذاری vendor شکست بخورد، پیام باید صادقانه
+   عوض شود و هرگز «در حال آماده‌سازی نمودار…» تا ابد روی صفحه نماند. (این همان
+   باگی بود که روی سایت زنده دیدیم؛ guard در loadJsxGraphAssets آن را می‌بندد.) */
+async function runBrokenVendorScenario() {
+  const pageRel = "lessons/absolute-value-geometry.html";
+  const url = new URL(pageRel, BASE).href;
+  let html;
+  try {
+    html = await fetchHtml(url);
+  } catch (error) {
+    checkRow(`--- vendor شکسته: صفحه پیدا نشد (${error.message}) — رد می‌شود`);
+    errors.push(`vendor شکسته: صفحه‌ی ${pageRel} خوانده نشد`);
+    return;
+  }
+  if (!html.includes('data-root="../"')) {
+    checkRow('--- vendor شکسته: صفحه data-root="../" ندارد؛ سناریو تغییر کرده');
+    errors.push("vendor شکسته: الگوی data-root در صفحه پیدا نشد");
+    return;
+  }
+  const broken = html.replace('data-root="../"', 'data-root="../نبود/"');
+
+  const vc = new VirtualConsole();
+  const jsErrors = [];
+  vc.on("jsdomError", (e) => {
+    if (/Not implemented|Could not load/i.test(e.message)) return;
+    jsErrors.push(e.message);
+  });
+  const dom = new JSDOM(broken, {
+    url,
+    contentType: "text/html",
+    pretendToBeVisual: true,
+    runScripts: "dangerously",
+    resources: {
+      fetch: async (requestParams, options) => {
+        const href = typeof requestParams === "string" ? requestParams : requestParams.url;
+        return fetch(href, { headers: options?.headers });
+      },
+    },
+    virtualConsole: vc,
+    beforeParse(window) {
+      if (window.SVGElement) {
+        window.SVGElement.prototype.getBBox = function () {
+          const len = (this.textContent || "").length;
+          return { x: 0, y: -10, width: Math.max(12, len * 7), height: 16 };
+        };
+      }
+      window.ResizeObserver = window.ResizeObserver || class { observe() {} unobserve() {} disconnect() {} };
+      window.fetch = (input, init) =>
+        globalThis.fetch(new URL(typeof input === "string" ? input : input.url, url), init).then((res) => ({
+          ok: res.ok,
+          status: res.status,
+          headers: { get: (k) => res.headers.get(k) },
+          json: () => res.json(),
+          text: () => res.text(),
+        }));
+    },
+  });
+
+  // مسیر ۴۰۴ ممکن است چند صد میلی‌ثانیه طول بکشد؛ guard مانع تعلیق ابدی است
+  await new Promise((r) => setTimeout(r, 3000));
+  const loader = dom.window.document.querySelector(".graph-loading");
+  const text = loader ? loader.textContent.trim() : "";
+  checkRow(`--- vendor شکسته → پیام تخته: «${text}»`);
+  if (!loader) {
+    errors.push("vendor شکسته: پیام «در حال آماده‌سازی» را پیدا نکردیم");
+  } else if (/در حال آماده‌سازی/.test(text)) {
+    errors.push("vendor شکسته: تخته روی «در حال آماده‌سازی نمودار…» گیر کرده (باید پیام خطا بیاید)");
+  }
+  if (jsErrors.length) checkRow(`  خطای اجرا: ${jsErrors.slice(0, 2).join(" | ")}`);
+  dom.window.close();
+}
+
+await runBrokenVendorScenario();
+
 function checkRow(text) {
   notes.push(text);
 }
