@@ -1,0 +1,71 @@
+{
+  "slug": "absolute-value-geometry",
+  "seconds": 281.05,
+  "fps": 30,
+  "size": 1920,
+  "scenes": [
+    {
+      "sid": "scene-01",
+      "start": 1.0,
+      "dur": 32.37,
+      "speech": 30.92
+    },
+    {
+      "sid": "scene-02",
+      "start": 33.37,
+      "dur": 20.04,
+      "speech": 18.59
+    },
+    {
+      "sid": "scene-03",
+      "start": 53.4,
+      "dur": 27.51,
+      "speech": 26.06
+    },
+    {
+      "sid": "scene-04",
+      "start": 80.92,
+      "dur": 24.84,
+      "speech": 23.39
+    },
+    {
+      "sid": "scene-05",
+      "start": 105.76,
+      "dur": 29.88,
+      "speech": 28.43
+    },
+    {
+      "sid": "scene-06",
+      "start": 135.65,
+      "dur": 27.31,
+      "speech": 25.86
+    },
+    {
+      "sid": "scene-07",
+      "start": 162.95,
+      "dur": 23.79,
+      "speech": 22.34
+    },
+    {
+      "sid": "scene-08",
+      "start": 186.74,
+      "dur": 26.35,
+      "speech": 24.9
+    },
+    {
+      "sid": "scene-09",
+      "start": 213.09,
+      "dur": 32.32,
+      "speech": 30.87
+    },
+    {
+      "sid": "scene-10",
+      "start": 245.41,
+      "dur": 36.04,
+      "speech": 34.59
+    }
+  ],
+  "subtitle_cues": 53,
+  "voice": "Arena TTS (fa) — صدای انتخاب‌شده‌ی کاربر",
+  "note": "گویندگی با موتور تبدیل متن به گفتار فارسی ساخته شد؛ فایل‌های MP3 در narration/ هستند."
+}

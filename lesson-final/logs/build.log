@@ -1,15 +1,38 @@
-The WOFF2 decoder requires the Brotli Python extension, available at: https://github.com/google/brotli
-Traceback (most recent call last):
-  File "/home/runner/work/math-teach-skill/math-teach-skill/video/absolute-value-geometry/build.py", line 1570, in <module>
-    main()
-  File "/home/runner/work/math-teach-skill/math-teach-skill/video/absolute-value-geometry/build.py", line 1486, in main
-    ensure_fonts()
-  File "/home/runner/work/math-teach-skill/math-teach-skill/video/absolute-value-geometry/build.py", line 168, in ensure_fonts
-    TTFont(str(src)).save(str(FONT_DIR / name))
-    ^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fontTools/ttLib/ttFont.py", line 335, in __init__
-    self.reader = SFNTReader(
-                  ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fontTools/ttLib/woff2.py", line 125, in __init__
-    raise ImportError("No module named brotli")
-ImportError: No module named brotli
+[absolute-value-geometry] ساخت فونت: Vazirmatn-Regular.ttf
+[absolute-value-geometry] ساخت فونت: Vazirmatn-Medium.ttf
+[absolute-value-geometry] ساخت فونت: Vazirmatn-Bold.ttf
+[absolute-value-geometry] scene-01: گفتار 30.9s → صحنه 32.4s
+[absolute-value-geometry] scene-02: گفتار 18.6s → صحنه 20.0s
+[absolute-value-geometry] scene-03: گفتار 26.1s → صحنه 27.5s
+[absolute-value-geometry] scene-04: گفتار 23.4s → صحنه 24.8s
+[absolute-value-geometry] scene-05: گفتار 28.4s → صحنه 29.9s
+[absolute-value-geometry] scene-06: گفتار 25.9s → صحنه 27.3s
+[absolute-value-geometry] scene-07: گفتار 22.3s → صحنه 23.8s
+[absolute-value-geometry] scene-08: گفتار 24.9s → صحنه 26.4s
+[absolute-value-geometry] scene-09: گفتار 30.9s → صحنه 32.3s
+[absolute-value-geometry] scene-10: گفتار 34.6s → صحنه 36.0s
+[absolute-value-geometry] زیرنویس: 53 کيو در absolute-value-geometry.fa.vtt
+[absolute-value-geometry] طول ویدیو: 281.0 ثانیه، 8431 فریم
+[absolute-value-geometry] صدای مستر: 281.6 ثانیه، پیک 0.87
+[absolute-value-geometry] پیشرفت رندر: 0/8431 فریم (0%)
+[absolute-value-geometry] پیشرفت رندر: 450/8431 فریم (5%)
+[absolute-value-geometry] پیشرفت رندر: 900/8431 فریم (11%)
+[absolute-value-geometry] پیشرفت رندر: 1350/8431 فریم (16%)
+[absolute-value-geometry] پیشرفت رندر: 1800/8431 فریم (21%)
+[absolute-value-geometry] پیشرفت رندر: 2250/8431 فریم (27%)
+[absolute-value-geometry] پیشرفت رندر: 2700/8431 فریم (32%)
+[absolute-value-geometry] پیشرفت رندر: 3150/8431 فریم (37%)
+[absolute-value-geometry] پیشرفت رندر: 3600/8431 فریم (43%)
+[absolute-value-geometry] پیشرفت رندر: 4050/8431 فریم (48%)
+[absolute-value-geometry] پیشرفت رندر: 4500/8431 فریم (53%)
+[absolute-value-geometry] پیشرفت رندر: 4950/8431 فریم (59%)
+[absolute-value-geometry] پیشرفت رندر: 5400/8431 فریم (64%)
+[absolute-value-geometry] پیشرفت رندر: 5850/8431 فریم (69%)
+[absolute-value-geometry] پیشرفت رندر: 6300/8431 فریم (75%)
+[absolute-value-geometry] پیشرفت رندر: 6750/8431 فریم (80%)
+[absolute-value-geometry] پیشرفت رندر: 7200/8431 فریم (85%)
+[absolute-value-geometry] پیشرفت رندر: 7650/8431 فریم (91%)
+[absolute-value-geometry] پیشرفت رندر: 8100/8431 فریم (96%)
+[absolute-value-geometry] ویدیو ساخته شد: out/absolute-value-geometry.mp4 (19.2 MB)
+[absolute-value-geometry] کاور: absolute-value-geometry-poster.webp
+[absolute-value-geometry] گزارش ساخت در report.json ذخیره شد
