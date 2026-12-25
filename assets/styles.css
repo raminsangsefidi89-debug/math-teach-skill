@@ -2780,9 +2780,9 @@ html[data-theme="dark"] .hero__media {
 .hero__scrim {
   position: absolute;
   inset: auto 0 0 0;
-  height: 30%;
+  height: 22%;
   pointer-events: none;
-  background-image: linear-gradient(to top, rgba(18, 16, 14, 0.26), transparent);
+  background-image: linear-gradient(to top, rgba(18, 16, 14, 0.16), transparent);
 }
 
 .hero__caption {
