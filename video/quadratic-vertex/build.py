@@ -266,7 +266,7 @@ def stage_storyboard(out: Path) -> dict:
     frames_dir = out / "storyboard"
     report_scenes = []
     for index, (slug, class_name, _text) in enumerate(SCENES, start=1):
-        video = render_manim_scene(class_name, slug, media_dir, "854x480", 15)
+        video = render_manim_scene(class_name, slug, media_dir, "960,540", 15)
         duration = probe_duration(video)
         mid = extract_frame(video, duration * 0.55, frames_dir / f"scene-{index:02d}-mid.png")
         end = extract_frame(video, max(duration - 0.4, 0.0), frames_dir / f"scene-{index:02d}-end.png")
