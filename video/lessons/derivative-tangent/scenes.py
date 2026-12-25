@@ -487,18 +487,11 @@ class DerivativeTangent(Scene):
             logo.set_z_index(6)
 
         summary = fa_text("مشتق، شیب خط مماس است", size=48, color=INK, weight="BOLD")
-        summary.move_to(np.array([0.0, 0.15, 0.0]))
+        summary.move_to(np.array([0.0, 0.35, 0.0]))
         formula = MathTex(r"f'(x) = \lim_{h \to 0}\frac{f(x+h) - f(x)}{h}", color=TEAL).scale(1.0)
-        formula.move_to(np.array([0.0, -1.05, 0.0]))
-        brand = fa_text("آموزش ریاضی", size=30, color=SIENNA, weight="BOLD").scale(0.8)
-        brand.move_to(np.array([0.0, -2.2, 0.0]))
-        url = Text(
-            "raminsangsefidi89-debug.github.io/math-teach-skill",
-            font=FONT_NAME,
-            font_size=22,
-            color=TEAL,
-        ).scale(0.6)
-        url.move_to(np.array([0.0, -2.65, 0.0]))
+        formula.move_to(np.array([0.0, -0.85, 0.0]))
+        hint = fa_text("درس کامل و تمرین در سایت", size=26, color=SIENNA, weight="BOLD").scale(0.85)
+        hint.move_to(np.array([0.0, -2.3, 0.0]))
 
         self.anim(
             FadeOut(axes),
@@ -518,7 +511,7 @@ class DerivativeTangent(Scene):
             self.anim(FadeIn(logo, scale=0.8), run_time=0.6)
         self.anim(FadeIn(summary, shift=UP * 0.2), run_time=0.6)
         self.anim(FadeIn(formula, shift=UP * 0.15), run_time=0.6)
-        self.anim(FadeIn(brand), FadeIn(url, shift=UP * 0.1), run_time=0.5)
+        self.anim(FadeIn(hint, shift=UP * 0.1), run_time=0.5)
         self.wait_to(TOTAL)
 
     # ------------------------------------------------------------------ اجرا
