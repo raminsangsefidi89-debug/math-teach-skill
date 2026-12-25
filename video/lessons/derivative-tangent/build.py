@@ -35,7 +35,7 @@ FONT_OUT = HERE / "fonts"
 
 FPS = 30
 TOTAL = 58.0
-VOICE = os.environ.get("PIPER_VOICE", "fa-IR-gyro-medium")
+VOICE = os.environ.get("PIPER_VOICE", "fa_IR-gyro-medium")
 
 # متن گویندگی و زمان شروع هر خط (ثانیه) — با بازه‌های صحنه در scenes.py هم‌خوان است
 NARRATION = [

@@ -37,7 +37,7 @@ jobs:
     env:
       SLUG: ${{ github.event.inputs.slug || 'derivative-tangent' }}
       STAGE: ${{ github.event.inputs.stage || 'final' }}
-      PIPER_VOICE: ${{ vars.PIPER_VOICE || 'fa-IR-gyro-medium' }}
+      PIPER_VOICE: ${{ vars.PIPER_VOICE || 'fa_IR-gyro-medium' }}
     steps:
       - name: دریافت ریپو
         uses: actions/checkout@v4

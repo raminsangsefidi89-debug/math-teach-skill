@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -56,13 +57,27 @@ def available_voices() -> list[str]:
     return sorted(name for name in data if name.startswith("fa_") or name.startswith("fa-"))
 
 
+VOICE_NAME_RE = re.compile(r"^[a-z]{2,3}_[A-Z]{2,3}-[A-Za-z0-9_']+-[A-Za-z0-9_]+$")
+
+
+def is_valid_voice_name(name: str | None) -> bool:
+    return bool(name) and bool(VOICE_NAME_RE.match(name.strip()))
+
+
 def resolve_voice(requested: str | None = None) -> str:
-    """صدای خواسته‌شده یا اولین صدای فارسی موجود."""
-    if requested:
-        return requested
-    env_voice = os.environ.get("PIPER_VOICE")
-    if env_voice:
-        return env_voice
+    """صدای خواسته‌شده یا اولین صدای فارسی موجود.
+
+    نام نامعتبر (مثلاً با خط تیره به‌جای زیرخط که Piper نمی‌پذیرد) نادیده گرفته
+    می‌شود تا گویندگی بی‌صدا نماند.
+    """
+    for candidate in (requested, os.environ.get("PIPER_VOICE")):
+        if candidate and is_valid_voice_name(candidate):
+            return candidate.strip()
+        if candidate:
+            print(
+                f"[warn] نام صدا نامعتبر است ({candidate!r})؛ صدای پیش‌فرض انتخاب می‌شود.",
+                file=sys.stderr,
+            )
     found = available_voices()
     for candidate in PREFERRED_VOICES:
         if candidate in found:
