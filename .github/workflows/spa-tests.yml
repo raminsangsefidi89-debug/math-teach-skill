@@ -71,13 +71,18 @@ jobs:
 
       - name: انتشار گزارش
         if: always()
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p tests/spa-tests
           cp /tmp/spa.log tests/spa-tests/run.log 2>/dev/null || true
           cp /tmp/server.log tests/spa-tests/server.log 2>/dev/null || true
-          bash .github/scripts/publish-artifacts.sh "spa-tests" tests/spa-tests
+          bash .github/scripts/publish-artifacts.sh "spa-tests" tests/spa-tests 2>&1 | tee /tmp/publish.log
+          if [ "${PIPESTATUS[0]}" != "0" ]; then
+            echo "::error title=publish::$(tail -c 700 /tmp/publish.log | tr '\n' '|' | sed 's/%/%25/g')"
+            exit 1
+          fi
 
       - name: خلاصه
         if: always()

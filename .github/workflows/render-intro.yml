@@ -42,7 +42,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            ffmpeg libcairo2-dev libpango1.0-dev pkg-config build-essential fonts-dejavu-core
+            ffmpeg libcairo2-dev libpango1.0-dev pkg-config build-essential fonts-dejavu-core \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-extra-utils
+          sudo apt-get install -y --no-install-recommends dvisvgm || true
+          which latex dvisvgm || true
 
       - name: وابستگی‌های پایتون
         run: |
@@ -93,6 +97,8 @@ jobs:
           fi
 
       - name: انتشار روی شاخه‌ی render-artifacts (همراه گزارش، حتی در خطا)
+        id: publish
+        continue-on-error: true
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -100,7 +106,11 @@ jobs:
           mkdir -p out/logs
           cp /tmp/build.log out/logs/build.log 2>/dev/null || true
           cp /tmp/pip.log out/logs/pip.log 2>/dev/null || true
-          bash .github/scripts/publish-artifacts.sh "render-${{ steps.stage.outputs.stage }}" out
+          bash .github/scripts/publish-artifacts.sh "render-${{ steps.stage.outputs.stage }}" out 2>&1 | tee /tmp/publish.log
+          if [ "${PIPESTATUS[0]}" != "0" ]; then
+            echo "::error title=publish::$(tail -c 700 /tmp/publish.log | tr '\n' '|' | sed 's/%/%25/g')"
+            exit 1
+          fi
 
       - name: خلاصه
         if: always()
