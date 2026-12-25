@@ -378,7 +378,7 @@ class Intro(Scene):
         )
 
         self.add(tangent_line, slope_label)
-        self.anim(x0.animate.set_value(2 * PI - 0.45), run_time=2.5, rate_func=ease_in_out_sine)
+        self.anim(x0.animate.set_value(2 * PI - 0.45), run_time=2.5, rate_func=smooth)
 
         caption = self.show_caption(fa_text("تغییر را می‌شود دید", size=42, weight="BOLD"))
         self.wait_to(SCENE_WINDOWS[2][1])
