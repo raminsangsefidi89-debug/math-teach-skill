@@ -154,7 +154,7 @@ class QuadraticBase(Scene):
         return mob
 
     # -- دستگاه مختصات مشترک ---------------------------------------------
-    def make_axes(self, x_range, y_range, x_length=8.6, y_length=5.0) -> Axes:
+    def make_axes(self, x_range, y_range, x_length=8.6, y_length=4.6) -> Axes:
         axes = Axes(
             x_range=x_range,
             y_range=y_range,
@@ -167,10 +167,10 @@ class QuadraticBase(Scene):
                 "tick_size": 0.07,
             },
         )
-        axes.move_to(RIGHT * 0.55 + UP * 0.02)
+        axes.move_to(RIGHT * 0.55 + DOWN * 0.30)
         labels = VGroup(
             num_text("x", size=30, color=INK).next_to(axes.x_axis.get_end(), RIGHT, buff=0.12),
-            num_text("y", size=30, color=INK).next_to(axes.y_axis.get_end(), UP, buff=0.12),
+            num_text("y", size=30, color=INK).next_to(axes.y_axis.get_end(), LEFT, buff=0.18),
         )
         ticks = VGroup()
         for value in range(int(x_range[0]) + 1, int(x_range[1])):
@@ -256,7 +256,7 @@ class Symmetry(QuadraticBase):
     def construct(self) -> None:
         title = self.title("سهمی، مثل آینه قرینه است")
         formula = math_tex(r"y = ax^2 + bx + c \quad (a \neq 0)", size=46, color=TEAL)
-        formula.next_to(title, DOWN, buff=0.28)
+        formula.next_to(title, DOWN, buff=0.28).shift(RIGHT * 1.1)
         axes = self.make_axes([-1, 5, 1], [-3, 5, 1])
         left = axes.plot(F1, x_range=[0.2, 2], color=TEAL).set_stroke(width=7)
         right = axes.plot(F1, x_range=[2, 3.8], color=SIENNA).set_stroke(width=7)
@@ -282,18 +282,18 @@ class MainExample(QuadraticBase):
     def construct(self) -> None:
         title = self.title("یک مثال مشخص")
         formula = math_tex(r"y = x^2 - 4x + 3", size=56)
-        formula.next_to(title, DOWN, buff=0.3)
+        formula.next_to(title, DOWN, buff=0.3).shift(RIGHT * 1.0)
         coeffs = VGroup(
             math_tex(r"a = 1", size=36, color=TEAL),
             math_tex(r"b = -4", size=36, color=SIENNA),
             math_tex(r"c = 3", size=36, color=INK_SOFT),
         ).arrange(RIGHT, buff=0.9)
-        coeffs.next_to(formula, DOWN, buff=0.32)
+        coeffs.next_to(formula, DOWN, buff=0.32).shift(RIGHT * 0.4)
         opening = VGroup(
             math_tex(r"a > 0", size=36, color=TEAL),
-            fa_text("دهانه رو به بالا؛ رأس پایین‌ترین نقطه است", size=30),
+            fa_text("دهانه رو به بالا است", size=30),
         ).arrange(RIGHT, buff=0.45)
-        opening.to_edge(DOWN, buff=0.55).shift(RIGHT * 1.1)
+        opening.to_edge(DOWN, buff=0.55).shift(RIGHT * 1.6)
 
         axes = self.make_axes([-1, 5, 1], [-3, 5, 1])
         curve = axes.plot(F1, x_range=[0.1, 3.9], color=TEAL).set_stroke(width=7)
@@ -321,19 +321,20 @@ class FindH(QuadraticBase):
         title = self.title("قدم اول: طول رأس")
         axes = self.make_axes([-1, 5, 1], [-3, 5, 1])
         curve = axes.plot(F1, x_range=[0.1, 3.9], color=TEAL).set_stroke(width=7)
-        curve.set_opacity(0.45)
+        curve.set_stroke(opacity=0.45)
+        curve.set_fill(opacity=0.0)
 
         step1 = math_tex(r"h = -\frac{b}{2a}", size=52)
         step1.to_edge(UP, buff=1.5).shift(RIGHT * 2.2)
         step2 = math_tex(r"h = \frac{-(-4)}{2(1)} = 2", size=52)
         step2.set_color_by_tex(r"-(-4)", SIENNA)
         step2.move_to(step1)
-        note = fa_text("دو منفی، می‌شود مثبت؛ پرانتز را فراموش نکن", size=30, color=SIENNA)
-        note.to_edge(DOWN, buff=0.6).shift(RIGHT * 1.2)
+        note = fa_text("دو منفی می‌شود مثبت؛ پرانتز را فراموش نکن", size=28, color=SIENNA)
+        note.to_edge(DOWN, buff=0.6).shift(RIGHT * 2.1)
 
         axis = self.axis_line(axes, 2, -2.2, 3.6)
         axis_label = math_tex(r"x = 2", size=40, color=SIENNA)
-        axis_label.next_to(axis.get_top(), RIGHT, buff=0.25)
+        axis_label.next_to(axis.get_bottom(), RIGHT, buff=0.22)
         vertex = self.vertex_dot(axes, 2, -1)
 
         self.play(FadeIn(title), FadeIn(full_axes(axes)), FadeIn(curve), run_time=0.9)
@@ -365,7 +366,7 @@ class FindK(QuadraticBase):
 
         vertex = self.vertex_dot(axes, 2, -1)
         label = math_tex(r"(2,\ -1)", size=38, color=SIENNA)
-        label.next_to(vertex, DR, buff=0.35)
+        label.next_to(vertex, DR, buff=0.55).shift(RIGHT * 0.45)
 
         self.play(FadeIn(title), FadeIn(full_axes(axes)), run_time=0.8)
         self.play(Create(curve), run_time=1.8)
@@ -432,11 +433,11 @@ class ShortcutDelta(QuadraticBase):
         mean_formula.to_edge(UP, buff=1.45).shift(RIGHT * 2.0)
 
         delta_formula = math_tex(r"\Delta = (-4)^2 - 4(1)(3) = 4 > 0", size=44)
-        delta_formula.to_edge(DOWN, buff=1.35).shift(RIGHT * 1.1)
+        delta_formula.to_edge(DOWN, buff=1.85).shift(RIGHT * 1.5)
 
         def card(tex: str, caption: str, color: str) -> VGroup:
             box = RoundedRectangle(
-                corner_radius=0.1, width=2.5, height=1.05,
+                corner_radius=0.1, width=2.35, height=1.05,
                 stroke_color=color, stroke_width=2.5,
                 fill_color=CREAM, fill_opacity=0.9,
             )
@@ -451,8 +452,8 @@ class ShortcutDelta(QuadraticBase):
             card(r"\Delta > 0", "دو برخورد، دو ریشه", TEAL),
             card(r"\Delta = 0", "مماس، روی رأس", SIENNA),
             card(r"\Delta < 0", "هیچ برخوردی", INK_SOFT),
-        ).arrange(RIGHT, buff=0.4)
-        cards.to_edge(DOWN, buff=0.45).shift(RIGHT * 1.1)
+        ).arrange(RIGHT, buff=0.35)
+        cards.to_edge(DOWN, buff=0.45).shift(RIGHT * 1.7)
 
         self.play(FadeIn(title), FadeIn(full_axes(axes)), run_time=0.8)
         self.play(Create(curve), FadeIn(vertex), FadeIn(root_dots), run_time=1.8)
@@ -472,7 +473,7 @@ class ReverseBall(QuadraticBase):
     def construct(self) -> None:
         title = self.title("دهانه را برعکس کن: برگردیم به توپ")
         formula = math_tex(r"y = -x^2 + 6x - 5", size=52)
-        formula.to_edge(UP, buff=1.45).shift(RIGHT * 2.2)
+        formula.to_edge(UP, buff=1.45).shift(RIGHT * 2.4)
         opening = VGroup(
             math_tex(r"a < 0", size=36, color=SIENNA),
             fa_text("رأس یعنی اوج؛ همان اوج توپ!", size=30, color=SIENNA),
@@ -486,13 +487,13 @@ class ReverseBall(QuadraticBase):
         ball.set_z_index(6)
         vertex = self.vertex_dot(axes, 3, 4)
         v_label = math_tex(r"(3,\ 4)", size=38, color=SIENNA)
-        v_label.next_to(vertex, UR, buff=0.3)
+        v_label.next_to(vertex, DL, buff=0.35)
         root_dots = VGroup(
             Dot(axes.c2p(1, 0), radius=0.11, color=GOLD),
             Dot(axes.c2p(5, 0), radius=0.11, color=GOLD),
         )
         hk = math_tex(r"h = 3 ,\quad k = 4", size=42)
-        hk.next_to(formula, DOWN, buff=0.4)
+        hk.to_corner(UR, buff=0.55)
 
         self.play(FadeIn(title), FadeIn(full_axes(axes)), FadeIn(ball), run_time=0.8)
         self.play(FadeIn(formula), run_time=0.8)
