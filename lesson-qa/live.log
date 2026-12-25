@@ -1,17 +1,21 @@
+باز کردن https://raminsangsefidi89-debug.github.io/math-teach-skill/lessons/absolute-value-geometry.html
+  ✓ میز نمودار در DOM هست — absolute-value-geometry
+  ✓ JSXGraph.svg ساخته شده — گره‌ها: 46، اندازه: 636×398
+  ✓ پیام «در حال آماده‌سازی» پنهان است — display=none hidden=true
+  ✓ فهرست هفت مرحله ساخته شده — مرحله‌ها: 7
+  ✓ چهار خوانش پر است — | x − 3 | = 5 | x = 3 | 5 | {−2, 8}
+  ✗ انیمیشن خودش جلو می‌رود — ۱ / ۷ → ۱ / ۷ (playing=false, دکمه: پخش انیمیشن)
 node:internal/modules/run_main:123
     triggerUncaughtException(
     ^
 
-browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/chromium_headless_shell-1148/chrome-linux/headless_shell
-╔═════════════════════════════════════════════════════════════════════════╗
-║ Looks like Playwright Test or Playwright was just installed or updated. ║
-║ Please run the following command to download new browsers:              ║
-║                                                                         ║
-║     npx playwright install                                              ║
-║                                                                         ║
-║ <3 Playwright Team                                                      ║
-╚═════════════════════════════════════════════════════════════════════════╝
-    at /home/runner/work/math-teach-skill/math-teach-skill/tests/live-lesson-qa.mjs:49:32 {
+page.screenshot: Clipped area is either empty or outside the resulting image
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+    at /home/runner/work/math-teach-skill/math-teach-skill/tests/live-lesson-qa.mjs:129:12 {
   name: 'Error'
 }
 
