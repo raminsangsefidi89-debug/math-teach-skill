@@ -22,7 +22,7 @@ Collecting isosurfaces>=0.1.1 (from manim<0.23,>=0.19->-r video/intro/requiremen
   Downloading isosurfaces-0.1.2-py3-none-any.whl.metadata (3.3 kB)
 Collecting manimpango<1.0.0,>=0.7.0 (from manim<0.23,>=0.19->-r video/intro/requirements.txt (line 1))
   Downloading manimpango-0.7.1.tar.gz (4.1 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 146.6 MB/s  0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 62.7 MB/s  0:00:00
   Installing build dependencies: started
   Installing build dependencies: finished with status 'done'
   Getting requirements to build wheel: started
@@ -41,7 +41,7 @@ Collecting pillow>=11.0 (from manim<0.23,>=0.19->-r video/intro/requirements.txt
   Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
 Collecting pycairo<2.0.0,>=1.14 (from manim<0.23,>=0.19->-r video/intro/requirements.txt (line 1))
   Downloading pycairo-1.29.2.tar.gz (666 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 666.3/666.3 kB 136.1 MB/s  0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 666.3/666.3 kB 163.5 MB/s  0:00:00
   Installing build dependencies: started
   Installing build dependencies: finished with status 'done'
   Getting requirements to build wheel: started
@@ -113,27 +113,27 @@ Collecting markdown-it-py>=2.2.0 (from rich>=12.0.0->manim<0.23,>=0.19->-r video
 Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=12.0.0->manim<0.23,>=0.19->-r video/intro/requirements.txt (line 1))
   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
 Downloading manim-0.22.1-py3-none-any.whl (701 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 701.3/701.3 kB 130.9 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 701.3/701.3 kB 178.8 MB/s  0:00:00
 Downloading edge_tts-7.4.2-py3-none-any.whl (51 kB)
 Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 325.5 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 136.2 MB/s  0:00:00
 Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 282.6 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 390.0 MB/s  0:00:00
 Downloading moderngl-5.13.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (301 kB)
 Downloading multidict-7.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (542 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 542.2/542.2 kB 89.5 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 542.2/542.2 kB 122.2 MB/s  0:00:00
 Downloading tabulate-0.10.0-py3-none-any.whl (39 kB)
 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
 Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
 Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 294.8 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 176.0 MB/s  0:00:00
 Downloading brotli-1.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 257.4 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 321.5 MB/s  0:00:00
 Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
 Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
 Downloading av-18.1.1-cp311-abi3-manylinux_2_28_x86_64.whl (36.6 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.6/36.6 MB 261.6 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.6/36.6 MB 147.3 MB/s  0:00:00
 Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
 Downloading click-8.5.1-py3-none-any.whl (126 kB)
@@ -146,43 +146,43 @@ Downloading isosurfaces-0.1.2-py3-none-any.whl (11 kB)
 Downloading mapbox_earcut-2.1.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (77 kB)
 Downloading moderngl_window-3.1.1-py3-none-any.whl (382 kB)
 Downloading pyglm-2.8.5-cp311-cp311-manylinux_2_34_x86_64.whl (11.6 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 134.6 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 122.5 MB/s  0:00:00
 Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 277.5 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 202.9 MB/s  0:00:00
 Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 258.1 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 201.5 MB/s  0:00:00
 Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (235 kB)
 Downloading pydub-0.25.1-py2.py3-none-any.whl (32 kB)
 Downloading pyglet-2.1.19-py3-none-any.whl (1.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 140.9 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 276.7 MB/s  0:00:00
 Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 222.9 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 301.5 MB/s  0:00:00
 Downloading rich-15.0.0-py3-none-any.whl (310 kB)
 Downloading markdown_it_py-4.4.0-py3-none-any.whl (100 kB)
 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
 Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 285.8 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 141.7 MB/s  0:00:00
 Downloading screeninfo-0.9.0-py3-none-any.whl (24 kB)
 Downloading skia_pathops-0.9.2-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 150.3 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 159.7 MB/s  0:00:00
 Downloading soupsieve-4.1.6-py3-none-any.whl (66 kB)
 Downloading svgelements-1.9.6-py2.py3-none-any.whl (137 kB)
 Downloading tqdm-4.70.2-py3-none-any.whl (80 kB)
 Downloading watchdog-7.1.1-py3-none-manylinux_2_17_x86_64.whl (116 kB)
 Downloading zopfli-0.4.3-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (829 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 829.4/829.4 kB 166.1 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 829.4/829.4 kB 245.6 MB/s  0:00:00
 Building wheels for collected packages: manimpango, pycairo, srt
   Building wheel for manimpango (pyproject.toml): started
   Building wheel for manimpango (pyproject.toml): finished with status 'done'
-  Created wheel for manimpango: filename=manimpango-0.7.1-cp311-cp311-linux_x86_64.whl size=607612 sha256=636f5dd6ef7630ba013d2c9457816f1c76b5672ff00b86b287abe0e21a1502f2
+  Created wheel for manimpango: filename=manimpango-0.7.1-cp311-cp311-linux_x86_64.whl size=607611 sha256=b5e0e36d5959bf7400d4c2572c238279f953b6d2328331c25715b0e69b53d958
   Stored in directory: /home/runner/.cache/pip/wheels/8b/c8/f5/744203f331970ab786e610bf186fd5067422ee469d09175009
   Building wheel for pycairo (pyproject.toml): started
   Building wheel for pycairo (pyproject.toml): finished with status 'done'
-  Created wheel for pycairo: filename=pycairo-1.29.2-cp311-cp311-linux_x86_64.whl size=134244 sha256=5f8682022796501110456f8e020c42b1d3ffcc1d67f7d21be77bb1e7bfa18030
+  Created wheel for pycairo: filename=pycairo-1.29.2-cp311-cp311-linux_x86_64.whl size=134244 sha256=1e2057802cc58639b3480744dc18ff99c2bc6269a272b4263151e274a5c08c6d
   Stored in directory: /home/runner/.cache/pip/wheels/cd/75/2a/b136fa81ce1940705d0b85aac986aba38c3db56ee9ee13b2b0
   Building wheel for srt (pyproject.toml): started
   Building wheel for srt (pyproject.toml): finished with status 'done'
-  Created wheel for srt: filename=srt-3.5.3-py3-none-any.whl size=22513 sha256=ddad37e06c3e8a81749304a4e1915bf530e49c4b61d0c423fcc625f1a5e5bc0b
+  Created wheel for srt: filename=srt-3.5.3-py3-none-any.whl size=22513 sha256=3a0ac6cfbea781591d7e54f452d539a4a2cfe94f8488374588a589e6119c9f31
   Stored in directory: /home/runner/.cache/pip/wheels/1f/43/f1/23ee9119497fcb57d9f7046fbf34c6d9027c46a1fa7824cf08
 Successfully built manimpango pycairo srt
 Installing collected packages: svgelements, pydub, glcontext, brotli, zopfli, watchdog, typing-extensions, tqdm, tabulate, srt, soupsieve, skia-pathops, screeninfo, pygments, pyglm, pyglet, pycairo, propcache, pillow, numpy, networkx, multidict, moderngl, mdurl, manimpango, idna, frozenlist, fonttools, decorator, click, certifi, av, attrs, aiohappyeyeballs, yarl, scipy, moderngl-window, markdown-it-py, mapbox-earcut, isosurfaces, cloup, beautifulsoup4, aiosignal, rich, aiohttp, manim, edge-tts
