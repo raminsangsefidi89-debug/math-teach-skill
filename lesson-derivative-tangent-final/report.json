@@ -2,18 +2,18 @@
   "voice": "fa_IR-gyro-medium",
   "total_seconds": 58.0,
   "files": {
-    "derivative-tangent.mp4": 2260.5,
-    "derivative-tangent.webm": 5666.2,
-    "derivative-tangent-vertical.mp4": 1656.8,
+    "derivative-tangent.mp4": 2261.3,
+    "derivative-tangent.webm": 5662.0,
+    "derivative-tangent-vertical.mp4": 1655.7,
     "poster.webp": 17.1
   },
   "narration_seconds": {
-    "s1": 4.348,
-    "s2": 4.609,
-    "s3": 5.05,
-    "s4": 5.317,
-    "s5": 4.946,
-    "s6": 3.071
+    "s1": 4.394,
+    "s2": 4.621,
+    "s3": 5.12,
+    "s4": 5.41,
+    "s5": 4.981,
+    "s6": 3.129
   },
   "missing_narration": []
 }
