@@ -1,0 +1,152 @@
+{
+  "url": "https://raminsangsefidi89-debug.github.io/math-teach-skill/lessons/absolute-value-geometry.html",
+  "at": "2026-12-25T19:59:26.672Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "url": "https://release-assets.githubusercontent.com/github-production-release-asset/1510086040/93410392-8a4f-4c8d-a5cd-c278639e65b6?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-25T20%3A49%3A59Z&rscd=attachment%3B+filename%3Dabs",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "badStatus": [],
+  "video": {
+    "src": "https://github.com/raminsangsefidi89-debug/math-teach-skill/releases/download/YT/absolute-value-geometry.mp4",
+    "sources": [
+      "https://github.com/raminsangsefidi89-debug/math-teach-skill/releases/download/YT/absolute-value-geometry.mp4"
+    ],
+    "poster": "https://raminsangsefidi89-debug.github.io/math-teach-skill/media/absolute-value-geometry-poster.webp",
+    "preload": "none",
+    "readyBefore": 0,
+    "noteVisible": true,
+    "noteText": "ویدیوی این درس در ریلیز YT منتشر نشده است؛ پس از انتشار، همین‌جا پخش می‌شود.",
+    "hasPlayerChrome": true,
+    "trackSrc": "https://raminsangsefidi89-debug.github.io/math-teach-skill/media/absolute-value-geometry.fa.vtt",
+    "playResult": "timeout-4s",
+    "readyState": 0,
+    "currentTime": 0,
+    "duration": null,
+    "paused": false,
+    "errorCode": null
+  },
+  "graph": {
+    "hasHost": true,
+    "boardType": "absolute-value-geometry",
+    "hasSvg": true,
+    "svgNodes": 47,
+    "svgBox": [
+      636,
+      398
+    ],
+    "loaderShown": false,
+    "stepLabel": "۱ / ۷",
+    "caption": "مرکز روی ۳ است و خط افقی در ارتفاع ۵. شکل V را در دو نقطه می‌بُریم: ۸ و ۲−. هر دو دقیقاً پنج واحد با",
+    "readouts": [
+      "| x − 3 | = 5",
+      "x = 3",
+      "5",
+      "{−2, 8}"
+    ],
+    "steps": 7,
+    "reduceMotion": false
+  },
+  "checks": [
+    {
+      "name": "تگ ویدیو در صفحه هست",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "پلیر ساخته شده (نوار زمان دارد)",
+      "pass": true,
+      "detail": "true"
+    },
+    {
+      "name": "پلیر پیام «در دسترس نیست» نشان نمی‌دهد",
+      "pass": false,
+      "detail": "ویدیوی این درس در ریلیز YT منتشر نشده است؛ پس از انتشار، همین‌جا پخش می‌شود."
+    },
+    {
+      "name": "آدرس ویدیو هم‌ریشه است (فایل سایت، نه لینک ریلیز)",
+      "pass": false,
+      "detail": "https://github.com/raminsangsefidi89-debug/math-teach-skill/releases/download/YT/absolute-value-geometry.mp4"
+    },
+    {
+      "name": "بدون خطای MediaError",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "فایل بار می‌شود (readyState ≥ 2)",
+      "pass": false,
+      "detail": "readyState=0 play=timeout-4s"
+    },
+    {
+      "name": "زمان ویدیو جلو می‌رود",
+      "pass": false,
+      "detail": "currentTime=0.00s"
+    },
+    {
+      "name": "طول ویدیو خوانده شد",
+      "pass": false,
+      "detail": "0 ثانیه"
+    },
+    {
+      "name": "زیرنویس فارسی بسته شده",
+      "pass": true,
+      "detail": "https://raminsangsefidi89-debug.github.io/math-teach-skill/media/absolute-value-geometry.fa.vtt"
+    },
+    {
+      "name": "میز نمودار در DOM هست",
+      "pass": true,
+      "detail": "absolute-value-geometry"
+    },
+    {
+      "name": "JSXGraph.svg ساخته شده",
+      "pass": true,
+      "detail": "گره‌ها: 47، اندازه: 636×398"
+    },
+    {
+      "name": "پیام «در حال آماده‌سازی» پنهان است",
+      "pass": true,
+      "detail": "shown=false"
+    },
+    {
+      "name": "فهرست مراحل ساخته شده",
+      "pass": true,
+      "detail": "مرحله‌ها: 7"
+    },
+    {
+      "name": "خوانش‌های ریاضی پر و درست‌اند",
+      "pass": true,
+      "detail": "| x − 3 | = 5 | x = 3 | 5 | {−2, 8}"
+    },
+    {
+      "name": "انیمیشن داخل دید خودش جلو می‌رود",
+      "pass": false,
+      "detail": "۱ / ۷ → ۱ / ۷ (playing=false)"
+    },
+    {
+      "name": "دکمهٔ «بعدی» مرحله را عوض می‌کند",
+      "pass": true,
+      "detail": "۲ / ۷ — خط افقی پایین می‌آید تا روی رأس V بنشیند. فاصله صفر فقط یک نقطه دارد، "
+    },
+    {
+      "name": "درخواست شبکه‌ی بی‌نتیجه نداریم (ERR_ABORTED هنگام pause حساب نمی‌شود)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "پاسخ ۴۰۴+ نداریم",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "خطای کنسول نداریم",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "ok": false,
+  "aborted": null
+}

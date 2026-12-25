@@ -1,0 +1,29 @@
+باز کردن https://raminsangsefidi89-debug.github.io/math-teach-skill/lessons/absolute-value-geometry.html
+  ✓ تگ ویدیو در صفحه هست
+  ✓ پلیر ساخته شده (نوار زمان دارد) — true
+  ✗ پلیر پیام «در دسترس نیست» نشان نمی‌دهد — ویدیوی این درس در ریلیز YT منتشر نشده است؛ پس از انتشار، همین‌جا پخش می‌شود.
+::error title=پلیر پیام «در دسترس نیست» نشان نمی‌دهد::ویدیوی این درس در ریلیز YT منتشر نشده است؛ پس از انتشار، همین‌جا پخش می‌شود.
+  ✗ آدرس ویدیو هم‌ریشه است (فایل سایت، نه لینک ریلیز) — https://github.com/raminsangsefidi89-debug/math-teach-skill/releases/download/YT/absolute-value-geometry.mp4
+::error title=آدرس ویدیو هم‌ریشه است (فایل سایت، نه لینک ریلیز)::https://github.com/raminsangsefidi89-debug/math-teach-skill/releases/download/YT/absolute-value-geometry.mp4
+  ✓ بدون خطای MediaError — none
+  ✗ فایل بار می‌شود (readyState ≥ 2) — readyState=0 play=timeout-4s
+::error title=فایل بار می‌شود (readyState ≥ 2)::readyState=0 play=timeout-4s
+  ✗ زمان ویدیو جلو می‌رود — currentTime=0.00s
+::error title=زمان ویدیو جلو می‌رود::currentTime=0.00s
+  ✗ طول ویدیو خوانده شد — 0 ثانیه
+::error title=طول ویدیو خوانده شد::0 ثانیه
+  ✓ زیرنویس فارسی بسته شده — https://raminsangsefidi89-debug.github.io/math-teach-skill/media/absolute-value-geometry.fa.vtt
+  ✓ میز نمودار در DOM هست — absolute-value-geometry
+  ✓ JSXGraph.svg ساخته شده — گره‌ها: 47، اندازه: 636×398
+  ✓ پیام «در حال آماده‌سازی» پنهان است — shown=false
+  ✓ فهرست مراحل ساخته شده — مرحله‌ها: 7
+  ✓ خوانش‌های ریاضی پر و درست‌اند — | x − 3 | = 5 | x = 3 | 5 | {−2, 8}
+  ✗ انیمیشن داخل دید خودش جلو می‌رود — ۱ / ۷ → ۱ / ۷ (playing=false)
+::error title=انیمیشن داخل دید خودش جلو می‌رود::۱ / ۷ → ۱ / ۷ (playing=false)
+  ✓ دکمهٔ «بعدی» مرحله را عوض می‌کند — ۲ / ۷ — خط افقی پایین می‌آید تا روی رأس V بنشیند. فاصله صفر فقط یک نقطه دارد، 
+  ✓ درخواست شبکه‌ی بی‌نتیجه نداریم (ERR_ABORTED هنگام pause حساب نمی‌شود) — []
+  ✓ پاسخ ۴۰۴+ نداریم — []
+  ✓ خطای کنسول نداریم
+
+گزارش: /home/runner/work/math-teach-skill/math-teach-skill/tests/qa/live/report.json
+نتیجه: رد ✗ (6 بررسی رد شد)
