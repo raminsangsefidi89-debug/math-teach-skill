@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>آموزش ریاضی فارسی | فهرست درس‌ها</title>
   <meta name="description" content="درس‌های ساده و روان آموزش ریاضی به زبان فارسی با حل گام‌به‌گام، نمودار تعاملی و حالت راحتی مطالعه.">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="./assets/logo/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/logo/favicon-16.png">
+  <link rel="apple-touch-icon" href="./assets/logo/apple-touch-icon.png">
 
   <script>
     (function () {
@@ -59,11 +64,7 @@
     <div class="container site-header__inner">
       <a class="brand" href="./index.html" aria-label="آموزش ریاضی — صفحه اصلی">
         <span class="brand__mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19h16M6 19V5"></path>
-            <path d="M7 15c2-6 4-8 6-8s4 2 5 6"></path>
-            <circle cx="13" cy="7" r="1.5" fill="currentColor"></circle>
-          </svg>
+          <img src="./assets/logo/logo-mark-96.png" alt="" width="38" height="38" class="brand__logo">
         </span>
         <span class="brand__text">آموزش ریاضی</span>
       </a>
@@ -97,16 +98,86 @@
   <!-- محتوای اصلی فهرست -->
   <main class="container catalog-main">
     <section class="catalog-hero" aria-labelledby="catalog-heading">
-      <h1 id="catalog-heading" class="catalog-hero__title">آموزش ریاضی، روشن و قدم‌به‌قدم</h1>
-      <p class="catalog-hero__lead">
-        درس‌های کوتاه با توضیح ساده فارسی، حل مرحله‌به‌مرحله، نمودارهای قابل تغییر و تمرین. فرمول‌هایی مانند
-        <bdi dir="ltr" class="math-inline" data-math="y = ax^2 + bx + c">y = ax^2 + bx + c</bdi>
-        و تمام فونت‌ها روی همین سایت میزبانی می‌شوند تا حتی بدون CDN سریع باز شوند.
-      </p>
+      <div class="catalog-hero__grid">
+        <div class="catalog-hero__copy">
+          <span class="catalog-hero__eyebrow">آموزش تعاملی و روان ریاضی</span>
+          <h1 id="catalog-heading" class="catalog-hero__title">
+            آموزش ریاضی، <span class="catalog-hero__accent">روشن و قدم‌به‌قدم</span>
+          </h1>
+          <p class="catalog-hero__lead">
+            درس‌های کوتاه با توضیح ساده فارسی، حل مرحله‌به‌مرحله، نمودارهای قابل تغییر و تمرین. فرمول‌هایی مانند
+            <bdi dir="ltr" class="math-inline" data-math="y = ax^2 + bx + c">y = ax^2 + bx + c</bdi>
+            با چیدمان خوانا و دقیق در کنار متن فارسی نمایش داده می‌شوند.
+          </p>
+
+          <div class="catalog-hero__actions">
+            <a class="btn btn--primary catalog-hero__cta" href="./lessons/quadratic-vertex.html">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+              <span>شروع با درس نمونه</span>
+            </a>
+            <button type="button" class="btn btn--subtle catalog-hero__cta" data-focus-search>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>جست‌وجو در درس‌ها</span>
+            </button>
+          </div>
+
+          <ul class="catalog-hero__pills" aria-label="ویژگی‌های سایت">
+            <li class="catalog-hero__pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+              <span>حل گام‌به‌گام</span>
+            </li>
+            <li class="catalog-hero__pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18"></path>
+                <path d="M7 15c2-6 4-8 6-8s4 2 5 6"></path>
+              </svg>
+              <span>نمودار زنده و قابل تغییر</span>
+            </li>
+            <li class="catalog-hero__pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+              </svg>
+              <span>حالت راحتی مطالعه</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="catalog-hero__visual" aria-hidden="true">
+          <div class="hero-stage">
+            <div class="hero-stage__glow"></div>
+            <div class="hero-stage__emblem-wrap">
+              <span class="hero-stage__tag hero-stage__tag--vertex" dir="ltr">(h, k)</span>
+              <img
+                src="./assets/logo/logo-3d-transparent.png"
+                alt=""
+                width="164"
+                height="164"
+                class="hero-stage__logo"
+                decoding="async"
+              >
+              <span class="hero-stage__tag hero-stage__tag--axis" dir="ltr">x = h</span>
+            </div>
+            <div class="hero-stage__plaque">
+              <bdi dir="ltr" class="math-inline hero-stage__plaque-formula" data-math="y = a(x - h)^2 + k">y = a(x - h)^2 + k</bdi>
+              <p class="hero-stage__plaque-caption">سهمی و نقطه رأس — نمودار و فرمول در کنار هم</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- جست‌وجو و فیلتر -->
-    <section class="catalog-controls" aria-label="جست‌وجو و فیلتر درس‌ها">
+    <section id="catalog-controls" class="catalog-controls" aria-label="جست‌وجو و فیلتر درس‌ها">
       <div class="search-box">
         <label for="lesson-search-input" class="visually-hidden">جست‌وجو در درس‌ها</label>
         <span class="search-box__icon" aria-hidden="true">
@@ -162,7 +233,7 @@
   <!-- پاورقی -->
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <span>آموزش ریاضی فارسی · بدون وابستگی به CDN</span>
+      <span>آموزش ریاضی فارسی · یادگیری ساده و قدم‌به‌قدم</span>
       <a href="./lessons/_template.html">مشاهده قالب پایه درس</a>
     </div>
   </footer>
