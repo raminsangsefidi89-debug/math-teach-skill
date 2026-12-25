@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-25T18:52:48.789Z",
+  "startedAt": "2026-12-25T18:56:06.462Z",
   "runs": [
     {
       "name": "desktop",
@@ -162,7 +162,7 @@
         }
       ],
       "roundTrips": 10,
-      "consoleErrors": 2
+      "consoleErrors": 11
     },
     {
       "name": "reduced-motion",
@@ -286,10 +286,10 @@
         }
       ],
       "roundTrips": 0,
-      "consoleErrors": 3
+      "consoleErrors": 5
     }
   ],
   "errors": [],
   "ok": true,
-  "finishedAt": "2026-12-25T18:53:07.899Z"
+  "finishedAt": "2026-12-25T18:56:26.953Z"
 }
