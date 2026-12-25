@@ -6,7 +6,7 @@
     "mp4": "./media/intro.mp4",
     "verticalMp4": "./media/intro-vertical.mp4",
     "vtt": "./media/intro.fa.vtt",
-    "poster": null,
-    "verticalPoster": null
+    "poster": "./media/poster.webp",
+    "verticalPoster": "./media/poster-vertical.webp"
   }
 }
