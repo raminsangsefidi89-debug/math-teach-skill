@@ -10,6 +10,11 @@ media/*.webm
 media/*.mkv
 media/*.gif
 
+# استثنا: لوپ سبک هیرو و نسخه‌ی گویندگی‌دار برای پخش مستقیم روی سایت
+!media/hero-loop.mp4
+!media/hero-loop.webm
+!media/intro.mp4
+
 # خروجی‌های میانی Manim
 .media/
 

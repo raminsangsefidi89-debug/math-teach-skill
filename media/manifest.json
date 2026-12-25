@@ -1,12 +1,16 @@
 {
   "updated": "2026-12-25",
   "intro": {
-    "available": false,
-    "webm": "./media/intro.webm",
+    "available": true,
+    "hero": {
+      "webm": "./media/hero-loop.webm",
+      "mp4": "./media/hero-loop.mp4"
+    },
+    "webm": "./media/hero-loop.webm",
     "mp4": "./media/intro.mp4",
-    "verticalMp4": "./media/intro-vertical.mp4",
     "vtt": "./media/intro.fa.vtt",
     "poster": "./media/poster.webp",
-    "verticalPoster": "./media/poster-vertical.webp"
+    "verticalPoster": "./media/poster-vertical.webp",
+    "note": "لوپ سبک و بی‌صدای هیرو در media/hero-loop.* و نسخهٔ کامل با گویندگی در media/intro.mp4 (هر دو در ریپو)؛ نسخه‌های ۱۰۸۰p/عمودی سنگین‌تر از ریلیز YT می‌آیند."
   }
 }
