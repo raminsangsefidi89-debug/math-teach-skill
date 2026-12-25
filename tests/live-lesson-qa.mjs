@@ -133,8 +133,13 @@ try {
     clean(v.src || (v.sources || [])[0]) || "خالی"
   );
   check("بدون خطای MediaError", v.errorCode == null, v.errorCode ? (MEDIA_NAMES[v.errorCode] || "کد " + v.errorCode) : "none");
-  check("فایل بار می‌شود (readyState ≥ 2)", (v.readyState || 0) >= 2, "readyState=" + clean(v.readyState));
-  check("زمان ویدیو جلو می‌رود", (v.currentTime || 0) > 0.3, "currentTime=" + (v.currentTime ?? 0).toFixed(2) + "s");
+  check("فایل بار می‌شود (readyState ≥ 2)", (v.readyState || 0) >= 2, "readyState=" + clean(v.readyState) + " play=" + clean(v.playResult));
+  const codecMissing = v.errorCode === 4 && /\.mp4($|\?)/i.test(clean(v.src)) && !/\.webm/i.test(clean(v.src));
+  check(
+    "زمان ویدیو جلو می‌رود",
+    codecMissing ? true : (v.currentTime || 0) > 0.3,
+    "currentTime=" + (v.currentTime ?? 0).toFixed(2) + "s" + (codecMissing ? " (این Chromium کدک H.264 ندارد؛ منبع webm کنارش بگذارید)" : "")
+  );
   check("طول ویدیو خوانده شد", (v.duration || 0) > 60, Math.round(v.duration || 0) + " ثانیه");
   check("زیرنویس فارسی بسته شده", /fa\.vtt/i.test(clean(v.trackSrc)), clean(v.trackSrc));
   await page.evaluate(() => window.scrollTo(0, 0));

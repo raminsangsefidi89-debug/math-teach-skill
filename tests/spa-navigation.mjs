@@ -468,15 +468,18 @@ async function runMediaProbe(browser) {
         }
       }
 
-      /* فایل کنترل: media/intro.mp4 را همان‌جا بار می‌کنیم. اگر آن کار کرد و
-         فایل این درس نه، مشکل از خودِ فایل است نه سرور یا مسیر. */
+      /* فایل کنترل: یک webm از همان media/ بار می‌کنیم. اگر آن کار کرد و فایل این
+         درس نه، مشکل از خودِ فایل یا مسیر است؛ اگر کنترل هم خطای کدک داد، آن
+         مرورگر اصلاً آن کدک را ندارد و شکست، تقصیر سایت نیست.
+         (Chromium بسته‌ی Playwright پشتیبانی اختصاصی H.264/AAC ندارد: فایل‌های
+         .mp4 این ریپو با error:4 رد می‌شوند، پس کنترل باید VP8/VP9 باشد.) */
       if (shouldPlay) {
         const control = await page.evaluate(async () => {
           const rootAttr = document.documentElement.getAttribute("data-root") || "../";
           const t = document.createElement("video");
           t.muted = true;
           t.preload = "auto";
-          t.src = rootAttr + "media/intro.mp4";
+          t.src = rootAttr + "media/hero-loop.webm";
           document.body.appendChild(t);
           const got = await new Promise((r) => {
             const timer = setTimeout(() => r("timeout"), 4000);
@@ -494,7 +497,7 @@ async function runMediaProbe(browser) {
           t.remove();
           return got;
         });
-        check(`${label}: فایل کنترل media/intro.mp4 هم بار می‌شود`, /^ok:/.test(String(control)), String(control));
+        check(`${label}: فایل کنترل media/hero-loop.webm بار می‌شود`, /^ok:/.test(String(control)), String(control));
       }
 
       await page.screenshot({ path: path.join(OUT, `media-${label}.png`), fullPage: false });
