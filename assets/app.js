@@ -2146,8 +2146,17 @@
       host.classList.add("is-unavailable");
       wrapper.classList.add("is-unavailable");
       note.hidden = false;
-      note.textContent = "ویدیوی معرفی هنوز منتشر نشده است؛ به‌زودی همین‌جا پخش می‌شود.";
+      note.textContent =
+        video.getAttribute("data-unavailable-note") ||
+        "ویدیوی معرفی هنوز منتشر نشده است؛ به‌زودی همین‌جا پخش می‌شود.";
       bigPlay.hidden = true;
+      /* اگر مرورگر کدک را نداشته باشد، کاور همان‌جا بماند تا کادر خالی نشود */
+      var poster = video.getAttribute("poster");
+      if (poster) {
+        stage.style.backgroundImage = 'url("' + poster + '")';
+        stage.style.backgroundSize = "cover";
+        stage.style.backgroundPosition = "center";
+      }
     }
 
     function markAvailable() {
