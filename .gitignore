@@ -17,13 +17,6 @@ media/*.gif
 
 # خروجی‌های میانی Manim
 .media/
-!media/derivative-tangent.mp4
-!media/derivative-tangent.webm
-!media/derivative-tangent-vertical.mp4
-!media/derivative-tangent-poster.webp
-!media/derivative-tangent-poster-vertical.webp
-!media/derivative-tangent.fa.vtt
-!media/derivative-tangent.json
 
 # فونت‌های تبدیل‌شده و خروجی‌های رندر (در CI ساخته می‌شوند)
 video/intro/fonts/
@@ -33,3 +26,7 @@ tests/spa-tests/
 
 # خروجی ساخت سایت برای Cloudflare Pages
 dist/
+!media/derivative-tangent.mp4
+!media/derivative-tangent-poster.webp
+!media/derivative-tangent.fa.vtt
+!media/derivative-tangent.json

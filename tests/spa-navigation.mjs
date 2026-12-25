@@ -157,6 +157,28 @@ async function runSuite(browser, name, contextOptions) {
             heroState.players === 1,
           JSON.stringify(heroState),
         );
+        const topicState = await page.evaluate(() => {
+          const section = document.querySelector(".topic-videos");
+          if (!section) return null;
+          section.scrollIntoView({ block: "center" });
+          const stage = section.querySelector(".player__stage");
+          const rect = stage ? stage.getBoundingClientRect() : null;
+          const root = document.documentElement;
+          return {
+            stageWidth: rect ? Math.round(rect.width) : 0,
+            stageRatio: rect ? Number((rect.width / rect.height).toFixed(2)) : 0,
+            inViewport: rect ? rect.right <= root.clientWidth + 1 && rect.left >= -1 : false,
+            overflow: root.scrollWidth > root.clientWidth + 1,
+          };
+        });
+        check(
+          "بخش ویدیوی درس چیده شد و سرریز افقی ندارد",
+          !!topicState && topicState.stageWidth > 180 && topicState.stageRatio > 1.6 &&
+            topicState.inViewport && topicState.overflow === false,
+          JSON.stringify(topicState),
+        );
+        await page.screenshot({ path: path.join(OUT, `${name}-topic-video.png`) });
+
         if (name === "reduced-motion") {
           check(
             "در حالت کاهش حرکت هیرو خودکار پخش نمی‌شود",

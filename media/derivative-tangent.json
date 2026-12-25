@@ -3,11 +3,8 @@
   "entry": {
     "available": true,
     "title": "مشتق و خط مماس",
-    "webm": "./media/derivative-tangent.webm",
     "mp4": "./media/derivative-tangent.mp4",
-    "verticalMp4": "./media/derivative-tangent-vertical.mp4",
     "poster": "./media/derivative-tangent-poster.webp",
-    "verticalPoster": "./media/derivative-tangent-poster-vertical.webp",
     "vtt": "./media/derivative-tangent.fa.vtt",
     "voice": "fa_IR-gyro-medium (مدل محلی Piper)"
   }

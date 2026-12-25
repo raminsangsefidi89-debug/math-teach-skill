@@ -31,7 +31,7 @@ PIPER_VOICE=fa_IR-ganji-medium python video/lessons/derivative-tangent/build.py 
 | اسلاگ | `derivative-tangent` |
 | مدت | ۵۸ ثانیه، ۶ صحنه |
 | صدا | `fa_IR-gyro-medium` از مدل محلی Piper (روی رانر) |
-| خروجی‌ها | `media/derivative-tangent.{mp4,webm}`, `-vertical.mp4`, `-poster*.webp`, `.fa.vtt`, `media/derivative-tangent.json` |
+| خروجی‌ها | روی سایت: `media/derivative-tangent.mp4` + `-poster.webp` + `.fa.vtt` + `derivative-tangent.json`؛ بقیه (`webm`, `-vertical.mp4`, کاور عمودی) فقط در artifact همان اجرا |
 | روی سایت | بخش «ویدیوی آموزشی» در `index.html` با پخش‌کنندهٔ خودمان |
 
 نکته‌ها:
