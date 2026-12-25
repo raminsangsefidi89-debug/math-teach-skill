@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-25T17:34:58.596Z",
+  "startedAt": "2026-12-25T17:37:41.078Z",
   "runs": [
     {
       "name": "desktop",
@@ -50,9 +50,14 @@
           "detail": "0"
         },
         {
-          "label": "پخش‌کننده‌ی صفحه‌ی اصلی دوباره ساخته شد",
+          "label": "هیروی صفحه‌ی اصلی بازسازی شد و پخش‌کننده‌ی قدیمی ساخته نشد",
           "pass": true,
-          "detail": "paused"
+          "detail": "{\"count\":1,\"players\":0,\"heroIsTheOnlyVideo\":true,\"muted\":true,\"paused\":false}"
+        },
+        {
+          "label": "هیرو بی‌صدا و خودکار در حال پخش است",
+          "pass": true,
+          "detail": "{\"count\":1,\"players\":0,\"heroIsTheOnlyVideo\":true,\"muted\":true,\"paused\":false}"
         },
         {
           "label": "بازکردن مستقیم آدرس درس کار کرد",
@@ -126,9 +131,14 @@
           "detail": "0"
         },
         {
-          "label": "پخش‌کننده‌ی صفحه‌ی اصلی دوباره ساخته شد",
+          "label": "هیروی صفحه‌ی اصلی بازسازی شد و پخش‌کننده‌ی قدیمی ساخته نشد",
           "pass": true,
-          "detail": "paused"
+          "detail": "{\"count\":1,\"players\":0,\"heroIsTheOnlyVideo\":true,\"muted\":true,\"paused\":false}"
+        },
+        {
+          "label": "هیرو بی‌صدا و خودکار در حال پخش است",
+          "pass": true,
+          "detail": "{\"count\":1,\"players\":0,\"heroIsTheOnlyVideo\":true,\"muted\":true,\"paused\":false}"
         },
         {
           "label": "بازکردن مستقیم آدرس درس کار کرد",
@@ -192,9 +202,14 @@
           "detail": "0"
         },
         {
-          "label": "پخش‌کننده‌ی صفحه‌ی اصلی دوباره ساخته شد",
+          "label": "هیروی صفحه‌ی اصلی بازسازی شد و پخش‌کننده‌ی قدیمی ساخته نشد",
           "pass": true,
-          "detail": "paused"
+          "detail": "{\"count\":1,\"players\":0,\"heroIsTheOnlyVideo\":true,\"muted\":true,\"paused\":true}"
+        },
+        {
+          "label": "در حالت کاهش حرکت هیرو خودکار پخش نمی‌شود",
+          "pass": true,
+          "detail": "{\"count\":1,\"players\":0,\"heroIsTheOnlyVideo\":true,\"muted\":true,\"paused\":true}"
         },
         {
           "label": "بازکردن مستقیم آدرس درس کار کرد",
@@ -214,9 +229,52 @@
       ],
       "roundTrips": 10,
       "consoleErrors": 0
+    },
+    {
+      "name": "responsive",
+      "viewport": null,
+      "checks": [
+        {
+          "label": "ریسپانسیو در 1440px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 1180px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 1024px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 820px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 768px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 430px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 360px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        }
+      ],
+      "roundTrips": 0,
+      "consoleErrors": 0
     }
   ],
   "errors": [],
   "ok": true,
-  "finishedAt": "2026-12-25T17:35:12.581Z"
+  "finishedAt": "2026-12-25T17:37:59.286Z"
 }
