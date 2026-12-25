@@ -1,306 +1,16 @@
-[intro] 0 فونت TTF ساخته شد در /home/runner/work/math-teach-skill/math-teach-skill/video/lessons/derivative-tangent/fonts
-[intro] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m manim render /home/runner/work/math-teach-skill/math-teach-skill/video/lessons/derivative-tangent/scenes.py DerivativeTangent -o derivative-tangent.mp4 --media_dir /home/runner/work/math-teach-skill/math-teach-skill/video/.media -r 960,540 --fps 15 --disable_caching -v WARNING
+[intro] 5 فونت TTF ساخته شد در /home/runner/work/math-teach-skill/math-teach-skill/video/lessons/derivative-tangent/fonts
+[intro] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m manim render /home/runner/work/math-teach-skill/math-teach-skill/video/lessons/derivative-tangent/scenes.py DerivativeTangent -o derivative-tangent.mp4 --media_dir /home/runner/work/math-teach-skill/math-teach-skill/.media -r 960,540 --fps 15 --disable_caching -v WARNING
 Manim Community v0.22.1
 
-[12/25/26 17:46:53] WARNING  Font Vazirmatn not in ['C059',  text_mobject.py:490
-                             'D050000L', 'DejaVu Math TeX                       
-                             Gyre', 'DejaVu Sans', 'DejaVu                      
-                             Sans Mono', 'DejaVu Serif',                        
-                             'Latin Modern Math', 'Latin                        
-                             Modern Mono', 'Latin Modern                        
-                             Mono Caps', 'Latin Modern Mono                     
-                             Light', 'Latin Modern Mono                         
-                             Light Cond', 'Latin Modern Mono                    
-                             Prop', 'Latin Modern Mono Prop                     
-                             Light', 'Latin Modern Mono                         
-                             Slanted', 'Latin Modern Roman',                    
-                             'Latin Modern Roman Caps',                         
-                             'Latin Modern Roman Demi',                         
-                             'Latin Modern Roman Dunhill',                      
-                             'Latin Modern Roman Slanted',                      
-                             'Latin Modern Roman Unslanted',                    
-                             'Latin Modern Sans', 'Latin                        
-                             Modern Sans Demi Cond', 'Latin                     
-                             Modern Sans Quotation', 'Lato',                    
-                             'Liberation Mono', 'Liberation                     
-                             Sans', 'Liberation Serif',                         
-                             'Monospace', 'Nimbus Mono PS',                     
-                             'Nimbus Roman', 'Nimbus Sans',                     
-                             'Nimbus Sans Narrow', 'Noto                        
-                             Color Emoji', 'P052', 'Sans',                      
-                             'Serif', 'Standard Symbols PS',                    
-                             'System-ui', 'URW Bookman',                        
-                             'URW Gothic', 'Z003'].                             
-                    WARNING  Font Vazirmatn not in ['C059',  text_mobject.py:490
-                             'D050000L', 'DejaVu Math TeX                       
-                             Gyre', 'DejaVu Sans', 'DejaVu                      
-                             Sans Mono', 'DejaVu Serif',                        
-                             'Latin Modern Math', 'Latin                        
-                             Modern Mono', 'Latin Modern                        
-                             Mono Caps', 'Latin Modern Mono                     
-                             Light', 'Latin Modern Mono                         
-                             Light Cond', 'Latin Modern Mono                    
-                             Prop', 'Latin Modern Mono Prop                     
-                             Light', 'Latin Modern Mono                         
-                             Slanted', 'Latin Modern Roman',                    
-                             'Latin Modern Roman Caps',                         
-                             'Latin Modern Roman Demi',                         
-                             'Latin Modern Roman Dunhill',                      
-                             'Latin Modern Roman Slanted',                      
-                             'Latin Modern Roman Unslanted',                    
-                             'Latin Modern Sans', 'Latin                        
-                             Modern Sans Demi Cond', 'Latin                     
-                             Modern Sans Quotation', 'Lato',                    
-                             'Liberation Mono', 'Liberation                     
-                             Sans', 'Liberation Serif',                         
-                             'Monospace', 'Nimbus Mono PS',                     
-                             'Nimbus Roman', 'Nimbus Sans',                     
-                             'Nimbus Sans Narrow', 'Noto                        
-                             Color Emoji', 'P052', 'Sans',                      
-                             'Serif', 'Standard Symbols PS',                    
-                             'System-ui', 'URW Bookman',                        
-                             'URW Gothic', 'Z003'].                             
-[12/25/26 17:46:54] WARNING  Font Vazirmatn not in ['C059',  text_mobject.py:490
-                             'D050000L', 'DejaVu Math TeX                       
-                             Gyre', 'DejaVu Sans', 'DejaVu                      
-                             Sans Mono', 'DejaVu Serif',                        
-                             'Latin Modern Math', 'Latin                        
-                             Modern Mono', 'Latin Modern                        
-                             Mono Caps', 'Latin Modern Mono                     
-                             Light', 'Latin Modern Mono                         
-                             Light Cond', 'Latin Modern Mono                    
-                             Prop', 'Latin Modern Mono Prop                     
-                             Light', 'Latin Modern Mono                         
-                             Slanted', 'Latin Modern Roman',                    
-                             'Latin Modern Roman Caps',                         
-                             'Latin Modern Roman Demi',                         
-                             'Latin Modern Roman Dunhill',                      
-                             'Latin Modern Roman Slanted',                      
-                             'Latin Modern Roman Unslanted',                    
-                             'Latin Modern Sans', 'Latin                        
-                             Modern Sans Demi Cond', 'Latin                     
-                             Modern Sans Quotation', 'Lato',                    
-                             'Liberation Mono', 'Liberation                     
-                             Sans', 'Liberation Serif',                         
-                             'Monospace', 'Nimbus Mono PS',                     
-                             'Nimbus Roman', 'Nimbus Sans',                     
-                             'Nimbus Sans Narrow', 'Noto                        
-                             Color Emoji', 'P052', 'Sans',                      
-                             'Serif', 'Standard Symbols PS',                    
-                             'System-ui', 'URW Bookman',                        
-                             'URW Gothic', 'Z003'].                             
-[12/25/26 17:46:57] WARNING  Font Vazirmatn not in ['C059',  text_mobject.py:490
-                             'D050000L', 'DejaVu Math TeX                       
-                             Gyre', 'DejaVu Sans', 'DejaVu                      
-                             Sans Mono', 'DejaVu Serif',                        
-                             'Latin Modern Math', 'Latin                        
-                             Modern Mono', 'Latin Modern                        
-                             Mono Caps', 'Latin Modern Mono                     
-                             Light', 'Latin Modern Mono                         
-                             Light Cond', 'Latin Modern Mono                    
-                             Prop', 'Latin Modern Mono Prop                     
-                             Light', 'Latin Modern Mono                         
-                             Slanted', 'Latin Modern Roman',                    
-                             'Latin Modern Roman Caps',                         
-                             'Latin Modern Roman Demi',                         
-                             'Latin Modern Roman Dunhill',                      
-                             'Latin Modern Roman Slanted',                      
-                             'Latin Modern Roman Unslanted',                    
-                             'Latin Modern Sans', 'Latin                        
-                             Modern Sans Demi Cond', 'Latin                     
-                             Modern Sans Quotation', 'Lato',                    
-                             'Liberation Mono', 'Liberation                     
-                             Sans', 'Liberation Serif',                         
-                             'Monospace', 'Nimbus Mono PS',                     
-                             'Nimbus Roman', 'Nimbus Sans',                     
-                             'Nimbus Sans Narrow', 'Noto                        
-                             Color Emoji', 'P052', 'Sans',                      
-                             'Serif', 'Standard Symbols PS',                    
-                             'System-ui', 'URW Bookman',                        
-                             'URW Gothic', 'Z003'].                             
-[12/25/26 17:47:00] WARNING  Font Vazirmatn not in ['C059',  text_mobject.py:490
-                             'D050000L', 'DejaVu Math TeX                       
-                             Gyre', 'DejaVu Sans', 'DejaVu                      
-                             Sans Mono', 'DejaVu Serif',                        
-                             'Latin Modern Math', 'Latin                        
-                             Modern Mono', 'Latin Modern                        
-                             Mono Caps', 'Latin Modern Mono                     
-                             Light', 'Latin Modern Mono                         
-                             Light Cond', 'Latin Modern Mono                    
-                             Prop', 'Latin Modern Mono Prop                     
-                             Light', 'Latin Modern Mono                         
-                             Slanted', 'Latin Modern Roman',                    
-                             'Latin Modern Roman Caps',                         
-                             'Latin Modern Roman Demi',                         
-                             'Latin Modern Roman Dunhill',                      
-                             'Latin Modern Roman Slanted',                      
-                             'Latin Modern Roman Unslanted',                    
-                             'Latin Modern Sans', 'Latin                        
-                             Modern Sans Demi Cond', 'Latin                     
-                             Modern Sans Quotation', 'Lato',                    
-                             'Liberation Mono', 'Liberation                     
-                             Sans', 'Liberation Serif',                         
-                             'Monospace', 'Nimbus Mono PS',                     
-                             'Nimbus Roman', 'Nimbus Sans',                     
-                             'Nimbus Sans Narrow', 'Noto                        
-                             Color Emoji', 'P052', 'Sans',                      
-                             'Serif', 'Standard Symbols PS',                    
-                             'System-ui', 'URW Bookman',                        
-                             'URW Gothic', 'Z003'].                             
-[12/25/26 17:47:06] WARNING  Font Vazirmatn not in ['C059',  text_mobject.py:490
-                             'D050000L', 'DejaVu Math TeX                       
-                             Gyre', 'DejaVu Sans', 'DejaVu                      
-                             Sans Mono', 'DejaVu Serif',                        
-                             'Latin Modern Math', 'Latin                        
-                             Modern Mono', 'Latin Modern                        
-                             Mono Caps', 'Latin Modern Mono                     
-                             Light', 'Latin Modern Mono                         
-                             Light Cond', 'Latin Modern Mono                    
-                             Prop', 'Latin Modern Mono Prop                     
-                             Light', 'Latin Modern Mono                         
-                             Slanted', 'Latin Modern Roman',                    
-                             'Latin Modern Roman Caps',                         
-                             'Latin Modern Roman Demi',                         
-                             'Latin Modern Roman Dunhill',                      
-                             'Latin Modern Roman Slanted',                      
-                             'Latin Modern Roman Unslanted',                    
-                             'Latin Modern Sans', 'Latin                        
-                             Modern Sans Demi Cond', 'Latin                     
-                             Modern Sans Quotation', 'Lato',                    
-                             'Liberation Mono', 'Liberation                     
-                             Sans', 'Liberation Serif',                         
-                             'Monospace', 'Nimbus Mono PS',                     
-                             'Nimbus Roman', 'Nimbus Sans',                     
-                             'Nimbus Sans Narrow', 'Noto                        
-                             Color Emoji', 'P052', 'Sans',                      
-                             'Serif', 'Standard Symbols PS',                    
-                             'System-ui', 'URW Bookman',                        
-                             'URW Gothic', 'Z003'].                             
-[12/25/26 17:47:09] WARNING  Font Vazirmatn not in ['C059',  text_mobject.py:490
-                             'D050000L', 'DejaVu Math TeX                       
-                             Gyre', 'DejaVu Sans', 'DejaVu                      
-                             Sans Mono', 'DejaVu Serif',                        
-                             'Latin Modern Math', 'Latin                        
-                             Modern Mono', 'Latin Modern                        
-                             Mono Caps', 'Latin Modern Mono                     
-                             Light', 'Latin Modern Mono                         
-                             Light Cond', 'Latin Modern Mono                    
-                             Prop', 'Latin Modern Mono Prop                     
-                             Light', 'Latin Modern Mono                         
-                             Slanted', 'Latin Modern Roman',                    
-                             'Latin Modern Roman Caps',                         
-                             'Latin Modern Roman Demi',                         
-                             'Latin Modern Roman Dunhill',                      
-                             'Latin Modern Roman Slanted',                      
-                             'Latin Modern Roman Unslanted',                    
-                             'Latin Modern Sans', 'Latin                        
-                             Modern Sans Demi Cond', 'Latin                     
-                             Modern Sans Quotation', 'Lato',                    
-                             'Liberation Mono', 'Liberation                     
-                             Sans', 'Liberation Serif',                         
-                             'Monospace', 'Nimbus Mono PS',                     
-                             'Nimbus Roman', 'Nimbus Sans',                     
-                             'Nimbus Sans Narrow', 'Noto                        
-                             Color Emoji', 'P052', 'Sans',                      
-                             'Serif', 'Standard Symbols PS',                    
-                             'System-ui', 'URW Bookman',                        
-                             'URW Gothic', 'Z003'].                             
-[12/25/26 17:47:10] WARNING  Font Vazirmatn not in ['C059',  text_mobject.py:490
-                             'D050000L', 'DejaVu Math TeX                       
-                             Gyre', 'DejaVu Sans', 'DejaVu                      
-                             Sans Mono', 'DejaVu Serif',                        
-                             'Latin Modern Math', 'Latin                        
-                             Modern Mono', 'Latin Modern                        
-                             Mono Caps', 'Latin Modern Mono                     
-                             Light', 'Latin Modern Mono                         
-                             Light Cond', 'Latin Modern Mono                    
-                             Prop', 'Latin Modern Mono Prop                     
-                             Light', 'Latin Modern Mono                         
-                             Slanted', 'Latin Modern Roman',                    
-                             'Latin Modern Roman Caps',                         
-                             'Latin Modern Roman Demi',                         
-                             'Latin Modern Roman Dunhill',                      
-                             'Latin Modern Roman Slanted',                      
-                             'Latin Modern Roman Unslanted',                    
-                             'Latin Modern Sans', 'Latin                        
-                             Modern Sans Demi Cond', 'Latin                     
-                             Modern Sans Quotation', 'Lato',                    
-                             'Liberation Mono', 'Liberation                     
-                             Sans', 'Liberation Serif',                         
-                             'Monospace', 'Nimbus Mono PS',                     
-                             'Nimbus Roman', 'Nimbus Sans',                     
-                             'Nimbus Sans Narrow', 'Noto                        
-                             Color Emoji', 'P052', 'Sans',                      
-                             'Serif', 'Standard Symbols PS',                    
-                             'System-ui', 'URW Bookman',                        
-                             'URW Gothic', 'Z003'].                             
-                    WARNING  Font Vazirmatn not in ['C059',  text_mobject.py:490
-                             'D050000L', 'DejaVu Math TeX                       
-                             Gyre', 'DejaVu Sans', 'DejaVu                      
-                             Sans Mono', 'DejaVu Serif',                        
-                             'Latin Modern Math', 'Latin                        
-                             Modern Mono', 'Latin Modern                        
-                             Mono Caps', 'Latin Modern Mono                     
-                             Light', 'Latin Modern Mono                         
-                             Light Cond', 'Latin Modern Mono                    
-                             Prop', 'Latin Modern Mono Prop                     
-                             Light', 'Latin Modern Mono                         
-                             Slanted', 'Latin Modern Roman',                    
-                             'Latin Modern Roman Caps',                         
-                             'Latin Modern Roman Demi',                         
-                             'Latin Modern Roman Dunhill',                      
-                             'Latin Modern Roman Slanted',                      
-                             'Latin Modern Roman Unslanted',                    
-                             'Latin Modern Sans', 'Latin                        
-                             Modern Sans Demi Cond', 'Latin                     
-                             Modern Sans Quotation', 'Lato',                    
-                             'Liberation Mono', 'Liberation                     
-                             Sans', 'Liberation Serif',                         
-                             'Monospace', 'Nimbus Mono PS',                     
-                             'Nimbus Roman', 'Nimbus Sans',                     
-                             'Nimbus Sans Narrow', 'Noto                        
-                             Color Emoji', 'P052', 'Sans',                      
-                             'Serif', 'Standard Symbols PS',                    
-                             'System-ui', 'URW Bookman',                        
-                             'URW Gothic', 'Z003'].                             
-                    WARNING  Font Vazirmatn not in ['C059',  text_mobject.py:490
-                             'D050000L', 'DejaVu Math TeX                       
-                             Gyre', 'DejaVu Sans', 'DejaVu                      
-                             Sans Mono', 'DejaVu Serif',                        
-                             'Latin Modern Math', 'Latin                        
-                             Modern Mono', 'Latin Modern                        
-                             Mono Caps', 'Latin Modern Mono                     
-                             Light', 'Latin Modern Mono                         
-                             Light Cond', 'Latin Modern Mono                    
-                             Prop', 'Latin Modern Mono Prop                     
-                             Light', 'Latin Modern Mono                         
-                             Slanted', 'Latin Modern Roman',                    
-                             'Latin Modern Roman Caps',                         
-                             'Latin Modern Roman Demi',                         
-                             'Latin Modern Roman Dunhill',                      
-                             'Latin Modern Roman Slanted',                      
-                             'Latin Modern Roman Unslanted',                    
-                             'Latin Modern Sans', 'Latin                        
-                             Modern Sans Demi Cond', 'Latin                     
-                             Modern Sans Quotation', 'Lato',                    
-                             'Liberation Mono', 'Liberation                     
-                             Sans', 'Liberation Serif',                         
-                             'Monospace', 'Nimbus Mono PS',                     
-                             'Nimbus Roman', 'Nimbus Sans',                     
-                             'Nimbus Sans Narrow', 'Noto                        
-                             Color Emoji', 'P052', 'Sans',                      
-                             'Serif', 'Standard Symbols PS',                    
-                             'System-ui', 'URW Bookman',                        
-                             'URW Gothic', 'Z003'].                             
 
 
 Animation 0: Create(Axes of 2 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]
-Animation 0: Create(Axes of 2 submobjects):  73%|███████▎  | 11/15 [00:00<00:00, 101.31it/s]
-                                                                                            
+Animation 0: Create(Axes of 2 submobjects):  53%|█████▎    | 8/15 [00:00<00:00, 76.29it/s]
+                                                                                          
 
 Animation 1: Create(ParametricFunction):   0%|          | 0/15 [00:00<?, ?it/s]
-Animation 1: Create(ParametricFunction):  67%|██████▋   | 10/15 [00:00<00:00, 99.79it/s]
-                                                                                        
+Animation 1: Create(ParametricFunction):  53%|█████▎    | 8/15 [00:00<00:00, 75.20it/s]
+                                                                                       
 
 Animation 2: FadeIn(MathTex('A')):   0%|          | 0/6 [00:00<?, ?it/s]
                                                                         
@@ -309,139 +19,167 @@ Animation 3: FadeIn(MathTex('y = x^2')):   0%|          | 0/7 [00:00<?, ?it/s]
                                                                               
 
 Animation 4: _MethodAnimation(VGroup of 1 submobject):   0%|          | 0/8 [00:00<?, ?it/s]
-Animation 4: _MethodAnimation(VGroup of 1 submobject): 100%|██████████| 8/8 [00:00<00:00, 78.22it/s]
-                                                                                                    
+                                                                                            
 
 Waiting 5:   0%|          | 0/88 [00:00<?, ?it/s]
-Waiting 5:  15%|█▍        | 13/88 [00:00<00:00, 123.86it/s]
-Waiting 5:  30%|██▉       | 26/88 [00:00<00:00, 118.31it/s]
-Waiting 5:  43%|████▎     | 38/88 [00:00<00:00, 116.73it/s]
-Waiting 5:  57%|█████▋    | 50/88 [00:00<00:00, 112.92it/s]
-Waiting 5:  70%|███████   | 62/88 [00:00<00:00, 114.15it/s]
-Waiting 5:  84%|████████▍ | 74/88 [00:00<00:00, 114.27it/s]
-Waiting 5:  98%|█████████▊| 86/88 [00:00<00:00, 113.95it/s]
-                                                           
+Waiting 5:  10%|█         | 9/88 [00:00<00:00, 80.27it/s]
+Waiting 5:  20%|██        | 18/88 [00:00<00:00, 82.68it/s]
+Waiting 5:  31%|███       | 27/88 [00:00<00:00, 81.73it/s]
+Waiting 5:  41%|████      | 36/88 [00:00<00:00, 80.72it/s]
+Waiting 5:  51%|█████     | 45/88 [00:00<00:00, 77.37it/s]
+Waiting 5:  60%|██████    | 53/88 [00:00<00:00, 77.60it/s]
+Waiting 5:  69%|██████▉   | 61/88 [00:00<00:00, 77.70it/s]
+Waiting 5:  80%|███████▉  | 70/88 [00:00<00:00, 78.92it/s]
+Waiting 5:  89%|████████▊ | 78/88 [00:00<00:00, 79.19it/s]
+Waiting 5:  98%|█████████▊| 86/88 [00:01<00:00, 79.19it/s]
+                                                          
 
 Animation 6: FadeIn(VGroup of 3 submobjects), etc.:   0%|          | 0/14 [00:00<?, ?it/s]
-Animation 6: FadeIn(VGroup of 3 submobjects), etc.:  50%|█████     | 7/14 [00:00<00:00, 66.52it/s]
-Animation 6: FadeIn(VGroup of 3 submobjects), etc.: 100%|██████████| 14/14 [00:00<00:00, 65.95it/s]
+Animation 6: FadeIn(VGroup of 3 submobjects), etc.:  50%|█████     | 7/14 [00:00<00:00, 63.09it/s]
+Animation 6: FadeIn(VGroup of 3 submobjects), etc.: 100%|██████████| 14/14 [00:00<00:00, 65.08it/s]
                                                                                                    
 
 Animation 7: Create(DashedLine), etc.:   0%|          | 0/9 [00:00<?, ?it/s]
-Animation 7: Create(DashedLine), etc.:  89%|████████▉ | 8/9 [00:00<00:00, 78.49it/s]
+Animation 7: Create(DashedLine), etc.:  56%|█████▌    | 5/9 [00:00<00:00, 46.07it/s]
                                                                                     
 
 Animation 8: FadeIn(VGroup of 1 submobject):   0%|          | 0/7 [00:00<?, ?it/s]
-                                                                                  
+Animation 8: FadeIn(VGroup of 1 submobject):  71%|███████▏  | 5/7 [00:00<00:00, 44.01it/s]
+                                                                                          
 
 Animation 9: _MethodAnimation(VGroup of 1 submobject), etc.:   0%|          | 0/7 [00:00<?, ?it/s]
-Animation 9: _MethodAnimation(VGroup of 1 submobject), etc.:  71%|███████▏  | 5/7 [00:00<00:00, 47.96it/s]
+Animation 9: _MethodAnimation(VGroup of 1 submobject), etc.:  71%|███████▏  | 5/7 [00:00<00:00, 41.83it/s]
                                                                                                           
 
 Waiting 10:   0%|          | 0/101 [00:00<?, ?it/s]
-Waiting 10:   8%|▊         | 8/101 [00:00<00:01, 73.61it/s]
-Waiting 10:  16%|█▌        | 16/101 [00:00<00:01, 76.29it/s]
-Waiting 10:  24%|██▍       | 24/101 [00:00<00:01, 74.71it/s]
-Waiting 10:  32%|███▏      | 32/101 [00:00<00:00, 74.02it/s]
-Waiting 10:  40%|███▉      | 40/101 [00:00<00:00, 73.68it/s]
-Waiting 10:  48%|████▊     | 48/101 [00:00<00:00, 71.60it/s]
-Waiting 10:  55%|█████▌    | 56/101 [00:00<00:00, 72.04it/s]
-Waiting 10:  63%|██████▎   | 64/101 [00:00<00:00, 72.22it/s]
-Waiting 10:  71%|███████▏  | 72/101 [00:00<00:00, 72.70it/s]
-Waiting 10:  79%|███████▉  | 80/101 [00:01<00:00, 72.52it/s]
-Waiting 10:  87%|████████▋ | 88/101 [00:01<00:00, 72.08it/s]
-Waiting 10:  95%|█████████▌| 96/101 [00:01<00:00, 72.59it/s]
-                                                            
+Waiting 10:   6%|▌         | 6/101 [00:00<00:01, 50.50it/s]
+Waiting 10:  12%|█▏        | 12/101 [00:00<00:01, 51.71it/s]
+Waiting 10:  18%|█▊        | 18/101 [00:00<00:01, 51.76it/s]
+Waiting 10:  24%|██▍       | 24/101 [00:00<00:01, 50.56it/s]
+Waiting 10:  30%|██▉       | 30/101 [00:00<00:01, 49.90it/s]
+Waiting 10:  35%|███▍      | 35/101 [00:00<00:01, 49.45it/s]
+Waiting 10:  40%|███▉      | 40/101 [00:00<00:01, 49.32it/s]
+Waiting 10:  45%|████▍     | 45/101 [00:00<00:01, 47.62it/s]
+Waiting 10:  50%|████▉     | 50/101 [00:01<00:01, 47.90it/s]
+Waiting 10:  54%|█████▍    | 55/101 [00:01<00:00, 47.74it/s]
+Waiting 10:  59%|█████▉    | 60/101 [00:01<00:00, 47.47it/s]
+Waiting 10:  64%|██████▍   | 65/101 [00:01<00:00, 47.75it/s]
+Waiting 10:  69%|██████▉   | 70/101 [00:01<00:00, 47.83it/s]
+Waiting 10:  74%|███████▍  | 75/101 [00:01<00:00, 48.08it/s]
+Waiting 10:  79%|███████▉  | 80/101 [00:01<00:00, 48.16it/s]
+Waiting 10:  84%|████████▍ | 85/101 [00:01<00:00, 48.31it/s]
+Waiting 10:  90%|█████████ | 91/101 [00:01<00:00, 49.20it/s]
+Waiting 10:  95%|█████████▌| 96/101 [00:01<00:00, 49.19it/s]
+Waiting 10: 100%|██████████| 101/101 [00:02<00:00, 49.19it/s]
+                                                             
 
 Animation 11: FadeIn(MathTex('m = \\frac{(x+h)^2 - x^2}{h}')):   0%|          | 0/7 [00:00<?, ?it/s]
-Animation 11: FadeIn(MathTex('m = \\frac{(x+h)^2 - x^2}{h}')): 100%|██████████| 7/7 [00:00<00:00, 69.86it/s]
+Animation 11: FadeIn(MathTex('m = \\frac{(x+h)^2 - x^2}{h}')):  71%|███████▏  | 5/7 [00:00<00:00, 46.15it/s]
                                                                                                             
 
 Animation 12: FadeIn(MathTex('= 2x + h')), etc.:   0%|          | 0/7 [00:00<?, ?it/s]
-Animation 12: FadeIn(MathTex('= 2x + h')), etc.:  57%|█████▋    | 4/7 [00:00<00:00, 38.72it/s]
+Animation 12: FadeIn(MathTex('= 2x + h')), etc.:  43%|████▎     | 3/7 [00:00<00:00, 29.38it/s]
+Animation 12: FadeIn(MathTex('= 2x + h')), etc.: 100%|██████████| 7/7 [00:00<00:00, 29.90it/s]
                                                                                               
 
 Animation 13: _MethodAnimation(VGroup of 1 submobject), etc.:   0%|          | 0/7 [00:00<?, ?it/s]
-Animation 13: _MethodAnimation(VGroup of 1 submobject), etc.:  71%|███████▏  | 5/7 [00:00<00:00, 39.47it/s]
+Animation 13: _MethodAnimation(VGroup of 1 submobject), etc.:  57%|█████▋    | 4/7 [00:00<00:00, 31.49it/s]
                                                                                                            
 
 Animation 14: _MethodAnimation(ValueTracker):   0%|          | 0/53 [00:00<?, ?it/s]
-Animation 14: _MethodAnimation(ValueTracker):   8%|▊         | 4/53 [00:00<00:02, 17.13it/s]
-Animation 14: _MethodAnimation(ValueTracker):  11%|█▏        | 6/53 [00:00<00:03, 13.40it/s]
-Animation 14: _MethodAnimation(ValueTracker):  15%|█▌        | 8/53 [00:00<00:05,  8.87it/s]
-Animation 14: _MethodAnimation(ValueTracker):  17%|█▋        | 9/53 [00:00<00:05,  7.92it/s]
-Animation 14: _MethodAnimation(ValueTracker):  23%|██▎       | 12/53 [00:01<00:04,  9.91it/s]
-Animation 14: _MethodAnimation(ValueTracker):  32%|███▏      | 17/53 [00:01<00:02, 17.15it/s]
-Animation 14: _MethodAnimation(ValueTracker):  38%|███▊      | 20/53 [00:01<00:02, 15.89it/s]
-Animation 14: _MethodAnimation(ValueTracker):  47%|████▋     | 25/53 [00:01<00:01, 22.23it/s]
-Animation 14: _MethodAnimation(ValueTracker):  57%|█████▋    | 30/53 [00:01<00:00, 27.70it/s]
-Animation 14: _MethodAnimation(ValueTracker):  66%|██████▌   | 35/53 [00:01<00:00, 32.50it/s]
-Animation 14: _MethodAnimation(ValueTracker):  75%|███████▌  | 40/53 [00:01<00:00, 36.21it/s]
-Animation 14: _MethodAnimation(ValueTracker):  85%|████████▍ | 45/53 [00:02<00:00, 38.05it/s]
-Animation 14: _MethodAnimation(ValueTracker):  94%|█████████▍| 50/53 [00:02<00:00, 40.52it/s]
+Animation 14: _MethodAnimation(ValueTracker):   8%|▊         | 4/53 [00:00<00:03, 13.96it/s]
+Animation 14: _MethodAnimation(ValueTracker):  11%|█▏        | 6/53 [00:00<00:04, 11.02it/s]
+Animation 14: _MethodAnimation(ValueTracker):  15%|█▌        | 8/53 [00:00<00:06,  7.49it/s]
+Animation 14: _MethodAnimation(ValueTracker):  17%|█▋        | 9/53 [00:01<00:06,  6.71it/s]
+Animation 14: _MethodAnimation(ValueTracker):  23%|██▎       | 12/53 [00:01<00:04,  8.30it/s]
+Animation 14: _MethodAnimation(ValueTracker):  30%|███       | 16/53 [00:01<00:02, 12.98it/s]
+Animation 14: _MethodAnimation(ValueTracker):  38%|███▊      | 20/53 [00:01<00:02, 13.27it/s]
+Animation 14: _MethodAnimation(ValueTracker):  45%|████▌     | 24/53 [00:01<00:01, 17.19it/s]
+Animation 14: _MethodAnimation(ValueTracker):  53%|█████▎    | 28/53 [00:02<00:01, 20.75it/s]
+Animation 14: _MethodAnimation(ValueTracker):  60%|██████    | 32/53 [00:02<00:00, 23.96it/s]
+Animation 14: _MethodAnimation(ValueTracker):  68%|██████▊   | 36/53 [00:02<00:00, 26.63it/s]
+Animation 14: _MethodAnimation(ValueTracker):  75%|███████▌  | 40/53 [00:02<00:00, 28.71it/s]
+Animation 14: _MethodAnimation(ValueTracker):  83%|████████▎ | 44/53 [00:02<00:00, 29.34it/s]
+Animation 14: _MethodAnimation(ValueTracker):  91%|█████████ | 48/53 [00:02<00:00, 30.63it/s]
+Animation 14: _MethodAnimation(ValueTracker):  98%|█████████▊| 52/53 [00:02<00:00, 31.92it/s]
                                                                                              
 
 Waiting 15:   0%|          | 0/79 [00:00<?, ?it/s]
-Waiting 15:   6%|▋         | 5/79 [00:00<00:01, 49.85it/s]
-Waiting 15:  13%|█▎        | 10/79 [00:00<00:01, 49.39it/s]
-Waiting 15:  20%|██        | 16/79 [00:00<00:01, 49.54it/s]
-Waiting 15:  27%|██▋       | 21/79 [00:00<00:01, 48.78it/s]
-Waiting 15:  33%|███▎      | 26/79 [00:00<00:01, 48.17it/s]
-Waiting 15:  39%|███▉      | 31/79 [00:00<00:01, 47.84it/s]
-Waiting 15:  46%|████▌     | 36/79 [00:00<00:00, 48.15it/s]
-Waiting 15:  52%|█████▏    | 41/79 [00:00<00:00, 47.70it/s]
-Waiting 15:  58%|█████▊    | 46/79 [00:00<00:00, 46.17it/s]
-Waiting 15:  65%|██████▍   | 51/79 [00:01<00:00, 47.17it/s]
-Waiting 15:  71%|███████   | 56/79 [00:01<00:00, 47.91it/s]
-Waiting 15:  77%|███████▋  | 61/79 [00:01<00:00, 48.50it/s]
-Waiting 15:  84%|████████▎ | 66/79 [00:01<00:00, 48.68it/s]
-Waiting 15:  90%|████████▉ | 71/79 [00:01<00:00, 48.72it/s]
-Waiting 15:  96%|█████████▌| 76/79 [00:01<00:00, 48.51it/s]
+Waiting 15:   5%|▌         | 4/79 [00:00<00:02, 36.56it/s]
+Waiting 15:  10%|█         | 8/79 [00:00<00:01, 36.34it/s]
+Waiting 15:  15%|█▌        | 12/79 [00:00<00:01, 36.43it/s]
+Waiting 15:  20%|██        | 16/79 [00:00<00:01, 36.50it/s]
+Waiting 15:  25%|██▌       | 20/79 [00:00<00:01, 36.05it/s]
+Waiting 15:  30%|███       | 24/79 [00:00<00:01, 35.65it/s]
+Waiting 15:  35%|███▌      | 28/79 [00:00<00:01, 35.42it/s]
+Waiting 15:  41%|████      | 32/79 [00:00<00:01, 35.24it/s]
+Waiting 15:  46%|████▌     | 36/79 [00:01<00:01, 35.17it/s]
+Waiting 15:  51%|█████     | 40/79 [00:01<00:01, 35.22it/s]
+Waiting 15:  56%|█████▌    | 44/79 [00:01<00:01, 34.08it/s]
+Waiting 15:  61%|██████    | 48/79 [00:01<00:00, 33.96it/s]
+Waiting 15:  66%|██████▌   | 52/79 [00:01<00:00, 34.06it/s]
+Waiting 15:  71%|███████   | 56/79 [00:01<00:00, 34.37it/s]
+Waiting 15:  76%|███████▌  | 60/79 [00:01<00:00, 34.63it/s]
+Waiting 15:  81%|████████  | 64/79 [00:01<00:00, 34.75it/s]
+Waiting 15:  86%|████████▌ | 68/79 [00:01<00:00, 34.70it/s]
+Waiting 15:  91%|█████████ | 72/79 [00:02<00:00, 34.71it/s]
+Waiting 15:  96%|█████████▌| 76/79 [00:02<00:00, 34.53it/s]
                                                            
 
 Animation 16: FadeOut(VGroup of 1 submobject), etc.:   0%|          | 0/6 [00:00<?, ?it/s]
-                                                                                          
+Animation 16: FadeOut(VGroup of 1 submobject), etc.:  83%|████████▎ | 5/6 [00:00<00:00, 44.31it/s]
+                                                                                                  
 
 Animation 17: Write(MathTex('\\frac{(x+h)^2 - x^2}{h} = \\frac{2xh + h^2}{h}')):   0%|          | 0/12 [00:00<?, ?it/s]
-Animation 17: Write(MathTex('\\frac{(x+h)^2 - x^2}{h} = \\frac{2xh + h^2}{h}')):  67%|██████▋   | 8/12 [00:00<00:00, 72.19it/s]
-                                                                                                                               
+Animation 17: Write(MathTex('\\frac{(x+h)^2 - x^2}{h} = \\frac{2xh + h^2}{h}')):  42%|████▏     | 5/12 [00:00<00:00, 42.97it/s]
+Animation 17: Write(MathTex('\\frac{(x+h)^2 - x^2}{h} = \\frac{2xh + h^2}{h}')):  83%|████████▎ | 10/12 [00:00<00:00, 44.23it/s]
+                                                                                                                                
 
 Animation 18: Write(MathTex('= 2x + h')):   0%|          | 0/9 [00:00<?, ?it/s]
-Animation 18: Write(MathTex('= 2x + h')):  89%|████████▉ | 8/9 [00:00<00:00, 72.24it/s]
+Animation 18: Write(MathTex('= 2x + h')):  56%|█████▌    | 5/9 [00:00<00:00, 47.24it/s]
                                                                                        
 
 Animation 19: Write(MathTex('\\xrightarrow{h \\to 0}\\ 2x')):   0%|          | 0/10 [00:00<?, ?it/s]
-Animation 19: Write(MathTex('\\xrightarrow{h \\to 0}\\ 2x')):  70%|███████   | 7/10 [00:00<00:00, 68.08it/s]
-                                                                                                            
+Animation 19: Write(MathTex('\\xrightarrow{h \\to 0}\\ 2x')):  50%|█████     | 5/10 [00:00<00:00, 46.03it/s]
+Animation 19: Write(MathTex('\\xrightarrow{h \\to 0}\\ 2x')): 100%|██████████| 10/10 [00:00<00:00, 45.95it/s]
+                                                                                                             
 
 Animation 20: _MethodAnimation(VGroup of 1 submobject), etc.:   0%|          | 0/6 [00:00<?, ?it/s]
-Animation 20: _MethodAnimation(VGroup of 1 submobject), etc.: 100%|██████████| 6/6 [00:00<00:00, 58.32it/s]
+Animation 20: _MethodAnimation(VGroup of 1 submobject), etc.:  67%|██████▋   | 4/6 [00:00<00:00, 39.54it/s]
                                                                                                            
 
 Waiting 21:   0%|          | 0/110 [00:00<?, ?it/s]
-Waiting 21:   7%|▋         | 8/110 [00:00<00:01, 71.11it/s]
-Waiting 21:  15%|█▍        | 16/110 [00:00<00:01, 71.78it/s]
-Waiting 21:  22%|██▏       | 24/110 [00:00<00:01, 69.75it/s]
-Waiting 21:  28%|██▊       | 31/110 [00:00<00:01, 69.17it/s]
-Waiting 21:  35%|███▍      | 38/110 [00:00<00:01, 68.80it/s]
-Waiting 21:  41%|████      | 45/110 [00:00<00:00, 66.58it/s]
-Waiting 21:  47%|████▋     | 52/110 [00:00<00:00, 66.80it/s]
-Waiting 21:  54%|█████▎    | 59/110 [00:00<00:00, 67.33it/s]
-Waiting 21:  60%|██████    | 66/110 [00:00<00:00, 67.46it/s]
-Waiting 21:  66%|██████▋   | 73/110 [00:01<00:00, 67.43it/s]
-Waiting 21:  73%|███████▎  | 80/110 [00:01<00:00, 67.53it/s]
-Waiting 21:  79%|███████▉  | 87/110 [00:01<00:00, 67.72it/s]
-Waiting 21:  85%|████████▌ | 94/110 [00:01<00:00, 67.84it/s]
-Waiting 21:  92%|█████████▏| 101/110 [00:01<00:00, 67.70it/s]
-Waiting 21:  98%|█████████▊| 108/110 [00:01<00:00, 67.67it/s]
+Waiting 21:   5%|▍         | 5/110 [00:00<00:02, 41.13it/s]
+Waiting 21:   9%|▉         | 10/110 [00:00<00:02, 45.67it/s]
+Waiting 21:  14%|█▎        | 15/110 [00:00<00:02, 47.11it/s]
+Waiting 21:  18%|█▊        | 20/110 [00:00<00:01, 47.46it/s]
+Waiting 21:  23%|██▎       | 25/110 [00:00<00:01, 47.34it/s]
+Waiting 21:  27%|██▋       | 30/110 [00:00<00:01, 46.71it/s]
+Waiting 21:  32%|███▏      | 35/110 [00:00<00:01, 46.17it/s]
+Waiting 21:  36%|███▋      | 40/110 [00:00<00:01, 45.85it/s]
+Waiting 21:  41%|████      | 45/110 [00:00<00:01, 44.62it/s]
+Waiting 21:  45%|████▌     | 50/110 [00:01<00:01, 44.84it/s]
+Waiting 21:  50%|█████     | 55/110 [00:01<00:01, 45.25it/s]
+Waiting 21:  55%|█████▍    | 60/110 [00:01<00:01, 45.53it/s]
+Waiting 21:  59%|█████▉    | 65/110 [00:01<00:00, 45.64it/s]
+Waiting 21:  64%|██████▎   | 70/110 [00:01<00:00, 45.78it/s]
+Waiting 21:  68%|██████▊   | 75/110 [00:01<00:00, 45.99it/s]
+Waiting 21:  73%|███████▎  | 80/110 [00:01<00:00, 45.73it/s]
+Waiting 21:  77%|███████▋  | 85/110 [00:01<00:00, 45.87it/s]
+Waiting 21:  82%|████████▏ | 90/110 [00:01<00:00, 45.91it/s]
+Waiting 21:  86%|████████▋ | 95/110 [00:02<00:00, 45.96it/s]
+Waiting 21:  91%|█████████ | 100/110 [00:02<00:00, 45.74it/s]
+Waiting 21:  95%|█████████▌| 105/110 [00:02<00:00, 45.73it/s]
+Waiting 21: 100%|██████████| 110/110 [00:02<00:00, 45.57it/s]
                                                              
 
 Animation 22: FadeOut(Line), etc.:   0%|          | 0/9 [00:00<?, ?it/s]
-Animation 22: FadeOut(Line), etc.:  89%|████████▉ | 8/9 [00:00<00:00, 75.83it/s]
+Animation 22: FadeOut(Line), etc.:  67%|██████▋   | 6/9 [00:00<00:00, 50.97it/s]
                                                                                 
 
 Animation 23: Create(ParametricFunction):   0%|          | 0/11 [00:00<?, ?it/s]
-                                                                                
+Animation 23: Create(ParametricFunction):  73%|███████▎  | 8/11 [00:00<00:00, 74.71it/s]
+                                                                                        
 
 Animation 24: FadeIn(MathTex('y = 2x - 1')):   0%|          | 0/6 [00:00<?, ?it/s]
                                                                                   
@@ -450,26 +188,33 @@ Animation 25: FadeIn(MathTex('m = 2')), etc.:   0%|          | 0/6 [00:00<?, ?it
                                                                                    
 
 Animation 26: _MethodAnimation(VGroup of 1 submobject), etc.:   0%|          | 0/6 [00:00<?, ?it/s]
-                                                                                                   
+Animation 26: _MethodAnimation(VGroup of 1 submobject), etc.: 100%|██████████| 6/6 [00:00<00:00, 56.12it/s]
+                                                                                                           
 
 Waiting 27:   0%|          | 0/115 [00:00<?, ?it/s]
-Waiting 27:  11%|█▏        | 13/115 [00:00<00:00, 120.67it/s]
-Waiting 27:  23%|██▎       | 26/115 [00:00<00:00, 114.75it/s]
-Waiting 27:  33%|███▎      | 38/115 [00:00<00:00, 113.44it/s]
-Waiting 27:  43%|████▎     | 50/115 [00:00<00:00, 108.91it/s]
-Waiting 27:  54%|█████▍    | 62/115 [00:00<00:00, 110.17it/s]
-Waiting 27:  64%|██████▍   | 74/115 [00:00<00:00, 110.03it/s]
-Waiting 27:  75%|███████▍  | 86/115 [00:00<00:00, 109.63it/s]
-Waiting 27:  85%|████████▌ | 98/115 [00:00<00:00, 110.12it/s]
-Waiting 27:  96%|█████████▌| 110/115 [00:00<00:00, 110.20it/s]
-                                                              
+Waiting 27:   7%|▋         | 8/115 [00:00<00:01, 77.28it/s]
+Waiting 27:  14%|█▍        | 16/115 [00:00<00:01, 77.72it/s]
+Waiting 27:  21%|██        | 24/115 [00:00<00:01, 74.77it/s]
+Waiting 27:  28%|██▊       | 32/115 [00:00<00:01, 73.95it/s]
+Waiting 27:  35%|███▍      | 40/115 [00:00<00:01, 74.55it/s]
+Waiting 27:  42%|████▏     | 48/115 [00:00<00:00, 72.19it/s]
+Waiting 27:  49%|████▊     | 56/115 [00:00<00:00, 72.40it/s]
+Waiting 27:  56%|█████▌    | 64/115 [00:00<00:00, 72.91it/s]
+Waiting 27:  63%|██████▎   | 72/115 [00:00<00:00, 73.08it/s]
+Waiting 27:  70%|██████▉   | 80/115 [00:01<00:00, 72.77it/s]
+Waiting 27:  77%|███████▋  | 88/115 [00:01<00:00, 72.61it/s]
+Waiting 27:  83%|████████▎ | 96/115 [00:01<00:00, 73.31it/s]
+Waiting 27:  90%|█████████ | 104/115 [00:01<00:00, 73.12it/s]
+Waiting 27:  97%|█████████▋| 112/115 [00:01<00:00, 73.13it/s]
+                                                             
 
 Animation 28: FadeOut(Axes of 2 submobjects), etc.:   0%|          | 0/9 [00:00<?, ?it/s]
-Animation 28: FadeOut(Axes of 2 submobjects), etc.:  89%|████████▉ | 8/9 [00:00<00:00, 73.44it/s]
+Animation 28: FadeOut(Axes of 2 submobjects), etc.:  56%|█████▌    | 5/9 [00:00<00:00, 47.10it/s]
                                                                                                  
 
 Animation 29: FadeIn(ImageMobject):   0%|          | 0/6 [00:00<?, ?it/s]
-                                                                         
+Animation 29: FadeIn(ImageMobject): 100%|██████████| 6/6 [00:00<00:00, 52.06it/s]
+                                                                                 
 
 Animation 30: FadeIn(Text('مشتق، شیب خط مماس است')):   0%|          | 0/6 [00:00<?, ?it/s]
                                                                                           
@@ -480,8 +225,8 @@ Animation 31: FadeIn(MathTex("f'(x) = \\lim_{h \\to 0}\\frac{f(x+h) - f(x)}{h}")
 Animation 32: FadeIn(Text('آموزش ریاضی')), etc.:   0%|          | 0/5 [00:00<?, ?it/s]
                                                                                       
 
-[intro] ویدیوی خام Manim: /home/runner/work/math-teach-skill/math-teach-skill/video/.media/videos/scenes/540p15/derivative-tangent.mp4
-[intro] $ /usr/bin/ffmpeg -y -ss 4.5 -i /home/runner/work/math-teach-skill/math-teach-skill/video/.media/videos/scenes/540p15/derivative-tangent.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-1.png
+[intro] ویدیوی خام Manim: /home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/derivative-tangent.mp4
+[intro] $ /usr/bin/ffmpeg -y -ss 4.5 -i /home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/derivative-tangent.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-1.png
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
   configuration: --prefix=/usr --extra-version=3ubuntu2 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-pocketsphinx --disable-libcaca --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libjxl --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-librsvg --enable-shared
@@ -492,15 +237,15 @@ ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   libavfilter    11.  4.100 / 11.  4.100
   libswscale      9.  1.100 /  9.  1.100
   libswresample   6.  1.100 /  6.  1.100
-Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math-teach-skill/video/.media/videos/scenes/540p15/derivative-tangent.mp4':
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/derivative-tangent.mp4':
   Metadata:
     major_brand     : isom
     minor_version   : 512
     compatible_brands: isomiso2avc1mp41
     encoder         : Lavf62.12.103
     comment         : Rendered with Manim Community v0.22.1
-  Duration: 00:00:59.07, start: 0.000000, bitrate: 89 kb/s
-  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 88 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+  Duration: 00:00:59.07, start: 0.000000, bitrate: 92 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 90 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
     Metadata:
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
@@ -519,11 +264,11 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x5647e110af40] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-1.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x5647e110af40] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x5647e110ae40] video:53KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.13 bitrate=N/A speed=4.59x elapsed=0:00:00.02    
-[intro] $ /usr/bin/ffmpeg -y -ss 13.5 -i /home/runner/work/math-teach-skill/math-teach-skill/video/.media/videos/scenes/540p15/derivative-tangent.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-2.png
+[image2 @ 0x5593882b3ec0] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-1.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x5593882b3ec0] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x559388264180] video:53KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.13 bitrate=N/A speed=4.53x elapsed=0:00:00.02    
+[intro] $ /usr/bin/ffmpeg -y -ss 13.5 -i /home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/derivative-tangent.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-2.png
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
   configuration: --prefix=/usr --extra-version=3ubuntu2 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-pocketsphinx --disable-libcaca --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libjxl --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-librsvg --enable-shared
@@ -534,15 +279,15 @@ ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   libavfilter    11.  4.100 / 11.  4.100
   libswscale      9.  1.100 /  9.  1.100
   libswresample   6.  1.100 /  6.  1.100
-Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math-teach-skill/video/.media/videos/scenes/540p15/derivative-tangent.mp4':
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/derivative-tangent.mp4':
   Metadata:
     major_brand     : isom
     minor_version   : 512
     compatible_brands: isomiso2avc1mp41
     encoder         : Lavf62.12.103
     comment         : Rendered with Manim Community v0.22.1
-  Duration: 00:00:59.07, start: 0.000000, bitrate: 89 kb/s
-  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 88 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+  Duration: 00:00:59.07, start: 0.000000, bitrate: 92 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 90 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
     Metadata:
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
@@ -561,11 +306,11 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x558fd6c58f40] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-2.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x558fd6c58f40] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x558fd6c58e40] video:75KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.06 bitrate=N/A speed=2.27x elapsed=0:00:00.02    
-[intro] $ /usr/bin/ffmpeg -y -ss 23.0 -i /home/runner/work/math-teach-skill/math-teach-skill/video/.media/videos/scenes/540p15/derivative-tangent.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-3.png
+[image2 @ 0x55a993469ec0] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-2.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x55a993469ec0] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x55a99341a180] video:80KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.06 bitrate=N/A speed=1.81x elapsed=0:00:00.03    
+[intro] $ /usr/bin/ffmpeg -y -ss 23.0 -i /home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/derivative-tangent.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-3.png
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
   configuration: --prefix=/usr --extra-version=3ubuntu2 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-pocketsphinx --disable-libcaca --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libjxl --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-librsvg --enable-shared
@@ -576,15 +321,15 @@ ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   libavfilter    11.  4.100 / 11.  4.100
   libswscale      9.  1.100 /  9.  1.100
   libswresample   6.  1.100 /  6.  1.100
-Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math-teach-skill/video/.media/videos/scenes/540p15/derivative-tangent.mp4':
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/derivative-tangent.mp4':
   Metadata:
     major_brand     : isom
     minor_version   : 512
     compatible_brands: isomiso2avc1mp41
     encoder         : Lavf62.12.103
     comment         : Rendered with Manim Community v0.22.1
-  Duration: 00:00:59.07, start: 0.000000, bitrate: 89 kb/s
-  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 88 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+  Duration: 00:00:59.07, start: 0.000000, bitrate: 92 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 90 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
     Metadata:
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
@@ -603,11 +348,11 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x5621a61a6f40] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-3.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x5621a61a6f40] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x5621a61a6e40] video:78KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.13 bitrate=N/A speed=3.57x elapsed=0:00:00.03    
-[intro] $ /usr/bin/ffmpeg -y -ss 33.0 -i /home/runner/work/math-teach-skill/math-teach-skill/video/.media/videos/scenes/540p15/derivative-tangent.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-4.png
+[image2 @ 0x55cfaf6e5ec0] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-3.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x55cfaf6e5ec0] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x55cfaf696180] video:81KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.13 bitrate=N/A speed=2.83x elapsed=0:00:00.04    
+[intro] $ /usr/bin/ffmpeg -y -ss 33.0 -i /home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/derivative-tangent.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-4.png
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
   configuration: --prefix=/usr --extra-version=3ubuntu2 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-pocketsphinx --disable-libcaca --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libjxl --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-librsvg --enable-shared
@@ -618,15 +363,15 @@ ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   libavfilter    11.  4.100 / 11.  4.100
   libswscale      9.  1.100 /  9.  1.100
   libswresample   6.  1.100 /  6.  1.100
-Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math-teach-skill/video/.media/videos/scenes/540p15/derivative-tangent.mp4':
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/derivative-tangent.mp4':
   Metadata:
     major_brand     : isom
     minor_version   : 512
     compatible_brands: isomiso2avc1mp41
     encoder         : Lavf62.12.103
     comment         : Rendered with Manim Community v0.22.1
-  Duration: 00:00:59.07, start: 0.000000, bitrate: 89 kb/s
-  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 88 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+  Duration: 00:00:59.07, start: 0.000000, bitrate: 92 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 90 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
     Metadata:
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
@@ -645,11 +390,11 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x5569feea3f40] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-4.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x5569feea3f40] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x5569feea3e40] video:75KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.13 bitrate=N/A speed=4.81x elapsed=0:00:00.02    
-[intro] $ /usr/bin/ffmpeg -y -ss 43.0 -i /home/runner/work/math-teach-skill/math-teach-skill/video/.media/videos/scenes/540p15/derivative-tangent.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-5.png
+[image2 @ 0x5620e4f35ec0] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-4.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x5620e4f35ec0] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x5620e4ee6180] video:75KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.13 bitrate=N/A speed= 3.7x elapsed=0:00:00.03    
+[intro] $ /usr/bin/ffmpeg -y -ss 43.0 -i /home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/derivative-tangent.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-5.png
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
   configuration: --prefix=/usr --extra-version=3ubuntu2 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-pocketsphinx --disable-libcaca --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libjxl --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-librsvg --enable-shared
@@ -660,15 +405,15 @@ ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   libavfilter    11.  4.100 / 11.  4.100
   libswscale      9.  1.100 /  9.  1.100
   libswresample   6.  1.100 /  6.  1.100
-Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math-teach-skill/video/.media/videos/scenes/540p15/derivative-tangent.mp4':
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/derivative-tangent.mp4':
   Metadata:
     major_brand     : isom
     minor_version   : 512
     compatible_brands: isomiso2avc1mp41
     encoder         : Lavf62.12.103
     comment         : Rendered with Manim Community v0.22.1
-  Duration: 00:00:59.07, start: 0.000000, bitrate: 89 kb/s
-  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 88 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+  Duration: 00:00:59.07, start: 0.000000, bitrate: 92 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 90 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
     Metadata:
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
@@ -687,11 +432,11 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x55f334348f40] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-5.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x55f334348f40] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x55f334348e40] video:70KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.13 bitrate=N/A speed=4.72x elapsed=0:00:00.02    
-[intro] $ /usr/bin/ffmpeg -y -ss 54.0 -i /home/runner/work/math-teach-skill/math-teach-skill/video/.media/videos/scenes/540p15/derivative-tangent.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-6.png
+[image2 @ 0x562f5fdddec0] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-5.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x562f5fdddec0] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x562f5fd8e180] video:72KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.13 bitrate=N/A speed= 3.9x elapsed=0:00:00.03    
+[intro] $ /usr/bin/ffmpeg -y -ss 54.0 -i /home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/derivative-tangent.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-6.png
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
   configuration: --prefix=/usr --extra-version=3ubuntu2 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-pocketsphinx --disable-libcaca --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libjxl --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-librsvg --enable-shared
@@ -702,15 +447,15 @@ ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   libavfilter    11.  4.100 / 11.  4.100
   libswscale      9.  1.100 /  9.  1.100
   libswresample   6.  1.100 /  6.  1.100
-Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math-teach-skill/video/.media/videos/scenes/540p15/derivative-tangent.mp4':
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/derivative-tangent.mp4':
   Metadata:
     major_brand     : isom
     minor_version   : 512
     compatible_brands: isomiso2avc1mp41
     encoder         : Lavf62.12.103
     comment         : Rendered with Manim Community v0.22.1
-  Duration: 00:00:59.07, start: 0.000000, bitrate: 89 kb/s
-  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 88 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+  Duration: 00:00:59.07, start: 0.000000, bitrate: 92 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 90 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
     Metadata:
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
@@ -729,9 +474,9 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x55e073806f40] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-6.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x55e073806f40] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x55e073806e40] video:75KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.13 bitrate=N/A speed=4.27x elapsed=0:00:00.03    
+[image2 @ 0x55a7a675fec0] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-6.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x55a7a675fec0] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x55a7a6710180] video:75KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.13 bitrate=N/A speed=3.51x elapsed=0:00:00.03    
 [intro] 6 فریم استوری‌بورد ساخته شد
 [intro] استوری‌بورد آماده است
