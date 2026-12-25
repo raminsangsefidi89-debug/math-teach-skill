@@ -37,7 +37,7 @@ SEG = [(0.0, 9.0), (9.0, 18.0), (18.0, 28.0), (28.0, 38.0), (38.0, 48.0), (48.0,
 TOTAL = SEG[-1][1]
 
 X_START = 1.0  # نقطهٔ A
-H_START = 1.4  # فاصلهٔ اولیهٔ نقطهٔ B
+H_START = 0.9  # فاصلهٔ اولیهٔ نقطهٔ B
 
 
 def ramp(t: float) -> float:
@@ -115,7 +115,7 @@ class DerivativeTangent(Scene):
             self.wait(remaining)
         self.clock = max(self.clock, moment)
 
-    def glow(self, color: str = GOLD, base: float = 0.12, layers: int = 6) -> VGroup:
+    def glow(self, color: str = GOLD, base: float = 0.14, layers: int = 5) -> VGroup:
         halo = VGroup()
         for i in range(layers):
             ratio = (i + 1) / layers
@@ -124,7 +124,7 @@ class DerivativeTangent(Scene):
                     radius=base * (1.25 + 2.1 * ratio),
                     stroke_width=0,
                     fill_color=color,
-                    fill_opacity=0.07 * (1 - ratio) ** 1.5,
+                    fill_opacity=0.10 * (1 - ratio) ** 1.4,
                 )
             )
         core = Dot(radius=base * 0.72, color=color)
@@ -189,18 +189,18 @@ class DerivativeTangent(Scene):
         self.watermark = pieces
         self.watermark_ready = True
 
-    def caption(self, text: str, size: int = 40) -> VGroup:
+    def caption(self, text: str, size: int = 36) -> VGroup:
         label = fa_text(text, size=size, color=INK, weight="BOLD")
         try:
-            if label.width > 10.6:
-                label.scale_to_fit_width(10.6)
+            if label.width > 8.2:
+                label.scale_to_fit_width(8.2)
         except Exception as exc:  # pragma: no cover
             print(f"[warn] تنظیم عرض زیرنویس ناموفق: {exc}")
-        caption = VGroup(label).move_to(np.array([1.35, -3.3, 0.0]))
+        caption = VGroup(label).move_to(np.array([1.75, -3.42, 0.0]))
         caption.set_z_index(15)
         return caption
 
-    def show_caption(self, text: str, previous: VGroup | None = None, size: int = 40) -> VGroup:
+    def show_caption(self, text: str, previous: VGroup | None = None, size: int = 36) -> VGroup:
         new = self.caption(text, size=size)
         new.set_opacity(0)
         self.add(new)
@@ -218,23 +218,25 @@ class DerivativeTangent(Scene):
         self.add_watermark()
 
         axes = Axes(
-            x_range=[-0.4, 3.3, 1],
-            y_range=[-0.4, 5.2, 1],
-            x_length=6.6,
-            y_length=5.6,
+            x_range=[-0.4, 2.4, 1],
+            y_range=[-0.4, 4.4, 1],
+            x_length=6.0,
+            y_length=4.9,
             tips=False,
             axis_config={"color": INK, "stroke_opacity": 0.38, "stroke_width": 2},
         )
-        axes.move_to(np.array([-3.55, -0.35, 0.0]))
+        axes.move_to(np.array([-3.95, 0.75, 0.0]))
 
         def pt(x: float) -> np.ndarray:
             return axes.c2p(x, x * x)
 
-        curve = axes.plot(lambda x: x * x, x_range=[0.0, 3.02, 0.01], color=TEAL, stroke_width=5)
+        curve = axes.plot(lambda x: x * x, x_range=[0.0, 2.03, 0.01], color=TEAL, stroke_width=5)
 
         axis_labels = VGroup(
-            MathTex("x", color=INK).scale(0.7).move_to(axes.c2p(3.3, 0) + RIGHT * 0.3 + DOWN * 0.28),
-            MathTex("y", color=INK).scale(0.7).move_to(axes.c2p(0, 5.0) + LEFT * 0.32),
+            MathTex("x", color=INK).scale(0.66).move_to(axes.c2p(2.4, 0) + RIGHT * 0.26 + DOWN * 0.26),
+            MathTex("y", color=INK).scale(0.66).move_to(axes.c2p(0, 4.35) + LEFT * 0.3 + DOWN * 0.18),
+            MathTex("1", color=INK).scale(0.5).move_to(axes.c2p(1, 0) + DOWN * 0.24),
+            MathTex("1", color=INK).scale(0.5).move_to(axes.c2p(0, 1) + LEFT * 0.26),
         )
 
         self.anim(Create(axes), run_time=1.0)
@@ -248,11 +250,11 @@ class DerivativeTangent(Scene):
         self.add(dot)
 
         point_a = MathTex("A", color=SIENNA).scale(0.72)
-        place(point_a, pt(X_START) + RIGHT * 0.36 + UP * 0.24)
+        place(point_a, pt(X_START) + RIGHT * 0.28 + UP * 0.2)
         self.anim(FadeIn(point_a, scale=1.2), run_time=0.4)
 
         curve_label = MathTex(r"y = x^2", color=TEAL).scale(0.82)
-        curve_label.move_to(axes.c2p(2.55, 7.0) + DOWN * 0.35)
+        curve_label.move_to(axes.c2p(1.62, 3.55) + RIGHT * 0.15)
         self.anim(FadeIn(curve_label, shift=DOWN * 0.15), run_time=0.45)
 
         cap = self.show_caption("شیب منحنی در نقطهٔ A چقدر است؟")
@@ -278,13 +280,13 @@ class DerivativeTangent(Scene):
         self.add(dot_b)
 
         point_b = MathTex("B", color=SIENNA).scale(0.72)
-        point_b.add_updater(lambda m: m.move_to(pt(xb()) + RIGHT * 0.36 + UP * 0.24))
+        point_b.add_updater(lambda m: m.move_to(pt(xb()) + RIGHT * 0.28 + UP * 0.2))
         self.add(point_b)
 
         def secant_points(xa: float, xb_: float):
             start, end = pt(xa), pt(xb_)
             direction = end - start
-            return start - direction * 0.28, end + direction * 0.55
+            return start - direction * 0.14, end + direction * 0.26
 
         s0, s1 = secant_points(X_START, X_START + H_START)
         secant_line = Line(s0, s1, color=SIENNA, stroke_width=4)
@@ -343,7 +345,7 @@ class DerivativeTangent(Scene):
         slope_box = VGroup(
             MathTex(r"m = \frac{\Delta y}{\Delta x}", color=SIENNA).scale(0.9),
         )
-        slope_box.move_to(np.array([3.4, 1.5, 0.0]))
+        slope_box.move_to(np.array([3.65, 1.1, 0.0]))
         self.anim(FadeIn(slope_box, shift=LEFT * 0.2), run_time=0.5)
 
         cap = self.show_caption("دو نقطه روی منحنی؛ خط قاطع از هر دو می‌گذرد", previous=cap)
@@ -364,11 +366,11 @@ class DerivativeTangent(Scene):
         live_slope = MathTex(
             r"m = \frac{(x+h)^2 - x^2}{h}", color=INK
         ).scale(0.8)
-        live_slope.move_to(np.array([3.4, 0.35, 0.0]))
+        live_slope.move_to(np.array([3.65, 0.15, 0.0]))
         self.anim(FadeIn(live_slope, shift=LEFT * 0.2), run_time=0.5)
 
         value = MathTex(r"= 2x + h", color=TEAL).scale(0.8)
-        value.move_to(np.array([3.4, -0.75, 0.0]))
+        value.move_to(np.array([3.65, -0.95, 0.0]))
 
         numeric = DecimalNumber(
             X_START * 2 + H_START,
@@ -378,7 +380,7 @@ class DerivativeTangent(Scene):
         )
         numeric.add_updater(
             lambda m: m.set_value(2 * X_START + h.get_value()).move_to(
-                np.array([3.9, -1.9, 0.0])
+                np.array([3.9, -2.0, 0.0])
             )
         )
         self.anim(FadeIn(value, shift=LEFT * 0.2), FadeIn(numeric), run_time=0.5)
@@ -403,11 +405,11 @@ class DerivativeTangent(Scene):
         ) = previous
 
         step1 = MathTex(r"\frac{(x+h)^2 - x^2}{h} = \frac{2xh + h^2}{h}", color=INK).scale(0.85)
-        step1.move_to(np.array([3.5, 1.9, 0.0]))
+        step1.move_to(np.array([3.65, 1.75, 0.0]))
         step2 = MathTex(r"= 2x + h", color=TEAL).scale(0.9)
-        step2.move_to(np.array([3.5, 0.75, 0.0]))
+        step2.move_to(np.array([3.65, 0.65, 0.0]))
         step3 = MathTex(r"\xrightarrow{h \to 0}\ 2x", color=SIENNA).scale(0.95)
-        step3.move_to(np.array([3.5, -0.5, 0.0]))
+        step3.move_to(np.array([3.65, -0.55, 0.0]))
 
         for mob in (slope_box, live_slope, value, numeric):
             mob.clear_updaters()
@@ -455,19 +457,19 @@ class DerivativeTangent(Scene):
             run_time=0.8,
         )
 
-        tangent = axes.plot(lambda x: 2 * x - 1, x_range=[0.15, 2.75, 0.01], color=GOLD, stroke_width=5)
+        tangent = axes.plot(lambda x: 2 * x - 1, x_range=[0.2, 2.0, 0.01], color=GOLD, stroke_width=5)
         tangent_eq = MathTex(r"y = 2x - 1", color=SIENNA).scale(0.95)
-        tangent_eq.move_to(np.array([3.6, 1.4, 0.0]))
+        tangent_eq.move_to(np.array([3.7, 1.25, 0.0]))
         slope_now = MathTex(r"m = 2", color=TEAL).scale(1.0)
-        slope_now.move_to(np.array([3.6, 0.25, 0.0]))
+        slope_now.move_to(np.array([3.7, 0.2, 0.0]))
         point_txt = MathTex(r"A(1,\,1)", color=INK).scale(0.8)
-        point_txt.move_to(np.array([3.6, -0.8, 0.0]))
+        point_txt.move_to(np.array([3.7, -0.75, 0.0]))
 
         self.anim(Create(tangent), run_time=1.0)
         self.anim(FadeIn(tangent_eq, shift=LEFT * 0.2), run_time=0.5)
         self.anim(FadeIn(slope_now, shift=LEFT * 0.2), FadeIn(point_txt, shift=LEFT * 0.2), run_time=0.5)
 
-        cap = self.show_caption("خط مماس در نقطهٔ A: شیب ۲، معادله y = 2x − 1", previous=cap, size=36)
+        cap = self.show_caption("خط مماس در نقطهٔ A: شیب ۲، معادله y = 2x − 1", previous=cap, size=32)
         self.wait_to(SEG[4][1])
         return Group(axes, curve, axis_labels, point_a, curve_label, cap, tangent, tangent_eq, slope_now, point_txt)
 
