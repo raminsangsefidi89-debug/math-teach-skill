@@ -1,17 +1,1 @@
-127.0.0.1 - - [25/Dec/2026 18:16:39] "GET /math-teach-skill/index.html HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:16:40] "GET /math-teach-skill/lessons/absolute-value-geometry.html HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:16:40] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:16:40] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:16:40] "GET /math-teach-skill/media/absolute-value-geometry-poster.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:16:40] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:16:40] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:16:40] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:16:40] "GET /math-teach-skill/assets/app.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:16:40] "GET /math-teach-skill/vendor/jsxgraph/jsxgraph.css HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:16:40] "GET /math-teach-skill/vendor/jsxgraph/jsxgraphcore.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:16:40] "GET /math-teach-skill/media/manifest.json HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:16:40] "GET /math-teach-skill/vendor/vazirmatn/fonts/Vazirmatn-Variable.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:16:40] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Regular.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:16:40] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Math-Italic.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:16:40] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Bold.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:16:40] "GET /math-teach-skill/media/absolute-value-geometry.mp4 HTTP/1.1" 200 -
+serve-site: http://127.0.0.1:8124/ ← /tmp/site (Range: 206 پشتیبانی می‌شود)
