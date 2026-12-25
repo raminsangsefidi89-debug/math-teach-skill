@@ -130,16 +130,35 @@ async function runSuite(browser, name, contextOptions) {
           () => document.querySelectorAll("[data-graph] svg").length,
         );
         check("تخته‌ی JSXGraph صفحه‌ی درس آزاد شد", svgCount === 0, String(svgCount));
-        const videoPaused = await page.evaluate(() => {
-          const video = document.querySelector("main video");
-          if (!video) return "no-video";
-          return video.paused ? "paused" : "playing";
+        const heroState = await page.evaluate(() => {
+          const videos = Array.from(document.querySelectorAll("main video"));
+          const hero = document.querySelector("[data-hero-video]");
+          return {
+            count: videos.length,
+            players: document.querySelectorAll("main .player").length,
+            heroIsTheOnlyVideo: !!hero && videos.length === 1 && videos[0] === hero,
+            muted: hero ? hero.muted : null,
+            paused: hero ? hero.paused : null,
+          };
         });
         check(
-          "پخش‌کننده‌ی صفحه‌ی اصلی دوباره ساخته شد",
-          videoPaused === "no-video" || videoPaused === "paused",
-          videoPaused,
+          "هیروی صفحه‌ی اصلی بازسازی شد و پخش‌کننده‌ی قدیمی ساخته نشد",
+          heroState.heroIsTheOnlyVideo && heroState.players === 0,
+          JSON.stringify(heroState),
         );
+        if (name === "reduced-motion") {
+          check(
+            "در حالت کاهش حرکت هیرو خودکار پخش نمی‌شود",
+            heroState.paused === true,
+            JSON.stringify(heroState),
+          );
+        } else {
+          check(
+            "هیرو بی‌صدا و خودکار در حال پخش است",
+            heroState.muted === true && heroState.paused === false,
+            JSON.stringify(heroState),
+          );
+        }
       }
     }
 
@@ -159,6 +178,15 @@ async function runSuite(browser, name, contextOptions) {
     await page.goto(BASE, { waitUntil: "domcontentloaded" });
     await waitForPage(page);
     await page.screenshot({ path: path.join(OUT, `${name}-catalog.png`), fullPage: false });
+
+    // نمای تم تاریک برای بازبینی چشمی هیرو
+    if (name === "desktop") {
+      await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+      await page.waitForTimeout(250);
+      await page.screenshot({ path: path.join(OUT, `${name}-catalog-dark.png`), fullPage: false });
+      await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
+      await page.waitForTimeout(150);
+    }
 
     // جست‌وجو در فهرست بعد از جابه‌جایی‌ها باید کار کند
     if (name === "desktop") {
