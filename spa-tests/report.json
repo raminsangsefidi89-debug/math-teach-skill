@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-25T19:41:15.985Z",
+  "startedAt": "2026-12-25T19:45:25.503Z",
   "runs": [
     {
       "name": "desktop",
@@ -308,7 +308,7 @@
         {
           "label": "absolute-value-geometry: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.52 dur=281s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2498,suspend@2498,progress@2543,suspend@2543"
+          "detail": "error=none ready=4→4 t=1.52 dur=281s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2550,suspend@2550"
         },
         {
           "label": "absolute-value-geometry: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -316,9 +316,9 @@
           "detail": "http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm"
         },
         {
-          "label": "absolute-value-geometry: فایل کنترل media/intro.mp4 هم بار می‌شود",
-          "pass": false,
-          "detail": "error:4"
+          "label": "absolute-value-geometry: فایل کنترل media/hero-loop.webm بار می‌شود",
+          "pass": true,
+          "detail": "ok:25s ready=1"
         },
         {
           "label": "quadratic-vertex: تخته‌ی quadratic-vertex رسم شد",
@@ -332,16 +332,10 @@
         }
       ],
       "roundTrips": 0,
-      "consoleErrors": 2
+      "consoleErrors": 1
     }
   ],
-  "errors": [
-    {
-      "run": "media",
-      "kind": "check",
-      "detail": "absolute-value-geometry: فایل کنترل media/intro.mp4 هم بار می‌شود error:4"
-    }
-  ],
-  "ok": false,
-  "finishedAt": "2026-12-25T19:41:44.482Z"
+  "errors": [],
+  "ok": true,
+  "finishedAt": "2026-12-25T19:45:55.289Z"
 }
