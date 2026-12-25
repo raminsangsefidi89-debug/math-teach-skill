@@ -931,6 +931,21 @@
       resetEmptyBtn.addEventListener("click", resetAllFilters);
     }
 
+    var focusSearchBtns = document.querySelectorAll("[data-focus-search]");
+    var controlsSection = document.getElementById("catalog-controls");
+    for (var fs = 0; fs < focusSearchBtns.length; fs++) {
+      focusSearchBtns[fs].addEventListener("click", function () {
+        if (controlsSection && typeof controlsSection.scrollIntoView === "function") {
+          controlsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        if (searchInput) {
+          window.setTimeout(function () {
+            searchInput.focus();
+          }, 120);
+        }
+      });
+    }
+
     renderFilterChips();
     renderCatalog();
   }
