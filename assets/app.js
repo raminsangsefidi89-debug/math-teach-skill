@@ -3216,6 +3216,41 @@
       host.classList.add("is-reduced");
     }
 
+    /* مسیرهای داخل manifest نسبت به ریشه‌ی سایت نوشته شده‌اند (./media/x)،
+       پس باید به همان ریشه ساخته شوند؛ وگرنه از صفحه‌ی درس به lessons/media/
+       اشاره می‌کنند. آدرس کامل (https://) و مسیر / از ریشه دست‌نخورده می‌مانند. */
+    function resolveMediaUrl(url) {
+      if (!url) return "";
+      if (/^(https?:)?\//i.test(url) || /^data:/i.test(url)) return url;
+      var base;
+      try {
+        base = new URL("../", new URL(manifestUrl, window.location.href).href).href;
+      } catch (_) {
+        base = window.location.href;
+      }
+      return new URL(url.replace(/^\.\/+/, ""), base).href;
+    }
+
+    /* اگر manifest فایل را جایی جز media/ سایت نشان دهد (مثلاً ریلیز YT)،
+       همان آدرس جای data-srcهای صفحه را می‌گیرد. */
+    function applyManifestEntry(entry) {
+      var byType = { "video/mp4": entry.mp4, "video/webm": entry.webm };
+      var lazySources = video.querySelectorAll("source[data-src]");
+      for (var i = 0; i < lazySources.length; i++) {
+        var fromManifest = byType[lazySources[i].getAttribute("type") || ""];
+        if (fromManifest) lazySources[i].setAttribute("data-src", resolveMediaUrl(fromManifest));
+      }
+      if (entry.vtt) {
+        var lazyTracks = video.querySelectorAll("track[data-src]");
+        for (var j = 0; j < lazyTracks.length; j++) {
+          lazyTracks[j].setAttribute("data-src", resolveMediaUrl(entry.vtt));
+        }
+      }
+      if (entry.poster) video.setAttribute("poster", resolveMediaUrl(entry.poster));
+      var link = wrapper.querySelector("a.player__btn[download]");
+      if (link && entry.mp4) link.setAttribute("href", resolveMediaUrl(entry.mp4));
+    }
+
     if (manifestUrl) {
       fetch(manifestUrl, { credentials: "same-origin" })
         .then(function (res) {
@@ -3228,7 +3263,7 @@
             markUnavailable();
             return;
           }
-          if (entry.poster) video.setAttribute("poster", entry.poster);
+          applyManifestEntry(entry);
           attachMediaSources();
           tryAutoplay();
         })

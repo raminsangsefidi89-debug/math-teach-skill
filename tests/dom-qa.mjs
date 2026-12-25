@@ -226,7 +226,44 @@ else {
   }
 }
 
-/* ۵) کاتالوگ دروس */
+/* ۵) پخش‌کننده‌ی ویدیو و manifest */
+const manifest = JSON.parse(readFileSync(resolve(ROOT, "media/manifest.json"), "utf8"));
+const entry = manifest.absoluteValueGeometry;
+if (!entry) fail("کلید absoluteValueGeometry در manifest نیست");
+else {
+  const playerHost = document.querySelector("[data-video-player]");
+  const vid = playerHost ? playerHost.querySelector("video") : null;
+  if (!vid) fail("تگ video پخش‌کننده پیدا نشد");
+  else {
+    if (vid.getAttribute("data-media-key") !== "absoluteValueGeometry")
+      fail("ویدیو به کلید درست manifest متصل نیست");
+    else ok("ویدیو به کلید absoluteValueGeometry متصل است");
+    if (!playerHost.querySelector(".player")) fail("پخش‌کننده‌ی سفارشی ساخته نشد");
+    else ok("پخش‌کننده‌ی سفارشی روی میزبنی نشست");
+    await new Promise((r) => window.setTimeout(r, 500));
+    const note = playerHost.querySelector(".player__note");
+    if (entry.available) {
+      const src = vid.querySelector('source[type="video/mp4"]');
+      const srcUrl = src ? src.getAttribute("src") || "" : "";
+      if (!srcUrl) fail("با وجود available=true هیچ منبعی به ویدیو وصل نشد");
+      else if (/lessons\/media/.test(srcUrl)) fail("مسیر رسانه اشتباه به مسیر درس اضافه شد: " + srcUrl);
+      else ok("منبع ویدیو: " + srcUrl);
+      const poster = vid.getAttribute("poster") || "";
+      if (/lessons\/media/.test(poster)) fail("کاور اشتباهresolve شد: " + poster);
+      else ok("کاور: " + poster);
+    } else {
+      const src = vid.querySelector('source[type="video/mp4"]');
+      if (src && src.getAttribute("src")) fail("با available=false نباید منبعی وصل شود");
+      else ok("با available=false هیچ درخواست ویدیو ساخته نمی‌شود");
+      if (!vid.getAttribute("poster")) fail("کاورِ authored باید حفظ می‌شد");
+      else ok("کاور صفحه حفظ شد");
+      if (!note || note.hidden) fail("با available=false باید پیام منتشرنشدن نشان داده شود");
+      else ok("پیام «منتشر نشده» نمایش داده شد: " + note.textContent.slice(0, 40) + "…");
+    }
+  }
+}
+
+/* ۶) کاتالوگ دروس */
 const lessonsJs = readFileSync(resolve(ROOT, "assets/lessons.js"), "utf8");
 if (!/absolute-value-geometry/.test(lessonsJs)) fail("مدخل درس در lessons.js نیست");
 else ok("درس در کاتالوگ ثبت شده است");
@@ -234,7 +271,7 @@ if (!/"file":\s*"lessons\/absolute-value-geometry\.html"|file:\s*"lessons\/absol
   fail("مسیر فایل درس در lessons.js درست نیست");
 if (!/hasVideo:\s*!0|hasVideo:\s*true/.test(lessonsJs)) fail("پرچم hasVideo پیدا نشد");
 
-/* ۶) خطاهای کنسول */
+/* ۷) خطاهای کنسول */
 const real = consoleErrors.filter((m) => !/Could not parse CSS|Not implemented|NotSupportedError/.test(m));
 for (const m of real) fail("کنسول: " + m);
 if (!real.length) ok("هیچ خطای کنسولی ثبت نشد");

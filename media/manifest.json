@@ -10,9 +10,13 @@
     "verticalPoster": "./media/poster-vertical.webp"
   },
   "absoluteValueGeometry": {
-    "available": false,
-    "mp4": "./media/absolute-value-geometry.mp4",
+    "available": true,
+    "mp4": "https://github.com/raminsangsefidi89-debug/math-teach-skill/releases/download/YT/absolute-value-geometry.mp4",
     "vtt": "./media/absolute-value-geometry.fa.vtt",
-    "poster": "./media/absolute-value-geometry-poster.webp"
+    "poster": "./media/absolute-value-geometry-poster.webp",
+    "siteFile": "./media/absolute-value-geometry.mp4",
+    "size": "19.2MB",
+    "duration": "4:41",
+    "language": "fa"
   }
 }

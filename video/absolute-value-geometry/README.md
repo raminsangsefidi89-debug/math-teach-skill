@@ -45,8 +45,17 @@ python video/absolute-value-geometry/build.py --stage final --out out        # �
 
 ## انتشار
 
-طبق قانون انتشار: ویدیو commit نمی‌شود؛ فایل نهایی با نام
-`absolute-value-geometry.mp4` در ریلیز GitHub با تگ `YT` منتشر می‌شود و هنگام انتشار
-Pages داخل `/media/` کپی می‌گردد. تا زمان انتشار، کلید
-`absoluteValueGeometry` در `media/manifest.json` مقدار `available: false` دارد و
-پخش‌کننده‌ی صفحه‌ی درس فقط کاور را نشان می‌دهد (بدون درخواست ۴۰۴).
+طبق قانون انتشار، ویدیو commit نمی‌شود. فایل نهایی با نام
+`absolute-value-geometry.mp4` در ریلیز GitHub با تگ `YT` منتشر شده است و کلید
+`absoluteValueGeometry` در `media/manifest.json` مقدار `available: true` دارد.
+
+انتخاب آدرس پخش: Pages این ریپو از شاخه‌ی `main` ساخته می‌شود و فایل‌های
+ریلیز به‌طور خودکار داخل `media/` سایت کپی نمی‌شوند (این کار جریان
+`publish-pages.yml` است، که فقط با منبع Pages = «GitHub Actions» اجرا می‌شود).
+پس فعلاً `mp4` در manifest همان آدرس دارایی ریلیز است تا ویدیو بدون تغییر
+تنظیمات ریپو پخش شود. اگر بعداً منبع Pages به Actions عوض شد، کافی است در
+manifest همان `siteFile` (یعنی `./media/absolute-value-geometry.mp4`) را جای
+`mp4` بگذارید.
+
+بازانتشار: جریان `Render lesson videos` را با ورودی‌های `stage=final` و
+`publish=true` اجرا کنید؛ فایل را در ریلیز `YT` جایگزین می‌کند.
