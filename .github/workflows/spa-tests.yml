@@ -34,6 +34,11 @@ jobs:
         with:
           node-version: "20"
 
+      - name: پیش‌نیازهای node تست
+        run: |
+          npm install --no-audit --no-fund jsdom@31 playwright@1.49.1
+          node -e "require.resolve('jsdom'); console.log('jsdom آماده است')"
+
       - name: راه‌اندازی سرور محلی با پیشوند ریپو (مثل GitHub Pages)
         run: |
           mkdir -p /tmp/site
@@ -48,19 +53,18 @@ jobs:
             sleep 1
           done
 
-      - name: نصب Playwright
-        run: |
-          npm init -y > /dev/null
-          npm install --no-audit --no-fund playwright@1.49.1
-          npx playwright install --with-deps chromium
-
-      - name: پیش‌نیاز تست‌های node (jsdom)
-        run: npm install --no-audit --no-fund jsdom@31
-
       - name: دودِ تخته‌ها و ویدیو (JSXGraph واقعی روی HTTP)
         env:
           SMOKE_BASE_URL: "http://127.0.0.1:8123/math-teach-skill/"
-        run: node tests/graph-smoke.mjs
+        run: node tests/graph-smoke.mjs 2>&1 | tee /tmp/smoke.log
+
+      - name: متن خطای دود در annotation
+        if: failure()
+        run: |
+          [ -f /tmp/smoke.log ] && tail -n 25 /tmp/smoke.log || echo "هیچ خروجی‌ای از دود نیست"
+
+      - name: نصب مرورگر Chromium
+        run: npx playwright install --with-deps chromium
 
       - name: اجرای آزمون‌ها
         env:

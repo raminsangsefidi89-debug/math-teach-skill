@@ -17,6 +17,13 @@
  */
 
 import { JSDOM, VirtualConsole } from "jsdom";
+
+process.on("unhandledRejection", (reason) => {
+  const text = reason && reason.stack ? reason.stack : String(reason);
+  console.log("::error title=graph-smoke::unhandledRejection " + text.replace(/\n/g, " ").slice(0, 700));
+  console.log(text);
+  process.exit(1);
+});
 import { readFile } from "node:fs/promises";
 import { dirname, resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,6 +41,12 @@ const targets = (
 const errors = [];
 const notes = [];
 
+function bail(msg) {
+  console.log("::error title=graph-smoke::" + String(msg).replace(/\n/g, " ").slice(0, 900));
+  console.log(String(msg));
+  process.exit(1);
+}
+
 /* اگر سرور محلی بالا نباشد، نتیجه معنایی ندارد: باید همان چیزی که مرورگر
    می‌گیرد بار شود (css/js/media). پس اول یک برگشتی می‌زنیم. */
 async function ensureServer() {
@@ -41,6 +54,9 @@ async function ensureServer() {
     const res = await fetch(new URL("index.html", BASE), { method: "GET" });
     if (res.ok) return true;
   } catch (_) {}
+  if (process.env.GITHUB_ACTIONS) {
+    console.log("::error title=graph-smoke::سرور محلی با پیشوند ریپو بالا نیست: " + BASE);
+  }
   console.log(
     [
       "سرور محلی با پیشوند ریپو بالا نیست: " + BASE,
@@ -59,7 +75,15 @@ async function ensureServer() {
 if (!(await ensureServer())) process.exit(2);
 
 for (const url of targets) {
-  const html = await fetchHtml(url);
+  let html;
+  try {
+    html = await fetchHtml(url);
+  } catch (error) {
+    const msg = `${url} بار نشد: ${error && error.message ? error.message : error}`;
+    errors.push(msg);
+    if (process.env.GITHUB_ACTIONS) console.log("::error title=graph-smoke::" + msg.slice(0, 400));
+    continue;
+  }
   const vc = new VirtualConsole();
   const consoleErrors = [];
   vc.on("jsdomError", (e) => {
