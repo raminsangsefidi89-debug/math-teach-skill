@@ -28,7 +28,13 @@ function recordError(runName, kind, detail) {
 
 async function collectErrors(page, bucket) {
   page.on("console", (message) => {
-    if (message.type() === "error") bucket.push({ kind: "console", text: message.text() });
+    if (message.type() === "error") {
+      const location = message.location ? message.location() : {};
+      bucket.push({
+        kind: "console",
+        text: location.url ? `${message.text()} @ ${location.url}` : message.text(),
+      });
+    }
   });
   page.on("pageerror", (error) => bucket.push({ kind: "pageerror", text: error.message }));
   page.on("requestfailed", (request) => {

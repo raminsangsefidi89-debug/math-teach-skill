@@ -1806,6 +1806,10 @@
       target = id ? document.getElementById(id) : null;
     }
 
+    var htmlStyle = document.documentElement.style;
+    var previousBehavior = htmlStyle.scrollBehavior;
+    /* CSS می‌گوید scroll-behavior: smooth؛ برای پرش فوری، موقتاً خاموشش می‌کنیم */
+    htmlStyle.scrollBehavior = "auto";
     if (target) {
       target.scrollIntoView({ block: "start", behavior: "auto" });
     } else if (typeof opts.scrollY === "number") {
@@ -1813,6 +1817,7 @@
     } else {
       window.scrollTo(0, 0);
     }
+    htmlStyle.scrollBehavior = previousBehavior;
 
     /* انتقال فوکوس به تیتر صفحه‌ی تازه برای صفحه‌خوان و کاربر کیبورد */
     var focusTarget = newMain.querySelector("h1") || newMain;

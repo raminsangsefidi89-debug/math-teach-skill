@@ -67,6 +67,7 @@ jobs:
         run: |
           python3 .github/scripts/spa-annotate.py tests/spa-tests/report.json
           [ -f /tmp/spa.log ] && echo "::error title=spa-log::$(tail -c 700 /tmp/spa.log | tr '\n' '|' | sed 's/%/%25/g')" || true
+          [ -f /tmp/server.log ] && echo "::error title=server-404::$(grep -c ' 404 ' /tmp/server.log || true) 404 | $(grep ' 404 ' /tmp/server.log | sed 's/.*"GET //; s/ HTTP.*//' | sort -u | tr '\n' ' ')" || true
 
       - name: انتشار گزارش
         if: always()
