@@ -1,0 +1,70 @@
+{
+  "url": "http://127.0.0.1:8124/math-teach-skill/lessons/absolute-value-geometry.html",
+  "at": "2026-12-25T18:16:40.338Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "url": "http://127.0.0.1:8124/math-teach-skill/media/absolute-value-geometry.mp4",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "badStatus": [],
+  "graph": {
+    "hasHost": true,
+    "boardType": "absolute-value-geometry",
+    "hasSvg": true,
+    "svgNodes": 46,
+    "svgBox": [
+      636,
+      398
+    ],
+    "loaderHiddenAttr": true,
+    "loaderDisplay": "none",
+    "stepLabel": "۱ / ۷",
+    "caption": "مرکز روی ۳ است و خط افقی در ارتفاع ۵. شکل V را در دو نقطه می‌بُریم: ۸ و ۲−. هر دو دقیقاً پ",
+    "readouts": [
+      "| x − 3 | = 5",
+      "x = 3",
+      "5",
+      "{−2, 8}"
+    ],
+    "steps": 7,
+    "reduceMotion": false
+  },
+  "video": {},
+  "checks": [
+    {
+      "name": "میز نمودار در DOM هست",
+      "pass": true,
+      "detail": "absolute-value-geometry"
+    },
+    {
+      "name": "JSXGraph.svg ساخته شده",
+      "pass": true,
+      "detail": "گره‌ها: 46، اندازه: 636×398"
+    },
+    {
+      "name": "پیام «در حال آماده‌سازی» پنهان است",
+      "pass": true,
+      "detail": "display=none hidden=true"
+    },
+    {
+      "name": "فهرست هفت مرحله ساخته شده",
+      "pass": true,
+      "detail": "مرحله‌ها: 7"
+    },
+    {
+      "name": "چهار خوانش پر است",
+      "pass": true,
+      "detail": "| x − 3 | = 5 | x = 3 | 5 | {−2, 8}"
+    },
+    {
+      "name": "انیمیشن خودش جلو می‌رود",
+      "pass": false,
+      "detail": "۱ / ۷ → ۱ / ۷ (playing=false, دکمه: پخش انیمیشن)"
+    }
+  ],
+  "ok": false,
+  "aborted": "page.screenshot: Clipped area is either empty or outside the resulting image\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n\n    at /home/runner/work/math-teach-skill/math-teach-skill/tests/live-lesson-qa.mjs:151:12"
+}

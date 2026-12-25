@@ -5,18 +5,8 @@
   ✓ فهرست هفت مرحله ساخته شده — مرحله‌ها: 7
   ✓ چهار خوانش پر است — | x − 3 | = 5 | x = 3 | 5 | {−2, 8}
   ✗ انیمیشن خودش جلو می‌رود — ۱ / ۷ → ۱ / ۷ (playing=false, دکمه: پخش انیمیشن)
-node:internal/modules/run_main:123
-    triggerUncaughtException(
-    ^
+::error title=آزمون ناتمام::page.screenshot: Clipped area is either empty or outside the resulting image Call log:   - taking page screenshot   - waiting for fonts to load...   - fonts loaded      at /home/runner/work/math-teach-skill/math-teach-skill/tests/live-lesson-qa.mjs:151:12
+::error title=انیمیشن خودش جلو می‌رود::۱ / ۷ → ۱ / ۷ (playing=false, دکمه: پخش انیمیشن)
 
-page.screenshot: Clipped area is either empty or outside the resulting image
-Call log:
-  - taking page screenshot
-  - waiting for fonts to load...
-  - fonts loaded
-
-    at /home/runner/work/math-teach-skill/math-teach-skill/tests/live-lesson-qa.mjs:129:12 {
-  name: 'Error'
-}
-
-Node.js v20.20.2
+گزارش: /home/runner/work/math-teach-skill/math-teach-skill/tests/qa/local/report.json
+نتیجه: رد ✗ (1 بررسی رد شد)
