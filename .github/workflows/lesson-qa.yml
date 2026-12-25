@@ -7,20 +7,24 @@ name: Lesson QA in real browser
 on:
   push:
     branches:
-      - "arena/**"
       - main
     paths:
       - "assets/**"
       - "lessons/**"
-      - "media/manifest.json"
+      - "media/**"
       - "tests/live-lesson-qa.mjs"
       - ".github/workflows/lesson-qa.yml"
   workflow_dispatch:
     inputs:
       base_url:
-        description: "آدرس پایه‌ی سایت برای بررسی (خالی = نسخه‌ی محلی)"
+        description: "آدرس پایه‌ی سایت برای بررسی (خالی = هر دو: محلی + زنده)"
         required: false
         default: ""
+      live:
+        description: "نسخه‌ی زنده‌ی Pages هم بررسی شود"
+        type: boolean
+        required: false
+        default: true
 
 permissions:
   contents: write
@@ -46,7 +50,7 @@ jobs:
         run: |
           npm init -y > /dev/null
           npm install --no-audit --no-fund playwright@1.49.1
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
 
       - name: سرور محلی با پیشوند ریپو (مثل GitHub Pages)
         run: |
@@ -126,7 +130,10 @@ jobs:
           PY2
 
       - name: بررسی نسخه‌ی زنده‌ی Pages
-        if: always()
+        # روی push به main همیشه اجرا می‌شود (بعد از merge، همان build تازه را می‌بیند)؛
+        # با dispatch می‌توان فقط نسخه‌ی محلی را خواست.
+        if: always() && github.event.inputs.live != 'false'
+        continue-on-error: true
         continue-on-error: true
         env:
           QA_BASE_URL: "${{ github.event.inputs.base_url || 'https://raminsangsefidi89-debug.github.io/math-teach-skill/' }}"

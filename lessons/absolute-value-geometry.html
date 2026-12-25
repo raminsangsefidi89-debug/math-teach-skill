@@ -31,7 +31,8 @@
   <!-- توجه: هیچ CSS اختصاصی یا تگ style در صفحه درس مجاز نیست.
        JSXGraph نیز نباید اینجا فراخوانی شود؛ app.js فقط در صورت وجود بخش نمودار آن را بارگذاری می‌کند. -->
   <link rel="stylesheet" href="../vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="../assets/styles.css">
+  <!-- ?v با هر تغییر در assets/ بالا می‌رود: Pages تا ۱۰ دقیقه فایل قدیمی را در مرورگر نگه می‌دارد -->
+  <link rel="stylesheet" href="../assets/styles.css?v=3">
 </head>
 <body
   class="lesson-page"
@@ -930,6 +931,6 @@
 
   <script src="../vendor/katex/katex.min.js" defer></script>
   <script src="../assets/lessons.js" defer></script>
-  <script src="../assets/app.js" defer></script>
+  <script src="../assets/app.js?v=3" defer></script>
 </body>
 </html>
