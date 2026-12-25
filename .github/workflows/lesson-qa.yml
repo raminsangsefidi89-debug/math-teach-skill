@@ -69,15 +69,28 @@ jobs:
         continue-on-error: true
         run: |
           : > /tmp/fast.fails
+          i=0
           run_check() {
+            i=$((i + 1))
+            log="/tmp/fast-${i}.log"
             echo "== $*"
-            "$@" > /tmp/fast.last.log 2>&1 || { echo "  ✗ شکست خورد"; echo "$*" >> /tmp/fast.fails; }
-            tail -n 14 /tmp/fast.last.log
+            "$@" > "$log" 2>&1
+            rc=$?
+            tail -n 18 "$log"
+            if [ "$rc" != "0" ]; then
+              echo "$*" >> /tmp/fast.fails
+              cp "$log" "tests/qa/fail-${i}.log"
+              # متن خطا را در annotation می‌گذاریم: لاگ Actions از این محیط خوانده نمی‌شود
+              msg=$(tail -n 12 "$log" | tr '\n' '|' | sed 's/%/%25/g' | cut -c1-900)
+              echo "::error title=شکست: $*::rc=$rc :: $msg"
+            fi
           }
+          mkdir -p tests/qa
           run_check node --check assets/app.js
           run_check node tests/static-check.mjs
           run_check node tests/dom-qa.mjs
-          SMOKE_BASE_URL="http://127.0.0.1:8124/math-teach-skill/" run_check node tests/graph-smoke.mjs
+          export SMOKE_BASE_URL="http://127.0.0.1:8124/math-teach-skill/"
+          run_check node tests/graph-smoke.mjs
           cp /tmp/fast.fails tests/fast.fails 2>/dev/null || true
 
       - name: بررسی در Chromium (نسخه‌ی محلی)
