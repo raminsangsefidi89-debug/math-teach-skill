@@ -97,8 +97,34 @@ def place(mobject, point) -> Mobject:
 
 
 def fa_text(text: str, size: int = 40, color: str = INK, weight: str = "NORMAL") -> Text:
-    """متن فارسی با فونت سایت (Pango خودش اتصال حروف و راست‌چینی را انجام می‌دهد)."""
-    return Text(text, font=FONT_NAME, font_size=size, color=color, weight=weight)
+    """متن فارسی با فونت سایت.
+
+    Pango برای برخی رشته‌های کوتاه هندسه‌ی خالی برمی‌گرداند؛ این‌جا چند حالت
+    جایگزین امتحان می‌شود تا متن همیشه دیده شود.
+    """
+    variants = [
+        text,
+        "\u200f" + text + "\u200f",
+        text + "\u200c",
+        "\u200f" + text + " \u200f",
+        text + "  ",
+    ]
+    for candidate in variants:
+        mob = Text(candidate, font=FONT_NAME, font_size=size, color=color, weight=weight)
+        try:
+            if mob.width > 0.001:
+                return mob
+        except Exception:  # pragma: no cover
+            pass
+    # آخرین تلاش: اندازه‌ی بزرگ‌تر و کوچک‌کردن
+    mob = Text(text, font=FONT_NAME, font_size=int(size * 2), color=color, weight=weight)
+    try:
+        if mob.width > 0.001:
+            return mob.scale(0.5)
+    except Exception:  # pragma: no cover
+        pass
+    print(f"[warn] متن رندر نشد: {text!r}")
+    return Text(text, font="DejaVu Sans", font_size=size, color=color)
 
 
 class Intro(Scene):
@@ -608,14 +634,14 @@ class Intro(Scene):
         # متن‌ها بیرون از تابع ساخته می‌شوند (ساخت متن درون تابع تودرتو در Manim
         # می‌تواند هندسه‌ی خالی برگرداند؛ این‌جا اندازه‌گیری و گزارش می‌شود).
         badge_labels = [
-            fa_text("جبر و توابع", size=22, color=TEAL),
-            fa_text("توابع", size=22, color="#6e6256"),
-            fa_text("مثلثات", size=22, color="#6e6256"),
+            fa_text("مبحث: جبر و توابع", size=22, color=TEAL),
+            fa_text("مبحث: توابع و نمودار", size=22, color="#6e6256"),
+            fa_text("مبحث: مثلثات", size=22, color="#6e6256"),
         ]
         state_labels = [
             fa_text("آماده‌ی مطالعه", size=22, color=SIENNA),
-            fa_text("به‌زودی", size=22, color="#6e6256"),
-            fa_text("به‌زودی", size=22, color="#6e6256"),
+            fa_text("به‌زودی منتشر می‌شود", size=22, color="#6e6256"),
+            fa_text("به‌زودی منتشر می‌شود", size=22, color="#6e6256"),
         ]
         titles = [
             "معادله درجه دوم و رأس سهمی",
