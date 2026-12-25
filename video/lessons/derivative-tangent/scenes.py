@@ -189,18 +189,18 @@ class DerivativeTangent(Scene):
         self.watermark = pieces
         self.watermark_ready = True
 
-    def caption(self, text: str, size: int = 36) -> VGroup:
+    def caption(self, text: str, size: int = 34) -> VGroup:
         label = fa_text(text, size=size, color=INK, weight="BOLD")
         try:
-            if label.width > 8.2:
-                label.scale_to_fit_width(8.2)
+            if label.width > 7.8:
+                label.scale_to_fit_width(7.8)
         except Exception as exc:  # pragma: no cover
             print(f"[warn] تنظیم عرض زیرنویس ناموفق: {exc}")
-        caption = VGroup(label).move_to(np.array([1.75, -3.42, 0.0]))
+        caption = VGroup(label).move_to(np.array([1.55, -3.42, 0.0]))
         caption.set_z_index(15)
         return caption
 
-    def show_caption(self, text: str, previous: VGroup | None = None, size: int = 36) -> VGroup:
+    def show_caption(self, text: str, previous: VGroup | None = None, size: int = 34) -> VGroup:
         new = self.caption(text, size=size)
         new.set_opacity(0)
         self.add(new)
@@ -254,7 +254,7 @@ class DerivativeTangent(Scene):
         self.anim(FadeIn(point_a, scale=1.2), run_time=0.4)
 
         curve_label = MathTex(r"y = x^2", color=TEAL).scale(0.82)
-        curve_label.move_to(axes.c2p(1.62, 3.55) + RIGHT * 0.15)
+        curve_label.move_to(axes.c2p(0.42, 3.45) + RIGHT * 0.1)
         self.anim(FadeIn(curve_label, shift=DOWN * 0.15), run_time=0.45)
 
         cap = self.show_caption("شیب منحنی در نقطهٔ A چقدر است؟")
