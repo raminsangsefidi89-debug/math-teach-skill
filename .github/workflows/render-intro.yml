@@ -91,6 +91,8 @@ jobs:
             emit "build-head" "$(head -c 850 /tmp/build.log | tr '\n' '|' | sed 's/%/%25/g')"
             emit "build-errors" "$(grep -n -i -E 'error|exception|traceback|not found|cannot|invalid' /tmp/build.log | tail -n 8 | cut -c1-300 | tr '\n' '|' | sed 's/%/%25/g')"
             emit "build-tail" "$(tail -c 850 /tmp/build.log | tr '\n' '|' | sed 's/%/%25/g')"
+            emit "scenes-frames" "$(grep -o 'scenes\.py\", line [0-9]*' /tmp/build.log | tail -n 6 | tr '\n' ' ' | sed 's/%/%25/g')"
+            emit "scenes-lines" "$(grep -n -A1 'in part_\|in _wave\|in glow\|in add_watermark\|in show_caption\|in make_card\|in construct' /tmp/build.log | grep -v '^--' | tail -n 10 | cut -c1-220 | tr '\n' '|' | sed 's/%/%25/g')"
           fi
           if [ -f /tmp/pip.log ]; then
             emit "pip-tail" "$(tail -c 500 /tmp/pip.log | tr '\n' '|' | sed 's/%/%25/g')"

@@ -285,7 +285,8 @@ class Intro(Scene):
         def build() -> VMobject:
             value = theta.get_value()
             if value <= 1e-3:
-                return VMobject()
+                # یک نقطه‌ی نامرئی، نه آبجکت خالی (بعضی محاسبات هندسی روی آبجکت خالی می‌شکند)
+                return Dot(point=sine_point(0.0), radius=0.001, fill_opacity=0.0, stroke_width=0)
             return ParametricFunction(
                 sine_point,
                 t_range=[0.0, min(value, 2 * PI)],
