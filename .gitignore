@@ -24,5 +24,11 @@ out/
 node_modules/
 tests/spa-tests/
 
+# فونت‌های تولیدی خط ویدیوی درس
+video/absolute-value-geometry/fonts/
+
+# وابستگی‌های آزمون (سایت استاتیک است؛ چیزی برای build نیست)
+package-lock.json
+
 # خروجی ساخت سایت برای Cloudflare Pages
 dist/
