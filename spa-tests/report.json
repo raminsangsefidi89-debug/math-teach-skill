@@ -1,0 +1,295 @@
+{
+  "base": "http://127.0.0.1:8123/math-teach-skill/",
+  "startedAt": "2026-12-25T18:39:41.952Z",
+  "runs": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "checks": [
+        {
+          "label": "صفحه‌ی فهرست بارگذاری شد",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "ناوبری بدون رفرش کامل انجام شد",
+          "pass": true,
+          "detail": "catalog-first-load"
+        },
+        {
+          "label": "ویژگی‌های صفحه‌ی درس روی body نشست",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "آدرس با pushState عوض شد",
+          "pass": true,
+          "detail": "http://127.0.0.1:8123/math-teach-skill/lessons/quadratic-vertex.html"
+        },
+        {
+          "label": "فوکوس به محتوای صفحه‌ی تازه رفت",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "اسکرول به بالا برگشت",
+          "pass": true,
+          "detail": "{\"y\":0,\"top\":0}"
+        },
+        {
+          "label": "دکمه‌ی بازگشت مرورگر کار کرد",
+          "pass": true,
+          "detail": "catalog-first-load"
+        },
+        {
+          "label": "تخته‌ی JSXGraph صفحه‌ی درس آزاد شد",
+          "pass": true,
+          "detail": "0"
+        },
+        {
+          "label": "هیرو تنها ویدیوی خودکار است و ویدیوی درس جدا با زیرنویس ساخته شد",
+          "pass": true,
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
+        },
+        {
+          "label": "بخش ویدیوی درس چیده شد و سرریز افقی ندارد",
+          "pass": true,
+          "detail": "{\"stageWidth\":491,\"stageRatio\":1.78,\"inViewport\":true,\"overflow\":false}"
+        },
+        {
+          "label": "هیرو بی‌صدا و خودکار در حال پخش است",
+          "pass": true,
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
+        },
+        {
+          "label": "بازکردن مستقیم آدرس درس کار کرد",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "رفرش کامل واقعاً رفرش بود",
+          "pass": true,
+          "detail": "undefined"
+        },
+        {
+          "label": "جست‌وجوی زنده بعد از جابه‌جایی کار می‌کند",
+          "pass": true,
+          "detail": "1"
+        },
+        {
+          "label": "حالت «پیدا نشد» کار می‌کند",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "roundTrips": 10,
+      "consoleErrors": 3
+    },
+    {
+      "name": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 664
+      },
+      "checks": [
+        {
+          "label": "صفحه‌ی فهرست بارگذاری شد",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "ناوبری بدون رفرش کامل انجام شد",
+          "pass": true,
+          "detail": "catalog-first-load"
+        },
+        {
+          "label": "ویژگی‌های صفحه‌ی درس روی body نشست",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "آدرس با pushState عوض شد",
+          "pass": true,
+          "detail": "http://127.0.0.1:8123/math-teach-skill/lessons/quadratic-vertex.html"
+        },
+        {
+          "label": "فوکوس به محتوای صفحه‌ی تازه رفت",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "اسکرول به بالا برگشت",
+          "pass": true,
+          "detail": "{\"y\":0,\"top\":0}"
+        },
+        {
+          "label": "دکمه‌ی بازگشت مرورگر کار کرد",
+          "pass": true,
+          "detail": "catalog-first-load"
+        },
+        {
+          "label": "تخته‌ی JSXGraph صفحه‌ی درس آزاد شد",
+          "pass": true,
+          "detail": "0"
+        },
+        {
+          "label": "هیرو تنها ویدیوی خودکار است و ویدیوی درس جدا با زیرنویس ساخته شد",
+          "pass": true,
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
+        },
+        {
+          "label": "بخش ویدیوی درس چیده شد و سرریز افقی ندارد",
+          "pass": true,
+          "detail": "{\"stageWidth\":324,\"stageRatio\":1.78,\"inViewport\":true,\"overflow\":false}"
+        },
+        {
+          "label": "هیرو بی‌صدا و خودکار در حال پخش است",
+          "pass": true,
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
+        },
+        {
+          "label": "بازکردن مستقیم آدرس درس کار کرد",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "رفرش کامل واقعاً رفرش بود",
+          "pass": true,
+          "detail": "undefined"
+        }
+      ],
+      "roundTrips": 10,
+      "consoleErrors": 2
+    },
+    {
+      "name": "reduced-motion",
+      "viewport": {
+        "width": 1280,
+        "height": 860
+      },
+      "checks": [
+        {
+          "label": "صفحه‌ی فهرست بارگذاری شد",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "ناوبری بدون رفرش کامل انجام شد",
+          "pass": true,
+          "detail": "catalog-first-load"
+        },
+        {
+          "label": "ویژگی‌های صفحه‌ی درس روی body نشست",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "آدرس با pushState عوض شد",
+          "pass": true,
+          "detail": "http://127.0.0.1:8123/math-teach-skill/lessons/quadratic-vertex.html"
+        },
+        {
+          "label": "فوکوس به محتوای صفحه‌ی تازه رفت",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "اسکرول به بالا برگشت",
+          "pass": true,
+          "detail": "{\"y\":0,\"top\":0}"
+        },
+        {
+          "label": "دکمه‌ی بازگشت مرورگر کار کرد",
+          "pass": true,
+          "detail": "catalog-first-load"
+        },
+        {
+          "label": "تخته‌ی JSXGraph صفحه‌ی درس آزاد شد",
+          "pass": true,
+          "detail": "0"
+        },
+        {
+          "label": "هیرو تنها ویدیوی خودکار است و ویدیوی درس جدا با زیرنویس ساخته شد",
+          "pass": true,
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":true}"
+        },
+        {
+          "label": "بخش ویدیوی درس چیده شد و سرریز افقی ندارد",
+          "pass": true,
+          "detail": "{\"stageWidth\":491,\"stageRatio\":1.78,\"inViewport\":true,\"overflow\":false}"
+        },
+        {
+          "label": "در حالت کاهش حرکت هیرو خودکار پخش نمی‌شود",
+          "pass": true,
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":true}"
+        },
+        {
+          "label": "بازکردن مستقیم آدرس درس کار کرد",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "رفرش کامل واقعاً رفرش بود",
+          "pass": true,
+          "detail": "undefined"
+        },
+        {
+          "label": "در حالت کاهش حرکت ویدیو خودکار پخش نمی‌شود",
+          "pass": true,
+          "detail": "paused"
+        }
+      ],
+      "roundTrips": 10,
+      "consoleErrors": 2
+    },
+    {
+      "name": "responsive",
+      "viewport": null,
+      "checks": [
+        {
+          "label": "ریسپانسیو در 1440px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 1180px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 1024px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 820px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 768px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 430px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 360px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        }
+      ],
+      "roundTrips": 0,
+      "consoleErrors": 4
+    }
+  ],
+  "errors": [],
+  "ok": true,
+  "finishedAt": "2026-12-25T18:40:04.346Z"
+}
