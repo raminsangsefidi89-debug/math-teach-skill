@@ -97,51 +97,47 @@
 
   <!-- محتوای اصلی فهرست -->
   <main class="container catalog-main">
-    <!-- ویدیوی معرفی: از یک نقطه تا فرمول، حدود سی ثانیه -->
-    <section class="intro-video" aria-labelledby="intro-video-title">
-      <div class="intro-video__head">
-        <span class="intro-video__eyebrow">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none"></path>
-          </svg>
-          تماشای ریاضی
-        </span>
-        <h2 id="intro-video-title" class="intro-video__title">ریاضی را تماشا کن</h2>
-        <p class="intro-video__lead">
-          سی ثانیه از یک نقطه تا فرمول: دایره، موج سینوسی، خط مماس و اثبات فیثاغورس؛ همه با رنگ و فونت همین سایت و با گویندگی فارسی.
-        </p>
-        <img class="intro-decor" src="./assets/decor/dot-to-sine.webp" alt="" width="700" height="355" loading="lazy" decoding="async">
-      </div>
-
-      <div class="intro-video__frame" data-video-player>
+    <!-- هیروی ویدیویی: ویدیوی معرفی، بی‌صدا و بی‌وقفه، بالای صفحه -->
+    <section class="hero" aria-labelledby="catalog-heading" data-hero>
+      <div class="hero__media">
         <video
-          class="intro-video__media"
-          data-manifest="./media/manifest.json"
+          class="hero__video"
+          data-hero-video
+          data-audio-src="./media/intro.mp4"
+          poster="./media/poster-hero.webp"
           muted
           loop
           playsinline
-          autoplay
-          preload="metadata"
-          aria-label="ویدیوی معرفی آموزش ریاضی فارسی"
+          preload="auto"
+          tabindex="-1"
+          aria-hidden="true"
         >
-          <source data-src="./media/intro.webm" type="video/webm">
-          <source data-src="./media/intro.mp4" type="video/mp4">
-          <track kind="subtitles" data-src="./media/intro.fa.vtt" srclang="fa" label="فارسی" default>
+          <source src="./media/hero-loop.webm" type="video/webm">
+          <source src="./media/hero-loop.mp4" type="video/mp4">
+          <track kind="subtitles" src="./media/intro.fa.vtt" srclang="fa" label="فارسی" data-hero-track>
         </video>
+
+        <span class="hero__scrim" aria-hidden="true"></span>
+
+        <div class="hero__controls">
+          <button type="button" class="hero__ctrl" data-hero-toggle aria-label="توقف ویدیو" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="9" y1="5" x2="9" y2="19"></line>
+              <line x1="15" y1="5" x2="15" y2="19"></line>
+            </svg>
+          </button>
+          <button type="button" class="hero__ctrl" data-hero-sound aria-label="پخش ویدیو با صدا و گویندگی فارسی" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 9.5h3L12 5v14l-5-4.5H4z"></path>
+              <path d="M16 8.5a5 5 0 0 1 0 7"></path>
+              <path d="M18.5 6a8.5 8.5 0 0 1 0 12"></path>
+            </svg>
+          </button>
+        </div>
       </div>
 
-      <p class="intro-video__caption">
-        نسخه‌ی افقی ۱۹۲۰×۱۰۸۰ برای رایانه و نسخه‌ی عمودی ۱۰۸۰×۱۹۲۰ برای موبایل. زیرنویس فارسی همراه ویدیو منتشر می‌شود.
-      </p>
-    </section>
-
-    <section class="catalog-hero" aria-labelledby="catalog-heading">
-      <span class="hero-decor hero-decor--tile" aria-hidden="true"></span>
-      <img class="hero-decor hero-decor--corner" src="./assets/decor/ornament-corner.webp" alt="" width="520" height="501" loading="lazy" decoding="async">
-      <img class="hero-decor hero-decor--corner-2" src="./assets/decor/ornament-corner.webp" alt="" width="520" height="501" loading="lazy" decoding="async">
-      <div class="catalog-hero__grid">
-        <div class="catalog-hero__copy">
+      <div class="container hero__copywrap">
+        <div class="hero__copy catalog-hero__copy">
           <span class="catalog-hero__eyebrow">آموزش تعاملی و روان ریاضی</span>
           <h1 id="catalog-heading" class="catalog-hero__title">
             آموزش ریاضی، <span class="catalog-hero__accent">روشن و قدم‌به‌قدم</span>
@@ -183,28 +179,8 @@
               <span>حالت راحتی مطالعه</span>
             </li>
           </ul>
-        </div>
 
-        <div class="catalog-hero__visual" aria-hidden="true">
-          <div class="hero-stage">
-            <div class="hero-stage__glow"></div>
-            <div class="hero-stage__emblem-wrap">
-              <span class="hero-stage__tag hero-stage__tag--vertex" dir="ltr">(h, k)</span>
-              <img
-                src="./assets/logo/logo-3d-transparent.png"
-                alt=""
-                width="164"
-                height="164"
-                class="hero-stage__logo"
-                decoding="async"
-              >
-              <span class="hero-stage__tag hero-stage__tag--axis" dir="ltr">x = h</span>
-            </div>
-            <div class="hero-stage__plaque">
-              <bdi dir="ltr" class="math-inline hero-stage__plaque-formula" data-math="y = a(x - h)^2 + k">y = a(x - h)^2 + k</bdi>
-              <p class="hero-stage__plaque-caption">سهمی و نقطه رأس — نمودار و فرمول در کنار هم</p>
-            </div>
-          </div>
+          <p class="hero__caption" data-hero-caption hidden></p>
         </div>
       </div>
     </section>

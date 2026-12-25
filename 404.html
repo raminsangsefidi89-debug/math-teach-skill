@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="./" data-theme="light" data-font-size="md" data-reduce-motion="false" data-focus-mode="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>صفحه پیدا نشد | آموزش ریاضی فارسی</title>
+  <meta name="description" content="این نشانی وجود ندارد. از فهرست درس‌های آموزش ریاضی فارسی شروع کن.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="./assets/logo/favicon.svg">
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("math-teach-settings-v1");
+        var s = raw ? JSON.parse(raw) : null;
+        var root = document.documentElement;
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        root.setAttribute("data-theme", s && (s.theme === "dark" || s.theme === "light") ? s.theme : (prefersDark ? "dark" : "light"));
+        root.setAttribute("data-font-size", s && /^(sm|md|lg|xl)$/.test(s.fontSize) ? s.fontSize : "md");
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body class="error-page" data-page="error">
+
+  <main class="container error-page__inner">
+    <img class="error-page__logo" src="./assets/logo/logo-3d-transparent.png" alt="" width="120" height="120" decoding="async">
+    <p class="error-page__code">۴۰۴</p>
+    <h1 class="error-page__title">این صفحه پیدا نشد</h1>
+    <p class="error-page__lead">
+      نشانی‌ای که باز کردی وجود ندارد یا جابه‌جا شده است. از فهرست درس‌ها شروع کن؛ همهٔ مباحث همان‌جا فهرست شده‌اند.
+    </p>
+    <div class="error-page__actions">
+      <a class="btn btn--primary" href="./index.html">بازگشت به فهرست درس‌ها</a>
+      <a class="btn btn--subtle" href="./lessons/quadratic-vertex.html">درس نمونه: سهمی</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__note">آموزش ریاضی فارسی — <bdi dir="ltr">raminsangsefidi89-debug.github.io/math-teach-skill</bdi></p>
+    </div>
+  </footer>
+
+</body>
+</html>

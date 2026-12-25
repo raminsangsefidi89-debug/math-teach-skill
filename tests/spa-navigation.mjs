@@ -130,16 +130,35 @@ async function runSuite(browser, name, contextOptions) {
           () => document.querySelectorAll("[data-graph] svg").length,
         );
         check("تخته‌ی JSXGraph صفحه‌ی درس آزاد شد", svgCount === 0, String(svgCount));
-        const videoPaused = await page.evaluate(() => {
-          const video = document.querySelector("main video");
-          if (!video) return "no-video";
-          return video.paused ? "paused" : "playing";
+        const heroState = await page.evaluate(() => {
+          const videos = Array.from(document.querySelectorAll("main video"));
+          const hero = document.querySelector("[data-hero-video]");
+          return {
+            count: videos.length,
+            players: document.querySelectorAll("main .player").length,
+            heroIsTheOnlyVideo: !!hero && videos.length === 1 && videos[0] === hero,
+            muted: hero ? hero.muted : null,
+            paused: hero ? hero.paused : null,
+          };
         });
         check(
-          "پخش‌کننده‌ی صفحه‌ی اصلی دوباره ساخته شد",
-          videoPaused === "no-video" || videoPaused === "paused",
-          videoPaused,
+          "هیروی صفحه‌ی اصلی بازسازی شد و پخش‌کننده‌ی قدیمی ساخته نشد",
+          heroState.heroIsTheOnlyVideo && heroState.players === 0,
+          JSON.stringify(heroState),
         );
+        if (name === "reduced-motion") {
+          check(
+            "در حالت کاهش حرکت هیرو خودکار پخش نمی‌شود",
+            heroState.paused === true,
+            JSON.stringify(heroState),
+          );
+        } else {
+          check(
+            "هیرو بی‌صدا و خودکار در حال پخش است",
+            heroState.muted === true && heroState.paused === false,
+            JSON.stringify(heroState),
+          );
+        }
       }
     }
 
@@ -159,6 +178,15 @@ async function runSuite(browser, name, contextOptions) {
     await page.goto(BASE, { waitUntil: "domcontentloaded" });
     await waitForPage(page);
     await page.screenshot({ path: path.join(OUT, `${name}-catalog.png`), fullPage: false });
+
+    // نمای تم تاریک برای بازبینی چشمی هیرو
+    if (name === "desktop") {
+      await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+      await page.waitForTimeout(250);
+      await page.screenshot({ path: path.join(OUT, `${name}-catalog-dark.png`), fullPage: false });
+      await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
+      await page.waitForTimeout(150);
+    }
 
     // جست‌وجو در فهرست بعد از جابه‌جایی‌ها باید کار کند
     if (name === "desktop") {
@@ -195,6 +223,66 @@ async function runSuite(browser, name, contextOptions) {
   }
 }
 
+/* بازبینی ریسپانسیو: هیچ سرریز افقی و هیچ هم‌پوشانی بین متن هیرو و ویدیو نباشد */
+async function runResponsiveProbe(browser) {
+  const run = { name: "responsive", viewport: null, checks: [], roundTrips: 0 };
+  const context = await browser.newContext({ locale: "fa-IR" });
+  const page = await context.newPage();
+  const bucket = [];
+  await collectErrors(page, bucket);
+  const widths = [
+    [1440, 900, "1440"],
+    [1180, 860, "1180"],
+    [1024, 820, "1024"],
+    [820, 900, "820"],
+    [768, 900, "768"],
+    [430, 870, "430"],
+    [360, 780, "360"],
+  ];
+
+  try {
+    for (const [w, h, tag] of widths) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto(BASE, { waitUntil: "domcontentloaded" });
+      await waitForPage(page);
+      await page.waitForTimeout(200);
+      const info = await page.evaluate(() => {
+        const media = document.querySelector(".hero__media");
+        const copy = document.querySelector(".hero__copy");
+        let overlap = null;
+        if (media && copy) {
+          const a = media.getBoundingClientRect();
+          const b = copy.getBoundingClientRect();
+          overlap = !(
+            a.bottom <= b.top + 1 ||
+            b.bottom <= a.top + 1 ||
+            a.left >= b.right - 1 ||
+            b.left >= a.right - 1
+          );
+        }
+        return {
+          overflow: document.documentElement.scrollWidth - window.innerWidth,
+          overlap,
+        };
+      });
+      const ok = info.overflow <= 1 && info.overlap === false;
+      run.checks.push({ label: `ریسپانسیو در ${w}px`, pass: ok, detail: JSON.stringify(info) });
+      if (!ok) recordError("responsive", "check", `${w}px ${JSON.stringify(info)}`);
+      await page.screenshot({ path: path.join(OUT, `responsive-${tag}.png`), fullPage: false });
+    }
+  } catch (error) {
+    recordError("responsive", "exception", error && error.stack ? error.stack : error);
+  } finally {
+    for (const item of bucket) {
+      if (item.kind === "requestfailed" && /ERR_ABORTED|net::ERR_ABORTED/.test(item.text)) continue;
+      recordError("responsive", item.kind, item.text);
+    }
+    run.consoleErrors = bucket.length;
+    results.runs.push(run);
+    await context.close();
+  }
+}
+
 async function main() {
   await mkdir(OUT, { recursive: true });
   const browser = await chromium.launch();
@@ -209,6 +297,7 @@ async function main() {
       locale: "fa-IR",
       reducedMotion: "reduce",
     });
+    await runResponsiveProbe(browser);
   } finally {
     await browser.close();
   }

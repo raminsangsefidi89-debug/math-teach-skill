@@ -2558,6 +2558,7 @@
     initCatalogPage();
     initMathGraphs();
     initMediaPlayers();
+    initHero();
   }
 
   function isHtmlPageUrl(url) {
@@ -3297,6 +3298,184 @@
 
     syncPlayState();
     syncVolume();
+  }
+
+  /* ------------------------------------------------------------------------
+     هیروی ویدیویی صفحه‌ی اصلی
+     ویدیو بی‌صدا و بی‌وقفه پخش می‌شود؛ تنها دو دکمه (پخش/توقف و صدا) هست تا
+     هیرو بوی پخش‌کننده‌ی رسانه ندهد. دکمه‌ی صدا نسخه‌ی گویندگی‌دار را می‌آورد و
+     زیرنویس فارسی همان‌جا خوانده می‌شود. با «کاهش حرکت» فقط کاور می‌ماند.
+     ------------------------------------------------------------------------ */
+
+  var HERO_ICONS = {
+    pause:
+      '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"></line><line x1="15" y1="5" x2="15" y2="19"></line></svg>',
+    play:
+      '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5l12 7.5-12 7.5z"></path></svg>',
+    soundOn:
+      '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3L12 5v14l-5-4.5H4z"></path><path d="M16 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 6a8.5 8.5 0 0 1 0 12"></path></svg>',
+    soundOff:
+      '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3L12 5v14l-5-4.5H4z"></path><line x1="16" y1="9.5" x2="21" y2="14.5"></line><line x1="21" y1="9.5" x2="16" y2="14.5"></line></svg>'
+  };
+
+  function initHero() {
+    var hero = document.querySelector("[data-hero]");
+    if (!hero) return;
+    var video = hero.querySelector("[data-hero-video]");
+    if (!video) return;
+    if (hero.getAttribute("data-hero-ready") === "true") return;
+    hero.setAttribute("data-hero-ready", "true");
+
+    var toggleBtn = hero.querySelector("[data-hero-toggle]");
+    var soundBtn = hero.querySelector("[data-hero-sound]");
+    var captionEl = hero.querySelector("[data-hero-caption]");
+    var trackEl = video.querySelector('track[kind="subtitles"]');
+    var audioSrc = video.getAttribute("data-audio-src") || "";
+    var usingAudio = false;
+
+    function showStatic() {
+      hero.classList.add("hero--static");
+      try {
+        video.pause();
+        video.preload = "none";
+      } catch (_) {}
+    }
+
+    if (prefersReducedMotion()) {
+      showStatic();
+      return;
+    }
+
+    video.muted = true;
+
+    function syncToggle() {
+      if (!toggleBtn) return;
+      var paused = video.paused;
+      toggleBtn.innerHTML = paused ? HERO_ICONS.play : HERO_ICONS.pause;
+      toggleBtn.setAttribute("aria-label", paused ? "پخش ویدیو" : "توقف ویدیو");
+      toggleBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+    }
+
+    function syncSound() {
+      if (!soundBtn) return;
+      var on = usingAudio && !video.muted;
+      soundBtn.innerHTML = on ? HERO_ICONS.soundOn : HERO_ICONS.soundOff;
+      soundBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      soundBtn.setAttribute("aria-label", on ? "قطع صدا" : "پخش ویدیو با صدا و گویندگی فارسی");
+      if (!on && captionEl) captionEl.hidden = true;
+    }
+
+    function playHero() {
+      var attempt = video.play();
+      if (attempt && typeof attempt.catch === "function") {
+        attempt.catch(function () {
+          /* مرورگر پخش خودکار را نگه داشته است؛ کاور می‌ماند و دکمه پخش ظاهر می‌شود */
+          syncToggle();
+        });
+      }
+    }
+
+    /* خواندن زیرنویس فارسی از فایل VTT و نمایشش زیر متن هیرو */
+    function bindCues() {
+      if (!trackEl || !captionEl) return;
+      try {
+        trackEl.track.mode = "hidden";
+      } catch (_) {
+        return;
+      }
+      trackEl.track.addEventListener("cuechange", function () {
+        var cues = trackEl.track.activeCues;
+        var text = cues && cues.length ? String(cues[0].text || "").replace(/\s+/g, " ").trim() : "";
+        if (!text || video.muted) {
+          captionEl.hidden = true;
+          captionEl.textContent = "";
+          return;
+        }
+        captionEl.textContent = text;
+        captionEl.hidden = false;
+      });
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", function () {
+        hero.classList.remove("hero--static");
+        if (video.paused) {
+          playHero();
+        } else {
+          video.pause();
+        }
+      });
+      video.addEventListener("play", syncToggle);
+      video.addEventListener("pause", syncToggle);
+    }
+
+    if (soundBtn) {
+      soundBtn.addEventListener("click", function () {
+        /* بار اول: نسخه‌ی گویندگی‌دار جای لوپ بی‌صدا را می‌گیرد، از همان لحظه */
+        if (!usingAudio && audioSrc) {
+          var at = video.currentTime || 0;
+          usingAudio = true;
+          video.muted = false;
+          video.setAttribute("src", audioSrc);
+          try {
+            video.load();
+          } catch (_) {}
+          video.addEventListener(
+            "loadedmetadata",
+            function onMeta() {
+              video.removeEventListener("loadedmetadata", onMeta);
+              try {
+                video.currentTime = at;
+              } catch (_) {}
+              bindCues();
+              playHero();
+            },
+            { once: true }
+          );
+          if (!video.paused) playHero();
+        } else {
+          video.muted = !video.muted;
+          if (!video.muted && video.paused) playHero();
+        }
+        syncSound();
+      });
+    }
+
+    video.addEventListener("error", showStatic);
+    video.addEventListener("loadeddata", function () {
+      hero.classList.remove("hero--static");
+      syncToggle();
+    });
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(
+        function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              if (video.paused === false) continue;
+              if (!hero.classList.contains("hero--static")) playHero();
+            } else if (!video.paused) {
+              video.pause();
+            }
+          }
+        },
+        { threshold: 0.12 }
+      );
+      io.observe(hero);
+      onPageCleanup(function () {
+        io.disconnect();
+      });
+    }
+
+    onPageCleanup(function () {
+      try {
+        video.pause();
+      } catch (_) {}
+    });
+
+    syncToggle();
+    syncSound();
+    playHero();
   }
 
   function initMediaPlayers() {
