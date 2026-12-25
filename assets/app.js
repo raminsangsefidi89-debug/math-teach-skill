@@ -1029,20 +1029,49 @@
         return;
       }
 
-      var script = existingScript || document.createElement("script");
+      /* تگ اسکریپت ممکن است از ناوبری پیشین در head مانده باشد بی آنکه JXG ساخته
+         شده باشد (فایل ۴۰۴ شده یا اجرا نشده). چنین تگی دیگر onload/onerror نمی‌دهد؛
+         پس اگر گوش نمی‌دادیم پیام «در حال آماده‌سازی نمودار…» تا ابد می‌ماند —
+         همان چیزی که یک بار روی سایت زنده دیدیم. تگ قدیمی را برمی‌داریم و تازه‌اش
+         را می‌گذاریم تا بارگذاری واقعی و رویدادش حتمی باشد. */
+      if (existingScript && existingScript.parentNode) {
+        existingScript.parentNode.removeChild(existingScript);
+      }
+
+      var script = document.createElement("script");
       script.id = "jsxgraph-vendor-js";
-      script.src = root + "vendor/jsxgraph/jsxgraphcore.js";
       script.async = true;
+
+      var settled = false;
+      var guard = null;
+      function finish(ok, value) {
+        if (settled) return;
+        settled = true;
+        if (guard !== null) window.clearTimeout(guard);
+        if (ok) resolve(value);
+        else reject(value);
+      }
+
       script.onload = function () {
-        if (window.JXG) resolve(window.JXG);
-        else reject(new Error("JXG not found"));
+        if (window.JXG) finish(true, window.JXG);
+        else finish(false, new Error("JXG not found"));
       };
       script.onerror = function () {
-        reject(new Error("Failed to load JSXGraph"));
+        finish(false, new Error("Failed to load JSXGraph"));
       };
-      if (!existingScript) {
-        document.head.appendChild(script);
-      }
+
+      /* مهلت: هیچ رویدادی نیاید، Promise معلق نمی‌ماند */
+      guard = window.setTimeout(function () {
+        finish(false, new Error("JSXGraph در ۱۵ ثانیه بارگذاری نشد"));
+      }, 15000);
+
+      script.src = root + "vendor/jsxgraph/jsxgraphcore.js";
+      document.head.appendChild(script);
+    });
+
+    jsxGraphPromise.then(null, function () {
+      /* اگر یک بار شکست خورد، کش را پاک کن تا ناوبری بعدی دوباره تلاش کند */
+      jsxGraphPromise = null;
     });
 
     return jsxGraphPromise;
@@ -2830,13 +2859,25 @@
     }
 
     /* توقف وقتی نمودار بیرون از دید است */
+    var autoRan = false;
     if (typeof IntersectionObserver === "function") {
       var io = new IntersectionObserver(
         function (entries) {
           for (var n = 0; n < entries.length; n++) {
             inView = entries[n].isIntersecting;
           }
-          if (!inView && playing) setPlaying(false);
+          if (!inView) {
+            if (playing) setPlaying(false);
+            return;
+          }
+          /* بار اول که نمودار داخل دید می‌آید انیمیشن خودش اجرا می‌شود؛
+             در حالت «کاهش حرکت» یا وقتی کاربر دستی جلو رفته، بی‌حرکت می‌ماند. */
+          if (!autoRan && !manual && !prefersReducedMotion()) {
+            autoRan = true;
+            window.setTimeout(function () {
+              if (inView && !playing && !manual) setPlaying(true);
+            }, 520);
+          }
         },
         { threshold: 0.12 }
       );
@@ -2899,6 +2940,9 @@
             : null;
           var graphType = host.getAttribute("data-graph-type");
 
+          /* اگر ساخت یک نمودار خطا بدهد، جای آن پیام می‌نشیند و بقیه‌ی صفحه
+             (و نمودارهای دیگر) سالم می‌مانند. */
+          try {
           if (graphType === "quadratic-vertex") {
             initQuadraticVertexGraph(JXG, host);
           } else if (graphType === "absolute-value-geometry") {
@@ -2918,7 +2962,17 @@
             window.initCustomMathGraph(customCtx.board, host, JXG);
           }
 
-          if (loader) loader.hidden = true;
+            if (loader) loader.hidden = true;
+          } catch (graphError) {
+            if (loader) {
+              loader.textContent =
+                "ساخت این نمودار در این مرورگر ممکن نشد؛ متن و مراحل درس کامل است.";
+              loader.classList.add("graph-loading--error");
+            }
+            if (window.console && typeof window.console.warn === "function") {
+              window.console.warn("graph init failed: " + graphType, graphError);
+            }
+          }
         }
 
         bindGraphThemeListener();

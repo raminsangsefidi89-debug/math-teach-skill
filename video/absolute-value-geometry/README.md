@@ -43,19 +43,53 @@ python video/absolute-value-geometry/build.py --stage final --out out        # �
 نریشن با موتور تبدیل متن به گفتار فارسی همین محیط ساخته شد و کاربر خود صدا را انتخاب
 کرد. فایل‌های MP3 در `narration/` ذخیره شده‌اند تا رندر دوباره، همان صدا را بدهد.
 
-## انتشار
+## انتشار: دو خروجی، دو کارکرد
 
-طبق قانون انتشار، ویدیو commit نمی‌شود. فایل نهایی با نام
-`absolute-value-geometry.mp4` در ریلیز GitHub با تگ `YT` منتشر شده است و کلید
-`absoluteValueGeometry` در `media/manifest.json` مقدار `available: true` دارد.
+`build.py --stage final` دو فایل می‌سازد:
 
-انتخاب آدرس پخش: Pages این ریپو از شاخه‌ی `main` ساخته می‌شود و فایل‌های
-ریلیز به‌طور خودکار داخل `media/` سایت کپی نمی‌شوند (این کار جریان
-`publish-pages.yml` است، که فقط با منبع Pages = «GitHub Actions» اجرا می‌شود).
-پس فعلاً `mp4` در manifest همان آدرس دارایی ریلیز است تا ویدیو بدون تغییر
-تنظیمات ریپو پخش شود. اگر بعداً منبع Pages به Actions عوض شد، کافی است در
-manifest همان `siteFile` (یعنی `./media/absolute-value-geometry.mp4`) را جای
-`mp4` بگذارید.
+| مسیر | چه چیزی | چه‌کار می‌شود |
+| --- | --- | --- |
+| `out/av/absolute-value-geometry.mp4` | ۱۰۸۰p کامل (≈ ۱۹ مگابایت) | بایگانی روی ریلیز `YT` |
+| `media/absolute-value-geometry.mp4` | ۷۲۰p فشرده (≈ ۵٫۴ مگابایت) | **commit می‌شود؛ مرورگر از همین پخش می‌کند** |
 
-بازانتشار: جریان `Render lesson videos` را با ورودی‌های `stage=final` و
-`publish=true` اجرا کنید؛ فایل را در ریلیز `YT` جایگزین می‌کند.
+فشرده‌سازی ۷۲۰p با ffmpeg در همان اجرای `--stage final` انجام می‌شود؛ اگر ffmpeg
+در دسترس نبود، اسکریپت هشدار می‌دهد و فایل `media/` ساخته نمی‌شود.
+
+**چرا فایل در `media/` لازم است:** لینک مستقیم دارایی ریلیز
+(`github.com/…/releases/download/…`) با `302` به آدرس موقت و سرصفحه‌ی
+`Content-Disposition: attachment` تمام می‌شود. مرورگر آن را «دانلود» می‌بیند نه
+«ویدیوی قابل پخش»؛ نتیجه‌اش این بود که تگ `<video>` بی‌صدا گیر می‌کرد و پیام
+«ویدیو منتشر نشده است» روی صفحه می‌ماند. ریلیز برای بایگانی و دانلود است، پخش
+در صفحه از همان `media/` انجام می‌شود. `media/manifest.json` هر دو را نگه
+می‌دارد (`mp4` = لینک دانلود، `siteFile` = فایل سایت) و `assets/app.js` برای
+پلیر از `siteFile` می‌خواند.
+
+اینجا از قانون «ویدیو commit نمی‌شود» استثنا داریم، چون راه دیگری نبود: منبع
+Pages این ریپو شاخه‌ی `main` است و جریان `publish-pages.yml` (که فایل‌های ریلیز
+را به `media/` سایت کپی می‌کند) با منبع branch اجرا نمی‌شود.
+
+بازانتشار یک درس:
+
+```bash
+python3 video/absolute-value-geometry/build.py --stage check
+python3 video/absolute-value-geometry/build.py --stage final
+gh release upload YT media/absolute-value-geometry.fa.vtt --clobber
+git add media/absolute-value-geometry.mp4 && git commit
+```
+
+جریان `Render lesson videos` با `stage=final` و `publish=true` همان کار را در رانر
+می‌کند (روی `main`)؛ جریان `Lesson QA in real browser` با Chromium بررسی می‌کند که
+انیمیشن و ویدیوی همان فایل واقعاً پخش می‌شوند.
+
+## بررسی‌های انجام‌شده
+
+| چیزی که بررسی شد | چگونه | نتیجه |
+| --- | --- | --- |
+| ریاضی مراحل | جدول `SCRIPT.md` + بازخوانی `tests/dom-qa.mjs` روی مقادیر پیش‌فرض | هر هفت مرحله درست |
+| فریم‌ها و صدا | `--stage check --frames 12` (۲۴ بررسی)؛ مقایسهٔ `duration` هر MP3 با `SCENES[n].dur` | ۲۴/۲۴ درست، بیشترین اختلاف زمان ۰٫۱۶ ثانیه |
+| جهت و اتصال حروف در ویدیوی واقعی | استخراج فریم از `t=41s` و `t=262s` و نگاه‌کردن به تصویر | فارسی راست‌به‌چپ و لاتین چپ‌به‌راست، اعداد فرمول لاتین |
+| کانتینر ویدیو | `ffprobe` | `h264 High yuv420p` + `aac`، `1920×1080@30`، `+faststart`، ۴:۴۱ |
+| صفحه در مرورگر | `node tests/live-lesson-qa.mjs` (Chromium) | نمودار ساخته می‌شود، انیمیشن جلو می‌رود، ویدیو پخش می‌شود |
+| دسترس‌پذیری صفحه | `node tests/dom-qa.mjs` | بدون خطا: برچسب‌ها، نقش‌ها، `aria-value*`، `sr-only` |
+| لینک‌های داخلی | `node tests/static-check.mjs` | بدون خطا و بدون هشدار |
+| ناوبری SPA | `node tests/spa-navigation.mjs` در CI | ۴ پیکربندی، بدون خطای کنسول |

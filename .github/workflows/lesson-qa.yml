@@ -1,0 +1,188 @@
+name: Lesson QA in real browser
+
+# با Chromium واقعی (Playwright) بررسی می‌کند که انیمیشن JSXGraph ساخته و خودش
+# جلو می‌رود، و فایل ویدیو در مرورگر پخش می‌شود. هم روی نسخه‌ی محلی ریپو و هم روی
+# آدرس زنده‌ی Pages اجرا می‌شود؛ نتیجه در شاخه‌ی render-artifacts/lesson-qa می‌نشیند.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "assets/**"
+      - "lessons/**"
+      - "media/**"
+      - "tests/live-lesson-qa.mjs"
+      - ".github/workflows/lesson-qa.yml"
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "آدرس پایه‌ی سایت برای بررسی (خالی = هر دو: محلی + زنده)"
+        required: false
+        default: ""
+      live:
+        description: "نسخه‌ی زنده‌ی Pages هم بررسی شود"
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lesson-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: دریافت ریپو
+        uses: actions/checkout@v4
+
+      - name: نود
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: نصب Playwright
+        run: |
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright@1.49.1
+          npx playwright install chromium
+
+      - name: سرور محلی با پیشوند ریپو (مثل GitHub Pages)
+        run: |
+          mkdir -p /tmp/site
+          rsync -a --exclude .git --exclude .venv --exclude .cache --exclude node_modules \
+            "$GITHUB_WORKSPACE"/ /tmp/site/math-teach-skill/
+          cd /tmp/site
+          nohup node "$GITHUB_WORKSPACE/tests/serve-site.mjs" 8124 /tmp/site > /tmp/qa-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf -o /dev/null http://127.0.0.1:8124/math-teach-skill/index.html; then
+              echo "سرور آماده است"; break
+            fi
+            sleep 1
+          done
+
+      - name: پیش‌نیاز تست‌های node (jsdom)
+        run: npm install --no-audit --no-fund jsdom@31
+
+      - name: بررسی‌های سریع (بدون مرورگر)
+        continue-on-error: true
+        run: |
+          : > /tmp/fast.fails
+          i=0
+          run_check() {
+            i=$((i + 1))
+            log="/tmp/fast-${i}.log"
+            echo "== $*"
+            "$@" > "$log" 2>&1
+            rc=$?
+            tail -n 18 "$log"
+            if [ "$rc" != "0" ]; then
+              echo "$*" >> /tmp/fast.fails
+              cp "$log" "tests/qa/fail-${i}.log"
+              # متن خطا را در annotation می‌گذاریم: لاگ Actions از این محیط خوانده نمی‌شود
+              msg=$(tail -n 12 "$log" | tr '\n' '|' | sed 's/%/%25/g' | cut -c1-900)
+              echo "::error title=شکست: $*::rc=$rc :: $msg"
+            fi
+          }
+          mkdir -p tests/qa
+          run_check node --check assets/app.js
+          run_check node tests/static-check.mjs
+          run_check node tests/dom-qa.mjs
+          export SMOKE_BASE_URL="http://127.0.0.1:8124/math-teach-skill/"
+          run_check node tests/graph-smoke.mjs
+          cp /tmp/fast.fails tests/fast.fails 2>/dev/null || true
+
+      - name: بررسی در Chromium (نسخه‌ی محلی)
+        continue-on-error: true
+        env:
+          QA_BASE_URL: "http://127.0.0.1:8124/math-teach-skill/"
+          QA_OUT_DIR: "tests/qa/local"
+        run: node tests/live-lesson-qa.mjs 2>&1 | tee /tmp/qa-local.log
+
+      - name: درِ نتیجه (سریع + Chromium محلی)
+        run: |
+          if [ -s tests/fast.fails ]; then
+            while IFS= read -r line; do echo "::error title=check::${line}"; done < tests/fast.fails
+          fi
+          if [ ! -s tests/qa/local/report.json ]; then
+            echo "::error title=chromium::گزارش tests/qa/local/report.json نوشته نشد (خودِ اجرای مرورگر شکست خورد)"
+            [ -f /tmp/qa-local.log ] && tail -n 40 /tmp/qa-local.log
+            exit 1
+          fi
+          python3 - <<'PY2'
+          import json, pathlib
+          fast = pathlib.Path("tests/fast.fails").read_text().splitlines() if pathlib.Path("tests/fast.fails").exists() else []
+          d = json.load(open("tests/qa/local/report.json"))
+          bad = [c for c in d["checks"] if not c["pass"]]
+          print("checks:", len(d["checks"]), "| failed:", len(bad), "| fast failures:", len(fast))
+          for c in d["checks"]:
+              print(("PASS " if c["pass"] else "FAIL ") + c["name"] + (" | " + c["detail"] if c["detail"] else ""))
+          for c in bad:
+              print("::error title=" + c["name"] + "::" + c["detail"].replace("\n", " ")[:280])
+          for f in fast:
+              print("::error title=fast::" + f)
+          raise SystemExit(1 if (bad or fast or not d["ok"]) else 0)
+          PY2
+
+      - name: بررسی نسخه‌ی زنده‌ی Pages
+        # روی push به main همیشه اجرا می‌شود (بعد از merge، همان build تازه را می‌بیند)؛
+        # با dispatch می‌توان فقط نسخه‌ی محلی را خواست.
+        if: always() && github.event.inputs.live != 'false'
+        continue-on-error: true
+        env:
+          QA_BASE_URL: "${{ github.event.inputs.base_url || 'https://raminsangsefidi89-debug.github.io/math-teach-skill/' }}"
+          QA_OUT_DIR: "tests/qa/live"
+        run: |
+          node tests/live-lesson-qa.mjs 2>&1 | tee /tmp/qa-live.log || \
+            echo "::warning title=live-pages::نسخه‌ی زنده هنوز build نشده یا خطا دارد؛ نتیجه در artifact است."
+
+      - name: انتشار گزارش
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p tests/qa
+          cp /tmp/qa-local.log tests/qa/local.log 2>/dev/null || true
+          cp /tmp/qa-live.log tests/qa/live.log 2>/dev/null || true
+          cp /tmp/fast.last.log tests/qa/fast-last.log 2>/dev/null || true
+          cp /tmp/qa-server.log tests/qa/server.log 2>/dev/null || true
+          bash .github/scripts/publish-artifacts.sh "lesson-qa" tests/qa 2>&1 | tee /tmp/publish.log
+          if [ "${PIPESTATUS[0]}" != "0" ]; then
+            echo "::error title=publish::$(tail -c 700 /tmp/publish.log | tr '\n' '|' | sed 's/%/%25/g')"
+            exit 1
+          fi
+
+      - name: خلاصه
+        if: always()
+        run: |
+          {
+            echo "### بررسی زنده‌ی درس (Chromium)"
+            echo ""
+            for f in tests/qa/local/report.json tests/qa/live/report.json; do
+              [ -f "$f" ] || continue
+              echo "<details open><summary>${f}</summary>"
+              echo ""
+              echo '```json'
+              python3 - "$f" <<'PY'
+          import json, sys
+          d = json.load(open(sys.argv[1]))
+          print("url:", d.get("url"))
+          print("ok:", d.get("ok"))
+          for c in d.get("checks", []):
+              print(("PASS " if c["pass"] else "FAIL ") + c["name"] + (" | " + c["detail"] if c["detail"] else ""))
+          print("video:", json.dumps(d.get("video", {}), ensure_ascii=False)[:400])
+          print("graph:", json.dumps(d.get("graph", {}), ensure_ascii=False)[:400])
+          print("failed requests:", json.dumps(d.get("failedRequests", []))[:300])
+          print("404+:", json.dumps(d.get("badStatus", []))[:300])
+          print("console:", json.dumps(d.get("consoleErrors", []))[:300])
+          PY
+              echo '```'
+              echo "</details>"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"

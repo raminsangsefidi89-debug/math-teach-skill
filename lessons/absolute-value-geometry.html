@@ -31,7 +31,8 @@
   <!-- توجه: هیچ CSS اختصاصی یا تگ style در صفحه درس مجاز نیست.
        JSXGraph نیز نباید اینجا فراخوانی شود؛ app.js فقط در صورت وجود بخش نمودار آن را بارگذاری می‌کند. -->
   <link rel="stylesheet" href="../vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="../assets/styles.css">
+  <!-- ?v با هر تغییر در assets/ بالا می‌رود: Pages تا ۱۰ دقیقه فایل قدیمی را در مرورگر نگه می‌دارد -->
+  <link rel="stylesheet" href="../assets/styles.css?v=3">
 </head>
 <body
   class="lesson-page"
@@ -170,13 +171,14 @@
           class="lesson-video__media"
           data-manifest="../media/manifest.json"
           data-media-key="absoluteValueGeometry"
-          data-note-unavailable="ویدیوی این درس در ریلیز YT منتشر نشده است؛ پس از انتشار، همین‌جا پخش می‌شود."
+          data-note-unavailable="فایل ویدیو در دسترس نیست. با اجرای python3 video/absolute-value-geometry/build.py --stage final ساخته و در media/ قرار می‌گیرد."
           poster="../media/absolute-value-geometry-poster.webp"
           controlslist="nodownload"
           playsinline
           preload="none"
           aria-label="ویدیوی آموزش روش هندسی حل معادلات قدر مطلق"
         >
+          <source data-src="../media/absolute-value-geometry.webm" type="video/webm">
           <source data-src="../media/absolute-value-geometry.mp4" type="video/mp4">
           <track kind="subtitles" data-src="../media/absolute-value-geometry.fa.vtt" srclang="fa" label="فارسی">
         </video>
@@ -930,6 +932,6 @@
 
   <script src="../vendor/katex/katex.min.js" defer></script>
   <script src="../assets/lessons.js" defer></script>
-  <script src="../assets/app.js" defer></script>
+  <script src="../assets/app.js?v=3" defer></script>
 </body>
 </html>
