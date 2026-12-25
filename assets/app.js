@@ -1733,6 +1733,27 @@
       });
   }
 
+  var pendingScroll = null;
+
+  /* اسکرول مقصد؛ هم بلافاصله و هم پس از پایان View Transition اجرا می‌شود */
+  function applyPendingScroll() {
+    if (!pendingScroll) return;
+    var htmlStyle = document.documentElement.style;
+    var previousBehavior = htmlStyle.scrollBehavior;
+    /* CSS می‌گوید scroll-behavior: smooth؛ برای پرش فوری، موقتاً خاموشش می‌کنیم */
+    htmlStyle.scrollBehavior = "auto";
+    if (pendingScroll.elementId) {
+      var el = document.getElementById(pendingScroll.elementId);
+      if (el) el.scrollIntoView({ block: "start", behavior: "auto" });
+      else window.scrollTo(0, 0);
+    } else if (typeof pendingScroll.scrollY === "number") {
+      window.scrollTo(0, pendingScroll.scrollY);
+    } else {
+      window.scrollTo(0, 0);
+    }
+    htmlStyle.scrollBehavior = previousBehavior;
+  }
+
   function collectBodyData(bodyEl) {
     var data = {};
     if (!bodyEl) return data;
@@ -1806,18 +1827,11 @@
       target = id ? document.getElementById(id) : null;
     }
 
-    var htmlStyle = document.documentElement.style;
-    var previousBehavior = htmlStyle.scrollBehavior;
-    /* CSS می‌گوید scroll-behavior: smooth؛ برای پرش فوری، موقتاً خاموشش می‌کنیم */
-    htmlStyle.scrollBehavior = "auto";
-    if (target) {
-      target.scrollIntoView({ block: "start", behavior: "auto" });
-    } else if (typeof opts.scrollY === "number") {
-      window.scrollTo(0, opts.scrollY);
-    } else {
-      window.scrollTo(0, 0);
-    }
-    htmlStyle.scrollBehavior = previousBehavior;
+    pendingScroll = {
+      elementId: target ? target.id : null,
+      scrollY: typeof opts.scrollY === "number" ? opts.scrollY : null
+    };
+    applyPendingScroll();
 
     /* انتقال فوکوس به تیتر صفحه‌ی تازه برای صفحه‌خوان و کاربر کیبورد */
     var focusTarget = newMain.querySelector("h1") || newMain;
@@ -1845,17 +1859,30 @@
         if (!page) throw new Error("main not found");
 
         var commit = function () {
-          applyPage(page, url, opts);
+          /* اول آدرس، بعد تعویض محتوا: مسیرهای نسبی (مثل vendor/) باید نسبت به
+             آدرس صفحه‌ی مقصد حل شوند، نه صفحه‌ی قبلی. */
           if (!opts.skipHistory) {
             var state = { spa: true, scrollY: 0, seq: seq };
             if (opts.replace) history.replaceState(state, "", url.href);
             else history.pushState(state, "", url.href);
           }
+          applyPage(page, url, opts);
         };
 
         if (document.startViewTransition && !prefersReducedMotion() && !opts.skipTransition) {
           var transition = document.startViewTransition(commit);
-          return transition.updateCallbackDone || transition.finished || undefined;
+          var done = transition.finished || transition.updateCallbackDone;
+          if (done && typeof done.then === "function") {
+            return done.then(
+              function () {
+                applyPendingScroll();
+              },
+              function () {
+                applyPendingScroll();
+              }
+            );
+          }
+          return undefined;
         }
         commit();
         return undefined;
@@ -1868,7 +1895,11 @@
         window.location.assign(url.href);
       })
       .then(function () {
-        if (seq === navigateSeq) finishProgress();
+        if (seq === navigateSeq) {
+          finishProgress();
+          /* دوباره‌کاری بی‌ضرر: بعضی مرورگرها اسکرول را بعد از انتقال برمی‌گردانند */
+          applyPendingScroll();
+        }
       });
   }
 

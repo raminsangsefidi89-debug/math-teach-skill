@@ -167,8 +167,7 @@ class Intro(Scene):
         chip.move_to(pieces.get_center())
         watermark = Group(chip, pieces)
         watermark.to_corner(DL, buff=0.26).set_z_index(20)
-        # در نسخه‌های تازه‌ی Manim، تثبیت در فریم با fix_in_frame انجام می‌شود
-        watermark.fix_in_frame()
+        # دوربین صحنه هرگز حرکت نمی‌کند، پس افزودن معمولی هم لوگو را سر جایش نگه می‌دارد
         self.add(watermark)
         self.watermark_ready = True
         self.watermark = watermark
