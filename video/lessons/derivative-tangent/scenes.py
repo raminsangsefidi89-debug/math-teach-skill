@@ -257,7 +257,7 @@ class DerivativeTangent(Scene):
         curve_label.move_to(axes.c2p(0.42, 3.45) + RIGHT * 0.1)
         self.anim(FadeIn(curve_label, shift=DOWN * 0.15), run_time=0.45)
 
-        cap = self.show_caption("شیب منحنی در نقطهٔ آ چقدر است؟")
+        cap = self.show_caption("شیب منحنی در نقطهٔ A چقدر است؟")
         self.wait_to(SEG[0][1])
         return Group(axes, curve, axis_labels, point_a, curve_label, cap)
 
@@ -385,7 +385,7 @@ class DerivativeTangent(Scene):
         )
         self.anim(FadeIn(value, shift=LEFT * 0.2), FadeIn(numeric), run_time=0.5)
 
-        cap = self.show_caption("نقطهٔ ب را نزدیک می‌آوریم؛ قاطع مماس می‌شود", previous=cap)
+        cap = self.show_caption("نقطهٔ B را نزدیک می‌آوریم؛ قاطع مماس می‌شود", previous=cap)
         # h آرام‌آرام به صفر می‌رسد؛ با easing تندشونده
         self.anim(h.animate.set_value(0.04), run_time=4.2)
         self.wait_to(SEG[2][1])
