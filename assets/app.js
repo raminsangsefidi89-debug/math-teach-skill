@@ -3355,7 +3355,8 @@
     subs: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 14h4m3 0h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     pip: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12" y="12" width="7" height="5" rx="1.5" fill="currentColor"/></svg>',
     full: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    download: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+    download: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    more: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="19" r="1.9" fill="currentColor"/></svg>'
   };
 
   function readVideoStart(src) {
@@ -3424,15 +3425,20 @@
 
     var wrapper = document.createElement("div");
     wrapper.className = "player";
+    /* نوار کنترل مینیمال: فقط پخش/مکث، نوار زمان، زیرنویس، صدا، گزینه‌های بیشتر و
+       تمام‌صفحه روی تصویر می‌نشینند؛ سرعت، پرش ۱۰ ثانیه‌ای، تصویر در تصویر،
+       میزان صدا و دانلود داخل منوی «گزینه‌های بیشتر» هستند تا نوار در موبایل
+       شلوغ و چندردیفه نشود. */
     wrapper.innerHTML =
       '<div class="player__stage">' +
       '<button type="button" class="player__bigplay" data-act="toggle" aria-label="پخش ویدیو">' +
       PLAYER_ICONS.play +
       "</button>" +
       '<p class="player__note" hidden></p>' +
+      '<p class="player__skip" aria-hidden="true"></p>' +
       "</div>" +
       '<div class="player__bar">' +
-      '<button type="button" class="player__btn" data-act="toggle" aria-label="پخش">' +
+      '<button type="button" class="player__btn player__btn--toggle" data-act="toggle" aria-label="پخش">' +
       PLAYER_ICONS.play +
       "</button>" +
       '<button type="button" class="player__btn" data-act="back" aria-label="۱۰ ثانیه عقب">' +
@@ -3443,24 +3449,42 @@
       "</button>" +
       '<div class="player__seek-wrap">' +
       '<input type="range" class="player__seek" min="0" max="1000" value="0" step="1" aria-label="نوار زمان ویدیو">' +
-      '<span class="player__time"><span data-time-current>۰:۰۰</span> / <span data-time-total>۰:۰۰</span></span>' +
+      '<span class="player__time"><span data-time-current>۰:۰۰</span><span class="player__time-total"> / <span data-time-total>۰:۰۰</span></span></span>' +
       "</div>" +
-      '<button type="button" class="player__btn" data-act="mute" aria-label="صدا" aria-pressed="false">' +
-      PLAYER_ICONS.volume +
-      "</button>" +
-      '<input type="range" class="player__volume" min="0" max="100" value="100" step="1" aria-label="میزان صدا">' +
       '<button type="button" class="player__btn" data-act="subs" aria-label="زیرنویس" aria-pressed="false" hidden>' +
       PLAYER_ICONS.subs +
       "</button>" +
-      '<button type="button" class="player__btn player__btn--speed" data-act="speed" aria-label="سرعت پخش">۱×</button>' +
-      '<button type="button" class="player__btn" data-act="pip" aria-label="تصویر در تصویر" hidden>' +
-      PLAYER_ICONS.pip +
+      '<button type="button" class="player__btn" data-act="mute" aria-label="صدا" aria-pressed="false">' +
+      PLAYER_ICONS.volume +
+      "</button>" +
+      '<button type="button" class="player__btn" data-act="more" aria-label="گزینه‌های بیشتر" aria-haspopup="true" aria-expanded="false">' +
+      PLAYER_ICONS.more +
       "</button>" +
       '<button type="button" class="player__btn" data-act="full" aria-label="تمام‌صفحه">' +
       PLAYER_ICONS.full +
       "</button>" +
+      "</div>" +
+      '<div class="player__menu" hidden>' +
+      '<div class="player__menu-row">' +
+      '<span class="player__menu-label">صدا</span>' +
+      '<input type="range" class="player__volume" min="0" max="100" value="100" step="1" aria-label="میزان صدا">' +
+      "</div>" +
+      '<button type="button" class="player__menu-item" data-act="speed" aria-label="سرعت پخش">' +
+      '<span>سرعت پخش</span><span class="player__menu-value">۱×</span>' +
+      "</button>" +
+      '<button type="button" class="player__menu-item" data-act="back">' +
+      "<span>۱۰ ثانیه عقب</span>" + PLAYER_ICONS.back +
+      "</button>" +
+      '<button type="button" class="player__menu-item" data-act="fwd">' +
+      "<span>۱۰ ثانیه جلو</span>" + PLAYER_ICONS.fwd +
+      "</button>" +
+      '<button type="button" class="player__menu-item" data-act="pip" hidden>' +
+      "<span>تصویر در تصویر</span>" + PLAYER_ICONS.pip +
+      "</button>" +
       (downloadHref
-        ? '<a class="player__btn" href="' + downloadHref + '" download aria-label="دانلود ویدیو">' + PLAYER_ICONS.download + "</a>"
+        ? '<a class="player__menu-item player__menu-download" href="' + downloadHref + '" download aria-label="دانلود ویدیو">' +
+          "<span>دانلود ویدیو</span>" + PLAYER_ICONS.download +
+          "</a>"
         : "") +
       "</div>";
 
@@ -3482,12 +3506,92 @@
     var pipBtn = wrapper.querySelector('[data-act="pip"]');
     var fullBtn = wrapper.querySelector('[data-act="full"]');
     var note = wrapper.querySelector(".player__note");
+    var menu = wrapper.querySelector(".player__menu");
+    var moreBtn = wrapper.querySelector('[data-act="more"]');
+    var skipToast = wrapper.querySelector(".player__skip");
+    var speedValue = speedBtn ? speedBtn.querySelector(".player__menu-value") : null;
 
     var speeds = [1, 1.25, 1.5, 0.75, 2];
     var speedIndex = 0;
     var subsOn = false;
     var startAt = video.loop ? 0 : readVideoStart(downloadHref || video.currentSrc);
     var resumed = false;
+
+    /* پنهان‌شدن خودکار نوار کنترل هنگام پخش: با هر حرکت یا لمس برمی‌گردد و
+       وقتی ویدیو متوقف است همیشه دیده می‌شود. */
+    var idleTimer = null;
+    var skipTimer = null;
+
+    function pokeControls() {
+      wrapper.classList.remove("is-idle");
+      if (idleTimer) window.clearTimeout(idleTimer);
+      idleTimer = null;
+      if (video.paused || !menu.hidden) return;
+      idleTimer = window.setTimeout(function () {
+        if (!video.paused && menu.hidden) wrapper.classList.add("is-idle");
+      }, 2500);
+    }
+
+    function setMenuOpen(open) {
+      if (!menu || !moreBtn) return;
+      menu.hidden = !open;
+      moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        wrapper.classList.remove("is-idle");
+        if (idleTimer) window.clearTimeout(idleTimer);
+        idleTimer = null;
+      } else {
+        pokeControls();
+      }
+    }
+
+    function showSkip(text) {
+      if (!skipToast) return;
+      skipToast.textContent = text;
+      skipToast.classList.add("is-show");
+      if (skipTimer) window.clearTimeout(skipTimer);
+      skipTimer = window.setTimeout(function () {
+        skipToast.classList.remove("is-show");
+      }, 900);
+    }
+
+    function paintSeek() {
+      var pct = Math.max(0, Math.min(100, Number(seek.value) / 10));
+      seek.style.setProperty("--seek-pct", pct + "%");
+    }
+
+    function seekBy(delta, label) {
+      if (!isFinite(video.duration)) return;
+      video.currentTime = Math.max(
+        0,
+        Math.min(Math.max(0, video.duration - 0.1), video.currentTime + delta)
+      );
+      if (label) showSkip(label);
+      pokeControls();
+    }
+
+    wrapper.addEventListener("pointermove", pokeControls);
+    wrapper.addEventListener("pointerdown", pokeControls);
+    wrapper.addEventListener("touchstart", pokeControls, { passive: true });
+    wrapper.addEventListener("focusin", pokeControls);
+
+    if (moreBtn) {
+      moreBtn.addEventListener("click", function () {
+        setMenuOpen(menu.hidden);
+      });
+    }
+
+    function onDocPointerDown(ev) {
+      if (!menu.hidden && !wrapper.contains(ev.target)) setMenuOpen(false);
+    }
+    document.addEventListener("pointerdown", onDocPointerDown);
+    document.addEventListener("fullscreenchange", pokeControls);
+    onPageCleanup(function () {
+      if (idleTimer) window.clearTimeout(idleTimer);
+      if (skipTimer) window.clearTimeout(skipTimer);
+      document.removeEventListener("pointerdown", onDocPointerDown);
+      document.removeEventListener("fullscreenchange", pokeControls);
+    });
 
     if (subsTrack) {
       subsBtn.hidden = false;
@@ -3502,6 +3606,7 @@
 
     /* کاور تا وقتی ویدیو واقعاً موجود است */
     function markUnavailable() {
+      setMenuOpen(false);
       host.classList.add("is-unavailable");
       wrapper.classList.add("is-unavailable");
       note.hidden = false;
@@ -3518,6 +3623,7 @@
     video.addEventListener("loadedmetadata", function () {
       markAvailable();
       timeTotal.textContent = formatClock(video.duration);
+      paintSeek();
       if (startAt > 2 && startAt < video.duration - 2) {
         video.currentTime = startAt;
         resumed = true;
@@ -3542,6 +3648,7 @@
         toggleBtns[i].setAttribute("aria-label", paused ? "پخش" : "مکث");
       }
       bigPlay.hidden = !paused || host.classList.contains("is-unavailable");
+      pokeControls();
     }
 
     function toggle() {
@@ -3557,16 +3664,24 @@
       toggleBtns[t].addEventListener("click", toggle);
     }
 
-    wrapper.querySelector('[data-act="back"]').addEventListener("click", function () {
-      video.currentTime = Math.max(0, video.currentTime - 10);
-    });
-
-    wrapper.querySelector('[data-act="fwd"]').addEventListener("click", function () {
-      if (!isFinite(video.duration)) return;
-      video.currentTime = Math.min(video.duration - 0.1, video.currentTime + 10);
-    });
+    /* دکمه‌های پرش هم در نوار اصلی هستند و هم داخل منوی بیشتر (برای موبایل) */
+    var backBtns = wrapper.querySelectorAll('[data-act="back"]');
+    for (var b = 0; b < backBtns.length; b++) {
+      backBtns[b].addEventListener("click", function () {
+        seekBy(-10, "۱۰ ثانیه عقب");
+        setMenuOpen(false);
+      });
+    }
+    var fwdBtns = wrapper.querySelectorAll('[data-act="fwd"]');
+    for (var f = 0; f < fwdBtns.length; f++) {
+      fwdBtns[f].addEventListener("click", function () {
+        seekBy(10, "۱۰ ثانیه جلو");
+        setMenuOpen(false);
+      });
+    }
 
     seek.addEventListener("input", function () {
+      paintSeek();
       if (!isFinite(video.duration)) return;
       video.currentTime = (Number(seek.value) / 1000) * video.duration;
     });
@@ -3575,6 +3690,7 @@
       if (isFinite(video.duration) && video.duration > 0) {
         seek.value = String(Math.round((video.currentTime / video.duration) * 1000));
         timeCurrent.textContent = formatClock(video.currentTime);
+        paintSeek();
       }
     });
 
@@ -3635,12 +3751,14 @@
     speedBtn.addEventListener("click", function () {
       speedIndex = (speedIndex + 1) % speeds.length;
       video.playbackRate = speeds[speedIndex];
-      speedBtn.textContent = speedLabels[speedIndex];
+      if (speedValue) speedValue.textContent = speedLabels[speedIndex];
+      else speedBtn.textContent = speedLabels[speedIndex];
       speedBtn.setAttribute("aria-label", "سرعت پخش: " + speedLabels[speedIndex]);
     });
 
     if (!pipBtn.hidden) {
       pipBtn.addEventListener("click", function () {
+        setMenuOpen(false);
         if (document.pictureInPictureElement) {
           document.exitPictureInPicture().catch(function () {});
         } else {
@@ -3648,6 +3766,40 @@
         }
       });
     }
+
+    var downloadLink = wrapper.querySelector("a.player__menu-download");
+    if (downloadLink) {
+      downloadLink.addEventListener("click", function () {
+        setMenuOpen(false);
+      });
+    }
+
+    /* میانبرهای صفحه‌کلید؛ روی اسلایدرها و دکمه‌ها رفتار بومی مرورگر دست‌نخورده می‌ماند */
+    wrapper.addEventListener("keydown", function (ev) {
+      var tag = ev.target && ev.target.tagName ? ev.target.tagName : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      var key = ev.key;
+      if (key === " " || key === "k" || key === "K") {
+        if (tag === "BUTTON" || tag === "A") return;
+        ev.preventDefault();
+        toggle();
+        pokeControls();
+      } else if (key === "ArrowLeft") {
+        ev.preventDefault();
+        seekBy(5, "۵ ثانیه جلو");
+      } else if (key === "ArrowRight") {
+        ev.preventDefault();
+        seekBy(-5, "۵ ثانیه عقب");
+      } else if (key === "m" || key === "M") {
+        muteBtn.click();
+      } else if (key === "f" || key === "F") {
+        toggleFull();
+      } else if (key === "c" || key === "C") {
+        if (subsTrack && !subsBtn.hidden) subsBtn.click();
+      } else if (key === "Escape") {
+        if (!menu.hidden) setMenuOpen(false);
+      }
+    });
 
     function toggleFull() {
       if (document.fullscreenElement) {
@@ -3715,7 +3867,7 @@
         }
       }
       if (entry.poster) video.setAttribute("poster", resolveMediaUrl(entry.poster));
-      var link = wrapper.querySelector("a.player__btn[download]");
+      var link = wrapper.querySelector("a.player__menu-download");
       if (link && entry.mp4) link.setAttribute("href", resolveMediaUrl(entry.mp4));
     }
 
@@ -3765,6 +3917,7 @@
 
     syncPlayState();
     syncVolume();
+    paintSeek();
   }
 
   /* ------------------------------------------------------------------------
