@@ -310,7 +310,7 @@ def stage_final(out: Path) -> dict:
     poster_source: Path | None = None
 
     for index, (slug, class_name, text) in enumerate(SCENES, start=1):
-        video = render_manim_scene(class_name, slug, media_dir, "1920x1080", 30)
+        video = render_manim_scene(class_name, slug, media_dir, "1920,1080", 30)
         video_duration = probe_duration(video)
         audio, audio_duration, has_voice = synthesize_narration(
             slug, text, wav_dir, video_duration
