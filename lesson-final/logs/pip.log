@@ -1,0 +1,23 @@
+Collecting pillow<14,>=10 (from -r video/absolute-value-geometry/requirements.txt (line 1))
+  Using cached pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting arabic-reshaper>=3.0 (from -r video/absolute-value-geometry/requirements.txt (line 2))
+  Downloading arabic_reshaper-3.1.0-py3-none-any.whl.metadata (13 kB)
+Collecting python-bidi>=0.4.2 (from -r video/absolute-value-geometry/requirements.txt (line 3))
+  Downloading python_bidi-0.6.12-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.3 kB)
+Collecting numpy<3,>=1.26 (from -r video/absolute-value-geometry/requirements.txt (line 4))
+  Using cached numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting imageio-ffmpeg>=0.5 (from -r video/absolute-value-geometry/requirements.txt (line 5))
+  Downloading imageio_ffmpeg-0.8.2-py3-none-manylinux_2_28_x86_64.whl.metadata (1.5 kB)
+Collecting fonttools>=4.50 (from fonttools[brotli]>=4.50->-r video/absolute-value-geometry/requirements.txt (line 6))
+  Using cached fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+WARNING: fonttools 4.69.1 does not provide the extra 'brotli'
+Using cached pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+Using cached numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+Downloading arabic_reshaper-3.1.0-py3-none-any.whl (20 kB)
+Downloading python_bidi-0.6.12-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (298 kB)
+Downloading imageio_ffmpeg-0.8.2-py3-none-manylinux_2_28_x86_64.whl (68.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 68.0/68.0 MB 50.9 MB/s  0:00:01
+Using cached fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+Installing collected packages: python-bidi, pillow, numpy, imageio-ffmpeg, fonttools, arabic-reshaper
+
+Successfully installed arabic-reshaper-3.1.0 fonttools-4.69.1 imageio-ffmpeg-0.8.2 numpy-2.4.6 pillow-13.0.0 python-bidi-0.6.12

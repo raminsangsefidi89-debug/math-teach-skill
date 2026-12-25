@@ -1,0 +1,15 @@
+The WOFF2 decoder requires the Brotli Python extension, available at: https://github.com/google/brotli
+Traceback (most recent call last):
+  File "/home/runner/work/math-teach-skill/math-teach-skill/video/absolute-value-geometry/build.py", line 1570, in <module>
+    main()
+  File "/home/runner/work/math-teach-skill/math-teach-skill/video/absolute-value-geometry/build.py", line 1486, in main
+    ensure_fonts()
+  File "/home/runner/work/math-teach-skill/math-teach-skill/video/absolute-value-geometry/build.py", line 168, in ensure_fonts
+    TTFont(str(src)).save(str(FONT_DIR / name))
+    ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fontTools/ttLib/ttFont.py", line 335, in __init__
+    self.reader = SFNTReader(
+                  ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fontTools/ttLib/woff2.py", line 125, in __init__
+    raise ImportError("No module named brotli")
+ImportError: No module named brotli
