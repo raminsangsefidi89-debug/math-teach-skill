@@ -26,6 +26,7 @@ tests/spa-tests/
 
 # فونت‌های تولیدی خط ویدیوی درس
 video/absolute-value-geometry/fonts/
+video/quadratic-vertex/fonts/
 
 # وابستگی‌های آزمون (سایت استاتیک است؛ چیزی برای build نیست)
 package-lock.json
