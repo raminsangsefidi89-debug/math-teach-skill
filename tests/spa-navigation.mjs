@@ -433,11 +433,15 @@ async function runMediaProbe(browser) {
         check(`${label}: پلیر ویدیو ساخته شد`, false, "میز ویدیو هست اما source ندارد");
       } else if (!video.none) {
         const names = { 1: "ABORTED", 2: "NETWORK", 3: "DECODE", 4: "SRC_NOT_SUPPORTED" };
+        const detail =
+          `error=${video.errorCode ? names[video.errorCode] || video.errorCode : "none"} ` +
+          `ready=${video.readyBefore}→${video.readyAfter} t=${(video.time || 0).toFixed(2)} ` +
+          `dur=${video.duration ? Math.round(video.duration) + "s" : "?"} play=${video.playResult || video.playException || "-"}`;
         if (shouldPlay) {
           check(
             `${label}: فایل ویدیو بار می‌شود و پخش می‌شود`,
             video.errorCode === null && (video.readyAfter || 0) >= 2 && (video.time || 0) > 0.2,
-            `error=${video.errorCode ? names[video.errorCode] || video.errorCode : "none"} ready=${video.readyAfter} t=${(video.time || 0).toFixed(2)}`,
+            `${detail} | src=${video.src || "خالی"} | note=${video.noteVisible}`,
           );
           check(
             `${label}: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)`,

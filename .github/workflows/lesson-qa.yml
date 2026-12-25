@@ -58,7 +58,7 @@ jobs:
           rsync -a --exclude .git --exclude .venv --exclude .cache --exclude node_modules \
             "$GITHUB_WORKSPACE"/ /tmp/site/math-teach-skill/
           cd /tmp/site
-          nohup python3 -m http.server 8124 --bind 127.0.0.1 > /tmp/qa-server.log 2>&1 &
+          nohup node "$GITHUB_WORKSPACE/tests/serve-site.mjs" 8124 /tmp/site > /tmp/qa-server.log 2>&1 &
           for i in $(seq 1 30); do
             if curl -sf -o /dev/null http://127.0.0.1:8124/math-teach-skill/index.html; then
               echo "سرور آماده است"; break
