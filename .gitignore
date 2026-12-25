@@ -23,3 +23,6 @@ video/intro/fonts/
 out/
 node_modules/
 tests/spa-tests/
+
+# خروجی ساخت سایت برای Cloudflare Pages
+dist/

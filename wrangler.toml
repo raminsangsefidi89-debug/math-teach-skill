@@ -1,0 +1,4 @@
+# Cloudflare Pages — تنظیمات پروژه برای انتشار دستی یا داشبورد
+name = "math-teach-skill"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-12-01"
