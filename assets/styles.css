@@ -2540,6 +2540,10 @@ html[data-theme="dark"] .intro-video {
   direction: rtl;
 }
 
+.player__bigplay[hidden] {
+  display: none;
+}
+
 .player.is-unavailable .player__video {
   filter: saturate(0.9) brightness(0.94);
 }
