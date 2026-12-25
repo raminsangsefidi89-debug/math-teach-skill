@@ -1,0 +1,134 @@
+name: Render lesson videos
+
+# ویدیوی هر مبحث با Manim + گویندگی محلی Piper رندر می‌شود و روی شاخه‌ی
+# render-artifacts می‌نشیند (ویدیو در git commit نمی‌شود).
+on:
+  push:
+    branches:
+      - "arena/**"
+      - main
+    paths:
+      - "video/lessons/**"
+      - "video/tts/**"
+      - "video/requirements.txt"
+      - ".github/workflows/render-lesson-videos.yml"
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "اسلاگ ویدیوی درس"
+        default: "derivative-tangent"
+        required: false
+      stage:
+        description: "مرحله (storyboard یا final)"
+        default: "final"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-lesson-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SLUG: ${{ github.event.inputs.slug || 'derivative-tangent' }}
+      STAGE: ${{ github.event.inputs.stage || 'final' }}
+      PIPER_VOICE: ${{ vars.PIPER_VOICE || 'fa-IR-gyro-medium' }}
+    steps:
+      - name: دریافت ریپو
+        uses: actions/checkout@v4
+
+      - name: پایتون
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: وابستگی‌های سیستمی (ffmpeg + cairo/pango + TeX)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg libcairo2-dev libpango1.0-dev pkg-config build-essential fonts-dejavu-core \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-extra-utils
+          sudo apt-get install -y --no-install-recommends dvisvgm || true
+          which latex dvisvgm || true
+
+      - name: وابستگی‌های پایتون (Manim + Piper محلی)
+        run: |
+          python -m pip install --upgrade pip wheel setuptools
+          pip install -r video/requirements.txt 2>&1 | tee /tmp/pip.log
+          python -c "import manim, piper; print('manim', manim.__version__)"
+
+      - name: کش مدل‌های گویندگی
+        uses: actions/cache@v4
+        with:
+          path: .cache/piper-voices
+          key: piper-voices-${{ env.PIPER_VOICE }}
+
+      - name: فهرست صداهای فارسی
+        run: python -m video.tts.piper_engine voices | tee /tmp/voices.json || true
+
+      - name: رندر ویدیوی درس
+        run: |
+          set -o pipefail
+          mkdir -p "video/lessons/$SLUG/fonts"
+          python "video/lessons/$SLUG/build.py" --stage "$STAGE" --out out 2>&1 | tee /tmp/build.log
+        env:
+          PYTHONUNBUFFERED: "1"
+
+      - name: نگه‌داشتن خروجی
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lesson-${{ env.SLUG }}-${{ env.STAGE }}
+          path: out
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: گزارش خطا برای بازبینی
+        if: failure()
+        run: |
+          emit() { echo "::error title=$1::$2"; }
+          if [ -f /tmp/build.log ]; then
+            emit "build-head" "$(head -c 850 /tmp/build.log | tr '\n' '|' | sed 's/%/%25/g')"
+            emit "build-errors" "$(grep -n -i -E 'error|exception|traceback|not found|cannot|invalid' /tmp/build.log | tail -n 8 | cut -c1-300 | tr '\n' '|' | sed 's/%/%25/g')"
+            emit "build-tail" "$(tail -c 850 /tmp/build.log | tr '\n' '|' | sed 's/%/%25/g')"
+            emit "scenes-lines" "$(grep -n -A1 'in part_\|in add_watermark\|in caption\|in construct' /tmp/build.log | grep -v '^--' | tail -n 10 | cut -c1-220 | tr '\n' '|' | sed 's/%/%25/g')"
+          fi
+
+      - name: انتشار روی شاخه‌ی render-artifacts
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p out/logs
+          cp /tmp/build.log out/logs/build.log 2>/dev/null || true
+          cp /tmp/pip.log out/logs/pip.log 2>/dev/null || true
+          cp /tmp/voices.json out/logs/voices.json 2>/dev/null || true
+          bash .github/scripts/publish-artifacts.sh "lesson-$SLUG-$STAGE" out 2>&1 | tee /tmp/publish.log
+          if [ "${PIPESTATUS[0]}" != "0" ]; then
+            echo "::error title=publish::$(tail -c 700 /tmp/publish.log | tr '\n' '|' | sed 's/%/%25/g')"
+            exit 1
+          fi
+
+      - name: خلاصه
+        if: always()
+        run: |
+          {
+            echo "### رندر ویدیوی درس: \`$SLUG\` (مرحله \`$STAGE\`)"
+            echo ""
+            echo "صدا: \`$PIPER_VOICE\` (مدل محلی Piper)"
+            echo ""
+            if [ -f out/report.json ]; then
+              echo '```json'
+              cat out/report.json
+              echo '```'
+            fi
+            ls -la out || true
+          } >> "$GITHUB_STEP_SUMMARY"
