@@ -605,7 +605,31 @@ class Intro(Scene):
             run_time=0.9,
         )
 
-        def make_card(title: str, topic: str, ready: bool) -> VGroup:
+        # متن‌ها بیرون از تابع ساخته می‌شوند (ساخت متن درون تابع تودرتو در Manim
+        # می‌تواند هندسه‌ی خالی برگرداند؛ این‌جا اندازه‌گیری و گزارش می‌شود).
+        badge_labels = [
+            fa_text("جبر و توابع", size=22, color=TEAL),
+            fa_text("توابع", size=22, color="#6e6256"),
+            fa_text("مثلثات", size=22, color="#6e6256"),
+        ]
+        state_labels = [
+            fa_text("آماده‌ی مطالعه", size=22, color=SIENNA),
+            fa_text("به‌زودی", size=22, color="#6e6256"),
+            fa_text("به‌زودی", size=22, color="#6e6256"),
+        ]
+        titles = [
+            "معادله درجه دوم و رأس سهمی",
+            "تابع خطی و شیب",
+            "موج سینوسی و دامنه",
+        ]
+        title_labels = [fa_text(title, size=20, color=INK, weight="BOLD") for title in titles]
+        for label in badge_labels + state_labels + title_labels:
+            try:
+                print(f"[info] label width={label.width:.3f} points={len(label.points)}")
+            except Exception as exc:  # pragma: no cover
+                print(f"[warn] اندازه‌گیری متن ناموفق: {exc}")
+
+        def make_card(index: int, ready: bool) -> VGroup:
             card = RoundedRectangle(
                 corner_radius=0.16,
                 width=3.15,
@@ -617,22 +641,17 @@ class Intro(Scene):
             )
             badge = RoundedRectangle(
                 corner_radius=0.12,
-                width=1.6,
-                height=0.36,
+                width=1.55,
+                height=0.34,
                 stroke_width=0,
                 fill_color=TEAL_SOFT if ready else "#efe8da",
                 fill_opacity=1.0,
             )
             place(badge, card.get_top() + DOWN * 0.30)
-            badge_text = fa_text(topic, size=24, color=TEAL if ready else "#6e6256").scale(0.62)
-            try:
-                print(f"[info] badge {topic!r} width={badge_text.width:.3f} points={len(badge_text.points)}")
-            except Exception as exc:  # pragma: no cover
-                print(f"[warn] اندازه‌گیری badge ناموفق: {exc}")
+            badge_text = badge_labels[index].scale(0.62)
             place(badge_text, badge.get_center())
-            badge_text.set_z_index(6)
 
-            title_text = fa_text(title, size=20, color=INK, weight="BOLD")
+            title_text = title_labels[index]
             try:
                 if title_text.width > 2.75:
                     title_text.scale_to_fit_width(2.75)
@@ -640,18 +659,14 @@ class Intro(Scene):
                 print(f"[warn] تنظیم عرض عنوان ناموفق: {exc}")
             place(title_text, card.get_center() + DOWN * 0.02)
 
-            state_text = fa_text(
-                "آماده‌ی مطالعه" if ready else "به‌زودی",
-                size=24,
-                color=SIENNA if ready else "#6e6256",
-            ).scale(0.58)
+            state_text = state_labels[index].scale(0.58)
             place(state_text, card.get_bottom() + UP * 0.28)
             return VGroup(card, badge, badge_text, title_text, state_text)
 
         cards = VGroup(
-            make_card("معادله درجه دوم و رأس سهمی", "جبر و توابع", True),
-            make_card("تابع خطی و شیب", "توابع", False),
-            make_card("موج سینوسی و دامنه", "مثلثات", False),
+            make_card(0, True),
+            make_card(1, False),
+            make_card(2, False),
         ).arrange(RIGHT, buff=0.36)
         cards.move_to(np.array([0.0, 0.45, 0.0]))
         if cards.width > FRAME_W - 1.4:
