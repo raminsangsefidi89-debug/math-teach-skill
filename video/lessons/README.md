@@ -21,3 +21,21 @@ PIPER_VOICE=fa_IR-ganji-medium python video/lessons/derivative-tangent/build.py 
 رندر فقط در GitHub Actions انجام می‌شود (workflow `render-lesson-videos.yml`) و خروجی روی شاخه‌ی `render-artifacts` می‌نشیند.
 
 **صدا:** هیچ API ابری در کار نیست؛ مدل [Piper](https://github.com/OHF-Voice/piper1-gpl) روی همان رانر اجرا می‌شود و صداهای فارسی از مخزن رسمی صداهای Piper دانلود و در `.cache/piper-voices/` کش می‌شوند. صدا را با `PIPER_VOICE` یا متغیر مخزن `PIPER_VOICE` عوض کن.
+
+---
+
+## درس آماده‌شده: «مشتق و خط مماس»
+
+| مورد | مقدار |
+| --- | --- |
+| اسلاگ | `derivative-tangent` |
+| مدت | ۵۸ ثانیه، ۶ صحنه |
+| صدا | `fa_IR-gyro-medium` از مدل محلی Piper (روی رانر) |
+| خروجی‌ها | `media/derivative-tangent.{mp4,webm}`, `-vertical.mp4`, `-poster*.webp`, `.fa.vtt`, `media/derivative-tangent.json` |
+| روی سایت | بخش «ویدیوی آموزشی» در `index.html` با پخش‌کنندهٔ خودمان |
+
+نکته‌ها:
+
+- زیرنویس (`vet`) از **متن گویندگی** ساخته می‌شود، نه از عنوان صحنه؛ مدت هر خط از طول فایل صوتی همان خط می‌آید.
+- نام صدا باید قالب `<lang>_<REGION>-<name>-<quality>` را داشته باشد (مثل `fa_IR-gyro-medium`)؛ `video/tts/piper_engine.py` نام نامعتبر را رد می‌کند تا ویدیو بی‌صدا منتشر نشود.
+- پخش‌کنندهٔ سایت کلید `entry` در فایل manifest (`media/derivative-tangent.json`) را می‌خواند و تنها وقتی `available: true` باشد منبع‌ها را وصل می‌کند.

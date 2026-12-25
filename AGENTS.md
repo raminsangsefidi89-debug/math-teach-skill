@@ -134,3 +134,12 @@
 - [ ] صفحه `index.html` و `lessons/_template.html` هیچ فایل JSXGraph بارگذاری نکنند.
 - [ ] صفحه‌های نموداردار، JSXGraph را فقط از `../vendor/jsxgraph/` بارگذاری کنند و با تغییر تم روشن/تاریک هماهنگ شوند.
 - [ ] هیچ فایلی بدون اجازه کاربر حذف نشده باشد و تنظیمات مخزن تغییر نکرده باشد.
+
+
+### ویدیوی درس (مشتق و خط مماس)
+
+- ساخت با `python video/lessons/derivative-tangent/build.py --stage storyboard|final` یا اجرای دستی workflow «Render lesson videos» (`render-lesson-videos.yml`).
+- گویندگی فقط با مدل محلی Piper (`video/tts/piper_engine.py`)؛ هیچ API ابری و هیچ کلیدی لازم نیست. مدل‌ها در `.cache/piper-voices` کش می‌شوند.
+- نام صدا باید `xx_YY-name-quality` باشد؛ نام با خط تیره باعث خطای Piper و ویدیوی بی‌صدا می‌شود (اعتبارسنجی در `resolve_voice`).
+- خروجی‌های نهایی فقط در `media/` نگه داشته می‌شوند (mp4/webm/vertical/poster/vtt/manifest)؛ رندر خام در `out/` و در گیت نمی‌آید.
+- زیرنویس از متن گویندگی تولید می‌شود تا با صدا هم‌خوان باشد.

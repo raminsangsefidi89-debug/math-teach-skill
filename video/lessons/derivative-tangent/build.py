@@ -324,7 +324,7 @@ def mix_audio(video: Path, clips: list[dict], music: Path, target: Path) -> Path
 
 
 def write_vtt(path: Path, clips: list[dict]) -> Path:
-    durations = {clip["key"]: clip["duration"] for clip in clips}
+    """زیرنویس از متن واقعی گویندگی ساخته می‌شود (نه از عنوان صحنه)."""
 
     def stamp(seconds: float) -> str:
         hours = int(seconds // 3600)
@@ -333,12 +333,16 @@ def write_vtt(path: Path, clips: list[dict]) -> Path:
         return f"{hours:02d}:{minutes:02d}:{secs:06.3f}"
 
     lines = ["WEBVTT", ""]
-    for idx, (text, start, end) in enumerate(SCENE_SPANS, start=1):
-        spoken = durations.get(f"s{idx}", 0.0)
-        cue_end = min(end - 0.05, start + max(spoken + 0.7, 1.8))
-        lines.append(str(idx))
-        lines.append(f"{stamp(start)} --> {stamp(cue_end)} line:86% position:50% align:middle")
-        lines.append(text)
+    index = 0
+    for clip in clips:
+        if clip["duration"] <= 0:
+            continue
+        index += 1
+        start = clip["start"]
+        end = min(start + clip["duration"] + 0.4, start + clip["duration"] + 1.2)
+        lines.append(str(index))
+        lines.append(f"{stamp(start)} --> {stamp(end)} line:86% position:50% align:middle")
+        lines.append(clip["text"])
         lines.append("")
     path.write_text("\n".join(lines), encoding="utf-8")
     log(f"زیرنویس نوشته شد: {path}")

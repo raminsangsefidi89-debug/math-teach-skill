@@ -2330,7 +2330,7 @@
           return res.json();
         })
         .then(function (manifest) {
-          var entry = (manifest && manifest.intro) || null;
+          var entry = (manifest && (manifest.entry || manifest.intro)) || null;
           if (!entry || !entry.available) {
             markUnavailable();
             return;
