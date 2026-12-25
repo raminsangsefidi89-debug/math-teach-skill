@@ -1,1 +1,1 @@
-fa-IR-gyro-medium
+fa_IR-gyro-medium

@@ -1,26 +1,19 @@
 {
-  "voice": "fa-IR-gyro-medium",
+  "voice": "fa_IR-gyro-medium",
   "total_seconds": 58.0,
   "files": {
-    "derivative-tangent.mp4": 2298.0,
-    "derivative-tangent.webm": 5643.0,
-    "derivative-tangent-vertical.mp4": 1652.0,
+    "derivative-tangent.mp4": 2258.9,
+    "derivative-tangent.webm": 5708.3,
+    "derivative-tangent-vertical.mp4": 1664.8,
     "poster.webp": 17.0
   },
   "narration_seconds": {
-    "s1": 0.0,
-    "s2": 0.0,
-    "s3": 0.0,
-    "s4": 0.0,
-    "s5": 0.0,
-    "s6": 0.0
+    "s1": 4.383,
+    "s2": 4.4,
+    "s3": 5.016,
+    "s4": 5.062,
+    "s5": 5.062,
+    "s6": 3.071
   },
-  "missing_narration": [
-    "s1",
-    "s2",
-    "s3",
-    "s4",
-    "s5",
-    "s6"
-  ]
+  "missing_narration": []
 }
