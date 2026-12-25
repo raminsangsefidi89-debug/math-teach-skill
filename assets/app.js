@@ -1751,7 +1751,21 @@
     } else {
       window.scrollTo(0, 0);
     }
+    /* مستقیم روی عنصر اسکرول‌شونده هم صفر می‌کنیم؛ بعضی مرورگرها پس از
+       View Transition موقعیت قبلی را برمی‌گردانند. */
+    var scroller = document.scrollingElement || document.documentElement;
+    if (scroller && !pendingScroll.elementId) {
+      scroller.scrollTop = typeof pendingScroll.scrollY === "number" ? pendingScroll.scrollY : 0;
+      scroller.scrollLeft = 0;
+    }
     htmlStyle.scrollBehavior = previousBehavior;
+
+    if (!pendingScroll.repeated) {
+      pendingScroll.repeated = true;
+      window.requestAnimationFrame(function () {
+        window.setTimeout(applyPendingScroll, 0);
+      });
+    }
   }
 
   function collectBodyData(bodyEl) {

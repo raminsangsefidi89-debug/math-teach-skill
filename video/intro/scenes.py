@@ -278,7 +278,8 @@ class Intro(Scene):
 
         caption = self.show_caption(fa_text("یک دایره، یک موج می‌سازد", size=42, weight="BOLD"))
         self.wait_to(SCENE_WINDOWS[1][1])
-        return VGroup(circle, axis, wave, radius, bridge, caption, theta)
+        # theta از نوع ValueTracker است و VMobject نیست؛ پس Group
+        return Group(circle, axis, wave, radius, bridge, caption, theta)
 
     def _wave_partial(self, theta: ValueTracker):
         def build() -> VMobject:
@@ -383,7 +384,7 @@ class Intro(Scene):
         self.wait_to(SCENE_WINDOWS[2][1])
         for mob in (tangent_line, slope_label):
             mob.clear_updaters()
-        return VGroup(
+        return Group(
             axis, y_axis, ticks, labels, wave, tangent_line, slope_label, caption, x0
         )
 

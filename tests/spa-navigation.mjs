@@ -104,8 +104,11 @@ async function runSuite(browser, name, contextOptions) {
           return active.tagName === "H1" || active.closest("main") !== null;
         });
         check("فوکوس به محتوای صفحه‌ی تازه رفت", focusOk);
-        const scrollOk = await page.evaluate(() => window.scrollY < 40);
-        check("اسکرول به بالا برگشت", scrollOk);
+        const scrollInfo = await page.evaluate(() => ({
+          y: window.scrollY,
+          top: (document.scrollingElement || document.documentElement).scrollTop,
+        }));
+        check("اسکرول به بالا برگشت", scrollInfo.y < 40, JSON.stringify(scrollInfo));
         await page.screenshot({
           path: path.join(OUT, `${name}-lesson.png`),
           fullPage: false,
