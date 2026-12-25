@@ -99,7 +99,44 @@
   <main class="container catalog-main">
     <!-- هیروی ویدیویی: ویدیوی معرفی، بی‌صدا و بی‌وقفه، بالای صفحه -->
     <section class="hero" aria-labelledby="catalog-heading" data-hero>
-      <div class="container hero__inner">
+      <div class="hero__media">
+        <video
+          class="hero__video"
+          data-hero-video
+          data-audio-src="./media/intro.mp4"
+          poster="./media/poster-hero.webp"
+          muted
+          loop
+          playsinline
+          preload="auto"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <source src="./media/hero-loop.webm" type="video/webm">
+          <source src="./media/hero-loop.mp4" type="video/mp4">
+          <track kind="subtitles" src="./media/intro.fa.vtt" srclang="fa" label="فارسی" data-hero-track>
+        </video>
+
+        <span class="hero__scrim" aria-hidden="true"></span>
+
+        <div class="hero__controls">
+          <button type="button" class="hero__ctrl" data-hero-toggle aria-label="توقف ویدیو" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="9" y1="5" x2="9" y2="19"></line>
+              <line x1="15" y1="5" x2="15" y2="19"></line>
+            </svg>
+          </button>
+          <button type="button" class="hero__ctrl" data-hero-sound aria-label="پخش ویدیو با صدا و گویندگی فارسی" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 9.5h3L12 5v14l-5-4.5H4z"></path>
+              <path d="M16 8.5a5 5 0 0 1 0 7"></path>
+              <path d="M18.5 6a8.5 8.5 0 0 1 0 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="container hero__copywrap">
         <div class="hero__copy catalog-hero__copy">
           <span class="catalog-hero__eyebrow">آموزش تعاملی و روان ریاضی</span>
           <h1 id="catalog-heading" class="catalog-hero__title">
@@ -145,43 +182,6 @@
 
           <p class="hero__caption" data-hero-caption hidden></p>
         </div>
-
-      <div class="hero__media">
-        <video
-          class="hero__video"
-          data-hero-video
-          data-audio-src="./media/intro.mp4"
-          poster="./media/poster-hero.webp"
-          muted
-          loop
-          playsinline
-          preload="auto"
-          tabindex="-1"
-          aria-hidden="true"
-        >
-          <source src="./media/hero-loop.webm" type="video/webm">
-          <source src="./media/hero-loop.mp4" type="video/mp4">
-          <track kind="subtitles" src="./media/intro.fa.vtt" srclang="fa" label="فارسی" data-hero-track>
-        </video>
-
-        <span class="hero__scrim" aria-hidden="true"></span>
-
-        <div class="hero__controls">
-          <button type="button" class="hero__ctrl" data-hero-toggle aria-label="توقف ویدیو" aria-pressed="false">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="9" y1="5" x2="9" y2="19"></line>
-              <line x1="15" y1="5" x2="15" y2="19"></line>
-            </svg>
-          </button>
-          <button type="button" class="hero__ctrl" data-hero-sound aria-label="پخش ویدیو با صدا و گویندگی فارسی" aria-pressed="false">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 9.5h3L12 5v14l-5-4.5H4z"></path>
-              <path d="M16 8.5a5 5 0 0 1 0 7"></path>
-              <path d="M18.5 6a8.5 8.5 0 0 1 0 12"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
       </div>
     </section>
 
