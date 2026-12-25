@@ -1,0 +1,86 @@
+{
+  "stage": "storyboard",
+  "scenes": [
+    {
+      "index": 1,
+      "slug": "ball-hook",
+      "class": "BallHook",
+      "duration": 7.133,
+      "mid_frame": "out/storyboard/scene-01-mid.png",
+      "end_frame": "out/storyboard/scene-01-end.png",
+      "preview": "out/preview-01-ball-hook.mp4"
+    },
+    {
+      "index": 2,
+      "slug": "symmetry",
+      "class": "Symmetry",
+      "duration": 6.533,
+      "mid_frame": "out/storyboard/scene-02-mid.png",
+      "end_frame": "out/storyboard/scene-02-end.png",
+      "preview": "out/preview-02-symmetry.mp4"
+    },
+    {
+      "index": 3,
+      "slug": "main-example",
+      "class": "MainExample",
+      "duration": 7.933,
+      "mid_frame": "out/storyboard/scene-03-mid.png",
+      "end_frame": "out/storyboard/scene-03-end.png",
+      "preview": "out/preview-03-main-example.mp4"
+    },
+    {
+      "index": 4,
+      "slug": "find-h",
+      "class": "FindH",
+      "duration": 7.133,
+      "mid_frame": "out/storyboard/scene-04-mid.png",
+      "end_frame": "out/storyboard/scene-04-end.png",
+      "preview": "out/preview-04-find-h.mp4"
+    },
+    {
+      "index": 5,
+      "slug": "find-k",
+      "class": "FindK",
+      "duration": 8.133,
+      "mid_frame": "out/storyboard/scene-05-mid.png",
+      "end_frame": "out/storyboard/scene-05-end.png",
+      "preview": "out/preview-05-find-k.mp4"
+    },
+    {
+      "index": 6,
+      "slug": "roots",
+      "class": "Roots",
+      "duration": 6.933,
+      "mid_frame": "out/storyboard/scene-06-mid.png",
+      "end_frame": "out/storyboard/scene-06-end.png",
+      "preview": "out/preview-06-roots.mp4"
+    },
+    {
+      "index": 7,
+      "slug": "shortcut-delta",
+      "class": "ShortcutDelta",
+      "duration": 8.2,
+      "mid_frame": "out/storyboard/scene-07-mid.png",
+      "end_frame": "out/storyboard/scene-07-end.png",
+      "preview": "out/preview-07-shortcut-delta.mp4"
+    },
+    {
+      "index": 8,
+      "slug": "reverse-ball",
+      "class": "ReverseBall",
+      "duration": 8.466,
+      "mid_frame": "out/storyboard/scene-08-mid.png",
+      "end_frame": "out/storyboard/scene-08-end.png",
+      "preview": "out/preview-08-reverse-ball.mp4"
+    },
+    {
+      "index": 9,
+      "slug": "summary",
+      "class": "Summary",
+      "duration": 6.266,
+      "mid_frame": "out/storyboard/scene-09-mid.png",
+      "end_frame": "out/storyboard/scene-09-end.png",
+      "preview": "out/preview-09-summary.mp4"
+    }
+  ]
+}

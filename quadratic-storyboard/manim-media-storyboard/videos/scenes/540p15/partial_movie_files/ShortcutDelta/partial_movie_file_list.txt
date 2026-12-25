@@ -1,0 +1,8 @@
+# This file records the segment order used by Manim.
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-storyboard/videos/scenes/540p15/partial_movie_files/ShortcutDelta/39cd661dab92d33e8dd070b4b71aa0015a7b53196a101f7a0f9fcf2dabb4bf00.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-storyboard/videos/scenes/540p15/partial_movie_files/ShortcutDelta/5786ab45a5c0b97cb5827e9f2ea2331700bb118d9287a8b9fe32f3276de2587f.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-storyboard/videos/scenes/540p15/partial_movie_files/ShortcutDelta/b2ef4b5fe1fcd2c219489313c8510d85f5d879859ab67ad282e3836d934710e2.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-storyboard/videos/scenes/540p15/partial_movie_files/ShortcutDelta/8fb0c2cc8ba7d6c18f4ba52e02dc8af2c023e9277a8acc6808f51ef172bab14c.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-storyboard/videos/scenes/540p15/partial_movie_files/ShortcutDelta/c4185bb5f080cd56dd43d6d9e446f372121941c38624af6bd331fed8958a56a7.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-storyboard/videos/scenes/540p15/partial_movie_files/ShortcutDelta/d52982c00803236e2390f9725cc9c44326d7dfe227347a79eccca523981eacbd.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-storyboard/videos/scenes/540p15/partial_movie_files/ShortcutDelta/f983f11ceec42f0009216f6a9345a51057844cab88c9245098b5647ea00a6edb.mp4'

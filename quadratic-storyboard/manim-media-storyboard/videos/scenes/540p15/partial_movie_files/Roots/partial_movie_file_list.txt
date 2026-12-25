@@ -1,0 +1,8 @@
+# This file records the segment order used by Manim.
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-storyboard/videos/scenes/540p15/partial_movie_files/Roots/27078bf89e2fa3ab14467f7af5a5fcce40356e6bbc9c4a86e996d1c0e048fbee.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-storyboard/videos/scenes/540p15/partial_movie_files/Roots/a4d650fa8492717821ceb983fae753406a281c74cc506345cc2345c0a4340137.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-storyboard/videos/scenes/540p15/partial_movie_files/Roots/ad1754fb041cac802afd2afb520b8cdf1085c0bf51642ce60aa34d99cae3bcac.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-storyboard/videos/scenes/540p15/partial_movie_files/Roots/45370dc05d704eec0544870d2bd2a364d47578089e2a5c878cfb90b8d226ab5a.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-storyboard/videos/scenes/540p15/partial_movie_files/Roots/cc37f9132a7f721a1b1886fc5f08e431285871754849753a3bc388051d206762.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-storyboard/videos/scenes/540p15/partial_movie_files/Roots/55af8774db297fc172cc4f1419d561f1e0bbac82d8cf73e9c5d777b30c587347.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-storyboard/videos/scenes/540p15/partial_movie_files/Roots/d6683eb63943c7e8e939e6f00678c63f601d4f745c8d0614d2abc99afeb57022.mp4'
