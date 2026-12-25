@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-theme="light" data-font-size="md" data-reduce-motion="false" data-focus-mode="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[عنوان درس] | آموزش ریاضی</title>
+  <meta name="description" content="[توضیح کوتاه یک‌جمله‌ای درباره این درس]">
+
+  <!-- اعمال زودهنگام تنظیمات حالت راحتی بدون پرش رنگ یا اندازه متن -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("math-teach-settings-v1");
+        var s = raw ? JSON.parse(raw) : null;
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var prefersReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var root = document.documentElement;
+        root.setAttribute("data-theme", s && (s.theme === "dark" || s.theme === "light") ? s.theme : (prefersDark ? "dark" : "light"));
+        root.setAttribute("data-font-size", s && /^(sm|md|lg|xl)$/.test(s.fontSize) ? s.fontSize : "md");
+        root.setAttribute("data-reduce-motion", s && typeof s.reduceMotion === "boolean" ? (s.reduceMotion ? "true" : "false") : (prefersReduce ? "true" : "false"));
+        root.setAttribute("data-focus-mode", s && s.focusMode ? "true" : "false");
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- توجه: هیچ CSS اختصاصی یا تگ style در صفحه درس مجاز نیست.
+       JSXGraph نیز نباید اینجا فراخوانی شود؛ app.js فقط در صورت وجود بخش نمودار آن را بارگذاری می‌کند. -->
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+
+<!--
+  راهنمای استفاده از قالب مشترک درس‌ها:
+  1. این فایل را با نام مناسب در lessons/<slug>.html کپی کنید (از حروف کوچک لاتین و خط تیره استفاده کنید).
+  2. ویژگی‌های data-lesson-type، data-lesson-slug و data-has-graph را روی <body> تنظیم کنید.
+     انواع پیشنهادی data-lesson-type:
+     - algebra          (محاسباتی و جبری: توضیح کوتاه، مثال گام‌به‌گام، تمرین، نکته — بدون نمودار)
+     - graphing         (نموداری و توابع: توضیح، نمودار تعاملی، مثال گام‌به‌گام، تمرین، نکته)
+     - geometry         (هندسی: توضیح و قضیه، نمودار تعاملی، مثال گام‌به‌گام، نکته، تمرین)
+     - concept / proof  (مفهومی و اثباتی: توضیح شهودی، نکته و خطای رایج، مثال گام‌به‌گام، تمرین)
+  3. فقط بخش‌هایی را نگه دارید که به نوع سؤال می‌خورد و ترتیبشان را متناسب با سؤال بچینید.
+  4. برای هر درس جدید، یک مدخل در assets/lessons.js اضافه کنید.
+  5. همه فرمول‌ها باید چپ‌به‌راست نوشته شوند:
+     - درون متن فارسی: <bdi dir="ltr" class="math-inline" data-math="x^2">x^2</bdi>
+     - فرمول نمایشی جداگانه: <div class="math-block" dir="ltr"><span data-math-display="...">...</span></div>
+-->
+<body
+  class="lesson-page"
+  data-page="lesson"
+  data-lesson-type="concept"
+  data-lesson-slug="template"
+  data-has-graph="false"
+>
+
+  <!-- نوار حالت تمرکز -->
+  <div class="focus-bar" role="region" aria-label="حالت تمرکز">
+    <div class="container container--reading focus-bar__inner">
+      <span class="focus-bar__status">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+        </svg>
+        حالت تمرکز فعال است
+      </span>
+      <div class="header-nav">
+        <button type="button" class="btn btn--sm" data-comfort-open>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
+          </svg>
+          تنظیمات
+        </button>
+        <button type="button" class="btn btn--sm btn--subtle" data-focus-exit>خروج از تمرکز</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- سربرگ مشترک -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../index.html" aria-label="آموزش ریاضی — صفحه اصلی">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19h16M6 19V5"></path>
+            <path d="M7 15c2-6 4-8 6-8s4 2 5 6"></path>
+            <circle cx="13" cy="7" r="1.5" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span class="brand__text">آموزش ریاضی</span>
+      </a>
+
+      <nav class="header-nav" aria-label="ناوبری و ابزارهای مطالعه">
+        <a class="btn btn--quiet" href="../index.html" aria-label="فهرست درس‌ها">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span class="header-nav__home-full">فهرست درس‌ها</span>
+        </a>
+
+        <button type="button" class="btn btn--quiet btn--icon" data-focus-toggle aria-pressed="false" aria-label="حالت تمرکز" title="حالت تمرکز">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn--quiet btn--icon" data-theme-quick-toggle aria-pressed="false" aria-label="تغییر به حالت تاریک" title="حالت تاریک">
+          <svg class="icon" data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon" data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn" data-comfort-open>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
+          </svg>
+          <span class="btn__label--desktop">حالت راحتی</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- محتوای اصلی درس -->
+  <main class="container container--reading lesson-main">
+    <nav class="site-breadcrumb" aria-label="مسیر صفحه">
+      <a href="../index.html">فهرست درس‌ها</a>
+      <span aria-hidden="true">/</span>
+      <span>[نام مبحث]</span>
+    </nav>
+
+    <header class="lesson-header">
+      <div class="lesson-header__meta">
+        <span class="badge badge--accent">[مبحث]</span>
+        <span class="badge">[پایه تحصیلی]</span>
+        <span class="badge badge--warm">[نوع درس]</span>
+      </div>
+      <h1 class="lesson-header__title">[عنوان درس یا سؤال ریاضی]</h1>
+      <p class="lesson-header__lead">[خلاصه روشن و یک‌جمله‌ای از آنچه خواننده در این درس یاد می‌گیرد.]</p>
+    </header>
+
+    <!-- فهرست خودکار بر اساس بخش‌های موجود در همین صفحه -->
+    <nav id="lesson-toc" class="lesson-toc" aria-label="بخش‌های این درس">
+      <p class="lesson-toc__label">بخش‌های این درس</p>
+      <ul id="lesson-toc-list" class="lesson-toc__list"></ul>
+    </nav>
+
+    <div class="lesson-body">
+
+      <!-- ماژول ۱: توضیح (قابل انتخاب در همه درس‌ها) -->
+      <section id="explain" class="lesson-section" data-module="explain" data-title="توضیح">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">توضیح</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <p>
+            [متن توضیح ساده و روان فارسی را اینجا بنویسید. برای فرمول کوتاه در میان متن از
+            <bdi dir="ltr" class="math-inline" data-math="a^2 + b^2 = c^2">a^2 + b^2 = c^2</bdi>
+            استفاده کنید.]
+          </p>
+
+          <div class="formula-box">
+            <span class="formula-box__label">[عنوان فرمول اصلی]</span>
+            <div class="math-block" dir="ltr">
+              <span data-math-display="x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}">x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}</span>
+            </div>
+            <p class="formula-box__note">[توضیح کوتاه درباره هر نماد.]</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ماژول ۲: مثال گام‌به‌گام (در درس‌های ساده می‌توانید data-interactive را بردارید) -->
+      <section id="steps" class="lesson-section" data-module="steps" data-title="مثال گام‌به‌گام" data-interactive="true">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <circle cx="4" cy="6" r="1" fill="currentColor"></circle>
+                <circle cx="4" cy="12" r="1" fill="currentColor"></circle>
+                <circle cx="4" cy="18" r="1" fill="currentColor"></circle>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">مثال گام‌به‌گام</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">[عنوان گام اول]</h3>
+                <p>[توضیح گام اول همراه با فرمول.]</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">[عنوان گام دوم]</h3>
+                <p>[توضیح گام دوم همراه با فرمول.]</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!--
+        ماژول ۳: نمودار تعاملی JSXGraph
+        فقط وقتی سؤال به نمودار نیاز دارد، این بخش را از حالت توضیح خارج کنید و data-has-graph="true" بگذارید.
+        در درس‌های بدون نمودار، همین حالت پیش‌فرض بماند تا JSXGraph اصلاً بارگذاری نشود:
+
+      <section id="graph" class="lesson-section" data-module="graph" data-title="نمودار تعاملی">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"></path>
+                <path d="M7 15l4-6 4 4 5-8"></path>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">نمودار تعاملی</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <figure class="graph-figure">
+            <div class="graph-stage-wrap">
+              <div id="lesson-graph-board" class="graph-stage" data-graph data-graph-type="linear-function" data-m="1" data-b="1" data-xmin="-4" data-xmax="4" data-ymin="-4" data-ymax="4"></div>
+              <div class="graph-loading">در حال آماده‌سازی نمودار...</div>
+            </div>
+            <div class="graph-controls graph-controls--grid">
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <label for="lesson-graph-board-ctrl-m">شیب خط (m)</label>
+                  <span id="lesson-graph-board-val-m" class="slider-field__val">1</span>
+                </div>
+                <input id="lesson-graph-board-ctrl-m" type="range" min="-3" max="3" step="0.5" value="1">
+              </div>
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <label for="lesson-graph-board-ctrl-b">عرض از مبدأ (b)</label>
+                  <span id="lesson-graph-board-val-b" class="slider-field__val">1</span>
+                </div>
+                <input id="lesson-graph-board-ctrl-b" type="range" min="-3" max="3" step="0.5" value="1">
+              </div>
+            </div>
+            <figcaption class="graph-caption">[توضیح کوتاه درباره آنچه در نمودار دیده می‌شود.]</figcaption>
+          </figure>
+        </div>
+      </section>
+      -->
+
+      <!-- ماژول ۴: تمرین -->
+      <section id="practice" class="lesson-section" data-module="practice" data-title="تمرین">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">تمرین</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <div class="exercise-list">
+            <article class="exercise-item">
+              <div class="exercise-item__head">
+                <span class="exercise-item__num">تمرین ۱</span>
+              </div>
+              <p class="exercise-item__prompt">[صورت سؤال تمرین را اینجا بنویسید.]</p>
+              <button
+                type="button"
+                class="btn btn--sm btn--subtle"
+                data-reveal-toggle="ex-1-answer"
+                data-label-closed="مشاهده پاسخ و راه‌حل"
+                data-label-open="پنهان کردن پاسخ"
+              >مشاهده پاسخ و راه‌حل</button>
+              <div id="ex-1-answer" class="reveal-box" hidden>
+                <p>[پاسخ و توضیح کامل تمرین.]</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ماژول ۵: نکته و خطای رایج -->
+      <section id="tip" class="lesson-section" data-module="tip" data-title="نکته">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">نکته و خطای رایج</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <ul class="tip-list">
+            <li class="tip-item">
+              <h3 class="tip-item__title">[عنوان نکته کلیدی]</h3>
+              <p>[توضیح کوتاه و کاربردی نکته یا خطای رایج دانش‌آموزان.]</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+
+    <section id="related-lessons" class="related-lessons" aria-labelledby="related-lessons-title">
+      <h2 id="related-lessons-title" class="related-lessons__title">درس‌های دیگر</h2>
+      <div id="related-lessons-list" class="related-lessons__list"></div>
+    </section>
+  </main>
+
+  <!-- پاورقی مشترک -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>آموزش ریاضی فارسی · قالب مشترک درس‌ها</span>
+      <a href="../index.html">بازگشت به فهرست درس‌ها</a>
+    </div>
+  </footer>
+
+  <!-- پنجره حالت راحتی (مشترک در همه صفحه‌ها) -->
+  <dialog id="comfort-dialog" class="comfort-dialog" aria-labelledby="comfort-dialog-title">
+    <div class="comfort-dialog__inner">
+      <div class="comfort-dialog__header">
+        <h2 id="comfort-dialog-title" class="comfort-dialog__title">تنظیمات حالت راحتی</h2>
+        <button type="button" class="btn btn--quiet btn--icon" data-comfort-close aria-label="بستن تنظیمات">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="comfort-dialog__body">
+        <div class="comfort-field">
+          <span class="comfort-field__label">رنگ صفحه</span>
+          <div class="segmented" role="group" aria-label="انتخاب رنگ صفحه">
+            <button type="button" class="segmented__btn" data-setting-theme="light" aria-pressed="true">روشن و گرم</button>
+            <button type="button" class="segmented__btn" data-setting-theme="dark" aria-pressed="false">تاریک و ملایم</button>
+          </div>
+        </div>
+
+        <div class="comfort-field">
+          <span class="comfort-field__label">اندازه متن و فرمول‌ها</span>
+          <div class="segmented segmented--fonts" role="group" aria-label="اندازه متن">
+            <button type="button" class="segmented__btn" data-setting-font="sm" aria-pressed="false">کوچک</button>
+            <button type="button" class="segmented__btn" data-setting-font="md" aria-pressed="true">متوسط</button>
+            <button type="button" class="segmented__btn" data-setting-font="lg" aria-pressed="false">بزرگ</button>
+            <button type="button" class="segmented__btn" data-setting-font="xl" aria-pressed="false">خیلی بزرگ</button>
+          </div>
+        </div>
+
+        <label class="switch-row" for="setting-reduce-motion">
+          <span class="switch-row__text">
+            <span class="switch-row__title">کاهش حرکت</span>
+            <span class="comfort-field__hint">خاموش کردن انیمیشن‌ها و جابه‌جایی‌های اضافی</span>
+          </span>
+          <input id="setting-reduce-motion" class="switch-control" type="checkbox">
+        </label>
+
+        <label class="switch-row" for="setting-focus-mode">
+          <span class="switch-row__text">
+            <span class="switch-row__title">حالت تمرکز</span>
+            <span class="comfort-field__hint">پنهان کردن فهرست و بخش‌های جانبی برای خواندن آرام‌تر</span>
+          </span>
+          <input id="setting-focus-mode" class="switch-control" type="checkbox">
+        </label>
+      </div>
+
+      <div class="comfort-dialog__footer">
+        <button type="button" class="btn btn--sm btn--quiet" id="comfort-reset-btn">بازنشانی</button>
+        <span id="comfort-save-status" class="comfort-status" aria-live="polite"></span>
+        <button type="button" class="btn btn--sm btn--primary" data-comfort-close>تمام</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../vendor/katex/katex.min.js" defer></script>
+  <script src="../assets/lessons.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-theme="light" data-font-size="md" data-reduce-motion="false" data-focus-mode="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>معادله درجه دوم و رأس سهمی | آموزش ریاضی</title>
+  <meta name="description" content="آموزش ساده پیدا کردن رأس سهمی، محور تقارن و ریشه‌های معادله درجه دوم همراه با حل گام‌به‌گام و نمودار تعاملی.">
+
+  <!-- اعمال زودهنگام تنظیمات حالت راحتی بدون پرش رنگ یا اندازه متن -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("math-teach-settings-v1");
+        var s = raw ? JSON.parse(raw) : null;
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var prefersReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var root = document.documentElement;
+        root.setAttribute("data-theme", s && (s.theme === "dark" || s.theme === "light") ? s.theme : (prefersDark ? "dark" : "light"));
+        root.setAttribute("data-font-size", s && /^(sm|md|lg|xl)$/.test(s.fontSize) ? s.fontSize : "md");
+        root.setAttribute("data-reduce-motion", s && typeof s.reduceMotion === "boolean" ? (s.reduceMotion ? "true" : "false") : (prefersReduce ? "true" : "false"));
+        root.setAttribute("data-focus-mode", s && s.focusMode ? "true" : "false");
+      } catch (_) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+
+<body
+  class="lesson-page"
+  data-page="lesson"
+  data-lesson-type="graphing"
+  data-lesson-slug="quadratic-vertex"
+  data-has-graph="true"
+>
+
+  <!-- نوار حالت تمرکز -->
+  <div class="focus-bar" role="region" aria-label="حالت تمرکز">
+    <div class="container container--reading focus-bar__inner">
+      <span class="focus-bar__status">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+        </svg>
+        حالت تمرکز فعال است
+      </span>
+      <div class="header-nav">
+        <button type="button" class="btn btn--sm" data-comfort-open>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
+          </svg>
+          تنظیمات
+        </button>
+        <button type="button" class="btn btn--sm btn--subtle" data-focus-exit>خروج از تمرکز</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- سربرگ مشترک -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../index.html" aria-label="آموزش ریاضی — صفحه اصلی">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19h16M6 19V5"></path>
+            <path d="M7 15c2-6 4-8 6-8s4 2 5 6"></path>
+            <circle cx="13" cy="7" r="1.5" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span class="brand__text">آموزش ریاضی</span>
+      </a>
+
+      <nav class="header-nav" aria-label="ناوبری و ابزارهای مطالعه">
+        <a class="btn btn--quiet" href="../index.html" aria-label="فهرست درس‌ها">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span class="header-nav__home-full">فهرست درس‌ها</span>
+        </a>
+
+        <button type="button" class="btn btn--quiet btn--icon" data-focus-toggle aria-pressed="false" aria-label="حالت تمرکز" title="حالت تمرکز">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn--quiet btn--icon" data-theme-quick-toggle aria-pressed="false" aria-label="تغییر به حالت تاریک" title="حالت تاریک">
+          <svg class="icon" data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon" data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn" data-comfort-open>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
+          </svg>
+          <span class="btn__label--desktop">حالت راحتی</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- محتوای اصلی درس -->
+  <main class="container container--reading lesson-main">
+    <nav class="site-breadcrumb" aria-label="مسیر صفحه">
+      <a href="../index.html">فهرست درس‌ها</a>
+      <span aria-hidden="true">/</span>
+      <span>جبر و توابع</span>
+    </nav>
+
+    <header class="lesson-header">
+      <div class="lesson-header__meta">
+        <span class="badge badge--accent">جبر و توابع</span>
+        <span class="badge">پایه نهم و دهم</span>
+        <span class="badge badge--warm">نموداری و جبری</span>
+      </div>
+      <h1 class="lesson-header__title">معادله درجه دوم و رأس سهمی</h1>
+      <p class="lesson-header__lead">
+        هر تابع درجه دوم به شکل یک منحنی رو به بالا یا رو به پایین به نام سهمی رسم می‌شود. با پیدا کردن مختصات رأس و ریشه‌ها، می‌توانید این نمودار را دقیق و بدون حدس زدن رسم کنید.
+      </p>
+    </header>
+
+    <!-- فهرست خودکار بخش‌ها -->
+    <nav id="lesson-toc" class="lesson-toc" aria-label="بخش‌های این درس">
+      <p class="lesson-toc__label">بخش‌های این درس</p>
+      <ul id="lesson-toc-list" class="lesson-toc__list"></ul>
+    </nav>
+
+    <div class="lesson-body">
+
+      <!-- بخش ۱: توضیح -->
+      <section id="explain" class="lesson-section" data-module="explain" data-title="توضیح">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">توضیح</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <p>
+            یک تابع درجه دوم را به شکل کلی
+            <bdi dir="ltr" class="math-inline" data-math="y = ax^2 + bx + c">y = ax^2 + bx + c</bdi>
+            می‌نویسیم، به شرطی که ضریب
+            <bdi dir="ltr" class="math-inline" data-math="a">a</bdi>
+            صفر نباشد. نمودار این تابع همیشه قرینه است؛ یعنی اگر از نقطه‌ای به نام رأس سهمی یک خط عمودی بکشیم، دو طرف نمودار دقیقاً مثل آینه روی هم می‌افتند.
+          </p>
+          <p>
+            اگر عبارت جبری را به روش مربع کامل مرتب کنیم، معادله به شکل
+            <bdi dir="ltr" class="math-inline" data-math="y = a(x - h)^2 + k">y = a(x - h)^2 + k</bdi>
+            درمی‌آید. در این حالت، نقطه
+            <bdi dir="ltr" class="math-inline" data-math="(h, k)">(h, k)</bdi>
+            مستقیماً رأس سهمی است و خط
+            <bdi dir="ltr" class="math-inline" data-math="x = h">x = h</bdi>
+            محور تقارن آن به شمار می‌رود.
+          </p>
+
+          <div class="formula-box">
+            <span class="formula-box__label">مختصات رأس سهمی از روی ضرایب</span>
+            <div class="math-block" dir="ltr">
+              <span data-math-display="\begin{aligned} h &= -\frac{b}{2a} \\ k &= a h^2 + b h + c \end{aligned}">h = -\frac{b}{2a}</span>
+            </div>
+            <p class="formula-box__note">
+              کافی است ابتدا
+              <bdi dir="ltr" class="math-inline" data-math="h">h</bdi>
+              را حساب کنید و سپس آن را در خود معادله جای‌گذاری کنید تا
+              <bdi dir="ltr" class="math-inline" data-math="k">k</bdi>
+              به دست آید.
+            </p>
+          </div>
+
+          <div class="concept-callout">
+            <h3 class="concept-callout__title">ریشه‌های معادله و تقاطع با محور افقی</h3>
+            <p>
+              ریشه‌های معادله درجه دوم همان نقاط برخورد سهمی با محور
+              <bdi dir="ltr" class="math-inline" data-math="x">x</bdi>
+              هستند. علامتِ مبین (دلتا)، یعنی
+              <bdi dir="ltr" class="math-inline" data-math="\Delta = b^2 - 4ac">\Delta = b^2 - 4ac</bdi>،
+              به ما می‌گوید سهمی چند بار محور افقی را قطع می‌کند: اگر دلتا مثبت باشد دو بار، اگر صفر باشد دقیقاً روی رأس، و اگر منفی باشد هیچ‌گاه محور افقی را قطع نمی‌کند.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- بخش ۲: مثال گام‌به‌گام -->
+      <section id="steps" class="lesson-section" data-module="steps" data-title="مثال گام‌به‌گام" data-interactive="true">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <circle cx="4" cy="6" r="1" fill="currentColor"></circle>
+                <circle cx="4" cy="12" r="1" fill="currentColor"></circle>
+                <circle cx="4" cy="18" r="1" fill="currentColor"></circle>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">مثال گام‌به‌گام</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <p>
+            رأس، محور تقارن و ریشه‌های تابع
+            <bdi dir="ltr" class="math-inline" data-math="y = x^2 - 4x + 3">y = x^2 - 4x + 3</bdi>
+            را پیدا کنیم.
+          </p>
+
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">خواندن ضرایب و تعیین جهت دهانه سهمی</h3>
+                <p>
+                  ضرایب معادله عبارت‌اند از
+                  <bdi dir="ltr" class="math-inline" data-math="a = 1">a = 1</bdi>،
+                  <bdi dir="ltr" class="math-inline" data-math="b = -4">b = -4</bdi>
+                  و
+                  <bdi dir="ltr" class="math-inline" data-math="c = 3">c = 3</bdi>.
+                  چون
+                  <bdi dir="ltr" class="math-inline" data-math="a > 0">a &gt; 0</bdi>
+                  است، دهانه سهمی رو به بالا باز می‌شود و رأس آن پایین‌ترین نقطه نمودار است.
+                </p>
+              </div>
+            </li>
+
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">پیدا کردن طول رأس و محور تقارن</h3>
+                <p>
+                  با جای‌گذاری
+                  <bdi dir="ltr" class="math-inline" data-math="a">a</bdi>
+                  و
+                  <bdi dir="ltr" class="math-inline" data-math="b">b</bdi>
+                  در فرمول طول رأس داریم:
+                </p>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="h = -\frac{b}{2a} = -\frac{-4}{2 \times 1} = \frac{4}{2} = 2">h = -\frac{b}{2a} = -\frac{-4}{2 \times 1} = \frac{4}{2} = 2</span>
+                </div>
+                <p>بنابراین محور تقارن سهمی خط عمودی <bdi dir="ltr" class="math-inline" data-math="x = 2">x = 2</bdi> است.</p>
+              </div>
+            </li>
+
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">حساب کردن عرض رأس و نوشتن شکل رأس</h3>
+                <p>
+                  مقدار
+                  <bdi dir="ltr" class="math-inline" data-math="h = 2">h = 2</bdi>
+                  را در معادله قرار می‌دهیم:
+                </p>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="k = (2)^2 - 4(2) + 3 = 4 - 8 + 3 = -1">k = (2)^2 - 4(2) + 3 = 4 - 8 + 3 = -1</span>
+                </div>
+                <p>
+                  پس رأس سهمی نقطه
+                  <bdi dir="ltr" class="math-inline" data-math="(2, -1)">(2, -1)</bdi>
+                  است و شکل رأس تابع برابر است با
+                  <bdi dir="ltr" class="math-inline" data-math="y = (x - 2)^2 - 1">y = (x - 2)^2 - 1</bdi>.
+                </p>
+              </div>
+            </li>
+
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">یافتن ریشه‌ها و نقطه برخورد با محور عمودی</h3>
+                <p>
+                  برای نقطه برخورد با محور
+                  <bdi dir="ltr" class="math-inline" data-math="y">y</bdi>
+                  کافی است
+                  <bdi dir="ltr" class="math-inline" data-math="x = 0">x = 0</bdi>
+                  بگذاریم که مقدار
+                  <bdi dir="ltr" class="math-inline" data-math="y = 3">y = 3</bdi>
+                  می‌دهد. همچنین برای پیدا کردن ریشه‌ها، حاصل‌ضرب را تجزیه می‌کنیم:
+                </p>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="x^2 - 4x + 3 = (x - 1)(x - 3) = 0 \implies x = 1 \text{ or } x = 3">x^2 - 4x + 3 = (x - 1)(x - 3) = 0 \implies x = 1 \text{ or } x = 3</span>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- بخش ۳: نمودار تعاملی (بارگذاری JSXGraph فقط در صفحه‌های نموداردار) -->
+      <section id="graph" class="lesson-section" data-module="graph" data-title="نمودار تعاملی">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"></path>
+                <path d="M7 15l4-6 4 4 5-8"></path>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">نمودار تعاملی سهمی</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <p>
+            در نمودار زیر همان معادله
+            <bdi dir="ltr" class="math-inline" data-math="y = x^2 - 4x + 3">y = x^2 - 4x + 3</bdi>
+            رسم شده است. با تغییر هر یک از ضرایب
+            <bdi dir="ltr" class="math-inline" data-math="a">a</bdi>،
+            <bdi dir="ltr" class="math-inline" data-math="b">b</bdi>
+            و
+            <bdi dir="ltr" class="math-inline" data-math="c">c</bdi>،
+            جای رأس، محور تقارن و ریشه‌ها را ببینید.
+          </p>
+
+          <figure class="graph-figure">
+            <div class="graph-stage-wrap">
+              <div
+                id="quadratic-graph-board"
+                class="graph-stage"
+                data-graph
+                data-graph-type="quadratic-vertex"
+                data-a="1"
+                data-b="-4"
+                data-c="3"
+                data-xmin="-3"
+                data-xmax="6"
+                data-ymin="-4"
+                data-ymax="6"
+                role="img"
+                aria-label="نمودار تعاملی سهمی و رأس آن"
+              ></div>
+              <div class="graph-loading">در حال آماده‌سازی نمودار...</div>
+            </div>
+
+            <div class="graph-readout" aria-live="polite">
+              <div class="readout-item">
+                <span class="readout-item__label">معادله</span>
+                <span id="quadratic-graph-board-out-eq" class="readout-item__value">y = x^2 - 4x + 3</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-item__label">رأس سهمی (S)</span>
+                <span id="quadratic-graph-board-out-vertex" class="readout-item__value">(2, -1)</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-item__label">محور تقارن</span>
+                <span id="quadratic-graph-board-out-axis" class="readout-item__value">x = 2</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-item__label">ریشه‌ها</span>
+                <span id="quadratic-graph-board-out-roots" class="readout-item__value">1 , 3</span>
+              </div>
+            </div>
+
+            <div class="graph-controls graph-controls--grid">
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <label for="quadratic-graph-board-ctrl-a">ضریب <bdi dir="ltr">a</bdi> (دهانه)</label>
+                  <span id="quadratic-graph-board-val-a" class="slider-field__val">1</span>
+                </div>
+                <input id="quadratic-graph-board-ctrl-a" type="range" min="-2" max="2" step="0.5" value="1">
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <label for="quadratic-graph-board-ctrl-b">ضریب <bdi dir="ltr">b</bdi> (جابه‌جایی)</label>
+                  <span id="quadratic-graph-board-val-b" class="slider-field__val">-4</span>
+                </div>
+                <input id="quadratic-graph-board-ctrl-b" type="range" min="-5" max="5" step="1" value="-4">
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <label for="quadratic-graph-board-ctrl-c">ضریب <bdi dir="ltr">c</bdi> (عرض از مبدأ)</label>
+                  <span id="quadratic-graph-board-val-c" class="slider-field__val">3</span>
+                </div>
+                <input id="quadratic-graph-board-ctrl-c" type="range" min="-4" max="4" step="1" value="3">
+              </div>
+
+              <div class="graph-controls__actions">
+                <button id="quadratic-graph-board-reset" type="button" class="btn btn--sm">بازنشانی مقادیر مثال</button>
+              </div>
+            </div>
+
+            <figcaption class="graph-caption">
+              نقطه پررنگ <bdi dir="ltr" class="math-inline" data-math="S">S</bdi> رأس سهمی، خط‌چین عمودی محور تقارن و دو نقطه روی محور افقی ریشه‌های حقیقی معادله هستند. اگر <bdi dir="ltr" class="math-inline" data-math="a">a</bdi> را منفی کنید، جهت دهانه سهمی برعکس می‌شود.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- بخش ۴: تمرین -->
+      <section id="practice" class="lesson-section" data-module="practice" data-title="تمرین">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">تمرین</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <div class="exercise-list">
+
+            <!-- تمرین ۱: چهارگزینه‌ای با بازخورد فوری -->
+            <article class="exercise-item" data-mcq>
+              <div class="exercise-item__head">
+                <span class="exercise-item__num">تمرین ۱</span>
+              </div>
+              <p class="exercise-item__prompt">
+                مختصات رأس سهمیِ تابع
+                <bdi dir="ltr" class="math-inline" data-math="y = x^2 - 6x + 5">y = x^2 - 6x + 5</bdi>
+                کدام گزینه است؟
+              </p>
+              <div class="mcq-options">
+                <button
+                  type="button"
+                  class="mcq-option"
+                  data-correct="false"
+                  data-feedback="این گزینه وقتی به دست می‌آید که علامت منفی فرمول h = -b/(2a) را فراموش کنیم. با b = -6 داریم h = -(-6)/2 = 3."
+                >
+                  <bdi dir="ltr" class="math-inline" data-math="(-3, 32)">(-3, 32)</bdi>
+                </button>
+                <button
+                  type="button"
+                  class="mcq-option"
+                  data-correct="true"
+                  data-feedback="درست است! طول رأس h = -(-6)/(2×1) = 3 و عرض رأس k = 9 - 18 + 5 = -4 به دست می‌آید، پس رأس نقطه (3, -4) است."
+                >
+                  <bdi dir="ltr" class="math-inline" data-math="(3, -4)">(3, -4)</bdi>
+                </button>
+                <button
+                  type="button"
+                  class="mcq-option"
+                  data-correct="false"
+                  data-feedback="در نقطه (3, 5) مقدار x درست است، اما 5 همان عرض از مبدأ (c) است. با قرار دادن x = 3 در معادله، مقدار y برابر با -4 می‌شود."
+                >
+                  <bdi dir="ltr" class="math-inline" data-math="(3, 5)">(3, 5)</bdi>
+                </button>
+                <button
+                  type="button"
+                  class="mcq-option"
+                  data-correct="false"
+                  data-feedback="در محاسبه h باید b را بر 2a تقسیم کنیم، نه بر خود a؛ زیرا ضریب x^2 برابر 1 است و مخرج کسر برابر 2 می‌شود."
+                >
+                  <bdi dir="ltr" class="math-inline" data-math="(6, 5)">(6, 5)</bdi>
+                </button>
+              </div>
+              <div class="mcq-feedback" role="status" aria-live="polite" hidden></div>
+            </article>
+
+            <!-- تمرین ۲: تشریحی با پاسخ بازشونده -->
+            <article class="exercise-item">
+              <div class="exercise-item__head">
+                <span class="exercise-item__num">تمرین ۲</span>
+              </div>
+              <p class="exercise-item__prompt">
+                رأس، محور تقارن و ریشه‌های تابع
+                <bdi dir="ltr" class="math-inline" data-math="y = -x^2 + 6x - 5">y = -x^2 + 6x - 5</bdi>
+                را به دست آورید و مشخص کنید دهانه سهمی به کدام سمت باز است.
+              </p>
+              <button
+                type="button"
+                class="btn btn--sm btn--subtle"
+                data-reveal-toggle="ex-2-answer"
+                data-label-closed="پنهان کردن پاسخ"
+                data-label-open="مشاهده پاسخ و راه‌حل"
+              >مشاهده پاسخ و راه‌حل</button>
+              <div id="ex-2-answer" class="reveal-box" hidden>
+                <p>
+                  ضرایب عبارت‌اند از
+                  <bdi dir="ltr" class="math-inline" data-math="a = -1">a = -1</bdi>،
+                  <bdi dir="ltr" class="math-inline" data-math="b = 6">b = 6</bdi>
+                  و
+                  <bdi dir="ltr" class="math-inline" data-math="c = -5">c = -5</bdi>.
+                  چون
+                  <bdi dir="ltr" class="math-inline" data-math="a < 0">a &lt; 0</bdi>
+                  است، دهانه سهمی رو به پایین باز می‌شود و رأس بالاترین نقطه نمودار است.
+                </p>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="h = -\frac{6}{2(-1)} = 3, \qquad k = -(3)^2 + 6(3) - 5 = -9 + 18 - 5 = 4">h = -\frac{6}{2(-1)} = 3, \qquad k = -(3)^2 + 6(3) - 5 = -9 + 18 - 5 = 4</span>
+                </div>
+                <p>
+                  پس رأس سهمی
+                  <bdi dir="ltr" class="math-inline" data-math="(3, 4)">(3, 4)</bdi>
+                  و محور تقارن آن
+                  <bdi dir="ltr" class="math-inline" data-math="x = 3">x = 3</bdi>
+                  است. با نوشتن شکل رأس به صورت
+                  <bdi dir="ltr" class="math-inline" data-math="y = -(x - 3)^2 + 4">y = -(x - 3)^2 + 4</bdi>
+                  و صفر قرار دادن
+                  <bdi dir="ltr" class="math-inline" data-math="y = 0">y = 0</bdi>
+                  داریم
+                  <bdi dir="ltr" class="math-inline" data-math="(x - 3)^2 = 4">(x - 3)^2 = 4</bdi>،
+                  در نتیجه ریشه‌ها
+                  <bdi dir="ltr" class="math-inline" data-math="x = 1">x = 1</bdi>
+                  و
+                  <bdi dir="ltr" class="math-inline" data-math="x = 5">x = 5</bdi>
+                  هستند.
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- بخش ۵: نکته و خطای رایج -->
+      <section id="tip" class="lesson-section" data-module="tip" data-title="نکته">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">نکته و خطای رایج</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <ul class="tip-list">
+            <li class="tip-item">
+              <h3 class="tip-item__title">حواستان به دو علامت منفی در فرمول رأس باشد</h3>
+              <p>
+                وقتی
+                <bdi dir="ltr" class="math-inline" data-math="b">b</bdi>
+                خودش منفی است، عبارت
+                <bdi dir="ltr" class="math-inline" data-math="-\frac{b}{2a}">-\frac{b}{2a}</bdi>
+                مثبت می‌شود. نوشتن پرانتز هنگام جای‌گذاری عدد منفی، مثل
+                <bdi dir="ltr" class="math-inline" data-math="-(-4)">-(-4)</bdi>،
+                جلوی بیشتر خطاهای محاسباتی را می‌گیرد.
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">قرینگی سهمی یک راه سریع برای جواب را پیدا کردن است</h3>
+              <p>
+                اگر دو ریشه
+                <bdi dir="ltr" class="math-inline" data-math="x_1">x_1</bdi>
+                و
+                <bdi dir="ltr" class="math-inline" data-math="x_2">x_2</bdi>
+                را پیدا کنید، طول رأس همیشه دقیقاً میانگین آن دو است:
+                <bdi dir="ltr" class="math-inline" data-math="h = \frac{x_1 + x_2}{2}">h = \frac{x_1 + x_2}{2}</bdi>.
+                در مثال بالا،
+                <bdi dir="ltr" class="math-inline" data-math="\frac{1 + 3}{2} = 2">\frac{1 + 3}{2} = 2</bdi>
+                به سرعت به دست می‌آید.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+
+    <section id="related-lessons" class="related-lessons" aria-labelledby="related-lessons-title">
+      <h2 id="related-lessons-title" class="related-lessons__title">درس‌های دیگر</h2>
+      <div id="related-lessons-list" class="related-lessons__list"></div>
+    </section>
+  </main>
+
+  <!-- پاورقی مشترک -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>آموزش ریاضی فارسی · قالب مشترک درس‌ها</span>
+      <a href="../index.html">بازگشت به فهرست درس‌ها</a>
+    </div>
+  </footer>
+
+  <!-- پنجره حالت راحتی (مشترک در همه صفحه‌ها) -->
+  <dialog id="comfort-dialog" class="comfort-dialog" aria-labelledby="comfort-dialog-title">
+    <div class="comfort-dialog__inner">
+      <div class="comfort-dialog__header">
+        <h2 id="comfort-dialog-title" class="comfort-dialog__title">تنظیمات حالت راحتی</h2>
+        <button type="button" class="btn btn--quiet btn--icon" data-comfort-close aria-label="بستن تنظیمات">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="comfort-dialog__body">
+        <div class="comfort-field">
+          <span class="comfort-field__label">رنگ صفحه</span>
+          <div class="segmented" role="group" aria-label="انتخاب رنگ صفحه">
+            <button type="button" class="segmented__btn" data-setting-theme="light" aria-pressed="true">روشن و گرم</button>
+            <button type="button" class="segmented__btn" data-setting-theme="dark" aria-pressed="false">تاریک و ملایم</button>
+          </div>
+        </div>
+
+        <div class="comfort-field">
+          <span class="comfort-field__label">اندازه متن و فرمول‌ها</span>
+          <div class="segmented segmented--fonts" role="group" aria-label="اندازه متن">
+            <button type="button" class="segmented__btn" data-setting-font="sm" aria-pressed="false">کوچک</button>
+            <button type="button" class="segmented__btn" data-setting-font="md" aria-pressed="true">متوسط</button>
+            <button type="button" class="segmented__btn" data-setting-font="lg" aria-pressed="false">بزرگ</button>
+            <button type="button" class="segmented__btn" data-setting-font="xl" aria-pressed="false">خیلی بزرگ</button>
+          </div>
+        </div>
+
+        <label class="switch-row" for="setting-reduce-motion">
+          <span class="switch-row__text">
+            <span class="switch-row__title">کاهش حرکت</span>
+            <span class="comfort-field__hint">خاموش کردن انیمیشن‌ها و جابه‌جایی‌های اضافی</span>
+          </span>
+          <input id="setting-reduce-motion" class="switch-control" type="checkbox">
+        </label>
+
+        <label class="switch-row" for="setting-focus-mode">
+          <span class="switch-row__text">
+            <span class="switch-row__title">حالت تمرکز</span>
+            <span class="comfort-field__hint">پنهان کردن فهرست و بخش‌های جانبی برای خواندن آرام‌تر</span>
+          </span>
+          <input id="setting-focus-mode" class="switch-control" type="checkbox">
+        </label>
+      </div>
+
+      <div class="comfort-dialog__footer">
+        <button type="button" class="btn btn--sm btn--quiet" id="comfort-reset-btn">بازنشانی</button>
+        <span id="comfort-save-status" class="comfort-status" aria-live="polite"></span>
+        <button type="button" class="btn btn--sm btn--primary" data-comfort-close>تمام</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../vendor/katex/katex.min.js" defer></script>
+  <script src="../assets/lessons.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>
