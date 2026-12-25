@@ -24,6 +24,17 @@
     "duration": "4:41",
     "size": "5.4MB (mp4) + 9.1MB (webm)",
     "language": "fa",
-    "note": "فایل ۷۲۰p در همین پوشه commit شده تا مرورگر مستقیم پخشش کند؛ نسخهٔ ۱۰۸۰p در دارایی‌های ریلیز YT بایگانی شده (کلید archive) و به‌دلیل Content-Disposition: attachment برای پخش در صفحه مناسب نیست."
+    "note": "فایل ۷۲۰p (هم mp4 هم webm) در همین پوشه commit شده تا مرورگر مستقیم پخشش کند؛ نسخهٔ ۱۰۸۰p در دارایی‌های ریلیز YT بایگانی شده (کلید archive) و به‌دلیل Content-Disposition: attachment برای پخش در صفحه مناسب نیست. منبع webm اول می‌آید تا Chromium بدون کدک H.264 هم بتواند پخش کند."
+  },
+  "derivativeTangent": {
+    "available": true,
+    "mp4": "./media/derivative-tangent.mp4",
+    "vtt": "./media/derivative-tangent.fa.vtt",
+    "poster": "./media/derivative-tangent-poster.webp",
+    "duration": "0:58",
+    "size": "2.3MB",
+    "language": "fa",
+    "voice": "fa_IR-gyro-medium (مدل محلی Piper؛ روی رانر خودمان اجرا می‌شود)",
+    "note": "ویدیوی درس مشتق و خط مماس: ۵۸ ثانیه، ۱۰۸۰p، صدا از مدل محلی Piper، زیرنویس فارسی از متن گویندگی."
   }
 }
