@@ -160,7 +160,9 @@ async function runSuite(browser, name, contextOptions) {
         const topicState = await page.evaluate(() => {
           const section = document.querySelector(".topic-videos");
           if (!section) return null;
-          section.scrollIntoView({ block: "center" });
+          /* اسکرول نرم صفحه باعث می‌شود عکس وسط حرکت گرفته شود */
+          document.documentElement.style.scrollBehavior = "auto";
+          section.scrollIntoView({ block: "center", behavior: "instant" });
           const stage = section.querySelector(".player__stage");
           const rect = stage ? stage.getBoundingClientRect() : null;
           const root = document.documentElement;
