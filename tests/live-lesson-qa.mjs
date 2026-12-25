@@ -46,7 +46,11 @@ function check(name, pass, detail = "") {
 
 await mkdir(OUT, { recursive: true });
 
-const browser = await chromium.launch();
+/* در کانتینر CI معمولاً sandbox و /dev/shm مشکل‌سازند؛ بدون این دو پرچم مرورگر
+   بالا نمی‌آید و تست بی‌دلیل قرمز می‌شود. */
+const browser = await chromium.launch({
+  args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"],
+});
 const context = await browser.newContext({
   viewport: { width: 1440, height: 1100 },
   deviceScaleFactor: 1,
@@ -64,7 +68,25 @@ page.on("response", (r) => {
   if (r.status() >= 400) report.badStatus.push({ url: r.url().slice(0, 200), status: r.status() });
 });
 
+async function finish(reason) {
+  if (reason) {
+    report.aborted = String(reason).slice(0, 500);
+    report.ok = false;
+    console.log("::error title=آزمون ناتمام::" + String(reason).slice(0, 400).replace(/\n/g, " "));
+  }
+  await writeFile(resolve(OUT, "report.json"), JSON.stringify(report, null, 2), "utf8").catch(() => {});
+  const failed = report.checks.filter((c) => !c.pass);
+  for (const c of failed) {
+    console.log("::error title=" + c.name + "::" + c.detail.replace(/\n/g, " ").slice(0, 300));
+  }
+  console.log(`\nگزارش: ${resolve(OUT, "report.json")}`);
+  console.log(report.ok ? "نتیجه: قبول ✓" : `نتیجه: رد ✗ (${failed.length} بررسی رد شد)`);
+  await browser.close().catch(() => {});
+  process.exit(report.ok ? 0 : 1);
+}
+
 console.log(`باز کردن ${url}`);
+try {
 await page.goto(url, { waitUntil: "load", timeout: 60000 });
 await page.waitForTimeout(2500);
 
@@ -126,7 +148,7 @@ check(
   report.graph.reduceMotion ? true : after.stepLabel !== before,
   `${before} → ${after.stepLabel} (playing=${after.playing}, دکمه: ${after.playLabel})`
 );
-await page.screenshot({ path: resolve(OUT, "graph.png"), clip: await page.locator(".graph-figure").boundingBox() });
+await page.screenshot({ path: resolve(OUT, "graph.png"), clip: (await page.locator(".graph-figure").boundingBox()) || undefined });
 
 /* کلیک دستی روی «بعدی» هم کار کند */
 await page.click('[data-anim-act="next"]');
@@ -192,9 +214,7 @@ check("پاسخ ۴۰۴+ نداریم", report.badStatus.length === 0, JSON.strin
 check("خطای کنسول نداریم", report.consoleErrors.length === 0 && report.pageErrors.length === 0, [...report.consoleErrors, ...report.pageErrors].slice(0, 2).join(" || "));
 
 await page.screenshot({ path: resolve(OUT, "page.png"), fullPage: false });
-await writeFile(resolve(OUT, "report.json"), JSON.stringify(report, null, 2), "utf8");
-console.log(`\ngزارش: ${resolve(OUT, "report.json")}`);
-console.log(report.ok ? "نتیجه: قبول ✓" : "نتیجه: رد ✗");
-
-await browser.close();
-process.exit(report.ok ? 0 : 1);
+await finish();
+} catch (error) {
+  await finish(error && error.stack ? error.stack : error);
+}
