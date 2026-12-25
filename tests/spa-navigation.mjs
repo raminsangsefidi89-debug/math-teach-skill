@@ -324,11 +324,22 @@ async function runMediaProbe(browser) {
     return;
   }
 
+  let manifest = {};
+  try {
+    manifest = JSON.parse(await fs.readFile(path.resolve("media/manifest.json"), "utf-8"));
+  } catch (error) {
+    recordError("media", "check", `manifest.json خوانده نشد: ${error}`);
+  }
+
   const targets = [];
   for (const file of files) {
+    if (file.startsWith("_")) continue; // قالب، صفحهٔ منتشرشده نیست
     const text = await fs.readFile(path.join(dir, file), "utf-8");
     if (text.includes("data-graph") || text.includes("data-video-player")) {
-      targets.push(file);
+      targets.push({
+        file,
+        key: (text.match(/data-media-key="([^"]+)"/) || [])[1] || null,
+      });
     }
   }
 
@@ -345,8 +356,11 @@ async function runMediaProbe(browser) {
   try {
     check("صفحه‌های دارای رسانه پیدا شد", targets.length >= 2, targets.join(", "));
 
-    for (const file of targets) {
+    for (const target of targets) {
+      const file = target.file;
       const label = file.replace(".html", "");
+      const entry = target.key ? manifest[target.key] : null;
+      const shouldPlay = !!(entry && entry.available);
       await page.goto(`${BASE}lessons/${file}`, { waitUntil: "load" });
       await page.waitForFunction(
         () => document.body && document.body.dataset.page === "lesson",
@@ -396,8 +410,10 @@ async function runMediaProbe(browser) {
         } catch (err) {
           before.playException = String(err && err.message ? err.message : err).slice(0, 160);
         }
+        const noteEl = v.closest(".player")?.querySelector(".player__note");
         return {
           none: false,
+          noteVisible: noteEl ? !noteEl.hidden : null,
           src: v.currentSrc,
           readyBefore: before.ready,
           readyAfter: v.readyState,
@@ -407,20 +423,29 @@ async function runMediaProbe(browser) {
           playException: before.playException || null,
         };
       });
-      if (video.none) {
-        check(`${label}: پلیر ویدیو ساخته شد`, false, "ویدیویی با source پیدا نشد");
-      } else {
+      if (video.none && target.key) {
+        check(`${label}: پلیر ویدیو ساخته شد`, false, "میز ویدیو هست اما source ندارد");
+      } else if (!video.none) {
         const names = { 1: "ABORTED", 2: "NETWORK", 3: "DECODE", 4: "SRC_NOT_SUPPORTED" };
-        check(
-          `${label}: فایل ویدیو بار می‌شود و پخش می‌شود`,
-          video.errorCode === null && (video.readyAfter || 0) >= 2 && (video.time || 0) > 0.2,
-          `error=${video.errorCode ? names[video.errorCode] || video.errorCode : "none"} ready=${video.readyAfter} t=${(video.time || 0).toFixed(2)}`,
-        );
-        check(
-          `${label}: آدرس ویدیو هم‌ریشه است (نه لینک ریلیز)`,
-          /\/media\//.test(video.src || ""),
-          video.src || "خالی",
-        );
+        if (shouldPlay) {
+          check(
+            `${label}: فایل ویدیو بار می‌شود و پخش می‌شود`,
+            video.errorCode === null && (video.readyAfter || 0) >= 2 && (video.time || 0) > 0.2,
+            `error=${video.errorCode ? names[video.errorCode] || video.errorCode : "none"} ready=${video.readyAfter} t=${(video.time || 0).toFixed(2)}`,
+          );
+          check(
+            `${label}: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)`,
+            /\/media\//.test(video.src || ""),
+            video.src || "خالی",
+          );
+        } else {
+          // manifest می‌گوید فایل نیست: باید پیام صادقانه بیاید و درخواستی زده نشود
+          check(
+            `${label}: بدون ویدیوی موجود، پیام «در دسترس نیست» نشان می‌دهد`,
+            video.noteVisible === true || !target.key,
+            `note=${video.noteVisible} key=${target.key || "-"}`,
+          );
+        }
       }
 
       await page.screenshot({ path: path.join(OUT, `media-${label}.png`), fullPage: false });

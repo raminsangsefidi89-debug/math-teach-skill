@@ -24,7 +24,7 @@ process.on("unhandledRejection", (reason) => {
   console.log(text);
   process.exit(1);
 });
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { dirname, resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -32,11 +32,24 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..");
 
 const BASE = process.env.SMOKE_BASE_URL || "http://127.0.0.1:8130/math-teach-skill/";
-const targets = (
-  process.argv.slice(2).length
-    ? process.argv.slice(2)
-    : ["lessons/absolute-value-geometry.html", "lessons/quadratic-vertex.html"]
-).map((p) => new URL(p, BASE).href);
+/* صفحه‌ها از روی فهرست lessons/ پیدا می‌شوند (نه فهرست دستی)، تا هر درس تازه‌ی
+   نموداردار خودکار پوشش بگیرد؛ قالب (_template) رد می‌شود. */
+async function lessonPages() {
+  const fromArgs = process.argv
+    .slice(2)
+    .map((a) => (a.startsWith("lessons/") ? a : "lessons/" + a.replace(/^\/math-teach-skill\//, "")));
+  if (fromArgs.length) return fromArgs;
+  const files = await readdir(resolve(ROOT, "lessons"));
+  const out = [];
+  for (const file of files) {
+    if (!file.endsWith(".html") || file.startsWith("_")) continue;
+    const text = await readFile(join(ROOT, "lessons", file), "utf-8");
+    if (text.includes("data-graph") || text.includes("data-video-player")) out.push("lessons/" + file);
+  }
+  return out.sort();
+}
+
+const targets = (await lessonPages()).map((rel) => new URL(rel, BASE).href);
 
 const errors = [];
 const notes = [];
