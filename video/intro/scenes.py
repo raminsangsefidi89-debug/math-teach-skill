@@ -625,7 +625,12 @@ class Intro(Scene):
             )
             place(badge, card.get_top() + DOWN * 0.30)
             badge_text = fa_text(topic, size=24, color=TEAL if ready else "#6e6256").scale(0.62)
+            try:
+                print(f"[info] badge {topic!r} width={badge_text.width:.3f} points={len(badge_text.points)}")
+            except Exception as exc:  # pragma: no cover
+                print(f"[warn] اندازه‌گیری badge ناموفق: {exc}")
             place(badge_text, badge.get_center())
+            badge_text.set_z_index(6)
 
             title_text = fa_text(title, size=20, color=INK, weight="BOLD")
             try:
