@@ -3,42 +3,42 @@
     "key": "s1",
     "text": "شیب منحنی در یک نقطه یعنی چه؟ برویم سراغ سهمی و نقطهٔ یک و یک.",
     "start": 0.6,
-    "duration": 4.127,
+    "duration": 4.29,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s1.wav"
   },
   {
     "key": "s2",
     "text": "دو نقطه روی منحنی انتخاب می‌کنیم؛ خطی که از هر دو می‌گذرد، خط قاطع است.",
     "start": 9.6,
-    "duration": 4.772,
+    "duration": 4.621,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s2.wav"
   },
   {
     "key": "s3",
     "text": "نقطهٔ دوم را آرام نزدیک می‌آوریم؛ خط قاطع کم‌کم به خط مماس تبدیل می‌شود.",
     "start": 18.6,
-    "duration": 5.201,
+    "duration": 5.143,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s3.wav"
   },
   {
     "key": "s4",
     "text": "شیب قاطع می‌شود دو ایکس به‌علاوهٔ اچ؛ وقتی اچ به صفر برسد، شیب مماس دو ایکس می‌شود.",
     "start": 28.6,
-    "duration": 5.41,
+    "duration": 5.283,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s4.wav"
   },
   {
     "key": "s5",
     "text": "در نقطهٔ یک و یک شیب دو است؛ پس خط مماس می‌شود ایگرگ برابر دو ایکس منهای یک.",
     "start": 38.6,
-    "duration": 5.317,
+    "duration": 4.969,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s5.wav"
   },
   {
     "key": "s6",
     "text": "مشتق، شیب خط مماس است. ریاضی را تماشا کن.",
     "start": 48.8,
-    "duration": 3.129,
+    "duration": 3.175,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s6.wav"
   }
 ]
