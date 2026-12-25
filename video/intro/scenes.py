@@ -135,10 +135,11 @@ class Intro(Scene):
         if self.watermark_ready:
             return
         logo_path = REPO_ROOT / "assets" / "logo" / "logo-3d-transparent.png"
-        pieces = VGroup()
+        # Group و نه VGroup: ImageMobject از نوع VMobject نیست
+        pieces = Group()
         if logo_path.exists():
             logo = ImageMobject(str(logo_path))
-            logo.set_height(0.44)
+            logo.scale_to_fit_height(0.44)
             pieces.add(logo)
         labels = VGroup(
             fa_text("آموزش ریاضی", size=17, color=CREAM, weight="BOLD"),
@@ -164,7 +165,7 @@ class Intro(Scene):
             fill_opacity=0.55,
         )
         chip.move_to(pieces.get_center())
-        watermark = VGroup(chip, pieces)
+        watermark = Group(chip, pieces)
         watermark.to_corner(DL, buff=0.26).set_z_index(20)
         self.add_fixed_in_frame_mobjects(watermark)
         self.watermark_ready = True
@@ -654,7 +655,7 @@ class Intro(Scene):
         logo = None
         if logo_path.exists():
             logo = ImageMobject(str(logo_path))
-            logo.set_height(2.05)
+            logo.scale_to_fit_height(2.05)
             logo.move_to(np.array([0.0, 0.85, 0.0]))
             logo.set_z_index(6)
 
