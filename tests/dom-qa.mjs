@@ -26,6 +26,10 @@ const fail = (m) => {
 };
 const ok = (m) => console.log("  ✓ " + m);
 
+if (!existsSync(resolve(ROOT, PAGE))) {
+  console.log(`خطا: صفحه‌ای برای بررسی نیست: ${PAGE}`);
+  process.exit(2);
+}
 const html = readFileSync(resolve(ROOT, PAGE), "utf8");
 const vc = new VirtualConsole();
 const consoleErrors = [];
