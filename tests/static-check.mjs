@@ -118,34 +118,53 @@ for (const c of missing) warn(`کلاس ${c} در CSS پیدا نشد`);
 const wfDir = resolve(ROOT, ".github/workflows");
 if (existsSync(wfDir)) {
   for (const wf of readdirSync(wfDir).filter((n) => n.endsWith(".yml") || n.endsWith(".yaml"))) {
-    const text = readFileSync(resolve(wfDir, wf), "utf8");
-    const frames = []; // { indent, keys: Map<key, line> }
-    const lines = text.split("\n");
+    const lines = readFileSync(resolve(wfDir, wf), "utf8").split("\n");
+    const frames = []; // پشتهٔ نگاشت‌ها: { indent, keys: Map<key, line> }
+    let skipIndent = -1; // کلیدِ block scalar (run: |) که بدنه‌اش متن خام است
+
     for (let i = 0; i < lines.length; i++) {
       const raw = lines[i];
       if (!raw.trim() || raw.trim().startsWith("#")) continue;
       const indent = raw.match(/^ */)[0].length;
+
+      if (skipIndent >= 0) {
+        if (indent > skipIndent) continue; // هنوز داخل بدنهٔ متن خام
+        skipIndent = -1; // خطِ کم‌فرورفت‌تر، block را بست
+      }
+
       let body = raw.trim();
+      let effective = indent;
+
       if (body.startsWith("-")) {
+        // عضو فهرست: نگاشتِ تازه است و عضو قبلیِ همان فهرست بسته می‌شود
         const dashLen = /^[-\s]*/.exec(body)[0].length;
-        const itemIndent = indent + dashLen;
-        while (frames.length && frames[frames.length - 1].indent >= itemIndent) frames.pop();
-        frames.push({ indent: itemIndent, keys: new Map() });
+        effective = indent + dashLen;
+        while (frames.length && frames[frames.length - 1].indent >= effective) frames.pop();
+        frames.push({ indent: effective, keys: new Map() });
         body = body.slice(dashLen);
         if (!body) continue;
       }
+
       const m = /^([^:\s][^:]*):(.*)$/.exec(body);
       if (!m) continue;
       const key = m[1].trim();
-      while (frames.length && frames[frames.length - 1].indent > indent) frames.pop();
-      if (!frames.length || frames[frames.length - 1].indent < indent) {
-        frames.push({ indent, keys: new Map() });
+      const value = m[2];
+
+      if (/^\s*[|>][-+\d]*\s*$/.test(value)) {
+        skipIndent = effective; // بدنهٔ این کلید کلیدِ YAML نیست
+        continue;
+      }
+      if (key === "on") continue; // در YAML واقعی true می‌شود؛ بی‌خیال
+
+      while (frames.length && frames[frames.length - 1].indent > effective) frames.pop();
+      if (!frames.length || frames[frames.length - 1].indent < effective) {
+        frames.push({ indent: effective, keys: new Map() });
       }
       const frame = frames[frames.length - 1];
       if (frame.keys.has(key)) {
         fail(
           wf + ": کلید «" + key + "» در خط " + (i + 1) + " تکراری است (بار اول خط " +
-          frame.keys.get(key) + ") — فایل جریان نامعتبر است و هیچ شغلی اجرا نمی‌شود"
+            frame.keys.get(key) + ") — فایل جریان نامعتبر است و هیچ شغلی اجرا نمی‌شود"
         );
         continue;
       }
