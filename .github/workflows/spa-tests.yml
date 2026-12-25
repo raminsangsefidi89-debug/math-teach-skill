@@ -65,10 +65,8 @@ jobs:
       - name: گزارش خطا برای بازبینی
         if: failure()
         run: |
-          for f in /tmp/spa.log /tmp/server.log; do
-            [ -f "$f" ] || continue
-            echo "::error title=$(basename "$f")::$(tail -c 900 "$f" | tr '\n' '|' | sed 's/%/%25/g')"
-          done
+          python3 .github/scripts/spa-annotate.py tests/spa-tests/report.json
+          [ -f /tmp/spa.log ] && echo "::error title=spa-log::$(tail -c 700 /tmp/spa.log | tr '\n' '|' | sed 's/%/%25/g')" || true
 
       - name: انتشار گزارش
         if: always()
