@@ -1,159 +1,132 @@
-127.0.0.1 - - [25/Dec/2026 18:39:45] "GET /math-teach-skill/index.html HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:14] "GET /math-teach-skill/ HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:14] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:14] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:14] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:14] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:14] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:14] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:14] "GET /math-teach-skill/assets/app.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:14] "GET /math-teach-skill/media/hero-loop.webm HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:14] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:14] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:14] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:14] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:14] "GET /math-teach-skill/vendor/vazirmatn/fonts/Vazirmatn-Variable.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:14] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Regular.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:15] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Math-Italic.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:15] "GET /math-teach-skill/lessons/quadratic-vertex.html HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:15] "GET /math-teach-skill/vendor/jsxgraph/jsxgraph.css HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:15] "GET /math-teach-skill/vendor/jsxgraph/jsxgraphcore.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:15] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Bold.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:19] "GET /math-teach-skill/lessons/quadratic-vertex.html HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:19] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:19] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:19] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:19] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:19] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:19] "GET /math-teach-skill/assets/app.js HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:19] "GET /math-teach-skill/vendor/jsxgraph/jsxgraph.css HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:19] "GET /math-teach-skill/vendor/jsxgraph/jsxgraphcore.js HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:19] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:19] "GET /math-teach-skill/ HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:19] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:19] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:19] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:19] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:20] "GET /math-teach-skill/ HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:20] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:20] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:20] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:20] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:20] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:20] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:20] "GET /math-teach-skill/assets/app.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:20] "GET /math-teach-skill/media/hero-loop.webm HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:20] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:20] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:20] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:20] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:20] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Regular.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:20] "GET /math-teach-skill/vendor/vazirmatn/fonts/Vazirmatn-Variable.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:20] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Math-Italic.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:21] "GET /math-teach-skill/lessons/quadratic-vertex.html HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:21] "GET /math-teach-skill/vendor/jsxgraph/jsxgraph.css HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:21] "GET /math-teach-skill/vendor/jsxgraph/jsxgraphcore.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:21] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Bold.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:24] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:24] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:24] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:24] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:24] "GET /math-teach-skill/assets/app.js HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:24] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/ HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 304 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/ HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/assets/app.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/vendor/vazirmatn/fonts/Vazirmatn-Variable.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Regular.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/media/hero-loop.webm HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Math-Italic.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/lessons/quadratic-vertex.html HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/vendor/jsxgraph/jsxgraphcore.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/vendor/jsxgraph/jsxgraph.css HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:25] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Bold.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:29] "GET /math-teach-skill/ HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:29] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:29] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:29] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:29] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:29] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:29] "GET /math-teach-skill/assets/app.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:29] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:29] "GET /math-teach-skill/media/hero-loop.webm HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:29] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:29] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:29] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:29] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:29] "GET /math-teach-skill/vendor/vazirmatn/fonts/Vazirmatn-Variable.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:29] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Regular.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:29] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Math-Italic.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:32] "GET /math-teach-skill/lessons/absolute-value-equations.html HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:32] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:32] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:32] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:32] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:32] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:32] "GET /math-teach-skill/assets/app.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:32] "GET /math-teach-skill/vendor/vazirmatn/fonts/Vazirmatn-Variable.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:32] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Regular.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:32] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Bold.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:32] "GET /math-teach-skill/vendor/jsxgraph/jsxgraphcore.js HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:32] "GET /math-teach-skill/vendor/jsxgraph/jsxgraph.css HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:32] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Math-Italic.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:32] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Size4-Regular.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:35] "GET /math-teach-skill/lessons/absolute-value-geometry.html HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:35] "GET /math-teach-skill/media/absolute-value-geometry-poster.webp HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:35] "GET /math-teach-skill/media/manifest.json HTTP/1.1" 200 -
-127.0.0.1 - - [25/Dec/2026 18:40:35] "GET /math-teach-skill/media/absolute-value-geometry.mp4 HTTP/1.1" 200 -
-----------------------------------------
-Exception occurred during processing of request from ('127.0.0.1', 54836)
-Traceback (most recent call last):
-  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
-    self.finish_request(request, client_address)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/http/server.py", line 1422, in finish_request
-    self.RequestHandlerClass(request, client_address, self,
-    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                             directory=args.directory)
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/http/server.py", line 732, in __init__
-    super().__init__(*args, **kwargs)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
-    self.handle()
-    ~~~~~~~~~~~^^
-  File "/usr/lib/python3.14/http/server.py", line 496, in handle
-    self.handle_one_request()
-    ~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
-    method()
-    ~~~~~~^^
-  File "/usr/lib/python3.14/http/server.py", line 739, in do_GET
-    self.copyfile(f, self.wfile)
-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/http/server.py", line 942, in copyfile
-    shutil.copyfileobj(source, outputfile)
-    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/shutil.py", line 257, in copyfileobj
-    fdst_write(buf)
-    ~~~~~~~~~~^^^^^
-  File "/usr/lib/python3.14/socketserver.py", line 845, in write
-    self._sock.sendall(b)
-    ~~~~~~~~~~~~~~~~~~^^^
-ConnectionResetError: [Errno 104] Connection reset by peer
-----------------------------------------
+127.0.0.1 - - [25/Dec/2026 18:49:56] "GET /math-teach-skill/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/ HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/media/derivative-tangent-poster.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/media/hero-loop.webm HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/vendor/vazirmatn/fonts/Vazirmatn-Variable.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Regular.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/media/derivative-tangent.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Math-Italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/media/derivative-tangent.fa.vtt HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/media/derivative-tangent.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/lessons/quadratic-vertex.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/vendor/jsxgraph/jsxgraph.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/vendor/jsxgraph/jsxgraphcore.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:26] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Bold.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:27] "GET /math-teach-skill/media/derivative-tangent.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:29] "GET /math-teach-skill/media/derivative-tangent.json HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:29] "GET /math-teach-skill/media/derivative-tangent.fa.vtt HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:32] "GET /math-teach-skill/lessons/quadratic-vertex.html HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:32] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:32] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:32] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:32] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:32] "GET /math-teach-skill/assets/app.js HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:32] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:32] "GET /math-teach-skill/vendor/jsxgraph/jsxgraph.css HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:32] "GET /math-teach-skill/vendor/jsxgraph/jsxgraphcore.js HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:32] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:33] "GET /math-teach-skill/ HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:33] "GET /math-teach-skill/media/derivative-tangent-poster.webp HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:33] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:33] "GET /math-teach-skill/media/derivative-tangent.json HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:33] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:33] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:33] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:33] "GET /math-teach-skill/media/derivative-tangent.fa.vtt HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/ HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/media/derivative-tangent-poster.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/media/hero-loop.webm HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/vendor/vazirmatn/fonts/Vazirmatn-Variable.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Regular.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/media/derivative-tangent.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Math-Italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/media/derivative-tangent.fa.vtt HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/media/derivative-tangent.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/lessons/quadratic-vertex.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/vendor/jsxgraph/jsxgraphcore.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/vendor/jsxgraph/jsxgraph.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:34] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Bold.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:38] "GET /math-teach-skill/media/derivative-tangent.json HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:38] "GET /math-teach-skill/media/derivative-tangent.fa.vtt HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:40] "GET /math-teach-skill/lessons/quadratic-vertex.html HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:40] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:40] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:40] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:40] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:40] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:40] "GET /math-teach-skill/assets/app.js HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:40] "GET /math-teach-skill/vendor/jsxgraph/jsxgraphcore.js HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:40] "GET /math-teach-skill/vendor/jsxgraph/jsxgraph.css HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:40] "GET /math-teach-skill/ HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:40] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:40] "GET /math-teach-skill/media/derivative-tangent-poster.webp HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:40] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:40] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:40] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:40] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 304 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/ HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/media/derivative-tangent-poster.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/media/hero-loop.webm HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/vendor/vazirmatn/fonts/Vazirmatn-Variable.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Regular.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/media/derivative-tangent.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Math-Italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/media/derivative-tangent.fa.vtt HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/media/derivative-tangent.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/lessons/quadratic-vertex.html HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/vendor/jsxgraph/jsxgraph.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/vendor/jsxgraph/jsxgraphcore.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:41] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Bold.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/ HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/media/derivative-tangent-poster.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/media/hero-loop.webm HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Regular.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/vendor/vazirmatn/fonts/Vazirmatn-Variable.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/media/derivative-tangent.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Math-Italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/media/derivative-tangent.fa.vtt HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 18:50:45] "GET /math-teach-skill/media/derivative-tangent.mp4 HTTP/1.1" 200 -
