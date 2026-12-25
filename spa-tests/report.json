@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-25T16:25:41.311Z",
+  "startedAt": "2026-12-25T16:38:52.032Z",
   "runs": [
     {
       "name": "desktop",
@@ -229,9 +229,52 @@
       ],
       "roundTrips": 10,
       "consoleErrors": 0
+    },
+    {
+      "name": "responsive",
+      "viewport": null,
+      "checks": [
+        {
+          "label": "ریسپانسیو در 1440px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 1180px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 1024px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 820px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 768px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 430px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        },
+        {
+          "label": "ریسپانسیو در 360px",
+          "pass": true,
+          "detail": "{\"overflow\":0,\"overlap\":false}"
+        }
+      ],
+      "roundTrips": 0,
+      "consoleErrors": 0
     }
   ],
   "errors": [],
   "ok": true,
-  "finishedAt": "2026-12-25T16:25:59.208Z"
+  "finishedAt": "2026-12-25T16:39:11.810Z"
 }
