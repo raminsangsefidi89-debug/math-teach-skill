@@ -404,8 +404,13 @@ async function runMediaProbe(browser) {
         const before = { src: v.currentSrc, ready: v.readyState, error: v.error ? v.error.code : null };
         try {
           v.muted = true;
-          await v.play();
-          await new Promise((r) => setTimeout(r, 1500));
+          /* page.evaluate هیچ timeoutی ندارد؛ اگر play() معلق بماند کل آزمون
+             تا سقف دقیقه‌های رانر گیر می‌کند. پس خودمان سقف می‌گذاریم. */
+          before.playResult = await Promise.race([
+            v.play().then(() => "playing").catch((err) => "rejected:" + (err && err.name)),
+            new Promise((r) => setTimeout(() => r("timeout-3s"), 3000)),
+          ]);
+          await new Promise((r) => setTimeout(r, 1600));
           v.pause();
         } catch (err) {
           before.playException = String(err && err.message ? err.message : err).slice(0, 160);
@@ -421,6 +426,7 @@ async function runMediaProbe(browser) {
           duration: v.duration,
           errorCode: v.error ? v.error.code : null,
           playException: before.playException || null,
+          playResult: before.playResult || null,
         };
       });
       if (video.none && target.key) {

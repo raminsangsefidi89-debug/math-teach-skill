@@ -101,7 +101,11 @@ try {
     };
     v.muted = true;
     try {
-      await v.play();
+      /* page.evaluate timeout ندارد؛ play() معلق = آزمون معلق تا سقف رانر */
+      out.playResult = await Promise.race([
+        v.play().then(() => "playing").catch((e) => "rejected:" + (e && e.name)),
+        new Promise((r) => setTimeout(() => r("timeout-4s"), 4000)),
+      ]);
     } catch (e) {
       out.playException = clean(e && e.message ? e.message : e).slice(0, 200);
     }
