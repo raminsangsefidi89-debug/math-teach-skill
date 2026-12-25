@@ -2720,7 +2720,7 @@ html[data-focus-mode="true"] .site-footer__divider {
 .hero__media {
   position: relative;
   width: 100%;
-  height: clamp(17rem, 63vh, 42rem);
+  height: clamp(16rem, 56vh, 38rem);
   overflow: hidden;
   background-color: var(--bg-inset);
 }
@@ -2752,7 +2752,7 @@ html[data-focus-mode="true"] .site-footer__divider {
 }
 
 .hero__copy {
-  max-width: 46rem;
+  max-width: 54rem;
   min-width: 0;
 }
 
