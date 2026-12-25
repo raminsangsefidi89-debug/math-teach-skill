@@ -3,165 +3,151 @@
 Manim Community v0.22.1
 
 [info] 5 فونت ثبت شد از /home/runner/work/math-teach-skill/math-teach-skill/video/intro/fonts
-[info] label width=0.000 points=0
-[info] label width=0.000 points=0
-[info] label width=0.000 points=0
+[info] label width=2.199 points=0
+[info] label width=2.507 points=0
+[info] label width=1.737 points=0
 [info] label width=1.775 points=0
-[info] label width=0.000 points=0
-[info] label width=0.000 points=0
+[info] label width=2.622 points=0
+[info] label width=2.622 points=0
 [info] label width=3.397 points=0
 [info] label width=1.887 points=0
 [info] label width=2.333 points=0
 
 
 Animation 0: _MethodAnimation(VGroup of 3 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]
-Animation 0: _MethodAnimation(VGroup of 3 submobjects):  60%|██████    | 9/15 [00:00<00:00, 81.51it/s]
-                                                                                                      
+Animation 0: _MethodAnimation(VGroup of 3 submobjects):  80%|████████  | 12/15 [00:00<00:00, 119.19it/s]
+                                                                                                        
 
 Animation 1: GrowFromPoint(Line):   0%|          | 0/15 [00:00<?, ?it/s]
-Animation 1: GrowFromPoint(Line):  53%|█████▎    | 8/15 [00:00<00:00, 75.80it/s]
-                                                                                
+                                                                        
 
 Animation 2: _MethodAnimation(VGroup of 3 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]
                                                                                               
 
 Animation 3: _MethodAnimation(Rectangle):   0%|          | 0/9 [00:00<?, ?it/s]
                                                                                
-/home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:186: DeprecationWarning: This method is not guaranteed to stay around. Please prefer setting the attribute normally or with Mobject.set().
+/home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:212: DeprecationWarning: This method is not guaranteed to stay around. Please prefer setting the attribute normally or with Mobject.set().
   mobject.set_max_width(FRAME_W * 0.60)
 
 Animation 4: FadeIn(Text('همه\u200cچیز از یک نقطه شروع می\u200cشود')):   0%|          | 0/7 [00:00<?, ?it/s]
                                                                                                             
 
 Animation 6: FadeOut(Line), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
-Animation 6: FadeOut(Line), etc.:  53%|█████▎    | 9/17 [00:00<00:00, 85.82it/s]
-                                                                                
+Animation 6: FadeOut(Line), etc.:  76%|███████▋  | 13/17 [00:00<00:00, 125.46it/s]
+                                                                                  
 
 Animation 7: Create(Line):   0%|          | 0/6 [00:00<?, ?it/s]
                                                                 
 
 Animation 8: _MethodAnimation(ValueTracker):   0%|          | 0/39 [00:00<?, ?it/s]
-Animation 8: _MethodAnimation(ValueTracker):  15%|█▌        | 6/39 [00:00<00:00, 58.24it/s]
-Animation 8: _MethodAnimation(ValueTracker):  31%|███       | 12/39 [00:00<00:00, 50.23it/s]
-Animation 8: _MethodAnimation(ValueTracker):  46%|████▌     | 18/39 [00:00<00:00, 44.47it/s]
-Animation 8: _MethodAnimation(ValueTracker):  59%|█████▉    | 23/39 [00:00<00:00, 41.18it/s]
-Animation 8: _MethodAnimation(ValueTracker):  72%|███████▏  | 28/39 [00:00<00:00, 37.49it/s]
-Animation 8: _MethodAnimation(ValueTracker):  82%|████████▏ | 32/39 [00:00<00:00, 35.29it/s]
-Animation 8: _MethodAnimation(ValueTracker):  92%|█████████▏| 36/39 [00:00<00:00, 33.18it/s]
+Animation 8: _MethodAnimation(ValueTracker):  26%|██▌       | 10/39 [00:00<00:00, 89.98it/s]
+Animation 8: _MethodAnimation(ValueTracker):  49%|████▊     | 19/39 [00:00<00:00, 77.05it/s]
+Animation 8: _MethodAnimation(ValueTracker):  69%|██████▉   | 27/39 [00:00<00:00, 66.82it/s]
+Animation 8: _MethodAnimation(ValueTracker):  87%|████████▋ | 34/39 [00:00<00:00, 59.96it/s]
                                                                                             
 
 Animation 9: FadeIn(Text('یک دایره، یک موج می\u200cسازد')):   0%|          | 0/7 [00:00<?, ?it/s]
-Animation 9: FadeIn(Text('یک دایره، یک موج می\u200cسازد')):  43%|████▎     | 3/7 [00:00<00:00, 26.53it/s]
-Animation 9: FadeIn(Text('یک دایره، یک موج می\u200cسازد')):  86%|████████▌ | 6/7 [00:00<00:00, 26.64it/s]
+Animation 9: FadeIn(Text('یک دایره، یک موج می\u200cسازد')):  71%|███████▏  | 5/7 [00:00<00:00, 44.53it/s]
                                                                                                          
 
 Animation 11: FadeOut(Circle), etc.:   0%|          | 0/18 [00:00<?, ?it/s]
-Animation 11: FadeOut(Circle), etc.:  39%|███▉      | 7/18 [00:00<00:00, 61.45it/s]
-Animation 11: FadeOut(Circle), etc.:  78%|███████▊  | 14/18 [00:00<00:00, 60.17it/s]
+Animation 11: FadeOut(Circle), etc.:  56%|█████▌    | 10/18 [00:00<00:00, 93.05it/s]
                                                                                     
 
 Animation 12: _MethodAnimation(ValueTracker):   0%|          | 0/38 [00:00<?, ?it/s]
-Animation 12: _MethodAnimation(ValueTracker):   8%|▊         | 3/38 [00:00<00:03, 11.36it/s]
-Animation 12: _MethodAnimation(ValueTracker):  13%|█▎        | 5/38 [00:00<00:05,  6.51it/s]
-Animation 12: _MethodAnimation(ValueTracker):  16%|█▌        | 6/38 [00:00<00:05,  5.84it/s]
-Animation 12: _MethodAnimation(ValueTracker):  18%|█▊        | 7/38 [00:01<00:05,  5.38it/s]
-Animation 12: _MethodAnimation(ValueTracker):  21%|██        | 8/38 [00:01<00:05,  5.11it/s]
-Animation 12: _MethodAnimation(ValueTracker):  24%|██▎       | 9/38 [00:01<00:06,  4.68it/s]
-Animation 12: _MethodAnimation(ValueTracker):  26%|██▋       | 10/38 [00:01<00:06,  4.62it/s]
-Animation 12: _MethodAnimation(ValueTracker):  29%|██▉       | 11/38 [00:02<00:05,  4.54it/s]
-Animation 12: _MethodAnimation(ValueTracker):  32%|███▏      | 12/38 [00:02<00:05,  4.51it/s]
-Animation 12: _MethodAnimation(ValueTracker):  34%|███▍      | 13/38 [00:02<00:05,  4.49it/s]
-Animation 12: _MethodAnimation(ValueTracker):  37%|███▋      | 14/38 [00:02<00:05,  4.47it/s]
-Animation 12: _MethodAnimation(ValueTracker):  39%|███▉      | 15/38 [00:02<00:05,  4.47it/s]
-Animation 12: _MethodAnimation(ValueTracker):  42%|████▏     | 16/38 [00:03<00:05,  4.39it/s]
-Animation 12: _MethodAnimation(ValueTracker):  45%|████▍     | 17/38 [00:03<00:04,  4.33it/s]
-Animation 12: _MethodAnimation(ValueTracker):  47%|████▋     | 18/38 [00:03<00:04,  4.34it/s]
-Animation 12: _MethodAnimation(ValueTracker):  50%|█████     | 19/38 [00:03<00:04,  4.36it/s]
-Animation 12: _MethodAnimation(ValueTracker):  53%|█████▎    | 20/38 [00:04<00:04,  4.35it/s]
-Animation 12: _MethodAnimation(ValueTracker):  55%|█████▌    | 21/38 [00:04<00:03,  4.31it/s]
-Animation 12: _MethodAnimation(ValueTracker):  58%|█████▊    | 22/38 [00:04<00:03,  4.27it/s]
-Animation 12: _MethodAnimation(ValueTracker):  61%|██████    | 23/38 [00:04<00:03,  4.05it/s]
-Animation 12: _MethodAnimation(ValueTracker):  63%|██████▎   | 24/38 [00:05<00:03,  4.12it/s]
-Animation 12: _MethodAnimation(ValueTracker):  66%|██████▌   | 25/38 [00:05<00:03,  4.12it/s]
-Animation 12: _MethodAnimation(ValueTracker):  71%|███████   | 27/38 [00:05<00:02,  5.17it/s]
-Animation 12: _MethodAnimation(ValueTracker):  74%|███████▎  | 28/38 [00:05<00:02,  4.93it/s]
-Animation 12: _MethodAnimation(ValueTracker):  76%|███████▋  | 29/38 [00:06<00:01,  4.76it/s]
-Animation 12: _MethodAnimation(ValueTracker):  79%|███████▉  | 30/38 [00:06<00:01,  4.63it/s]
-Animation 12: _MethodAnimation(ValueTracker):  82%|████████▏ | 31/38 [00:06<00:01,  4.51it/s]
-Animation 12: _MethodAnimation(ValueTracker):  87%|████████▋ | 33/38 [00:06<00:00,  5.49it/s]
-Animation 12: _MethodAnimation(ValueTracker):  92%|█████████▏| 35/38 [00:07<00:00,  6.15it/s]
-Animation 12: _MethodAnimation(ValueTracker):  97%|█████████▋| 37/38 [00:07<00:00,  6.58it/s]
+Animation 12: _MethodAnimation(ValueTracker):   8%|▊         | 3/38 [00:00<00:02, 15.23it/s]
+Animation 12: _MethodAnimation(ValueTracker):  13%|█▎        | 5/38 [00:00<00:03,  8.74it/s]
+Animation 12: _MethodAnimation(ValueTracker):  16%|█▌        | 6/38 [00:00<00:04,  7.82it/s]
+Animation 12: _MethodAnimation(ValueTracker):  18%|█▊        | 7/38 [00:00<00:04,  7.24it/s]
+Animation 12: _MethodAnimation(ValueTracker):  21%|██        | 8/38 [00:01<00:04,  6.47it/s]
+Animation 12: _MethodAnimation(ValueTracker):  24%|██▎       | 9/38 [00:01<00:04,  6.30it/s]
+Animation 12: _MethodAnimation(ValueTracker):  26%|██▋       | 10/38 [00:01<00:04,  6.21it/s]
+Animation 12: _MethodAnimation(ValueTracker):  29%|██▉       | 11/38 [00:01<00:04,  6.13it/s]
+Animation 12: _MethodAnimation(ValueTracker):  32%|███▏      | 12/38 [00:01<00:04,  6.08it/s]
+Animation 12: _MethodAnimation(ValueTracker):  34%|███▍      | 13/38 [00:01<00:04,  6.02it/s]
+Animation 12: _MethodAnimation(ValueTracker):  37%|███▋      | 14/38 [00:02<00:04,  5.98it/s]
+Animation 12: _MethodAnimation(ValueTracker):  39%|███▉      | 15/38 [00:02<00:03,  5.94it/s]
+Animation 12: _MethodAnimation(ValueTracker):  42%|████▏     | 16/38 [00:02<00:03,  5.86it/s]
+Animation 12: _MethodAnimation(ValueTracker):  45%|████▍     | 17/38 [00:02<00:03,  5.84it/s]
+Animation 12: _MethodAnimation(ValueTracker):  47%|████▋     | 18/38 [00:02<00:03,  5.85it/s]
+Animation 12: _MethodAnimation(ValueTracker):  50%|█████     | 19/38 [00:02<00:03,  5.85it/s]
+Animation 12: _MethodAnimation(ValueTracker):  53%|█████▎    | 20/38 [00:03<00:03,  5.85it/s]
+Animation 12: _MethodAnimation(ValueTracker):  55%|█████▌    | 21/38 [00:03<00:02,  5.83it/s]
+Animation 12: _MethodAnimation(ValueTracker):  58%|█████▊    | 22/38 [00:03<00:02,  5.48it/s]
+Animation 12: _MethodAnimation(ValueTracker):  61%|██████    | 23/38 [00:03<00:02,  5.56it/s]
+Animation 12: _MethodAnimation(ValueTracker):  63%|██████▎   | 24/38 [00:03<00:02,  5.63it/s]
+Animation 12: _MethodAnimation(ValueTracker):  66%|██████▌   | 25/38 [00:04<00:02,  5.68it/s]
+Animation 12: _MethodAnimation(ValueTracker):  71%|███████   | 27/38 [00:04<00:01,  7.12it/s]
+Animation 12: _MethodAnimation(ValueTracker):  74%|███████▎  | 28/38 [00:04<00:01,  6.75it/s]
+Animation 12: _MethodAnimation(ValueTracker):  76%|███████▋  | 29/38 [00:04<00:01,  6.46it/s]
+Animation 12: _MethodAnimation(ValueTracker):  79%|███████▉  | 30/38 [00:04<00:01,  6.27it/s]
+Animation 12: _MethodAnimation(ValueTracker):  82%|████████▏ | 31/38 [00:04<00:01,  6.14it/s]
+Animation 12: _MethodAnimation(ValueTracker):  87%|████████▋ | 33/38 [00:05<00:00,  7.49it/s]
+Animation 12: _MethodAnimation(ValueTracker):  92%|█████████▏| 35/38 [00:05<00:00,  8.36it/s]
+Animation 12: _MethodAnimation(ValueTracker):  97%|█████████▋| 37/38 [00:05<00:00,  8.94it/s]
                                                                                              
-/home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:186: DeprecationWarning: This method is not guaranteed to stay around. Please prefer setting the attribute normally or with Mobject.set().
+/home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:212: DeprecationWarning: This method is not guaranteed to stay around. Please prefer setting the attribute normally or with Mobject.set().
   mobject.set_max_width(FRAME_W * 0.60)
 
 Animation 13: FadeIn(Text('تغییر را می\u200cشود دید')):   0%|          | 0/7 [00:00<?, ?it/s]
-Animation 13: FadeIn(Text('تغییر را می\u200cشود دید')):  43%|████▎     | 3/7 [00:00<00:00, 29.75it/s]
-Animation 13: FadeIn(Text('تغییر را می\u200cشود دید')):  86%|████████▌ | 6/7 [00:00<00:00, 29.73it/s]
+Animation 13: FadeIn(Text('تغییر را می\u200cشود دید')):  71%|███████▏  | 5/7 [00:00<00:00, 45.44it/s]
                                                                                                      
 
 Animation 15: FadeOut(VGroup of 7 submobjects), etc.:   0%|          | 0/15 [00:00<?, ?it/s]
-Animation 15: FadeOut(VGroup of 7 submobjects), etc.:  47%|████▋     | 7/15 [00:00<00:00, 65.12it/s]
-Animation 15: FadeOut(VGroup of 7 submobjects), etc.:  93%|█████████▎| 14/15 [00:00<00:00, 66.03it/s]
+Animation 15: FadeOut(VGroup of 7 submobjects), etc.:  67%|██████▋   | 10/15 [00:00<00:00, 97.44it/s]
                                                                                                      
 
 Animation 16: Create(Polygon), etc.:   0%|          | 0/15 [00:00<?, ?it/s]
-Animation 16: Create(Polygon), etc.:  80%|████████  | 12/15 [00:00<00:00, 118.50it/s]
-                                                                                     
+                                                                           
 
 Animation 17: Create(Polygon), etc.:   0%|          | 0/12 [00:00<?, ?it/s]
-Animation 17: Create(Polygon), etc.: 100%|██████████| 12/12 [00:00<00:00, 111.37it/s]
-                                                                                     
+                                                                           
 
 Animation 18: FadeIn(VGroup of 9 submobjects), etc.:   0%|          | 0/14 [00:00<?, ?it/s]
-Animation 18: FadeIn(VGroup of 9 submobjects), etc.:  71%|███████▏  | 10/14 [00:00<00:00, 93.51it/s]
-                                                                                                    
+Animation 18: FadeIn(VGroup of 9 submobjects), etc.: 100%|██████████| 14/14 [00:00<00:00, 139.85it/s]
+                                                                                                     
 
 Animation 19: ReplacementTransform(VGroup of 9 submobjects), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
-Animation 19: ReplacementTransform(VGroup of 9 submobjects), etc.:  59%|█████▉    | 10/17 [00:00<00:00, 90.82it/s]
-                                                                                                                  
+Animation 19: ReplacementTransform(VGroup of 9 submobjects), etc.:  82%|████████▏ | 14/17 [00:00<00:00, 135.49it/s]
+                                                                                                                   
 
 Animation 20: FadeIn(VGroup of 6 submobjects):   0%|          | 0/8 [00:00<?, ?it/s]
                                                                                     
-/home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:186: DeprecationWarning: This method is not guaranteed to stay around. Please prefer setting the attribute normally or with Mobject.set().
+/home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:212: DeprecationWarning: This method is not guaranteed to stay around. Please prefer setting the attribute normally or with Mobject.set().
   mobject.set_max_width(FRAME_W * 0.60)
 
 Animation 21: FadeIn(Text('فرمول را حفظ نکن، ببینش')):   0%|          | 0/7 [00:00<?, ?it/s]
                                                                                             
 
 Animation 23: FadeOut(VGroup of 10 submobjects), etc.:   0%|          | 0/14 [00:00<?, ?it/s]
-Animation 23: FadeOut(VGroup of 10 submobjects), etc.:  43%|████▎     | 6/14 [00:00<00:00, 57.54it/s]
-Animation 23: FadeOut(VGroup of 10 submobjects), etc.:  86%|████████▌ | 12/14 [00:00<00:00, 57.04it/s]
-                                                                                                      
+Animation 23: FadeOut(VGroup of 10 submobjects), etc.:  64%|██████▍   | 9/14 [00:00<00:00, 87.47it/s]
+                                                                                                     
 
 Animation 24: LaggedStart(Group):   0%|          | 0/21 [00:00<?, ?it/s]
-Animation 24: LaggedStart(Group):  33%|███▎      | 7/21 [00:00<00:00, 66.55it/s]
-Animation 24: LaggedStart(Group):  67%|██████▋   | 14/21 [00:00<00:00, 60.91it/s]
-Animation 24: LaggedStart(Group): 100%|██████████| 21/21 [00:00<00:00, 59.85it/s]
+Animation 24: LaggedStart(Group):  38%|███▊      | 8/21 [00:00<00:00, 75.65it/s]
+Animation 24: LaggedStart(Group):  76%|███████▌  | 16/21 [00:00<00:00, 71.20it/s]
                                                                                  
 
 Animation 25: Circumscribe(Group):   0%|          | 0/14 [00:00<?, ?it/s]
-Animation 25: Circumscribe(Group):  93%|█████████▎| 13/14 [00:00<00:00, 121.60it/s]
-                                                                                   
+                                                                         
 
 Animation 26: FadeIn(Text('مبحثت را انتخاب کن و با آن بازی کن')):   0%|          | 0/7 [00:00<?, ?it/s]
                                                                                                        
 
 Animation 28: _MethodAnimation(VGroup of 3 submobjects), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
-Animation 28: _MethodAnimation(VGroup of 3 submobjects), etc.:  35%|███▌      | 6/17 [00:00<00:00, 51.63it/s]
-Animation 28: _MethodAnimation(VGroup of 3 submobjects), etc.:  71%|███████   | 12/17 [00:00<00:00, 52.55it/s]
+Animation 28: _MethodAnimation(VGroup of 3 submobjects), etc.:  35%|███▌      | 6/17 [00:00<00:00, 59.73it/s]
+Animation 28: _MethodAnimation(VGroup of 3 submobjects), etc.:  76%|███████▋  | 13/17 [00:00<00:00, 60.74it/s]
                                                                                                               
 
 Animation 29: _MethodAnimation(VGroup of 3 submobjects):   0%|          | 0/7 [00:00<?, ?it/s]
                                                                                               
 
 Animation 30: FadeIn(ImageMobject), etc.:   0%|          | 0/14 [00:00<?, ?it/s]
-Animation 30: FadeIn(ImageMobject), etc.:  50%|█████     | 7/14 [00:00<00:00, 62.05it/s]
-Animation 30: FadeIn(ImageMobject), etc.: 100%|██████████| 14/14 [00:00<00:00, 60.03it/s]
-                                                                                         
+Animation 30: FadeIn(ImageMobject), etc.:  64%|██████▍   | 9/14 [00:00<00:00, 83.97it/s]
+                                                                                        
 
 Animation 31: FadeIn(Text('آموزش ریاضی')), etc.:   0%|          | 0/11 [00:00<?, ?it/s]
-Animation 31: FadeIn(Text('آموزش ریاضی')), etc.:  55%|█████▍    | 6/11 [00:00<00:00, 53.92it/s]
+Animation 31: FadeIn(Text('آموزش ریاضی')), etc.:  82%|████████▏ | 9/11 [00:00<00:00, 83.06it/s]
                                                                                                
 
 Animation 32: FadeIn(Text('ریاضی را تماشا کن')):   0%|          | 0/7 [00:00<?, ?it/s]
@@ -186,8 +172,8 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math
     compatible_brands: isomiso2avc1mp41
     encoder         : Lavf62.12.103
     comment         : Rendered with Manim Community v0.22.1
-  Duration: 00:00:30.33, start: 0.000000, bitrate: 148 kb/s
-  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 147 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+  Duration: 00:00:30.33, start: 0.000000, bitrate: 159 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 157 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
     Metadata:
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
@@ -206,10 +192,10 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x55e9c3d05d40] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-1.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x55e9c3d05d40] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x55e9c3d05c40] video:17KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.06 bitrate=N/A speed=2.93x elapsed=0:00:00.02    
+[image2 @ 0x561daf7e4900] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-1.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x561daf7e4900] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x561daf7e4800] video:20KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.06 bitrate=N/A speed=4.04x elapsed=0:00:00.01    
 [intro] $ /usr/bin/ffmpeg -y -ss 6.8 -i /home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/intro.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-2.png
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
@@ -228,8 +214,8 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math
     compatible_brands: isomiso2avc1mp41
     encoder         : Lavf62.12.103
     comment         : Rendered with Manim Community v0.22.1
-  Duration: 00:00:30.33, start: 0.000000, bitrate: 148 kb/s
-  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 147 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+  Duration: 00:00:30.33, start: 0.000000, bitrate: 159 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 157 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
     Metadata:
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
@@ -248,10 +234,10 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x55fa17909d40] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-2.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x55fa17909d40] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x55fa17909c40] video:42KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.06 bitrate=N/A speed=1.89x elapsed=0:00:00.03    
+[image2 @ 0x562530850900] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-2.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x562530850900] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x562530850800] video:44KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.06 bitrate=N/A speed=3.06x elapsed=0:00:00.02    
 [intro] $ /usr/bin/ffmpeg -y -ss 12.4 -i /home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/intro.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-3.png
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
@@ -270,8 +256,8 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math
     compatible_brands: isomiso2avc1mp41
     encoder         : Lavf62.12.103
     comment         : Rendered with Manim Community v0.22.1
-  Duration: 00:00:30.33, start: 0.000000, bitrate: 148 kb/s
-  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 147 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+  Duration: 00:00:30.33, start: 0.000000, bitrate: 159 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 157 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
     Metadata:
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
@@ -290,10 +276,10 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x55b0356ebd40] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-3.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x55b0356ebd40] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x55b0356ebc40] video:44KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.06 bitrate=N/A speed=1.83x elapsed=0:00:00.03    
+[image2 @ 0x5613ce4cc900] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-3.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x5613ce4cc900] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x5613ce4cc800] video:47KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.06 bitrate=N/A speed=2.52x elapsed=0:00:00.02    
 [intro] $ /usr/bin/ffmpeg -y -ss 20.2 -i /home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/intro.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-4.png
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
@@ -312,8 +298,8 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math
     compatible_brands: isomiso2avc1mp41
     encoder         : Lavf62.12.103
     comment         : Rendered with Manim Community v0.22.1
-  Duration: 00:00:30.33, start: 0.000000, bitrate: 148 kb/s
-  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 147 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+  Duration: 00:00:30.33, start: 0.000000, bitrate: 159 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 157 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
     Metadata:
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
@@ -332,10 +318,10 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x557418ae2d40] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-4.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x557418ae2d40] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x557418ae2c40] video:71KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.13 bitrate=N/A speed=4.66x elapsed=0:00:00.02    
+[image2 @ 0x55a8c21e3900] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-4.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x55a8c21e3900] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x55a8c21e3800] video:74KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.13 bitrate=N/A speed=7.13x elapsed=0:00:00.01    
 [intro] $ /usr/bin/ffmpeg -y -ss 23.8 -i /home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/intro.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-5.png
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
@@ -354,8 +340,8 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math
     compatible_brands: isomiso2avc1mp41
     encoder         : Lavf62.12.103
     comment         : Rendered with Manim Community v0.22.1
-  Duration: 00:00:30.33, start: 0.000000, bitrate: 148 kb/s
-  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 147 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+  Duration: 00:00:30.33, start: 0.000000, bitrate: 159 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 157 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
     Metadata:
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
@@ -374,10 +360,10 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x558247a69d40] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-5.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x558247a69d40] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x558247a69c40] video:36KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.13 bitrate=N/A speed=4.88x elapsed=0:00:00.02    
+[image2 @ 0x55d4f616a900] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-5.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x55d4f616a900] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x55d4f616a800] video:50KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.13 bitrate=N/A speed= 7.2x elapsed=0:00:00.01    
 [intro] $ /usr/bin/ffmpeg -y -ss 28.9 -i /home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/540p15/intro.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-6.png
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
@@ -396,8 +382,8 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math
     compatible_brands: isomiso2avc1mp41
     encoder         : Lavf62.12.103
     comment         : Rendered with Manim Community v0.22.1
-  Duration: 00:00:30.33, start: 0.000000, bitrate: 148 kb/s
-  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 147 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+  Duration: 00:00:30.33, start: 0.000000, bitrate: 159 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 960x540, 157 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
     Metadata:
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
@@ -416,9 +402,9 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x55b87a3aad40] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-6.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x55b87a3aad40] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x55b87a3aac40] video:62KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.06 bitrate=N/A speed=2.27x elapsed=0:00:00.02    
+[image2 @ 0x55ece894f900] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-6.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x55ece894f900] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x55ece894f800] video:64KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.06 bitrate=N/A speed=2.41x elapsed=0:00:00.02    
 [intro] 6 فریم استوری‌بورد ساخته شد
 [intro] استوری‌بورد آماده است
