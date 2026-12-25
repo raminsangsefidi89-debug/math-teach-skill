@@ -47,7 +47,7 @@ jobs:
       - name: وابستگی‌های پایتون
         run: |
           python -m pip install --upgrade pip wheel setuptools
-          pip install -r video/intro/requirements.txt
+          pip install -r video/intro/requirements.txt 2>&1 | tee /tmp/pip.log
           python -c "import manim, edge_tts; print('manim', manim.__version__)"
 
       - name: تعیین مرحله
@@ -77,11 +77,14 @@ jobs:
           retention-days: 14
           if-no-files-found: warn
 
-      - name: انتشار روی شاخه‌ی render-artifacts
-        if: success()
+      - name: انتشار روی شاخه‌ی render-artifacts (همراه گزارش، حتی در خطا)
+        if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          mkdir -p out/logs
+          cp /tmp/build.log out/logs/build.log 2>/dev/null || true
+          cp /tmp/pip.log out/logs/pip.log 2>/dev/null || true
           bash .github/scripts/publish-artifacts.sh "render-${{ steps.stage.outputs.stage }}" out
 
       - name: خلاصه
