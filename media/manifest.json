@@ -11,6 +11,17 @@
     "vtt": "./media/intro.fa.vtt",
     "poster": "./media/poster.webp",
     "verticalPoster": "./media/poster-vertical.webp",
-    "note": "لوپ سبک و بی‌صدای هیرو در media/hero-loop.* و نسخهٔ کامل با گویندگی در media/intro.mp4 (هر دو در ریپو)؛ نسخه‌های ۱۰۸۰p/عمودی سنگین‌تر از ریلیز YT می‌آیند."
+    "note": "لوپ سبک و بی‌صدای هیرو در media/hero-loop.* و نسخه‌ی کامل با گویندگی در media/intro.mp4 (هر دو در ریپو)؛ نسخه‌های ۱۰۸۰p/عمودی سنگین‌تر از ریلیز YT می‌آیند."
+  },
+  "absoluteValueGeometry": {
+    "available": true,
+    "mp4": "https://github.com/raminsangsefidi89-debug/math-teach-skill/releases/download/YT/absolute-value-geometry.mp4",
+    "vtt": "./media/absolute-value-geometry.fa.vtt",
+    "poster": "./media/absolute-value-geometry-poster.webp",
+    "siteFile": "./media/absolute-value-geometry.mp4",
+    "duration": "4:41",
+    "size": "19.2MB",
+    "language": "fa",
+    "note": "نسخه‌ی ۱۹.۲ مگابایتی برای commit در ریپو سنگین است، پس از دارایی ریلیز YT پخش می‌شود. اگر فایل را در media/ گذاشتید، مقدار mp4 را با siteFile عوض کنید."
   }
 }

@@ -2703,6 +2703,234 @@ html[data-focus-mode="true"] .site-footer__divider {
   background: transparent;
 }
 
+/* --------------------------------------------------------------------------
+   ماژول ویدیوی درس (فقط در صفحه‌هایی که ویدیو دارند)
+   -------------------------------------------------------------------------- */
+
+.lesson-video {
+  position: relative;
+  background-color: var(--bg-surface);
+  background-image:
+    radial-gradient(circle at 6% 0%, rgba(43, 92, 89, 0.07), transparent 46%),
+    radial-gradient(circle at 96% 100%, rgba(138, 79, 32, 0.06), transparent 46%);
+  border: 1px solid var(--border-subtle);
+  border-radius: calc(var(--radius-lg) + 0.25rem);
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+html[data-theme="dark"] .lesson-video {
+  background-image:
+    radial-gradient(circle at 6% 0%, rgba(126, 184, 177, 0.1), transparent 48%),
+    radial-gradient(circle at 96% 100%, rgba(224, 166, 110, 0.07), transparent 48%);
+}
+
+.lesson-video__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.lesson-video__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+}
+
+.lesson-video__eyebrow .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.lesson-video__title {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.lesson-video__lead {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: var(--text-secondary);
+  max-width: 46rem;
+}
+
+.lesson-video__frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #0f0d0b;
+  border: 1px solid var(--border-strong);
+}
+
+.lesson-video__caption {
+  margin: var(--space-3) 0 0;
+  font-size: 0.78rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   کنترل‌های انیمیشن مرحله‌ای نمودار (دکمه‌ها، خط زمانی، فهرست مراحل)
+   -------------------------------------------------------------------------- */
+
+.anim-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  min-width: 0;
+}
+
+.anim-controls__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.anim-caption {
+  margin: 0;
+  padding: var(--space-3);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border-subtle);
+  border-start-start-radius: var(--radius-sm);
+  border-radius: var(--radius-sm);
+  color: var(--accent-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.9;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+html[data-theme="dark"] .anim-caption {
+  color: var(--text-primary);
+}
+
+.anim-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.anim-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  line-height: 1.8;
+  text-align: start;
+  cursor: pointer;
+  transition: background var(--duration-fast) linear, border-color var(--duration-fast) linear;
+}
+
+.anim-step:hover,
+.anim-step:focus-visible {
+  background: var(--bg-subtle);
+}
+
+.anim-step__num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: var(--bg-inset);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.anim-step__text {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.anim-step.is-active {
+  background: var(--bg-surface);
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+.anim-step.is-active .anim-step__num {
+  background: var(--accent-primary);
+  color: var(--on-accent);
+}
+
+.anim-step.is-done .anim-step__num {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.anim-hint {
+  font-size: 0.78rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+  min-width: 0;
+}
+
+/* زیرعنوان‌های داخل متن درس */
+.lesson-subhead {
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+.lesson-section__content ul {
+  padding-inline-start: var(--space-4);
+  margin: var(--space-2) 0;
+}
+
+.lesson-section__content li {
+  margin-bottom: var(--space-2);
+}
+
+@media (min-width: 620px) {
+  .anim-controls__buttons {
+    gap: var(--space-3);
+  }
+}
+
+/* برچسب‌های متن روی بوم JSXGraph (هماهنگ با فونت سایت) */
+.graph-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
 /* ==========================================================================
    هیروی ویدیویی صفحهٔ اصلی
    ویدیو بزرگ و تمام‌عرض در بالای صفحه؛ متن هیرو درست زیرش روی زمینهٔ کاغذی

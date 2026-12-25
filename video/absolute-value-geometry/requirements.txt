@@ -1,0 +1,7 @@
+pillow>=10,<14
+arabic-reshaper>=3.0
+python-bidi>=0.4.2
+numpy>=1.26,<3
+imageio-ffmpeg>=0.5
+fonttools[woff]>=4.50
+brotli>=1.0
