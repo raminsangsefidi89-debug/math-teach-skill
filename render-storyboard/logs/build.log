@@ -6,7 +6,7 @@ Manim Community v0.22.1
 
 
 Animation 0: _MethodAnimation(VGroup of 3 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]
-Animation 0: _MethodAnimation(VGroup of 3 submobjects):  93%|█████████▎| 14/15 [00:00<00:00, 131.75it/s]
+Animation 0: _MethodAnimation(VGroup of 3 submobjects): 100%|██████████| 15/15 [00:00<00:00, 147.57it/s]
                                                                                                         
 
 Animation 1: GrowFromPoint(Line):   0%|          | 0/15 [00:00<?, ?it/s]
@@ -24,27 +24,93 @@ Animation 4: FadeIn(Text('همه\u200cچیز از یک نقطه شروع می\u2
                                                                                                             
 
 Animation 6: FadeOut(Line), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
-Animation 6: FadeOut(Line), etc.:  82%|████████▏ | 14/17 [00:00<00:00, 132.40it/s]
-                                                                                  
+                                                                        
 
 Animation 7: Create(Line):   0%|          | 0/6 [00:00<?, ?it/s]
                                                                 
 
 Animation 8: _MethodAnimation(ValueTracker):   0%|          | 0/39 [00:00<?, ?it/s]
-Animation 8: _MethodAnimation(ValueTracker):  23%|██▎       | 9/39 [00:00<00:00, 83.36it/s]
-Animation 8: _MethodAnimation(ValueTracker):  46%|████▌     | 18/39 [00:00<00:00, 61.54it/s]
-Animation 8: _MethodAnimation(ValueTracker):  64%|██████▍   | 25/39 [00:00<00:00, 49.48it/s]
-Animation 8: _MethodAnimation(ValueTracker):  79%|███████▉  | 31/39 [00:00<00:00, 42.22it/s]
-Animation 8: _MethodAnimation(ValueTracker):  92%|█████████▏| 36/39 [00:00<00:00, 37.29it/s]
+Animation 8: _MethodAnimation(ValueTracker):  28%|██▊       | 11/39 [00:00<00:00, 97.18it/s]
+Animation 8: _MethodAnimation(ValueTracker):  54%|█████▍    | 21/39 [00:00<00:00, 68.67it/s]
+Animation 8: _MethodAnimation(ValueTracker):  74%|███████▍  | 29/39 [00:00<00:00, 55.26it/s]
+Animation 8: _MethodAnimation(ValueTracker):  90%|████████▉ | 35/39 [00:00<00:00, 47.27it/s]
                                                                                             
 
 Animation 9: FadeIn(Text('یک دایره، یک موج می\u200cسازد')):   0%|          | 0/7 [00:00<?, ?it/s]
-Animation 9: FadeIn(Text('یک دایره، یک موج می\u200cسازد')):  71%|███████▏  | 5/7 [00:00<00:00, 43.87it/s]
+Animation 9: FadeIn(Text('یک دایره، یک موج می\u200cسازد')):  86%|████████▌ | 6/7 [00:00<00:00, 50.64it/s]
                                                                                                          
 
 Animation 11: FadeOut(Circle), etc.:   0%|          | 0/18 [00:00<?, ?it/s]
-Animation 11: FadeOut(Circle), etc.:  56%|█████▌    | 10/18 [00:00<00:00, 98.02it/s]
+Animation 11: FadeOut(Circle), etc.:  67%|██████▋   | 12/18 [00:00<00:00, 114.83it/s]
+                                                                                     
+
+Animation 12: _MethodAnimation(ValueTracker):   0%|          | 0/38 [00:00<?, ?it/s]
+Animation 12: _MethodAnimation(ValueTracker):   8%|▊         | 3/38 [00:00<00:02, 17.32it/s]
+Animation 12: _MethodAnimation(ValueTracker):  13%|█▎        | 5/38 [00:00<00:03,  9.87it/s]
+Animation 12: _MethodAnimation(ValueTracker):  18%|█▊        | 7/38 [00:00<00:03,  8.35it/s]
+Animation 12: _MethodAnimation(ValueTracker):  21%|██        | 8/38 [00:00<00:03,  7.90it/s]
+Animation 12: _MethodAnimation(ValueTracker):  24%|██▎       | 9/38 [00:01<00:04,  7.10it/s]
+Animation 12: _MethodAnimation(ValueTracker):  26%|██▋       | 10/38 [00:01<00:03,  7.06it/s]
+Animation 12: _MethodAnimation(ValueTracker):  29%|██▉       | 11/38 [00:01<00:03,  7.00it/s]
+Animation 12: _MethodAnimation(ValueTracker):  32%|███▏      | 12/38 [00:01<00:03,  6.90it/s]
+Animation 12: _MethodAnimation(ValueTracker):  34%|███▍      | 13/38 [00:01<00:03,  6.86it/s]
+Animation 12: _MethodAnimation(ValueTracker):  37%|███▋      | 14/38 [00:01<00:03,  6.76it/s]
+Animation 12: _MethodAnimation(ValueTracker):  39%|███▉      | 15/38 [00:01<00:03,  6.74it/s]
+Animation 12: _MethodAnimation(ValueTracker):  42%|████▏     | 16/38 [00:02<00:03,  6.64it/s]
+Animation 12: _MethodAnimation(ValueTracker):  45%|████▍     | 17/38 [00:02<00:03,  6.53it/s]
+Animation 12: _MethodAnimation(ValueTracker):  47%|████▋     | 18/38 [00:02<00:03,  6.46it/s]
+Animation 12: _MethodAnimation(ValueTracker):  50%|█████     | 19/38 [00:02<00:02,  6.45it/s]
+Animation 12: _MethodAnimation(ValueTracker):  53%|█████▎    | 20/38 [00:02<00:02,  6.42it/s]
+Animation 12: _MethodAnimation(ValueTracker):  55%|█████▌    | 21/38 [00:02<00:02,  6.33it/s]
+Animation 12: _MethodAnimation(ValueTracker):  58%|█████▊    | 22/38 [00:03<00:02,  6.26it/s]
+Animation 12: _MethodAnimation(ValueTracker):  61%|██████    | 23/38 [00:03<00:02,  5.54it/s]
+Animation 12: _MethodAnimation(ValueTracker):  63%|██████▎   | 24/38 [00:03<00:02,  5.75it/s]
+Animation 12: _MethodAnimation(ValueTracker):  66%|██████▌   | 25/38 [00:03<00:02,  5.99it/s]
+Animation 12: _MethodAnimation(ValueTracker):  71%|███████   | 27/38 [00:03<00:01,  7.72it/s]
+Animation 12: _MethodAnimation(ValueTracker):  74%|███████▎  | 28/38 [00:03<00:01,  7.39it/s]
+Animation 12: _MethodAnimation(ValueTracker):  76%|███████▋  | 29/38 [00:04<00:01,  7.14it/s]
+Animation 12: _MethodAnimation(ValueTracker):  79%|███████▉  | 30/38 [00:04<00:01,  6.92it/s]
+Animation 12: _MethodAnimation(ValueTracker):  82%|████████▏ | 31/38 [00:04<00:01,  6.73it/s]
+Animation 12: _MethodAnimation(ValueTracker):  87%|████████▋ | 33/38 [00:04<00:00,  8.33it/s]
+Animation 12: _MethodAnimation(ValueTracker):  92%|█████████▏| 35/38 [00:04<00:00,  9.42it/s]
+Animation 12: _MethodAnimation(ValueTracker):  97%|█████████▋| 37/38 [00:04<00:00, 10.21it/s]
+                                                                                             
+/home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:177: DeprecationWarning: This method is not guaranteed to stay around. Please prefer setting the attribute normally or with Mobject.set().
+  mobject.set_max_width(FRAME_W * 0.60)
+
+Animation 13: FadeIn(Text('تغییر را می\u200cشود دید')):   0%|          | 0/7 [00:00<?, ?it/s]
+Animation 13: FadeIn(Text('تغییر را می\u200cشود دید')):  86%|████████▌ | 6/7 [00:00<00:00, 56.99it/s]
+                                                                                                     
+
+Animation 15: FadeOut(VGroup of 7 submobjects), etc.:   0%|          | 0/15 [00:00<?, ?it/s]
+Animation 15: FadeOut(VGroup of 7 submobjects), etc.:  80%|████████  | 12/15 [00:00<00:00, 119.11it/s]
+                                                                                                      
+
+Animation 16: Create(Polygon), etc.:   0%|          | 0/15 [00:00<?, ?it/s]
+                                                                           
+
+Animation 17: Create(Polygon), etc.:   0%|          | 0/12 [00:00<?, ?it/s]
+                                                                           
+
+Animation 18: FadeIn(VGroup of 9 submobjects), etc.:   0%|          | 0/14 [00:00<?, ?it/s]
+                                                                                           
+
+Animation 19: ReplacementTransform(VGroup of 9 submobjects), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
+                                                                                                         
+
+Animation 20: FadeIn(VGroup of 6 submobjects):   0%|          | 0/8 [00:00<?, ?it/s]
                                                                                     
+/home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:177: DeprecationWarning: This method is not guaranteed to stay around. Please prefer setting the attribute normally or with Mobject.set().
+  mobject.set_max_width(FRAME_W * 0.60)
+
+Animation 21: FadeIn(Text('فرمول را حفظ نکن، ببینش')):   0%|          | 0/7 [00:00<?, ?it/s]
+                                                                                            
+
+Animation 23: FadeOut(VGroup of 10 submobjects), etc.:   0%|          | 0/14 [00:00<?, ?it/s]
+Animation 23: FadeOut(VGroup of 10 submobjects), etc.:  86%|████████▌ | 12/14 [00:00<00:00, 111.73it/s]
+                                                                                                       
+/home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:616: DeprecationWarning: This method is not guaranteed to stay around. Please prefer setting the attribute normally or with Mobject.set().
+  title_text.set_max_width(2.7)
 ╭───────────────────── Traceback (most recent call last) ──────────────────────╮
 │ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/c │
 │ li/render/commands.py:122 in render                                          │
@@ -91,78 +157,135 @@ Animation 11: FadeOut(Circle), etc.:  56%|█████▌    | 10/18 [00:00<0
 │   196 │   │   """Finalize output after scene construction and tear-down.     │
 │                                                                              │
 │ /home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:69 │
-│ 7 in construct                                                               │
+│ 9 in construct                                                               │
 │                                                                              │
-│   694 │   def construct(self) -> None:                                       │
-│   695 │   │   part1 = self.part_one()                                        │
 │   696 │   │   part2 = self.part_two(part1)                                   │
-│ ❱ 697 │   │   part3 = self.part_three(part2)                                 │
+│   697 │   │   part3 = self.part_three(part2)                                 │
 │   698 │   │   part4 = self.part_four(part3)                                  │
-│   699 │   │   part5 = self.part_five(part4)                                  │
+│ ❱ 699 │   │   part5 = self.part_five(part4)                                  │
 │   700 │   │   self.part_six(part5)                                           │
+│   701 │   │   self.wait_to(SCENE_WINDOWS[-1][1])                             │
+│   702                                                                        │
 │                                                                              │
-│ /home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:38 │
-│ 1 in part_three                                                              │
+│ /home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:62 │
+│ 7 in part_five                                                               │
 │                                                                              │
-│   378 │   │   )                                                              │
-│   379 │   │                                                                  │
-│   380 │   │   self.add(tangent_line, slope_label)                            │
-│ ❱ 381 │   │   self.anim(x0.animate.set_value(2 * PI - 0.45), run_time=2.5, r │
-│   382 │   │                                                                  │
-│   383 │   │   caption = self.show_caption(fa_text("تغییر را می‌شود دید", size │
-│   384 │   │   self.wait_to(SCENE_WINDOWS[2][1])                              │
+│   624 │   │   │   return VGroup(card, badge, badge_text, title_text, state)  │
+│   625 │   │                                                                  │
+│   626 │   │   cards = VGroup(                                                │
+│ ❱ 627 │   │   │   make_card("معادله درجه دوم و رأس سهمی", "جبر و توابع", Tru │
+│   628 │   │   │   make_card("تابع خطی و شیب", "توابع", False),               │
+│   629 │   │   │   make_card("موج سینوسی و دامنه", "مثلثات", False),          │
+│   630 │   │   ).arrange(RIGHT, buff=0.36)                                    │
+│                                                                              │
+│ /home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:62 │
+│ 3 in make_card                                                               │
+│                                                                              │
+│   620 │   │   │   │   size=14,                                               │
+│   621 │   │   │   │   color=SIENNA if ready else "#6e6256",                  │
+│   622 │   │   │   )                                                          │
+│ ❱ 623 │   │   │   state.next_to(title_text, DOWN, buff=0.18).align_to(title_ │
+│   624 │   │   │   return VGroup(card, badge, badge_text, title_text, state)  │
+│   625 │   │                                                                  │
+│   626 │   │   cards = VGroup(                                                │
+│                                                                              │
+│ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/m │
+│ object/mobject.py:2621 in align_to                                           │
+│                                                                              │
+│   2618 │   │                                                                 │
+│   2619 │   │   for dim in range(self.dim):                                   │
+│   2620 │   │   │   if direction[dim] != 0:                                   │
+│ ❱ 2621 │   │   │   │   self.set_coord(point[dim], dim, direction)            │
+│   2622 │   │   return self                                                   │
+│   2623 │                                                                     │
+│   2624 │   # Family matters                                                  │
+│                                                                              │
+│ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/m │
+│ object/mobject.py:2009 in set_coord                                          │
+│                                                                              │
+│   2006 │   def set_coord(                                                    │
+│   2007 │   │   self, value: float, dim: int, direction: Vector3DLike = ORIGI │
+│   2008 │   ) -> Self:                                                        │
+│ ❱ 2009 │   │   curr = self.get_coord(dim, direction)                         │
+│   2010 │   │   shift_vect = np.zeros(self.dim)                               │
+│   2011 │   │   shift_vect[dim] = value - curr                                │
+│   2012 │   │   self.shift(shift_vect)                                        │
+│                                                                              │
+│ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/m │
+│ object/mobject.py:2501 in get_coord                                          │
+│                                                                              │
+│   2498 │                                                                     │
+│   2499 │   def get_coord(self, dim: int, direction: Vector3DLike = ORIGIN) - │
+│   2500 │   │   """Meant to generalize ``get_x``, ``get_y`` and ``get_z``"""  │
+│ ❱ 2501 │   │   return self.get_extremum_along_dim(dim=dim, key=np.array(dire │
+│   2502 │                                                                     │
+│   2503 │   def get_x(self, direction: Vector3DLike = ORIGIN) -> float:       │
+│   2504 │   │   """Returns x Point3D of the center of the :class:`~.Mobject`  │
+│                                                                              │
+│ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/m │
+│ object/mobject.py:2384 in get_extremum_along_dim                             │
+│                                                                              │
+│   2381 │   │   │   if points is None                                         │
+│   2382 │   │   │   else np.asarray(points)                                   │
+│   2383 │   │   )                                                             │
+│ ❱ 2384 │   │   values = np_points[:, dim]                                    │
+│   2385 │   │   if key < 0:                                                   │
+│   2386 │   │   │   rv: float = np.min(values)                                │
+│   2387 │   │   │   return rv                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-NameError: name 'ease_in_out_sine' is not defined
+IndexError: too many indices for array: array is 1-dimensional, but 2 were 
+indexed
 
 [error] خروجی خطای دستور:
-urn self._get_manager().render(preview)                    │
-│    321 │                                                                     │
-│    322 │   def _get_manager(self) -> Manager[Self]:                          │
-│    323 │   │   """Return this scene's manager, creating it for legacy entry  │
+uff=0.18).align_to(title_ │
+│   624 │   │   │   return VGroup(card, badge, badge_text, title_text, state)  │
+│   625 │   │                                                                  │
+│   626 │   │   cards = VGroup(                                                │
 │                                                                              │
 │ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/m │
-│ anager.py:155 in render                                                      │
+│ object/mobject.py:2621 in align_to                                           │
 │                                                                              │
-│   152 │   │                                                                  │
-│   153 │   │   self.setup()                                                   │
-│   154 │   │   try:                                                           │
-│ ❱ 155 │   │   │   self.construct()                                           │
-│   156 │   │   except EndSceneEarlyException:                                 │
-│   157 │   │   │   # Reaching the configured animation boundary ends the scen │
-│   158 │   │   │   pass                                                       │
+│   2618 │   │                                                                 │
+│   2619 │   │   for dim in range(self.dim):                                   │
+│   2620 │   │   │   if direction[dim] != 0:                                   │
+│ ❱ 2621 │   │   │   │   self.set_coord(point[dim], dim, direction)            │
+│   2622 │   │   return self                                                   │
+│   2623 │                                                                     │
+│   2624 │   # Family matters                                                  │
 │                                                                              │
 │ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/m │
-│ anager.py:193 in construct                                                   │
+│ object/mobject.py:2009 in set_coord                                          │
 │                                                                              │
-│   190 │                                                                      │
-│   191 │   def construct(self) -> None:                                       │
-│   192 │   │   """Run the managed scene's :meth:`~manim.scene.scene.Scene.con │
-│ ❱ 193 │   │   self.scene.construct()                                         │
-│   194 │                                                                      │
-│   195 │   def post_construct(self) -> None:                                  │
-│   196 │   │   """Finalize output after scene construction and tear-down.     │
+│   2006 │   def set_coord(                                                    │
+│   2007 │   │   self, value: float, dim: int, direction: Vector3DLike = ORIGI │
+│   2008 │   ) -> Self:                                                        │
+│ ❱ 2009 │   │   curr = self.get_coord(dim, direction)                         │
+│   2010 │   │   shift_vect = np.zeros(self.dim)                               │
+│   2011 │   │   shift_vect[dim] = value - curr                                │
+│   2012 │   │   self.shift(shift_vect)                                        │
 │                                                                              │
-│ /home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:69 │
-│ 7 in construct                                                               │
+│ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/m │
+│ object/mobject.py:2501 in get_coord                                          │
 │                                                                              │
-│   694 │   def construct(self) -> None:                                       │
-│   695 │   │   part1 = self.part_one()                                        │
-│   696 │   │   part2 = self.part_two(part1)                                   │
-│ ❱ 697 │   │   part3 = self.part_three(part2)                                 │
-│   698 │   │   part4 = self.part_four(part3)                                  │
-│   699 │   │   part5 = self.part_five(part4)                                  │
-│   700 │   │   self.part_six(part5)                                           │
+│   2498 │                                                                     │
+│   2499 │   def get_coord(self, dim: int, direction: Vector3DLike = ORIGIN) - │
+│   2500 │   │   """Meant to generalize ``get_x``, ``get_y`` and ``get_z``"""  │
+│ ❱ 2501 │   │   return self.get_extremum_along_dim(dim=dim, key=np.array(dire │
+│   2502 │                                                                     │
+│   2503 │   def get_x(self, direction: Vector3DLike = ORIGIN) -> float:       │
+│   2504 │   │   """Returns x Point3D of the center of the :class:`~.Mobject`  │
 │                                                                              │
-│ /home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:38 │
-│ 1 in part_three                                                              │
+│ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/m │
+│ object/mobject.py:2384 in get_extremum_along_dim                             │
 │                                                                              │
-│   378 │   │   )                                                              │
-│   379 │   │                                                                  │
-│   380 │   │   self.add(tangent_line, slope_label)                            │
-│ ❱ 381 │   │   self.anim(x0.animate.set_value(2 * PI - 0.45), run_time=2.5, r │
-│   382 │   │                                                                  │
-│   383 │   │   caption = self.show_caption(fa_text("تغییر را می‌شود دید", size │
-│   384 │   │   self.wait_to(SCENE_WINDOWS[2][1])                              │
+│   2381 │   │   │   if points is None                                         │
+│   2382 │   │   │   else np.asarray(points)                                   │
+│   2383 │   │   )                                                             │
+│ ❱ 2384 │   │   values = np_points[:, dim]                                    │
+│   2385 │   │   if key < 0:                                                   │
+│   2386 │   │   │   rv: float = np.min(values)                                │
+│   2387 │   │   │   return rv                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-NameError: name 'ease_in_out_sine' is not defined
+IndexError: too many indices for array: array is 1-dimensional, but 2 were 
+indexed
 
