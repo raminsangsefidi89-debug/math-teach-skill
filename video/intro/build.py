@@ -56,7 +56,7 @@ SCENE_SPANS = [
     ("ریاضی را تماشا کن", 25.0, 30.0),
 ]
 
-STORYBOARD_TIMES = [2.0, 6.6, 12.2, 18.2, 23.2, 27.6]
+STORYBOARD_TIMES = [2.0, 6.8, 12.4, 20.2, 23.8, 28.9]
 
 
 def log(message: str) -> None:

@@ -121,20 +121,20 @@ class Intro(Scene):
             self.wait(remaining)
         self.clock = max(self.clock, moment)
 
-    def glow(self, color: str = GOLD, base: float = 0.17, layers: int = 5) -> VGroup:
+    def glow(self, color: str = GOLD, base: float = 0.13, layers: int = 6) -> VGroup:
         halo = VGroup()
         for i in range(layers):
             ratio = (i + 1) / layers
             halo.add(
                 Circle(
-                    radius=base * (1.6 + 2.4 * ratio),
+                    radius=base * (1.25 + 2.1 * ratio),
                     stroke_width=0,
                     fill_color=color,
-                    fill_opacity=0.10 * (1 - ratio) ** 1.2,
+                    fill_opacity=0.05 * (1 - ratio) ** 1.6,
                 )
             )
-        core = Dot(radius=base * 0.85, color=color)
-        spark = Dot(radius=base * 0.38, color="#fff6e2")
+        core = Dot(radius=base * 0.72, color=color)
+        spark = Dot(radius=base * 0.26, color="#fffaf0")
         group = VGroup(halo, core, spark)
         group.set_z_index(5)
         return group
@@ -210,11 +210,11 @@ class Intro(Scene):
         self.add(dark)
         self.add_watermark()
 
-        self.dot = self.glow(GOLD, base=0.15)
-        self.dot.move_to(ORIGIN).scale(0.2).set_opacity(0.05)
+        self.dot = self.glow(GOLD)
+        self.dot.move_to(ORIGIN).scale(0.25).set_opacity(0.05)
         self.add(self.dot)
         # روشن شدن آرام نقطه در تاریکی
-        self.anim(self.dot.animate.scale(5.0).set_opacity(1.0), run_time=1.0)
+        self.anim(self.dot.animate.scale(4.0).set_opacity(1.0), run_time=1.0)
 
         # خط از نقطه کشیده می‌شود و نقطه همراه آن می‌رود
         line = Line(ORIGIN, RIGHT * 3.4, color=TEAL, stroke_width=6).set_z_index(3)
@@ -387,8 +387,10 @@ class Intro(Scene):
             ).move_to(np.array([SINE_X0 + 4.3, SINE_Y0 + 0.95, 0.0]))
         )
 
+        self.dot.add_updater(lambda mob: mob.move_to(sine_point(x0.get_value())))
         self.add(tangent_line, slope_label)
         self.anim(x0.animate.set_value(2 * PI - 0.45), run_time=2.5, rate_func=smooth)
+        self.dot.clear_updaters()
 
         caption = self.show_caption(fa_text("تغییر را می‌شود دید", size=42, weight="BOLD"))
         self.wait_to(SCENE_WINDOWS[2][1])
@@ -619,24 +621,24 @@ class Intro(Scene):
                 fill_color=TEAL_SOFT if ready else "#efe8da",
                 fill_opacity=1.0,
             )
-            place(badge, card.get_top() + DOWN * 0.36 + LEFT * 0.72)
+            place(badge, card.get_top() + DOWN * 0.30)
             badge_text = fa_text(topic, size=15, color=TEAL if ready else "#6e6256")
             place(badge_text, badge.get_center())
 
             title_text = fa_text(title, size=20, color=INK, weight="BOLD")
             try:
-                if title_text.width > 2.7:
-                    title_text.scale_to_fit_width(2.7)
+                if title_text.width > 2.75:
+                    title_text.scale_to_fit_width(2.75)
             except Exception as exc:  # pragma: no cover
                 print(f"[warn] تنظیم عرض عنوان ناموفق: {exc}")
-            place(title_text, card.get_center() + UP * 0.12)
+            place(title_text, card.get_center() + DOWN * 0.02)
 
             state_text = fa_text(
                 "آماده‌ی مطالعه" if ready else "به‌زودی",
                 size=14,
                 color=SIENNA if ready else "#6e6256",
             )
-            place(state_text, card.get_bottom() + UP * 0.34)
+            place(state_text, card.get_bottom() + UP * 0.28)
             return VGroup(card, badge, badge_text, title_text, state_text)
 
         cards = VGroup(
@@ -648,8 +650,8 @@ class Intro(Scene):
         if cards.width > FRAME_W - 1.4:
             cards.scale((FRAME_W - 1.6) / cards.width)
 
-        self.dot.move_to(cards[0][0].get_top() + DOWN * 0.86 + RIGHT * 0.1)
-        self.dot.scale(0.6)
+        place(self.dot, cards.get_top() + UP * 0.42)
+        self.dot.scale(0.75)
 
         self.anim(
             LaggedStart(*[FadeIn(card, shift=UP * 0.35) for card in cards], lag_ratio=0.35),
