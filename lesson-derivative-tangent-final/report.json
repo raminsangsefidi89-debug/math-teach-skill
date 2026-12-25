@@ -1,0 +1,26 @@
+{
+  "voice": "fa-IR-gyro-medium",
+  "total_seconds": 58.0,
+  "files": {
+    "derivative-tangent.mp4": 2298.0,
+    "derivative-tangent.webm": 5643.0,
+    "derivative-tangent-vertical.mp4": 1652.0,
+    "poster.webp": 17.0
+  },
+  "narration_seconds": {
+    "s1": 0.0,
+    "s2": 0.0,
+    "s3": 0.0,
+    "s4": 0.0,
+    "s5": 0.0,
+    "s6": 0.0
+  },
+  "missing_narration": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+  ]
+}
