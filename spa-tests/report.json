@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-25T19:53:10.891Z",
+  "startedAt": "2026-12-25T19:59:22.400Z",
   "runs": [
     {
       "name": "desktop",
@@ -323,7 +323,7 @@
         {
           "label": "absolute-value-geometry: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.53 dur=281s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2462,suspend@2462"
+          "detail": "error=none ready=4→4 t=1.52 dur=281s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2546,suspend@2546"
         },
         {
           "label": "absolute-value-geometry: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -352,5 +352,5 @@
   ],
   "errors": [],
   "ok": true,
-  "finishedAt": "2026-12-25T19:53:39.257Z"
+  "finishedAt": "2026-12-25T19:59:52.725Z"
 }
