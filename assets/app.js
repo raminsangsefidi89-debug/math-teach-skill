@@ -1418,6 +1418,471 @@
     updateUI();
   }
 
+  function initAbsoluteEquationsGraph(JXG, host) {
+    var bounds = [
+      Number(host.getAttribute("data-xmin") || -6),
+      Number(host.getAttribute("data-ymax") || 7),
+      Number(host.getAttribute("data-xmax") || 9),
+      Number(host.getAttribute("data-ymin") || -2)
+    ];
+    var initCenter = Number(host.getAttribute("data-center") || 2);
+    var initDistance = Number(host.getAttribute("data-distance") || 3);
+
+    var ctx = createResponsiveBoard(JXG, host, bounds);
+    var board = ctx.board;
+    var palette = getGraphPalette();
+
+    /* state.p بین ۰ تا ۳ است: ۰ یعنی فقط مرکز، ۱ یعنی شکل V کامل شده،
+       ۲ یعنی خط افقی y=c هم رسم شده و ۳ یعنی خط‌های راهنما تا جواب‌ها پایین آمده‌اند. */
+    var state = { center: initCenter, distance: initDistance, p: 3, speed: 1 };
+
+    var stageTexts = [
+      "اول مرکز را پیدا می‌کنیم: عبارت |x − h| وقتی صفر می‌شود که x = h باشد؛ پس نمودار از نقطه (h, 0) روی محور افقی شروع می‌شود.",
+      "حالا قدر مطلق یک شکل V می‌سازد: هرچه x از مرکز دورتر شود، فاصله‌اش بیشتر و مقدار |x − h| بزرگ‌تر می‌شود.",
+      "خط افقی y = c ارتفاع خواسته‌شده را نشان می‌دهد. جواب‌های |x − h| = c همان نقاطی هستند که این خط، منحنی V را قطع می‌کند.",
+      "از نقاط تقاطع خط عمودی پایین می‌آییم: فاصله مرکز تا هر جواب دقیقاً برابر c است، پس دو جواب x = h − c و x = h + c داریم."
+    ];
+
+    function clamp01(v) {
+      return Math.max(0, Math.min(1, v));
+    }
+    function grow(from) {
+      return clamp01(state.p - from);
+    }
+
+    function dynPoint(xFn, yFn, opts) {
+      return board.create(
+        "point",
+        [
+          function () {
+            return xFn();
+          },
+          function () {
+            return yFn();
+          }
+        ],
+        opts
+      );
+    }
+
+    var centreGuideBottom = dynPoint(
+      function () {
+        return state.center;
+      },
+      function () {
+        return bounds[3];
+      },
+      { visible: false, fixed: true, highlight: false }
+    );
+    var centreGuideTop = dynPoint(
+      function () {
+        return state.center;
+      },
+      function () {
+        return bounds[1];
+      },
+      { visible: false, fixed: true, highlight: false }
+    );
+    var centreGuide = board.create("segment", [centreGuideBottom, centreGuideTop], {
+      strokeColor: palette.guide,
+      strokeWidth: 1.4,
+      dash: 2,
+      fixed: true,
+      highlight: false,
+      withLabel: false
+    });
+
+    var vertexPt = dynPoint(
+      function () {
+        return state.center;
+      },
+      function () {
+        return 0;
+      },
+      { visible: false, fixed: true, highlight: false }
+    );
+    var leftFarPt = dynPoint(
+      function () {
+        return state.center - grow(0) * (state.center - bounds[0]);
+      },
+      function () {
+        return grow(0) * (state.center - bounds[0]);
+      },
+      { visible: false, fixed: true, highlight: false }
+    );
+    var rightFarPt = dynPoint(
+      function () {
+        return state.center + grow(0) * (bounds[2] - state.center);
+      },
+      function () {
+        return grow(0) * (bounds[2] - state.center);
+      },
+      { visible: false, fixed: true, highlight: false }
+    );
+    var vLeft = board.create("segment", [vertexPt, leftFarPt], {
+      strokeColor: palette.curve,
+      strokeWidth: 2.6,
+      fixed: true,
+      highlight: false,
+      visible: function () {
+        return state.p > 0.02;
+      }
+    });
+    var vRight = board.create("segment", [vertexPt, rightFarPt], {
+      strokeColor: palette.curve,
+      strokeWidth: 2.6,
+      fixed: true,
+      highlight: false,
+      visible: function () {
+        return state.p > 0.02;
+      }
+    });
+
+    var centrePt = dynPoint(
+      function () {
+        return state.center;
+      },
+      function () {
+        return 0;
+      },
+      {
+        name: "h",
+        size: 4,
+        strokeColor: palette.point,
+        fillColor: palette.point,
+        label: { strokeColor: palette.text, fontSize: 12, offset: [8, 8] },
+        fixed: true,
+        highlight: false
+      }
+    );
+
+    var hLeftPt = dynPoint(
+      function () {
+        return state.center - grow(1) * (state.center - bounds[0]);
+      },
+      function () {
+        return state.distance;
+      },
+      { visible: false, fixed: true, highlight: false }
+    );
+    var hRightPt = dynPoint(
+      function () {
+        return state.center + grow(1) * (bounds[2] - state.center);
+      },
+      function () {
+        return state.distance;
+      },
+      { visible: false, fixed: true, highlight: false }
+    );
+    var hLine = board.create("segment", [hLeftPt, hRightPt], {
+      strokeColor: palette.secondary,
+      strokeWidth: 2.4,
+      fixed: true,
+      highlight: false,
+      visible: function () {
+        return state.p > 1.02;
+      }
+    });
+
+    function guidePair(sign) {
+      var top = dynPoint(
+        function () {
+          return state.center + sign * state.distance;
+        },
+        function () {
+          return state.distance;
+        },
+        { visible: false, fixed: true, highlight: false }
+      );
+      var bottom = dynPoint(
+        function () {
+          return state.center + sign * state.distance;
+        },
+        function () {
+          return state.distance * (1 - grow(2));
+        },
+        { visible: false, fixed: true, highlight: false }
+      );
+      var seg = board.create("segment", [top, bottom], {
+        strokeColor: palette.guide,
+        strokeWidth: 1.5,
+        dash: 2,
+        fixed: true,
+        highlight: false,
+        visible: function () {
+          return state.p > 2.02;
+        }
+      });
+      var inter = dynPoint(
+        function () {
+          return state.center + sign * state.distance;
+        },
+        function () {
+          return state.distance;
+        },
+        {
+          name: "",
+          size: 3.5,
+          strokeColor: palette.secondary,
+          fillColor: palette.secondary,
+          fixed: true,
+          highlight: false,
+          visible: function () {
+            return state.p >= 1.98 && (sign > 0 ? state.distance > 0 : true);
+          }
+        }
+      );
+      var sol = dynPoint(
+        function () {
+          return state.center + sign * state.distance;
+        },
+        function () {
+          return 0;
+        },
+        {
+          name: "",
+          size: 4,
+          strokeColor: palette.point,
+          fillColor: palette.point,
+          fixed: true,
+          highlight: false,
+          visible: function () {
+            return state.p >= 2.97 && (sign > 0 ? state.distance > 0 : true);
+          }
+        }
+      );
+      return { seg: seg, inter: inter, sol: sol };
+    }
+    var guideL = guidePair(-1);
+    var guideR = guidePair(1);
+
+    var ctrlStage = document.getElementById(host.id + "-ctrl-stage");
+    var ctrlCenter = document.getElementById(host.id + "-ctrl-center");
+    var ctrlDistance = document.getElementById(host.id + "-ctrl-distance");
+    var valStage = document.getElementById(host.id + "-val-stage");
+    var valCenter = document.getElementById(host.id + "-val-center");
+    var valDistance = document.getElementById(host.id + "-val-distance");
+    var outEq = document.getElementById(host.id + "-out-eq");
+    var outCenter = document.getElementById(host.id + "-out-center");
+    var outDistance = document.getElementById(host.id + "-out-distance");
+    var outSolutions = document.getElementById(host.id + "-out-solutions");
+    var stageText = document.getElementById(host.id + "-stage-text");
+    var playBtn = document.getElementById(host.id + "-play");
+    var prevBtn = document.getElementById(host.id + "-prev");
+    var nextBtn = document.getElementById(host.id + "-next");
+    var resetBtn = document.getElementById(host.id + "-reset");
+
+    function stageIndex() {
+      if (state.p <= 0.01) return 0;
+      return Math.min(3, Math.ceil(state.p));
+    }
+
+    function formatEquation() {
+      var c = state.center;
+      var inside;
+      if (c === 0) inside = "x";
+      else if (c > 0) inside = "x - " + formatNum(c);
+      else inside = "x + " + formatNum(Math.abs(c));
+      return "|" + inside + "| = " + formatNum(state.distance);
+    }
+
+    function formatSolutions() {
+      if (state.distance === 0) return "x = " + formatNum(state.center);
+      return (
+        "x = " +
+        formatNum(state.center - state.distance) +
+        " , x = " +
+        formatNum(state.center + state.distance)
+      );
+    }
+
+    function updateUI() {
+      if (valCenter) valCenter.textContent = formatNum(state.center);
+      if (valDistance) valDistance.textContent = formatNum(state.distance);
+      if (valStage) valStage.textContent = formatNum(stageIndex());
+      if (outEq) outEq.textContent = formatEquation();
+      if (outCenter) outCenter.textContent = formatNum(state.center);
+      if (outDistance) outDistance.textContent = formatNum(state.distance);
+      if (outSolutions) outSolutions.textContent = formatSolutions();
+      if (stageText) stageText.textContent = stageTexts[stageIndex()];
+      if (ctrlStage && document.activeElement !== ctrlStage) {
+        ctrlStage.value = String(state.p);
+      }
+      board.update();
+    }
+
+    function setProgress(p) {
+      state.p = Math.max(0, Math.min(3, p));
+      board.suspendUpdate();
+      updateUI();
+      board.unsuspendUpdate();
+    }
+
+    var rafId = null;
+    var animFrom = 0;
+    var animTo = 3;
+    var animStart = 0;
+    var animDuration = 3600;
+    var playing = false;
+    var visibilityObserver = null;
+
+    function setPlayButton() {
+      if (!playBtn) return;
+      playBtn.textContent = playing ? "مکث" : "پخش انیمیشن";
+      playBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+    }
+
+    function stopAnimation() {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      rafId = null;
+      playing = false;
+      setPlayButton();
+    }
+
+    function easeInOut(t) {
+      return t * t * (3 - 2 * t);
+    }
+
+    function tick(now) {
+      rafId = null;
+      if (!host.isConnected) {
+        playing = false;
+        if (visibilityObserver) visibilityObserver.disconnect();
+        return;
+      }
+      var t = Math.min(1, (now - animStart) / Math.max(1, animDuration));
+      setProgress(animFrom + (animTo - animFrom) * easeInOut(t));
+      if (t < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        playing = false;
+        setPlayButton();
+      }
+    }
+
+    function animateTo(target, fullDuration) {
+      if (prefersReducedMotion()) {
+        stopAnimation();
+        setProgress(target);
+        return;
+      }
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      animFrom = state.p;
+      animTo = target;
+      var span = Math.abs(target - animFrom) / 3;
+      animDuration = Math.max(160, (fullDuration * Math.max(span, 0.08)) / state.speed);
+      animStart = window.performance.now();
+      playing = true;
+      setPlayButton();
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function onParamSlide() {
+      stopAnimation();
+      if (ctrlCenter) state.center = Number(ctrlCenter.value);
+      if (ctrlDistance) state.distance = Number(ctrlDistance.value);
+      board.suspendUpdate();
+      updateUI();
+      board.unsuspendUpdate();
+    }
+
+    if (ctrlCenter) ctrlCenter.addEventListener("input", onParamSlide);
+    if (ctrlDistance) ctrlDistance.addEventListener("input", onParamSlide);
+
+    if (ctrlStage) {
+      ctrlStage.addEventListener("input", function () {
+        stopAnimation();
+        setProgress(Number(ctrlStage.value));
+      });
+    }
+
+    if (playBtn) {
+      playBtn.addEventListener("click", function () {
+        if (playing) {
+          stopAnimation();
+          return;
+        }
+        if (state.p >= 2.999) setProgress(0);
+        animateTo(3, 3600);
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        var target = Number.isInteger(state.p) ? state.p - 1 : Math.floor(state.p);
+        animateTo(Math.max(0, target), 1600);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        var target = Number.isInteger(state.p) ? state.p + 1 : Math.ceil(state.p);
+        animateTo(Math.min(3, target), 1600);
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        stopAnimation();
+        state.center = initCenter;
+        state.distance = initDistance;
+        if (ctrlCenter) ctrlCenter.value = String(initCenter);
+        if (ctrlDistance) ctrlDistance.value = String(initDistance);
+        setProgress(3);
+      });
+    }
+
+    var scope = host.closest ? host.closest(".graph-figure") : null;
+    var speedBtns = scope ? scope.querySelectorAll("[data-abs-speed]") : [];
+    for (var i = 0; i < speedBtns.length; i++) {
+      speedBtns[i].addEventListener("click", function (ev) {
+        var btn = ev.currentTarget;
+        state.speed = Number(btn.getAttribute("data-abs-speed")) || 1;
+        for (var j = 0; j < speedBtns.length; j++) {
+          speedBtns[j].setAttribute(
+            "aria-pressed",
+            speedBtns[j] === btn ? "true" : "false"
+          );
+        }
+      });
+    }
+
+    if (typeof IntersectionObserver === "function") {
+      visibilityObserver = new IntersectionObserver(
+        function (entries) {
+          if (entries.length && !entries[0].isIntersecting && playing) {
+            stopAnimation();
+          }
+        },
+        { threshold: 0.05 }
+      );
+      visibilityObserver.observe(host);
+    }
+
+    activeGraphRenderers.push(function () {
+      var p = ctx.applyTheme();
+      centreGuide.setAttribute({ strokeColor: p.guide });
+      vLeft.setAttribute({ strokeColor: p.curve });
+      vRight.setAttribute({ strokeColor: p.curve });
+      centrePt.setAttribute({
+        strokeColor: p.point,
+        fillColor: p.point,
+        label: { strokeColor: p.text }
+      });
+      hLine.setAttribute({ strokeColor: p.secondary });
+      guideL.seg.setAttribute({ strokeColor: p.guide });
+      guideR.seg.setAttribute({ strokeColor: p.guide });
+      guideL.inter.setAttribute({ strokeColor: p.secondary, fillColor: p.secondary });
+      guideR.inter.setAttribute({ strokeColor: p.secondary, fillColor: p.secondary });
+      guideL.sol.setAttribute({ strokeColor: p.point, fillColor: p.point });
+      guideR.sol.setAttribute({ strokeColor: p.point, fillColor: p.point });
+      board.update();
+    });
+
+    setPlayButton();
+    updateUI();
+  }
+
   function initLinearFunctionGraph(JXG, host) {
     var bounds = [
       Number(host.getAttribute("data-xmin") || -5),
@@ -2440,6 +2905,8 @@
             initAbsoluteValueGraph(JXG, host);
           } else if (graphType === "linear-function") {
             initLinearFunctionGraph(JXG, host);
+          } else if (graphType === "absolute-value-equation") {
+            initAbsoluteEquationsGraph(JXG, host);
           } else if (typeof window.initCustomMathGraph === "function") {
             var customBounds = [
               Number(host.getAttribute("data-xmin") || -5),

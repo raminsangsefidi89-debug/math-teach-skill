@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-theme="light" data-font-size="md" data-reduce-motion="false" data-focus-mode="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>روش حل معادلات قدرمطلقی | آموزش ریاضی</title>
+  <meta name="description" content="روش ساده حل معادلات قدرمطلقی: تنها کردن قدرمطلق، بررسی علامت سمت راست، دو حالت و جاگذاری برای کنترل جواب، همراه با نمودار تعاملی و تمرین.">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/logo/favicon-16.png">
+  <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png">
+
+  <!-- اعمال زودهنگام تنظیمات حالت راحتی بدون پرش رنگ یا اندازه متن -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("math-teach-settings-v1");
+        var s = raw ? JSON.parse(raw) : null;
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var prefersReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var root = document.documentElement;
+        root.setAttribute("data-theme", s && (s.theme === "dark" || s.theme === "light") ? s.theme : (prefersDark ? "dark" : "light"));
+        root.setAttribute("data-font-size", s && /^(sm|md|lg|xl)$/.test(s.fontSize) ? s.fontSize : "md");
+        root.setAttribute("data-reduce-motion", s && typeof s.reduceMotion === "boolean" ? (s.reduceMotion ? "true" : "false") : (prefersReduce ? "true" : "false"));
+        root.setAttribute("data-focus-mode", s && s.focusMode ? "true" : "false");
+      } catch (_) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+
+<body
+  class="lesson-page"
+  data-page="lesson"
+  data-lesson-type="graphing"
+  data-lesson-slug="absolute-value-equations"
+  data-has-graph="true"
+>
+
+  <!-- نوار حالت تمرکز -->
+  <div class="focus-bar" role="region" aria-label="حالت تمرکز">
+    <div class="container container--reading focus-bar__inner">
+      <span class="focus-bar__status">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+        </svg>
+        حالت تمرکز فعال است
+      </span>
+      <div class="header-nav">
+        <button type="button" class="btn btn--sm" data-comfort-open>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
+          </svg>
+          تنظیمات
+        </button>
+        <button type="button" class="btn btn--sm btn--subtle" data-focus-exit>خروج از تمرکز</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- سربرگ مشترک -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../index.html" aria-label="آموزش ریاضی — صفحه اصلی">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="../assets/logo/logo-mark-96.png" alt="" width="38" height="38" class="brand__logo">
+        </span>
+        <span class="brand__text">آموزش ریاضی</span>
+      </a>
+
+      <nav class="header-nav" aria-label="ناوبری و ابزارهای مطالعه">
+        <a class="btn btn--quiet" href="../index.html" aria-label="فهرست درس‌ها">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span class="header-nav__home-full">فهرست درس‌ها</span>
+        </a>
+
+        <button type="button" class="btn btn--quiet btn--icon" data-focus-toggle aria-pressed="false" aria-label="حالت تمرکز" title="حالت تمرکز">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn--quiet btn--icon" data-theme-quick-toggle aria-pressed="false" aria-label="تغییر به حالت تاریک" title="حالت تاریک">
+          <svg class="icon" data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon" data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn" data-comfort-open>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
+          </svg>
+          <span class="btn__label--desktop">حالت راحتی</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- محتوای اصلی درس -->
+  <main class="container container--reading lesson-main">
+    <nav class="site-breadcrumb" aria-label="مسیر صفحه">
+      <a href="../index.html">فهرست درس‌ها</a>
+      <span aria-hidden="true">/</span>
+      <span>جبر و توابع</span>
+    </nav>
+
+    <header class="lesson-header">
+      <div class="lesson-header__meta">
+        <span class="badge badge--accent">جبر و توابع</span>
+        <span class="badge">پایه نهم و دهم</span>
+        <span class="badge badge--warm">نموداری و جبری</span>
+      </div>
+      <h1 class="lesson-header__title">روش حل معادلات قدرمطلقی</h1>
+      <p class="lesson-header__lead">
+        قدر مطلق فاصله تا صفر است. پس در معادله‌ای مثل
+        <bdi dir="ltr" class="math-inline" data-math="|x-2| = 3">|x-2| = 3</bdi>
+        دنبال عددهایی می‌گردیم که فاصله‌شان از ۲ روی محور عددها برابر ۳ باشد؛ معمولاً دو جواب پیدا می‌شود، یکی در سمت راست مرکز و یکی در سمت چپ آن.
+      </p>
+    </header>
+
+    <!-- فهرست خودکار بخش‌ها -->
+    <nav id="lesson-toc" class="lesson-toc" aria-label="بخش‌های این درس">
+      <p class="lesson-toc__label">بخش‌های این درس</p>
+      <ul id="lesson-toc-list" class="lesson-toc__list"></ul>
+    </nav>
+
+    <div class="lesson-body">
+
+      <!-- بخش ۱: توضیح -->
+      <section id="explain" class="lesson-section" data-module="explain" data-title="توضیح">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+            <h2 class="lesson-section__title">توضیح</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <p>
+            قدر مطلقِ یک عدد، فاصله آن عدد تا صفر روی محور عددها است. فاصله هیچ‌وقت منفی نمی‌شود؛ برای همین
+            <bdi dir="ltr" class="math-inline" data-math="|-5| = 5">|-5| = 5</bdi>
+            و
+            <bdi dir="ltr" class="math-inline" data-math="|3| = 3">|3| = 3</bdi>
+            است. اگر عدد داخل قدر مطلق مثبت باشد خودش می‌ماند و اگر منفی باشد، قرینه‌اش را برمی‌داریم:
+          </p>
+
+          <div class="formula-box">
+            <span class="formula-box__label">تعریف قدر مطلق</span>
+            <div class="math-block" dir="ltr">
+              <span data-math-display="|u| = \begin{cases} u &amp; u \ge 0 \\ -u &amp; u &lt; 0 \end{cases}">|u| = u or -u</span>
+            </div>
+            <p class="formula-box__note">
+              عدد داخل قدر مطلق را با حرف
+              <bdi dir="ltr" class="math-inline" data-math="u">u</bdi>
+              نشان دادیم؛ این
+              <bdi dir="ltr" class="math-inline" data-math="u">u</bdi>
+              می‌تواند یک عبارت جبری مثل
+              <bdi dir="ltr" class="math-inline" data-math="2x-3">2x-3</bdi>
+              باشد.
+            </p>
+          </div>
+
+          <p>
+            ایده اصلی حل معادله قدرمطلقی این است:
+            <bdi dir="ltr" class="math-inline" data-math="|x-h| = c">|x-h| = c</bdi>
+            یعنی فاصله
+            <bdi dir="ltr" class="math-inline" data-math="x">x</bdi>
+            تا مرکز
+            <bdi dir="ltr" class="math-inline" data-math="h">h</bdi>
+            روی محور عددها برابر
+            <bdi dir="ltr" class="math-inline" data-math="c">c</bdi>
+            است. این فاصله را هم می‌توانید در سمت راست مرکز پیدا کنید و هم در سمت چپ آن؛ به همین دلیل معمولاً دو جواب داریم.
+          </p>
+
+          <div class="concept-callout">
+            <h3 class="concept-callout__title">قاعده کلی برای <bdi dir="ltr" class="math-inline" data-math="|u| = c">|u| = c</bdi></h3>
+            <p>
+              اول به علامت سمت راست نگاه کنید. اگر
+              <bdi dir="ltr" class="math-inline" data-math="c &lt; 0">c &lt; 0</bdi>
+              باشد، معادله جواب ندارد، چون قدر مطلق هیچ‌وقت منفی نمی‌شود. اگر
+              <bdi dir="ltr" class="math-inline" data-math="c = 0">c = 0</bdi>
+              باشد، فقط حالت
+              <bdi dir="ltr" class="math-inline" data-math="u = 0">u = 0</bdi>
+              را حل می‌کنیم. اگر
+              <bdi dir="ltr" class="math-inline" data-math="c &gt; 0">c &gt; 0</bdi>
+              باشد، عبارت داخل قدر مطلق دو حالت دارد: یا برابر
+              <bdi dir="ltr" class="math-inline" data-math="c">c</bdi>
+              است یا برابر
+              <bdi dir="ltr" class="math-inline" data-math="-c">-c</bdi>.
+            </p>
+            <div class="math-block" dir="ltr">
+              <span data-math-display="|u| = c \implies u = c \quad \text{or} \quad u = -c \qquad (c \ge 0)">|u| = c =&gt; u = c or u = -c</span>
+            </div>
+          </div>
+
+          <h3 class="concept-callout__title">روش کار در چهار قدم</h3>
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">تنها کردن قدر مطلق</h3>
+                <p>جمله‌های بیرون قدر مطلق را با جمع و تفریق به طرف دیگر ببرید تا یک طرف معادله فقط خود قدر مطلق باشد.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">بررسی علامت سمت راست</h3>
+                <p>اگر سمت راست منفی شد، همان‌جا متوقف شوید: جوابی وجود ندارد. اگر صفر شد، فقط یک حالت دارید.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">نوشتن دو حالت</h3>
+                <p>عبارت داخل قدر مطلق را یک بار برابر سمت راست و یک بار برابر قرینه آن قرار دهید.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">حل و بررسی هر حالت</h3>
+                <p>هر معادله ساده را جدا حل کنید و جواب‌ها را در معادله اصلی جاگذاری کنید تا مطمئن شوید درست‌اند.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="graph" class="lesson-section" data-module="graph" data-title="نمودار تعاملی">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-6 4 4 5-8"></path></svg></span>
+            <h2 class="lesson-section__title">نمودار تعاملی: چرا معمولاً دو جواب داریم؟</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <p>
+            در نمودار زیر معادله
+            <bdi dir="ltr" class="math-inline" data-math="|x-2| = 3">|x-2| = 3</bdi>
+            را می‌بینید. منحنی
+            <bdi dir="ltr" class="math-inline" data-math="y = |x-2|">y = |x-2|</bdi>
+            به شکل V است و خط افقی
+            <bdi dir="ltr" class="math-inline" data-math="y = 3">y = 3</bdi>
+            آن را در دو نقطه قطع می‌کند. با دکمه پخش، مرحله‌به‌مرحله جلو بروید؛ با لغزنده‌ها هم مرکز و فاصله را عوض کنید و جابه‌جایی جواب‌ها را ببینید.
+          </p>
+
+          <figure class="graph-figure">
+            <div class="graph-stage-wrap">
+              <div
+                id="absolute-graph-board"
+                class="graph-stage"
+                data-graph
+                data-graph-type="absolute-value-equation"
+                data-center="2"
+                data-distance="3"
+                data-xmin="-6"
+                data-xmax="9"
+                data-ymin="-2"
+                data-ymax="7"
+                role="img"
+                aria-label="نمودار تعاملی معادله قدرمطلقی و تقاطع خط افقی با نمودار قدر مطلق"
+              ></div>
+              <div class="graph-loading">در حال آماده‌سازی نمودار...</div>
+            </div>
+
+            <p id="absolute-graph-board-stage-text" class="graph-caption" aria-live="polite">
+              از نقاط تقاطع خط عمودی پایین می‌آییم: فاصله مرکز تا هر جواب دقیقاً برابر c است، پس دو جواب x = h − c و x = h + c داریم.
+            </p>
+
+            <div class="graph-readout" aria-live="polite">
+              <div class="readout-item">
+                <span class="readout-item__label">معادله</span>
+                <span id="absolute-graph-board-out-eq" class="readout-item__value">|x - 2| = 3</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-item__label">مرکز (h)</span>
+                <span id="absolute-graph-board-out-center" class="readout-item__value">2</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-item__label">فاصله (c)</span>
+                <span id="absolute-graph-board-out-distance" class="readout-item__value">3</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-item__label">جواب‌ها</span>
+                <span id="absolute-graph-board-out-solutions" class="readout-item__value">x = -1 , x = 5</span>
+              </div>
+            </div>
+
+            <div class="graph-controls graph-controls--grid">
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <label for="absolute-graph-board-ctrl-stage">مرحله انیمیشن</label>
+                  <span id="absolute-graph-board-val-stage" class="slider-field__val">3</span>
+                </div>
+                <input id="absolute-graph-board-ctrl-stage" type="range" min="0" max="3" step="0.05" value="3">
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <label for="absolute-graph-board-ctrl-center">مرکز <bdi dir="ltr">h</bdi></label>
+                  <span id="absolute-graph-board-val-center" class="slider-field__val">2</span>
+                </div>
+                <input id="absolute-graph-board-ctrl-center" type="range" min="-2" max="4" step="1" value="2">
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <label for="absolute-graph-board-ctrl-distance">فاصله <bdi dir="ltr">c</bdi></label>
+                  <span id="absolute-graph-board-val-distance" class="slider-field__val">3</span>
+                </div>
+                <input id="absolute-graph-board-ctrl-distance" type="range" min="0" max="4" step="1" value="3">
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <span>سرعت پخش</span>
+                </div>
+                <div class="segmented" role="group" aria-label="سرعت پخش انیمیشن">
+                  <button type="button" class="segmented__btn" data-abs-speed="0.5" aria-pressed="false">۰٫۵×</button>
+                  <button type="button" class="segmented__btn" data-abs-speed="1" aria-pressed="true">۱×</button>
+                  <button type="button" class="segmented__btn" data-abs-speed="2" aria-pressed="false">۲×</button>
+                </div>
+              </div>
+
+              <div class="graph-controls__actions">
+                <button id="absolute-graph-board-prev" type="button" class="btn btn--sm btn--subtle">مرحله قبل</button>
+                <button id="absolute-graph-board-play" type="button" class="btn btn--sm btn--primary" aria-pressed="false">پخش انیمیشن</button>
+                <button id="absolute-graph-board-next" type="button" class="btn btn--sm btn--subtle">مرحله بعد</button>
+                <button id="absolute-graph-board-reset" type="button" class="btn btn--sm">بازنشانی</button>
+              </div>
+            </div>
+
+            <figcaption class="graph-caption">
+              نقطه روی محور افقی مرکز h است. منحنی V نمودار y = |x − h| و خط افقی، ارتفاع c را نشان می‌دهد. اگر c را صفر کنید، خط افقی پایین می‌آید و هر دو جواب روی خود مرکز یکی می‌شوند.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="steps" class="lesson-section" data-module="steps" data-title="مثال گام‌به‌گام" data-interactive="true">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><circle cx="4" cy="6" r="1" fill="currentColor"></circle><circle cx="4" cy="12" r="1" fill="currentColor"></circle><circle cx="4" cy="18" r="1" fill="currentColor"></circle></svg></span>
+            <h2 class="lesson-section__title">مثال گام‌به‌گام</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <h3 class="concept-callout__title">مثال ۱: یک قدر مطلق و یک عدد</h3>
+          <p>
+            معادله
+            <bdi dir="ltr" class="math-inline" data-math="|2x-3| = 5">|2x-3| = 5</bdi>
+            را حل می‌کنیم. قدر مطلق همین حالا تنها است و سمت راست هم مثبت است، پس هر دو حالت را می‌نویسیم.
+          </p>
+
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">نوشتن دو حالت</h3>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="2x-3 = 5 \quad \text{or} \quad 2x-3 = -5">2x-3 = 5 or 2x-3 = -5</span>
+                </div>
+                <p>
+                  اگر معادله اول به شکل
+                  <bdi dir="ltr" class="math-inline" data-math="|2x-3| + 4 = 9">|2x-3| + 4 = 9</bdi>
+                  بود، ابتدا ۴ را به طرف دیگر می‌بردیم تا به همین‌جا می‌رسیدیم.
+                </p>
+              </div>
+            </li>
+
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">حل حالت اول</h3>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="2x-3 = 5 \implies 2x = 8 \implies x = 4">2x-3 = 5 =&gt; x = 4</span>
+                </div>
+              </div>
+            </li>
+
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">حل حالت دوم</h3>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="2x-3 = -5 \implies 2x = -2 \implies x = -1">2x-3 = -5 =&gt; x = -1</span>
+                </div>
+              </div>
+            </li>
+
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">بررسی جواب‌ها در معادله اصلی</h3>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="x=4: \ |2(4)-3| = |5| = 5 \qquad x=-1: \ |2(-1)-3| = |-5| = 5">x=4: |5|=5 , x=-1: |-5|=5</span>
+                </div>
+                <p>هر دو جواب درست‌اند، پس جواب نهایی <bdi dir="ltr" class="math-inline" data-math="x = 4 \text{ or } x = -1">x = 4 or x = -1</bdi> است.</p>
+              </div>
+            </li>
+          </ol>
+
+          <h3 class="concept-callout__title">مثال ۲: دو قدر مطلق برابر</h3>
+          <p>
+            در معادله
+            <bdi dir="ltr" class="math-inline" data-math="|x-1| = |2x+3|">|x-1| = |2x+3|</bdi>
+            دو طرف قدر مطلق دارند. اینجا عبارت‌های داخل قدر مطلق یا با هم برابرند، یا قرینه هم‌اند:
+          </p>
+          <div class="math-block" dir="ltr">
+            <span data-math-display="\begin{aligned} x-1 &= 2x+3 &amp;&amp; \implies x &amp;= -4 \\ x-1 &amp;= -(2x+3) &amp;&amp; \implies x &amp;= -\frac{2}{3} \end{aligned}">x-1 = 2x+3 =&gt; x=-4 ; x-1 = -(2x+3) =&gt; x=-2/3</span>
+          </div>
+          <p>
+            بررسی: برای
+            <bdi dir="ltr" class="math-inline" data-math="x = -4">x = -4</bdi>
+            داریم
+            <bdi dir="ltr" class="math-inline" data-math="|-5| = 5">|-5| = 5</bdi>
+            و
+            <bdi dir="ltr" class="math-inline" data-math="|-8+3| = 5">|-8+3| = 5</bdi>.
+            برای
+            <bdi dir="ltr" class="math-inline" data-math="x = -\frac{2}{3}">x = -2/3</bdi>
+            هم هر دو طرف برابر
+            <bdi dir="ltr" class="math-inline" data-math="\frac{5}{3}">5/3</bdi>
+            می‌شوند. پس هر دو جواب قبول‌اند.
+          </p>
+
+          <h3 class="concept-callout__title">مثال ۳: جمع دو قدر مطلق</h3>
+          <p>
+            برای معادله
+            <bdi dir="ltr" class="math-inline" data-math="|x-1| + |x-4| = 5">|x-1| + |x-4| = 5</bdi>
+            اول جاهایی را پیدا می‌کنیم که علامت عبارت‌های داخل قدر مطلق عوض می‌شود؛ این نقاط ۱ و ۴ هستند. محور عددها به سه بازه تقسیم می‌شود و در هر بازه، هر قدر مطلق را بدون قدر مطلق می‌نویسیم:
+          </p>
+          <div class="math-block" dir="ltr">
+            <span data-math-display="\begin{aligned} x &lt; 1: &amp;&amp; -(x-1)-(x-4) = 5 \implies x = 0 \\ 1 \le x \le 4: &amp;&amp; (x-1)-(x-4) = 5 \implies 3 = 5 \\ x &gt; 4: &amp;&amp; (x-1)+(x-4) = 5 \implies x = 5 \end{aligned}">x&lt;1: x=0 ; 1 to 4: no ; x&gt;4: x=5</span>
+          </div>
+          <p>
+            حالت میانی جوابی نمی‌دهد، چون حاصل آن برابر ۳ ثابت است و با ۵ برابر نمی‌شود. دو جواب دیگر را با بازه‌ای که از آن آمده‌اند مقایسه می‌کنیم:
+            <bdi dir="ltr" class="math-inline" data-math="x = 0">x = 0</bdi>
+            در بازه اول و
+            <bdi dir="ltr" class="math-inline" data-math="x = 5">x = 5</bdi>
+            در بازه سوم قرار دارند، پس هر دو قبول‌اند. این روش علامت‌ها را در بخش نکته دوباره مرور می‌کنیم.
+          </p>
+
+          <div class="concept-callout">
+            <h3 class="concept-callout__title">وقتی جواب وجود ندارد</h3>
+            <p>
+              معادله
+              <bdi dir="ltr" class="math-inline" data-math="|x+4| = -2">|x+4| = -2</bdi>
+              هیچ جوابی ندارد. فاصله نمی‌تواند منفی باشد و قدر مطلق هر عبارتی همیشه بزرگ‌تر یا مساوی صفر است. در تمرین‌ها، قبل از ساختن دو حالت، همین بررسی علامت را انجام دهید.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tip" class="lesson-section" data-module="tip" data-title="نکته و خطای رایج">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span>
+            <h2 class="lesson-section__title">نکته و خطای رایج</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <ul class="tip-list">
+            <li class="tip-item">
+              <h3 class="tip-item__title">جواب را حتماً جاگذاری کنید</h3>
+              <p>
+                جاگذاری در معادله اصلی یک دقیقه طول می‌کشد و خطاهای علامتی را مشخص می‌کند. این کار را به‌خصوص وقتی دو قدر مطلق دارید یا سمت راست معادله هم مجهول دارد جدی بگیرید؛ در این حالت‌ها ممکن است بعضی کاندیدها جواب واقعی نباشند.
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">اول قدر مطلق را تنها کنید، بعد دو حالت بنویسید</h3>
+              <p>
+                در معادله
+                <bdi dir="ltr" class="math-inline" data-math="|2x-3| + 4 = 9">|2x-3| + 4 = 9</bdi>
+                اگر مستقیم دو حالت بنویسید، عدد اشتباه به دست می‌آید. اول ۴ را منتقل کنید تا
+                <bdi dir="ltr" class="math-inline" data-math="|2x-3| = 5">|2x-3| = 5</bdi>
+                بماند، بعد حالت‌ها را بنویس.
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">در جمع قدرمطلق‌ها، جواب هر بازه را با همان بازه چک کنید</h3>
+              <p>
+                وقتی معادله را در سه بازه حل می‌کنید، هر جواب باید داخل همان بازه‌ای بیفتد که معادله‌اش را از آن ساخته‌اید. مثلاً در مثال ۳، جواب
+                <bdi dir="ltr" class="math-inline" data-math="x = 0">x = 0</bdi>
+                معتبر است چون در بازه
+                <bdi dir="ltr" class="math-inline" data-math="x &lt; 1">x &lt; 1</bdi>
+                قرار دارد؛ اگر جوابی بیرون بازه خودش به دست آمد، آن را دور می‌اندازیم.
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">حالت دوم یعنی قرینه سمت راست، نه حذف علامت منفی</h3>
+              <p>
+                از
+                <bdi dir="ltr" class="math-inline" data-math="|2x-3| = 5">|2x-3| = 5</bdi>
+                حالت دوم
+                <bdi dir="ltr" class="math-inline" data-math="2x-3 = -5">2x-3 = -5</bdi>
+                است. علامت منفی سمت راست را نگه دار و معادله را مثل همیشه حل کن؛ بیشتر اشتباه‌های این مبحث از همین‌جا می‌آید.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="practice" class="lesson-section" data-module="practice" data-title="تمرین">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>
+            <h2 class="lesson-section__title">تمرین</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <div class="exercise-list">
+
+            <article class="exercise-item" data-mcq>
+              <div class="exercise-item__head">
+                <span class="exercise-item__num">تمرین ۱</span>
+              </div>
+              <p class="exercise-item__prompt">
+                جواب‌های معادله
+                <bdi dir="ltr" class="math-inline" data-math="|2x+1| = 7">|2x+1| = 7</bdi>
+                کدام گزینه است؟
+              </p>
+              <div class="mcq-options">
+                <button
+                  type="button"
+                  class="mcq-option"
+                  data-correct="false"
+                  data-feedback="فقط حالت اول نوشته شده است. 2x+1=7 جواب x=3 می‌دهد، اما حالت دوم 2x+1=-7 هم باید حل شود که x=-4 می‌دهد."
+                >
+                  <bdi dir="ltr" class="math-inline" data-math="x = 3">x = 3</bdi>
+                </button>
+                <button
+                  type="button"
+                  class="mcq-option"
+                  data-correct="true"
+                  data-feedback="درست است! حالت اول 2x+1=7 یعنی x=3 و حالت دوم 2x+1=-7 یعنی x=-4. هر دو را در معادله اصلی هم می‌توان چک کرد: |7|=7 و |-7|=7."
+                >
+                  <bdi dir="ltr" class="math-inline" data-math="x = 3 , x = -4">x = 3 , x = -4</bdi>
+                </button>
+                <button
+                  type="button"
+                  class="mcq-option"
+                  data-correct="false"
+                  data-feedback="فقط حالت دوم نوشته شده است. 2x+1=-7 جواب x=-4 می‌دهد، اما حالت اول 2x+1=7 هم باید حل شود که x=3 می‌دهد."
+                >
+                  <bdi dir="ltr" class="math-inline" data-math="x = -4">x = -4</bdi>
+                </button>
+                <button
+                  type="button"
+                  class="mcq-option"
+                  data-correct="false"
+                  data-feedback="علامت‌ها جابه‌جا شده‌اند. با 2x+1 تعریف کنیم: 2x+1=7 یعنی x=3 و 2x+1=-7 یعنی x=-4؛ گزینه درست با همین دو عدد ساخته می‌شود."
+                >
+                  <bdi dir="ltr" class="math-inline" data-math="x = -3 , x = 4">x = -3 , x = 4</bdi>
+                </button>
+              </div>
+              <div class="mcq-feedback" role="status" aria-live="polite" hidden></div>
+            </article>
+
+            <article class="exercise-item">
+              <div class="exercise-item__head">
+                <span class="exercise-item__num">تمرین ۲</span>
+              </div>
+              <p class="exercise-item__prompt">
+                معادله
+                <bdi dir="ltr" class="math-inline" data-math="|3x-6| = 9">|3x-6| = 9</bdi>
+                را حل کنید و جواب‌ها را با جاگذاری بررسی کنید.
+              </p>
+              <button
+                type="button"
+                class="btn btn--sm btn--subtle"
+                data-reveal-toggle="abs-ex-2-answer"
+                data-label-closed="پنهان کردن پاسخ"
+                data-label-open="مشاهده پاسخ و راه‌حل"
+              >مشاهده پاسخ و راه‌حل</button>
+              <div id="abs-ex-2-answer" class="reveal-box" hidden>
+                <p>سمت راست مثبت است، پس دو حالت داریم:</p>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="\begin{aligned} 3x-6 &amp;= 9 &amp;&amp; \implies 3x = 15 \implies x = 5 \\ 3x-6 &amp;= -9 &amp;&amp; \implies 3x = -3 \implies x = -1 \end{aligned}">3x-6=9 =&gt; x=5 ; 3x-6=-9 =&gt; x=-1</span>
+                </div>
+                <p>
+                  بررسی: برای
+                  <bdi dir="ltr" class="math-inline" data-math="x = 5">x = 5</bdi>
+                  مقدار
+                  <bdi dir="ltr" class="math-inline" data-math="|15-6| = 9">|15-6| = 9</bdi>
+                  و برای
+                  <bdi dir="ltr" class="math-inline" data-math="x = -1">x = -1</bdi>
+                  مقدار
+                  <bdi dir="ltr" class="math-inline" data-math="|-3-6| = 9">|-3-6| = 9</bdi>
+                  به دست می‌آید. پس جواب‌ها
+                  <bdi dir="ltr" class="math-inline" data-math="x = 5">x = 5</bdi>
+                  و
+                  <bdi dir="ltr" class="math-inline" data-math="x = -1">x = -1</bdi>
+                  هستند.
+                </p>
+              </div>
+            </article>
+
+            <article class="exercise-item">
+              <div class="exercise-item__head">
+                <span class="exercise-item__num">تمرین ۳</span>
+              </div>
+              <p class="exercise-item__prompt">
+                معادله
+                <bdi dir="ltr" class="math-inline" data-math="|x+2| + |x-3| = 7">|x+2| + |x-3| = 7</bdi>
+                را با روش بازه‌ها حل کنید.
+              </p>
+              <button
+                type="button"
+                class="btn btn--sm btn--subtle"
+                data-reveal-toggle="abs-ex-3-answer"
+                data-label-closed="پنهان کردن پاسخ"
+                data-label-open="مشاهده پاسخ و راه‌حل"
+              >مشاهده پاسخ و راه‌حل</button>
+              <div id="abs-ex-3-answer" class="reveal-box" hidden>
+                <p>علامت عبارت‌ها در نقاط ‎−۲ و ۳ عوض می‌شود، پس سه بازه داریم:</p>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="\begin{aligned} x &lt; -2: &amp;&amp; -(x+2)-(x-3) = 7 \implies x = -3 \\ -2 \le x \le 3: &amp;&amp; (x+2)-(x-3) = 7 \implies 5 = 7 \\ x &gt; 3: &amp;&amp; (x+2)+(x-3) = 7 \implies x = 4 \end{aligned}">x&lt;-2: x=-3 ; middle: none ; x&gt;3: x=4</span>
+                </div>
+                <p>
+                  بازه میانی جوابی نمی‌دهد، چون حاصل ثابت ۵ با ۷ برابر نمی‌شود.
+                  <bdi dir="ltr" class="math-inline" data-math="x = -3">x = -3</bdi>
+                  داخل بازه اول و
+                  <bdi dir="ltr" class="math-inline" data-math="x = 4">x = 4</bdi>
+                  داخل بازه سوم است، پس هر دو قبول‌اند. بررسی سریع:
+                  <bdi dir="ltr" class="math-inline" data-math="|-1| + |-6| = 7">|-1| + |-6| = 7</bdi>
+                  و
+                  <bdi dir="ltr" class="math-inline" data-math="|6| + |1| = 7">|6| + |1| = 7</bdi>.
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <section id="related-lessons" class="related-lessons" aria-labelledby="related-lessons-title">
+      <h2 id="related-lessons-title" class="related-lessons__title">درس‌های دیگر</h2>
+      <div id="related-lessons-list" class="related-lessons__list"></div>
+    </section>
+  </main>
+
+  <!-- پاورقی مشترک -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <img class="site-footer__divider" src="../assets/decor/ornament-divider.webp" alt="" width="700" height="241" loading="lazy" decoding="async">
+      <span>آموزش ریاضی فارسی · قالب مشترک درس‌ها</span>
+      <a href="../index.html">بازگشت به فهرست درس‌ها</a>
+    </div>
+  </footer>
+
+  <!-- پنجره حالت راحتی (مشترک در همه صفحه‌ها) -->
+  <dialog id="comfort-dialog" class="comfort-dialog" aria-labelledby="comfort-dialog-title">
+    <div class="comfort-dialog__inner">
+      <div class="comfort-dialog__header">
+        <h2 id="comfort-dialog-title" class="comfort-dialog__title">تنظیمات حالت راحتی</h2>
+        <button type="button" class="btn btn--quiet btn--icon" data-comfort-close aria-label="بستن تنظیمات">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="comfort-dialog__body">
+        <div class="comfort-field">
+          <span class="comfort-field__label">رنگ صفحه</span>
+          <div class="segmented" role="group" aria-label="انتخاب رنگ صفحه">
+            <button type="button" class="segmented__btn" data-setting-theme="light" aria-pressed="true">روشن و گرم</button>
+            <button type="button" class="segmented__btn" data-setting-theme="dark" aria-pressed="false">تاریک و ملایم</button>
+          </div>
+        </div>
+
+        <div class="comfort-field">
+          <span class="comfort-field__label">اندازه متن و فرمول‌ها</span>
+          <div class="segmented segmented--fonts" role="group" aria-label="اندازه متن">
+            <button type="button" class="segmented__btn" data-setting-font="sm" aria-pressed="false">کوچک</button>
+            <button type="button" class="segmented__btn" data-setting-font="md" aria-pressed="true">متوسط</button>
+            <button type="button" class="segmented__btn" data-setting-font="lg" aria-pressed="false">بزرگ</button>
+            <button type="button" class="segmented__btn" data-setting-font="xl" aria-pressed="false">خیلی بزرگ</button>
+          </div>
+        </div>
+
+        <label class="switch-row" for="setting-reduce-motion">
+          <span class="switch-row__text">
+            <span class="switch-row__title">کاهش حرکت</span>
+            <span class="comfort-field__hint">خاموش کردن انیمیشن‌ها و جابه‌جایی‌های اضافی</span>
+          </span>
+          <input id="setting-reduce-motion" class="switch-control" type="checkbox">
+        </label>
+
+        <label class="switch-row" for="setting-focus-mode">
+          <span class="switch-row__text">
+            <span class="switch-row__title">حالت تمرکز</span>
+            <span class="comfort-field__hint">پنهان کردن فهرست و بخش‌های جانبی برای خواندن آرام‌تر</span>
+          </span>
+          <input id="setting-focus-mode" class="switch-control" type="checkbox">
+        </label>
+      </div>
+
+      <div class="comfort-dialog__footer">
+        <button type="button" class="btn btn--sm btn--quiet" id="comfort-reset-btn">بازنشانی</button>
+        <span id="comfort-save-status" class="comfort-status" aria-live="polite"></span>
+        <button type="button" class="btn btn--sm btn--primary" data-comfort-close>تمام</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../vendor/katex/katex.min.js" defer></script>
+  <script src="../assets/lessons.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>
