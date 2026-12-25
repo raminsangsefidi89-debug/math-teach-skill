@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-25T16:13:03.760Z",
+  "startedAt": "2026-12-25T16:15:03.079Z",
   "runs": [
     {
       "name": "desktop",
@@ -50,9 +50,14 @@
           "detail": "0"
         },
         {
-          "label": "پخش‌کننده‌ی صفحه‌ی اصلی دوباره ساخته شد",
-          "pass": false,
-          "detail": "playing"
+          "label": "هیروی صفحه‌ی اصلی بازسازی شد و پخش‌کننده‌ی قدیمی ساخته نشد",
+          "pass": true,
+          "detail": "{\"count\":1,\"players\":0,\"heroIsTheOnlyVideo\":true,\"muted\":true,\"paused\":false}"
+        },
+        {
+          "label": "هیرو بی‌صدا و خودکار در حال پخش است",
+          "pass": true,
+          "detail": "{\"count\":1,\"players\":0,\"heroIsTheOnlyVideo\":true,\"muted\":true,\"paused\":false}"
         },
         {
           "label": "بازکردن مستقیم آدرس درس کار کرد",
@@ -126,9 +131,14 @@
           "detail": "0"
         },
         {
-          "label": "پخش‌کننده‌ی صفحه‌ی اصلی دوباره ساخته شد",
-          "pass": false,
-          "detail": "playing"
+          "label": "هیروی صفحه‌ی اصلی بازسازی شد و پخش‌کننده‌ی قدیمی ساخته نشد",
+          "pass": true,
+          "detail": "{\"count\":1,\"players\":0,\"heroIsTheOnlyVideo\":true,\"muted\":true,\"paused\":false}"
+        },
+        {
+          "label": "هیرو بی‌صدا و خودکار در حال پخش است",
+          "pass": true,
+          "detail": "{\"count\":1,\"players\":0,\"heroIsTheOnlyVideo\":true,\"muted\":true,\"paused\":false}"
         },
         {
           "label": "بازکردن مستقیم آدرس درس کار کرد",
@@ -192,9 +202,14 @@
           "detail": "0"
         },
         {
-          "label": "پخش‌کننده‌ی صفحه‌ی اصلی دوباره ساخته شد",
+          "label": "هیروی صفحه‌ی اصلی بازسازی شد و پخش‌کننده‌ی قدیمی ساخته نشد",
           "pass": true,
-          "detail": "paused"
+          "detail": "{\"count\":1,\"players\":0,\"heroIsTheOnlyVideo\":true,\"muted\":true,\"paused\":true}"
+        },
+        {
+          "label": "در حالت کاهش حرکت هیرو خودکار پخش نمی‌شود",
+          "pass": true,
+          "detail": "{\"count\":1,\"players\":0,\"heroIsTheOnlyVideo\":true,\"muted\":true,\"paused\":true}"
         },
         {
           "label": "بازکردن مستقیم آدرس درس کار کرد",
@@ -216,18 +231,7 @@
       "consoleErrors": 0
     }
   ],
-  "errors": [
-    {
-      "run": "desktop",
-      "kind": "check",
-      "detail": "پخش‌کننده‌ی صفحه‌ی اصلی دوباره ساخته شد playing"
-    },
-    {
-      "run": "mobile",
-      "kind": "check",
-      "detail": "پخش‌کننده‌ی صفحه‌ی اصلی دوباره ساخته شد playing"
-    }
-  ],
-  "ok": false,
-  "finishedAt": "2026-12-25T16:13:19.077Z"
+  "errors": [],
+  "ok": true,
+  "finishedAt": "2026-12-25T16:15:18.501Z"
 }
