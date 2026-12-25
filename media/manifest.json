@@ -8,5 +8,11 @@
     "vtt": "./media/intro.fa.vtt",
     "poster": "./media/poster.webp",
     "verticalPoster": "./media/poster-vertical.webp"
+  },
+  "absoluteValueGeometry": {
+    "available": false,
+    "mp4": "./media/absolute-value-geometry.mp4",
+    "vtt": "./media/absolute-value-geometry.fa.vtt",
+    "poster": "./media/absolute-value-geometry-poster.webp"
   }
 }

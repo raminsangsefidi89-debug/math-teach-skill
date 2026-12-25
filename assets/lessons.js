@@ -27,6 +27,32 @@
         "ریاضی دهم"
       ],
       updatedAt: "۱۴۰۴/۱۰/۰۴"
+    },
+    {
+      slug: "absolute-value-geometry",
+      file: "lessons/absolute-value-geometry.html",
+      title: "روش هندسی حل معادله‌های قدر مطلق",
+      summary:
+        "قدر مطلق یعنی فاصله: مرکز و فاصله را روی خط اعداد پیدا کنید، تعداد جواب‌ها را ببینید و معادله‌های جمع دو فاصله را هندسی حل کنید.",
+      topic: "جبر و توابع",
+      grade: "پایه نهم و دهم",
+      lessonType: "geometry",
+      lessonTypeLabel: "هندسی و نموداری",
+      hasGraph: true,
+      hasVideo: true,
+      sections: ["explain", "graph", "steps", "tip", "practice"],
+      tags: [
+        "قدر مطلق",
+        "معادله قدر مطلق",
+        "خط اعداد",
+        "فاصله",
+        "جمع دو فاصله",
+        "مجموعه جواب",
+        "شکل V",
+        "ریاضی نهم",
+        "ریاضی دهم"
+      ],
+      updatedAt: "۱۴۰۴/۱۰/۰۴"
     }
   ];
 })();
