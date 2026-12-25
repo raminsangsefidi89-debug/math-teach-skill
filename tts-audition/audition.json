@@ -1,0 +1,34 @@
+{
+  "results": [
+    {
+      "voice": "fa_IR-amir-medium",
+      "seconds": 15.69,
+      "file": "fa_IR-amir-medium.mp3"
+    },
+    {
+      "voice": "fa_IR-ganji-medium",
+      "seconds": 17.53,
+      "file": "fa_IR-ganji-medium.mp3"
+    },
+    {
+      "voice": "fa_IR-ganji_adabi-medium",
+      "seconds": 19.9,
+      "file": "fa_IR-ganji_adabi-medium.mp3"
+    },
+    {
+      "voice": "fa_IR-gyro-medium",
+      "seconds": 13.71,
+      "file": "fa_IR-gyro-medium.mp3"
+    },
+    {
+      "voice": "fa_IR-magnoliasis-medium",
+      "seconds": 19.48,
+      "file": "fa_IR-magnoliasis-medium.mp3"
+    },
+    {
+      "voice": "fa_IR-reza_ibrahim-medium",
+      "seconds": 20.97,
+      "file": "fa_IR-reza_ibrahim-medium.mp3"
+    }
+  ]
+}
