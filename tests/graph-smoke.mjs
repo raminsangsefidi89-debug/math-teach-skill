@@ -254,7 +254,13 @@ console.log(notes.join("\n"));
 const errs = [...new Set(errors)];
 if (errs.length) {
   console.log(`\n✗ ${errs.length} خطا:`);
-  errs.forEach((e) => console.log("  " + e));
+  for (const e of errs) {
+    console.log("  " + e);
+    // در CI لاگ از بیرون خوانده نمی‌شود؛ annotation جای خواندنی است
+    if (process.env.GITHUB_ACTIONS) {
+      console.log("::error title=graph-smoke::" + e.replace(/\n/g, " ").slice(0, 400));
+    }
+  }
   process.exit(1);
 }
 console.log("\n✓ تخته‌ها ساخته شدند، پیام بارگذاری پنهان شد و ویدیو به فایل هم‌ریشه بسته شد.");

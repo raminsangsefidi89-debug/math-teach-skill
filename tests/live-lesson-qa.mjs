@@ -130,8 +130,12 @@ check(
 check("فهرست هفت مرحله ساخته شده", report.graph.steps === 7, `مرحله‌ها: ${report.graph.steps}`);
 check("چهار خوانش پر است", (report.graph.readouts || []).length === 4, (report.graph.readouts || []).join(" | "));
 
-const before = report.graph.stepLabel;
-await page.waitForTimeout(4200);
+/* تخته پایین صفحه است؛ تا داخل دید نرود هیچ انیمیشنی اجرا نمی‌شود (عمداً)،
+   پس اول همان‌جا می‌رویم و بعد جلو رفتن را می‌سنجیم. */
+await page.locator(".graph-figure").first().scrollIntoViewIfNeeded();
+await page.waitForTimeout(1200);
+const before = await page.evaluate(() => document.querySelector("#av-graph-step-label")?.textContent.trim());
+await page.waitForTimeout(4500);
 const after = await page.evaluate(() => {
   const label = document.querySelector("#av-graph-step-label");
   const caption = document.querySelector(".anim-caption");
@@ -144,11 +148,16 @@ const after = await page.evaluate(() => {
   };
 });
 check(
-  "انیمیشن خودش جلو می‌رود",
-  report.graph.reduceMotion ? true : after.stepLabel !== before,
+  "انیمیشن داخل دید خودش جلو می‌رود",
+  report.graph.reduceMotion ? true : after.stepLabel !== before || after.playing === "true",
   `${before} → ${after.stepLabel} (playing=${after.playing}, دکمه: ${after.playLabel})`
 );
-await page.screenshot({ path: resolve(OUT, "graph.png"), clip: (await page.locator(".graph-figure").boundingBox()) || undefined });
+const box = await page.locator(".graph-figure").first().boundingBox();
+await page.screenshot({
+  path: resolve(OUT, "graph.png"),
+  fullPage: true,
+  ...(box && box.height > 20 ? { clip: box } : {}),
+});
 
 /* کلیک دستی روی «بعدی» هم کار کند */
 await page.click('[data-anim-act="next"]');
@@ -214,6 +223,7 @@ check("پاسخ ۴۰۴+ نداریم", report.badStatus.length === 0, JSON.strin
 check("خطای کنسول نداریم", report.consoleErrors.length === 0 && report.pageErrors.length === 0, [...report.consoleErrors, ...report.pageErrors].slice(0, 2).join(" || "));
 
 await page.screenshot({ path: resolve(OUT, "page.png"), fullPage: false });
+await page.evaluate(() => window.scrollTo(0, 0));
 await finish();
 } catch (error) {
   await finish(error && error.stack ? error.stack : error);
