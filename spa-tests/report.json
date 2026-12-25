@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-25T16:04:22.876Z",
+  "startedAt": "2026-12-25T16:13:03.760Z",
   "runs": [
     {
       "name": "desktop",
@@ -51,8 +51,8 @@
         },
         {
           "label": "پخش‌کننده‌ی صفحه‌ی اصلی دوباره ساخته شد",
-          "pass": true,
-          "detail": "paused"
+          "pass": false,
+          "detail": "playing"
         },
         {
           "label": "بازکردن مستقیم آدرس درس کار کرد",
@@ -127,8 +127,8 @@
         },
         {
           "label": "پخش‌کننده‌ی صفحه‌ی اصلی دوباره ساخته شد",
-          "pass": true,
-          "detail": "paused"
+          "pass": false,
+          "detail": "playing"
         },
         {
           "label": "بازکردن مستقیم آدرس درس کار کرد",
@@ -216,7 +216,18 @@
       "consoleErrors": 0
     }
   ],
-  "errors": [],
-  "ok": true,
-  "finishedAt": "2026-12-25T16:04:39.308Z"
+  "errors": [
+    {
+      "run": "desktop",
+      "kind": "check",
+      "detail": "پخش‌کننده‌ی صفحه‌ی اصلی دوباره ساخته شد playing"
+    },
+    {
+      "run": "mobile",
+      "kind": "check",
+      "detail": "پخش‌کننده‌ی صفحه‌ی اصلی دوباره ساخته شد playing"
+    }
+  ],
+  "ok": false,
+  "finishedAt": "2026-12-25T16:13:19.077Z"
 }
