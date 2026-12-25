@@ -177,7 +177,22 @@ async function runSuite(browser, name, contextOptions) {
             topicState.inViewport && topicState.overflow === false,
           JSON.stringify(topicState),
         );
-        await page.screenshot({ path: path.join(OUT, `${name}-topic-video.png`) });
+        /* تصویر بخش ویدیو: خود عنصر video در هدلس گاهی فریم نمی‌دهد، پس فقط
+           برای عکس موقتاً پنهان می‌شود تا چیدمان ثبت شود. */
+        await page.evaluate(() => {
+          document.querySelectorAll("video").forEach((v) => {
+            v.style.visibility = "hidden";
+          });
+        });
+        await page.screenshot({
+          path: path.join(OUT, `${name}-topic-video.png`),
+          timeout: 10000,
+        });
+        await page.evaluate(() => {
+          document.querySelectorAll("video").forEach((v) => {
+            v.style.visibility = "";
+          });
+        });
 
         if (name === "reduced-motion") {
           check(
