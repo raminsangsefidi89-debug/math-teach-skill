@@ -165,7 +165,12 @@ def ensure_fonts() -> None:
         src = FONT_SRC / name.replace(".ttf", ".woff2")
         if not src.exists():
             raise SystemExit(f"فونت منبع پیدا نشد: {src}")
-        TTFont(str(src)).save(str(FONT_DIR / name))
+        try:
+            TTFont(str(src)).save(str(FONT_DIR / name))
+        except ImportError as exc:
+            raise SystemExit(
+                "برای تبدیل woff2 به ttl به brotli نیاز است: pip install brotli 'fonttools[woff]'"
+            ) from exc
         log(f"ساخت فونت: {name}")
 
 
