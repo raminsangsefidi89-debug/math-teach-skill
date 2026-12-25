@@ -133,17 +133,28 @@ async function runSuite(browser, name, contextOptions) {
         const heroState = await page.evaluate(() => {
           const videos = Array.from(document.querySelectorAll("main video"));
           const hero = document.querySelector("[data-hero-video]");
+          const lessonVideos = videos.filter((v) => v !== hero);
+          const lesson = lessonVideos[0] || null;
           return {
             count: videos.length,
             players: document.querySelectorAll("main .player").length,
-            heroIsTheOnlyVideo: !!hero && videos.length === 1 && videos[0] === hero,
+            heroIsFirstVideo: !!hero && videos[0] === hero,
+            lessonVideo: !!lesson,
+            lessonSources: lesson ? lesson.querySelectorAll("source[src]").length : 0,
+            lessonTrack: lesson ? !!lesson.querySelector('track[kind="subtitles"][src]') : false,
+            lessonPaused: lesson ? lesson.paused : null,
             muted: hero ? hero.muted : null,
             paused: hero ? hero.paused : null,
           };
         });
         check(
-          "هیروی صفحه‌ی اصلی بازسازی شد و پخش‌کننده‌ی قدیمی ساخته نشد",
-          heroState.heroIsTheOnlyVideo && heroState.players === 0,
+          "هیرو تنها ویدیوی خودکار است و ویدیوی درس جدا با زیرنویس ساخته شد",
+          heroState.heroIsFirstVideo &&
+            heroState.lessonVideo &&
+            heroState.lessonSources > 0 &&
+            heroState.lessonTrack &&
+            heroState.lessonPaused === true &&
+            heroState.players === 1,
           JSON.stringify(heroState),
         );
         if (name === "reduced-motion") {

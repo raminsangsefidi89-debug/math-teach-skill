@@ -2306,6 +2306,12 @@
 
     function tryAutoplay() {
       if (reduceMotion) return;
+      /* فقط ویدیویی که صریحاً data-autoplay دارد (هیرو) خودکار پخش می‌شود؛
+         پخش‌کنندهٔ درس با کاور و دکمهٔ پخش می‌ماند تا صدا ناگهانی شروع نشود. */
+      if (!video.hasAttribute("data-autoplay")) {
+        bigPlay.hidden = false;
+        return;
+      }
       var playing = video.play();
       if (playing && typeof playing.catch === "function") {
         playing.catch(function () {
