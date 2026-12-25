@@ -130,7 +130,7 @@ class Intro(Scene):
                     radius=base * (1.25 + 2.1 * ratio),
                     stroke_width=0,
                     fill_color=color,
-                    fill_opacity=0.05 * (1 - ratio) ** 1.6,
+                    fill_opacity=0.07 * (1 - ratio) ** 1.5,
                 )
             )
         core = Dot(radius=base * 0.72, color=color)
@@ -466,6 +466,7 @@ class Intro(Scene):
 
         self.anim(Create(triangle), Create(right_angle), Create(sq_a), Create(sq_b), run_time=1.0)
         self.anim(Create(sq_c), FadeIn(label_a), FadeIn(label_b), FadeIn(label_c), run_time=0.8)
+        place(self.dot, sq_c.get_center())
 
         # شبکه‌ی واحد: ۹ = ۳×۳ و ۱۶ = ۴×۴ داخل مربع وتر ۲۵ = ۵×۵
         cells_small = VGroup()
@@ -515,13 +516,14 @@ class Intro(Scene):
         for i in range(5):
             for j in range(5):
                 pos = B + dir_h * ((i + 0.5) * unit) + dir_v * ((j + 0.5) * unit)
+                tone = TEAL if i + j * 5 < 9 else SIENNA
                 cells_big.add(
                     Square(
                         side_length=unit * 0.92,
-                        color=GOLD,
+                        color=tone,
                         stroke_width=0.8,
-                        fill_color=GOLD,
-                        fill_opacity=0.2,
+                        fill_color=tone,
+                        fill_opacity=0.28,
                     )
                     .move_to(pos)
                     .rotate(np.arctan2(dir_h[1], dir_h[0]))
@@ -622,7 +624,7 @@ class Intro(Scene):
                 fill_opacity=1.0,
             )
             place(badge, card.get_top() + DOWN * 0.30)
-            badge_text = fa_text(topic, size=15, color=TEAL if ready else "#6e6256")
+            badge_text = fa_text(topic, size=24, color=TEAL if ready else "#6e6256").scale(0.62)
             place(badge_text, badge.get_center())
 
             title_text = fa_text(title, size=20, color=INK, weight="BOLD")
@@ -635,9 +637,9 @@ class Intro(Scene):
 
             state_text = fa_text(
                 "آماده‌ی مطالعه" if ready else "به‌زودی",
-                size=14,
+                size=24,
                 color=SIENNA if ready else "#6e6256",
-            )
+            ).scale(0.58)
             place(state_text, card.get_bottom() + UP * 0.28)
             return VGroup(card, badge, badge_text, title_text, state_text)
 
@@ -657,7 +659,7 @@ class Intro(Scene):
             LaggedStart(*[FadeIn(card, shift=UP * 0.35) for card in cards], lag_ratio=0.35),
             run_time=1.4,
         )
-        self.anim(Indicate(cards[0][0], color=GOLD, scale_factor=1.02), run_time=0.9)
+        self.anim(Circumscribe(cards[0], color=GOLD, stroke_width=3, buff=0.12), run_time=0.9)
 
         caption = self.show_caption(
             fa_text("مبحثت را انتخاب کن و با آن بازی کن", size=40, weight="BOLD")
