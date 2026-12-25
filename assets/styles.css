@@ -2781,7 +2781,7 @@ html[data-focus-mode="true"] .site-footer__divider {
   position: absolute;
   z-index: 3;
   inset-block-end: clamp(0.75rem, 2vw, 1.25rem);
-  inset-inline-start: clamp(0.75rem, 2vw, 1.25rem);
+  inset-inline-end: clamp(0.75rem, 2vw, 1.25rem);
   display: flex;
   gap: 0.5rem;
 }
@@ -2828,7 +2828,7 @@ html[data-focus-mode="true"] .site-footer__divider {
 }
 
 .hero--static .hero__media {
-  background-image: url("../media/poster.webp");
+  background-image: url("../media/poster-hero.webp");
   background-position: center 46%;
   background-size: cover;
   background-repeat: no-repeat;
@@ -2896,7 +2896,7 @@ html[data-focus-mode="true"] .site-footer__divider {
   }
 
   .hero__media {
-    background-image: url("../media/poster.webp");
+    background-image: url("../media/poster-hero.webp");
     background-position: center 46%;
     background-size: cover;
     background-repeat: no-repeat;

@@ -179,6 +179,15 @@ async function runSuite(browser, name, contextOptions) {
     await waitForPage(page);
     await page.screenshot({ path: path.join(OUT, `${name}-catalog.png`), fullPage: false });
 
+    // نمای تم تاریک برای بازبینی چشمی هیرو
+    if (name === "desktop") {
+      await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+      await page.waitForTimeout(250);
+      await page.screenshot({ path: path.join(OUT, `${name}-catalog-dark.png`), fullPage: false });
+      await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
+      await page.waitForTimeout(150);
+    }
+
     // جست‌وجو در فهرست بعد از جابه‌جایی‌ها باید کار کند
     if (name === "desktop") {
       await page.fill("#lesson-search-input", "سهمی");
