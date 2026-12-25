@@ -23,5 +23,16 @@
     "size": "19.2MB",
     "language": "fa",
     "note": "نسخه‌ی ۱۹.۲ مگابایتی برای commit در ریپو سنگین است، پس از دارایی ریلیز YT پخش می‌شود. اگر فایل را در media/ گذاشتید، مقدار mp4 را با siteFile عوض کنید."
+  },
+  "derivativeTangent": {
+    "available": true,
+    "mp4": "./media/derivative-tangent.mp4",
+    "vtt": "./media/derivative-tangent.fa.vtt",
+    "poster": "./media/derivative-tangent-poster.webp",
+    "duration": "0:58",
+    "size": "2.3MB",
+    "language": "fa",
+    "voice": "fa_IR-gyro-medium (مدل محلی Piper؛ روی رانر خودمان اجرا می‌شود)",
+    "note": "ویدیوی درس مشتق و خط مماس: ۵۸ ثانیه، ۱۰۸۰p، صدا از مدل محلی Piper، زیرنویس فارسی از متن گویندگی."
   }
 }

@@ -1,0 +1,68 @@
+name: TTS audition (local Piper)
+
+# نمونهٔ صداهای فارسی مدل محلی Piper را می‌سازد تا با گوش انتخاب شود.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "arena/**"
+    paths:
+      - "video/tts/**"
+      - ".github/workflows/tts-audition.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tts-audition-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: دریافت ریپو
+        uses: actions/checkout@v4
+
+      - name: پایتون
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: نصب موتور محلی
+        run: |
+          python -m pip install --upgrade pip
+          pip install piper-tts imageio-ffmpeg
+
+      - name: فهرست صداهای فارسی
+        run: python -m video.tts.piper_engine voices | tee /tmp/voices.json
+
+      - name: ساخت نمونه‌ها
+        run: |
+          python -m video.tts.piper_engine audition \
+            --out out/tts-audition \
+            --text-file video/tts/audition-text.txt
+
+      - name: گزارش
+        if: always()
+        run: |
+          echo "### صداهای ساخته‌شده" >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/voices.json >> "$GITHUB_STEP_SUMMARY" || true
+          cat out/tts-audition/audition.json >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: انتشار نمونه‌ها
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p out/tts-audition
+          bash .github/scripts/publish-artifacts.sh "tts-audition" out/tts-audition 2>&1 | tail -5
+
+      - name: آپلود آرتیفکت
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tts-audition
+          path: out/tts-audition
+          if-no-files-found: warn
