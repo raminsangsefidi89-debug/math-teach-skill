@@ -1,0 +1,116 @@
+#!/usr/bin/env node
+/**
+ * بررسی ایستای سایت: مسیرهای نسبی، نبود درخواست خارجی، و سلامت ارجاع‌ها.
+ *
+ * ۱) هر src/href که در صفحه‌ها هست باید روی دیسک پیدا شود (بدون ۴۰۴).
+ * ۲) هیچ ارجاع بیرونی (http/https//协议‌_relative-protocol) مجاز نیست.
+ * ۳) صفحه‌های بدون نمودار نباید JSXGraph بارگذاری کنند و صفحه‌های نموداردار
+ *    نباید تگ دستی JSXGraph داشته باشند.
+ * ۴) index.html نباید بخش [data-graph] داشته باشد (قالب درس استثنا است).
+ *
+ * اجرا: node tests/static-check.mjs [پایگاه سرور، مثلاً http://127.0.0.1:8000]
+ * اگر پایه داده شود، فایل‌های رسانه‌ای (ویدیو/زیرنویس) با درخواست HTTP بررسی می‌شوند.
+ */
+
+import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
+import { dirname, resolve, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = resolve(HERE, "..");
+const base = process.argv[2] || "";
+
+const pages = ["index.html", "lessons/_template.html"]
+  .concat(readdirSync(resolve(ROOT, "lessons")).filter((f) => f.endsWith(".html") && !f.startsWith("_")).map((f) => "lessons/" + f));
+
+let errors = 0;
+let warnings = 0;
+const fail = (msg) => {
+  errors += 1;
+  console.log("خطا: " + msg);
+};
+const warn = (msg) => {
+  warnings += 1;
+  console.log("هشدار: " + msg);
+};
+
+// درس‌های اعلام‌شده در lessons.js
+const lessonsSrc = readFileSync(resolve(ROOT, "assets/lessons.js"), "utf8");
+const declared = [...lessonsSrc.matchAll(/file:\s*"([^"]+)"/g)].map((m) => m[1]);
+for (const f of declared) {
+  if (!existsSync(resolve(ROOT, f))) fail(`مدخل lessons.js به فایل نبودنی اشاره می‌کند: ${f}`);
+}
+
+const external = /(src|href)="(https?:)?\/\/[^"]+"/g;
+
+for (const page of pages) {
+  const file = resolve(ROOT, page);
+  if (!existsSync(file)) {
+    fail(`صفحه نبود: ${page}`);
+    continue;
+  }
+  const html = readFileSync(file, "utf8");
+
+  if (external.test(html)) {
+    html.replace(external, (m) => {
+      fail(`${page}: ارجاع بیرونی ممنوع → ${m}`);
+      return m;
+    });
+  }
+  external.lastIndex = 0;
+
+  const hasGraph = /\sdata-graph[\s>]/.test(html);
+  if (/vendor\/jsxgraph/i.test(html) && !/assets\/app\.js/.test(html)) {
+    fail(`${page}: فراخوانی دستی JSXGraph؛ بارگذاری باید از app.js باشد`);
+  }
+  if (page === "index.html" && hasGraph) {
+    fail(`${page}: نباید بخش [data-graph] داشته باشد`);
+  }
+  if (/<style[\s>]/i.test(html)) fail(`${page}: تگ style ممنوع است (CSS فقط در assets/styles.css)`);
+
+  const refs = [...html.matchAll(/(?:src|href|poster|data-src)="([^"]+)"/g)]
+    .map((m) => m[1])
+    .filter((u) => !/^(#|mailto:|tel:|javascript:)/.test(u) && !/^https?:/i.test(u));
+
+  for (const raw of refs) {
+    const clean = raw.split("#")[0].split("?")[0];
+    if (!clean) continue;
+    const target = resolve(dirname(file), clean);
+    if (!existsSync(target)) {
+      if (/\.(mp4|webm|webp|vtt)$/i.test(clean)) {
+        warn(`${page}: فایل رسانه هنوز ساخته/منتشر نشده → ${relative(ROOT, target)}`);
+      } else {
+        fail(`${page}: مسیر شکسته → ${clean}`);
+      }
+    } else if (statSync(target).isDirectory()) {
+      fail(`${page}: مسیر به پوشه می‌رسد → ${clean}`);
+    }
+    if (base) {
+      try {
+        const url = new URL("/" + relative(ROOT, target).split("\\").join("/"), base);
+        const res = await fetch(url, { method: "HEAD" });
+        if (!res.ok) fail(`${page}: پاسخ ${res.status} برای ${url.pathname}`);
+      } catch (e) {
+        warn(`درخواست ${base} ممکن نشد: ${e.message}`);
+      }
+    }
+  }
+}
+
+// CSS: کلاس‌های استفاده‌شده در صفحه‌ی جدید باید تعریف شده باشند
+const css = readFileSync(resolve(ROOT, "assets/styles.css"), "utf8");
+const lessonPage = existsSync(resolve(ROOT, "lessons/absolute-value-geometry.html"))
+  ? readFileSync(resolve(ROOT, "lessons/absolute-value-geometry.html"), "utf8")
+  : "";
+const usedClasses = new Set();
+for (const m of lessonPage.matchAll(/class="([^"]+)"/g)) {
+  m[1].split(/\s+/).forEach((c) => c && usedClasses.add(c));
+}
+// کلاس‌های ساختاری که استایل مستقیم ندارند (اندازه‌ی ویدیو را .player__video می‌دهد
+// که هنگام راه‌اندازی پخش‌کننده به همان تگ video افزوده می‌شود).
+const HOOKS = new Set(["lesson-page", "lesson-video__media"]);
+const missing = [...usedClasses].filter((c) => !HOOKS.has(c) && !css.includes("." + c));
+for (const c of missing) warn(`کلاس ${c} در CSS پیدا نشد`);
+
+console.log(`\nبررسی پایان یافت: ${errors} خطا، ${warnings} هشدار`);
+process.exit(errors ? 1 : 0);

@@ -24,9 +24,14 @@ out/
 node_modules/
 tests/spa-tests/
 
+# فونت‌های تولیدی خط ویدیوی درس
+video/absolute-value-geometry/fonts/
+
+# وابستگی‌های آزمون (سایت استاتیک است؛ چیزی برای build نیست)
+package-lock.json
+
 # خروجی ساخت سایت برای Cloudflare Pages
 dist/
 !media/derivative-tangent.mp4
 !media/derivative-tangent-poster.webp
 !media/derivative-tangent.fa.vtt
-!media/derivative-tangent.json

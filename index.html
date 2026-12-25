@@ -103,8 +103,6 @@
         <video
           class="hero__video"
           data-hero-video
-          data-autoplay
-          data-unavailable-note="ویدیوی معرفی هنوز منتشر نشده است؛ به‌زودی همین‌جا پخش می‌شود."
           data-audio-src="./media/intro.mp4"
           poster="./media/poster-hero.webp"
           muted
@@ -258,12 +256,12 @@
         <div class="topic-video__player">
           <div class="video-player" data-video-player>
             <video class="video-player__media"
-                   controls
                    playsinline
                    preload="none"
                    poster="./media/derivative-tangent-poster.webp"
-                   data-manifest="./media/derivative-tangent.json"
-                   data-unavailable-note="پخش درون‌مرورگری ممکن نشد؛ MP4 را دانلود کنید."
+                   data-manifest="./media/manifest.json"
+                   data-media-key="derivativeTangent"
+                   data-note-unavailable="پخش درون‌مرورگری ممکن نشد؛ MP4 را دانلود کنید."
                    aria-label="ویدیوی آموزشی مشتق و خط مماس">
               <source data-src="./media/derivative-tangent.mp4" type="video/mp4">
               <track kind="subtitles" data-src="./media/derivative-tangent.fa.vtt" srclang="fa" label="فارسی" default>

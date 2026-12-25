@@ -878,6 +878,10 @@
           ? '<span class="badge badge--warm">نمودار تعاملی</span>'
           : "";
 
+        var videoBadge = item.hasVideo
+          ? '<span class="badge badge--warm">ویدیوی آموزشی</span>'
+          : "";
+
         cards +=
           '<article class="lesson-card">' +
           '<div class="lesson-card__top">' +
@@ -885,6 +889,7 @@
           '<span class="badge badge--accent">' + escapeHtml(item.topic) + "</span>" +
           '<span class="badge">' + escapeHtml(item.grade) + "</span>" +
           graphBadge +
+          videoBadge +
           "</div>" +
           '<span class="badge">' + escapeHtml(item.lessonTypeLabel || "") + "</span>" +
           "</div>" +
@@ -1413,6 +1418,471 @@
     updateUI();
   }
 
+  function initAbsoluteEquationsGraph(JXG, host) {
+    var bounds = [
+      Number(host.getAttribute("data-xmin") || -6),
+      Number(host.getAttribute("data-ymax") || 7),
+      Number(host.getAttribute("data-xmax") || 9),
+      Number(host.getAttribute("data-ymin") || -2)
+    ];
+    var initCenter = Number(host.getAttribute("data-center") || 2);
+    var initDistance = Number(host.getAttribute("data-distance") || 3);
+
+    var ctx = createResponsiveBoard(JXG, host, bounds);
+    var board = ctx.board;
+    var palette = getGraphPalette();
+
+    /* state.p بین ۰ تا ۳ است: ۰ یعنی فقط مرکز، ۱ یعنی شکل V کامل شده،
+       ۲ یعنی خط افقی y=c هم رسم شده و ۳ یعنی خط‌های راهنما تا جواب‌ها پایین آمده‌اند. */
+    var state = { center: initCenter, distance: initDistance, p: 3, speed: 1 };
+
+    var stageTexts = [
+      "اول مرکز را پیدا می‌کنیم: عبارت |x − h| وقتی صفر می‌شود که x = h باشد؛ پس نمودار از نقطه (h, 0) روی محور افقی شروع می‌شود.",
+      "حالا قدر مطلق یک شکل V می‌سازد: هرچه x از مرکز دورتر شود، فاصله‌اش بیشتر و مقدار |x − h| بزرگ‌تر می‌شود.",
+      "خط افقی y = c ارتفاع خواسته‌شده را نشان می‌دهد. جواب‌های |x − h| = c همان نقاطی هستند که این خط، منحنی V را قطع می‌کند.",
+      "از نقاط تقاطع خط عمودی پایین می‌آییم: فاصله مرکز تا هر جواب دقیقاً برابر c است، پس دو جواب x = h − c و x = h + c داریم."
+    ];
+
+    function clamp01(v) {
+      return Math.max(0, Math.min(1, v));
+    }
+    function grow(from) {
+      return clamp01(state.p - from);
+    }
+
+    function dynPoint(xFn, yFn, opts) {
+      return board.create(
+        "point",
+        [
+          function () {
+            return xFn();
+          },
+          function () {
+            return yFn();
+          }
+        ],
+        opts
+      );
+    }
+
+    var centreGuideBottom = dynPoint(
+      function () {
+        return state.center;
+      },
+      function () {
+        return bounds[3];
+      },
+      { visible: false, fixed: true, highlight: false }
+    );
+    var centreGuideTop = dynPoint(
+      function () {
+        return state.center;
+      },
+      function () {
+        return bounds[1];
+      },
+      { visible: false, fixed: true, highlight: false }
+    );
+    var centreGuide = board.create("segment", [centreGuideBottom, centreGuideTop], {
+      strokeColor: palette.guide,
+      strokeWidth: 1.4,
+      dash: 2,
+      fixed: true,
+      highlight: false,
+      withLabel: false
+    });
+
+    var vertexPt = dynPoint(
+      function () {
+        return state.center;
+      },
+      function () {
+        return 0;
+      },
+      { visible: false, fixed: true, highlight: false }
+    );
+    var leftFarPt = dynPoint(
+      function () {
+        return state.center - grow(0) * (state.center - bounds[0]);
+      },
+      function () {
+        return grow(0) * (state.center - bounds[0]);
+      },
+      { visible: false, fixed: true, highlight: false }
+    );
+    var rightFarPt = dynPoint(
+      function () {
+        return state.center + grow(0) * (bounds[2] - state.center);
+      },
+      function () {
+        return grow(0) * (bounds[2] - state.center);
+      },
+      { visible: false, fixed: true, highlight: false }
+    );
+    var vLeft = board.create("segment", [vertexPt, leftFarPt], {
+      strokeColor: palette.curve,
+      strokeWidth: 2.6,
+      fixed: true,
+      highlight: false,
+      visible: function () {
+        return state.p > 0.02;
+      }
+    });
+    var vRight = board.create("segment", [vertexPt, rightFarPt], {
+      strokeColor: palette.curve,
+      strokeWidth: 2.6,
+      fixed: true,
+      highlight: false,
+      visible: function () {
+        return state.p > 0.02;
+      }
+    });
+
+    var centrePt = dynPoint(
+      function () {
+        return state.center;
+      },
+      function () {
+        return 0;
+      },
+      {
+        name: "h",
+        size: 4,
+        strokeColor: palette.point,
+        fillColor: palette.point,
+        label: { strokeColor: palette.text, fontSize: 12, offset: [8, 8] },
+        fixed: true,
+        highlight: false
+      }
+    );
+
+    var hLeftPt = dynPoint(
+      function () {
+        return state.center - grow(1) * (state.center - bounds[0]);
+      },
+      function () {
+        return state.distance;
+      },
+      { visible: false, fixed: true, highlight: false }
+    );
+    var hRightPt = dynPoint(
+      function () {
+        return state.center + grow(1) * (bounds[2] - state.center);
+      },
+      function () {
+        return state.distance;
+      },
+      { visible: false, fixed: true, highlight: false }
+    );
+    var hLine = board.create("segment", [hLeftPt, hRightPt], {
+      strokeColor: palette.secondary,
+      strokeWidth: 2.4,
+      fixed: true,
+      highlight: false,
+      visible: function () {
+        return state.p > 1.02;
+      }
+    });
+
+    function guidePair(sign) {
+      var top = dynPoint(
+        function () {
+          return state.center + sign * state.distance;
+        },
+        function () {
+          return state.distance;
+        },
+        { visible: false, fixed: true, highlight: false }
+      );
+      var bottom = dynPoint(
+        function () {
+          return state.center + sign * state.distance;
+        },
+        function () {
+          return state.distance * (1 - grow(2));
+        },
+        { visible: false, fixed: true, highlight: false }
+      );
+      var seg = board.create("segment", [top, bottom], {
+        strokeColor: palette.guide,
+        strokeWidth: 1.5,
+        dash: 2,
+        fixed: true,
+        highlight: false,
+        visible: function () {
+          return state.p > 2.02;
+        }
+      });
+      var inter = dynPoint(
+        function () {
+          return state.center + sign * state.distance;
+        },
+        function () {
+          return state.distance;
+        },
+        {
+          name: "",
+          size: 3.5,
+          strokeColor: palette.secondary,
+          fillColor: palette.secondary,
+          fixed: true,
+          highlight: false,
+          visible: function () {
+            return state.p >= 1.98 && (sign > 0 ? state.distance > 0 : true);
+          }
+        }
+      );
+      var sol = dynPoint(
+        function () {
+          return state.center + sign * state.distance;
+        },
+        function () {
+          return 0;
+        },
+        {
+          name: "",
+          size: 4,
+          strokeColor: palette.point,
+          fillColor: palette.point,
+          fixed: true,
+          highlight: false,
+          visible: function () {
+            return state.p >= 2.97 && (sign > 0 ? state.distance > 0 : true);
+          }
+        }
+      );
+      return { seg: seg, inter: inter, sol: sol };
+    }
+    var guideL = guidePair(-1);
+    var guideR = guidePair(1);
+
+    var ctrlStage = document.getElementById(host.id + "-ctrl-stage");
+    var ctrlCenter = document.getElementById(host.id + "-ctrl-center");
+    var ctrlDistance = document.getElementById(host.id + "-ctrl-distance");
+    var valStage = document.getElementById(host.id + "-val-stage");
+    var valCenter = document.getElementById(host.id + "-val-center");
+    var valDistance = document.getElementById(host.id + "-val-distance");
+    var outEq = document.getElementById(host.id + "-out-eq");
+    var outCenter = document.getElementById(host.id + "-out-center");
+    var outDistance = document.getElementById(host.id + "-out-distance");
+    var outSolutions = document.getElementById(host.id + "-out-solutions");
+    var stageText = document.getElementById(host.id + "-stage-text");
+    var playBtn = document.getElementById(host.id + "-play");
+    var prevBtn = document.getElementById(host.id + "-prev");
+    var nextBtn = document.getElementById(host.id + "-next");
+    var resetBtn = document.getElementById(host.id + "-reset");
+
+    function stageIndex() {
+      if (state.p <= 0.01) return 0;
+      return Math.min(3, Math.ceil(state.p));
+    }
+
+    function formatEquation() {
+      var c = state.center;
+      var inside;
+      if (c === 0) inside = "x";
+      else if (c > 0) inside = "x - " + formatNum(c);
+      else inside = "x + " + formatNum(Math.abs(c));
+      return "|" + inside + "| = " + formatNum(state.distance);
+    }
+
+    function formatSolutions() {
+      if (state.distance === 0) return "x = " + formatNum(state.center);
+      return (
+        "x = " +
+        formatNum(state.center - state.distance) +
+        " , x = " +
+        formatNum(state.center + state.distance)
+      );
+    }
+
+    function updateUI() {
+      if (valCenter) valCenter.textContent = formatNum(state.center);
+      if (valDistance) valDistance.textContent = formatNum(state.distance);
+      if (valStage) valStage.textContent = formatNum(stageIndex());
+      if (outEq) outEq.textContent = formatEquation();
+      if (outCenter) outCenter.textContent = formatNum(state.center);
+      if (outDistance) outDistance.textContent = formatNum(state.distance);
+      if (outSolutions) outSolutions.textContent = formatSolutions();
+      if (stageText) stageText.textContent = stageTexts[stageIndex()];
+      if (ctrlStage && document.activeElement !== ctrlStage) {
+        ctrlStage.value = String(state.p);
+      }
+      board.update();
+    }
+
+    function setProgress(p) {
+      state.p = Math.max(0, Math.min(3, p));
+      board.suspendUpdate();
+      updateUI();
+      board.unsuspendUpdate();
+    }
+
+    var rafId = null;
+    var animFrom = 0;
+    var animTo = 3;
+    var animStart = 0;
+    var animDuration = 3600;
+    var playing = false;
+    var visibilityObserver = null;
+
+    function setPlayButton() {
+      if (!playBtn) return;
+      playBtn.textContent = playing ? "مکث" : "پخش انیمیشن";
+      playBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+    }
+
+    function stopAnimation() {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      rafId = null;
+      playing = false;
+      setPlayButton();
+    }
+
+    function easeInOut(t) {
+      return t * t * (3 - 2 * t);
+    }
+
+    function tick(now) {
+      rafId = null;
+      if (!host.isConnected) {
+        playing = false;
+        if (visibilityObserver) visibilityObserver.disconnect();
+        return;
+      }
+      var t = Math.min(1, (now - animStart) / Math.max(1, animDuration));
+      setProgress(animFrom + (animTo - animFrom) * easeInOut(t));
+      if (t < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        playing = false;
+        setPlayButton();
+      }
+    }
+
+    function animateTo(target, fullDuration) {
+      if (prefersReducedMotion()) {
+        stopAnimation();
+        setProgress(target);
+        return;
+      }
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      animFrom = state.p;
+      animTo = target;
+      var span = Math.abs(target - animFrom) / 3;
+      animDuration = Math.max(160, (fullDuration * Math.max(span, 0.08)) / state.speed);
+      animStart = window.performance.now();
+      playing = true;
+      setPlayButton();
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function onParamSlide() {
+      stopAnimation();
+      if (ctrlCenter) state.center = Number(ctrlCenter.value);
+      if (ctrlDistance) state.distance = Number(ctrlDistance.value);
+      board.suspendUpdate();
+      updateUI();
+      board.unsuspendUpdate();
+    }
+
+    if (ctrlCenter) ctrlCenter.addEventListener("input", onParamSlide);
+    if (ctrlDistance) ctrlDistance.addEventListener("input", onParamSlide);
+
+    if (ctrlStage) {
+      ctrlStage.addEventListener("input", function () {
+        stopAnimation();
+        setProgress(Number(ctrlStage.value));
+      });
+    }
+
+    if (playBtn) {
+      playBtn.addEventListener("click", function () {
+        if (playing) {
+          stopAnimation();
+          return;
+        }
+        if (state.p >= 2.999) setProgress(0);
+        animateTo(3, 3600);
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        var target = Number.isInteger(state.p) ? state.p - 1 : Math.floor(state.p);
+        animateTo(Math.max(0, target), 1600);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        var target = Number.isInteger(state.p) ? state.p + 1 : Math.ceil(state.p);
+        animateTo(Math.min(3, target), 1600);
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        stopAnimation();
+        state.center = initCenter;
+        state.distance = initDistance;
+        if (ctrlCenter) ctrlCenter.value = String(initCenter);
+        if (ctrlDistance) ctrlDistance.value = String(initDistance);
+        setProgress(3);
+      });
+    }
+
+    var scope = host.closest ? host.closest(".graph-figure") : null;
+    var speedBtns = scope ? scope.querySelectorAll("[data-abs-speed]") : [];
+    for (var i = 0; i < speedBtns.length; i++) {
+      speedBtns[i].addEventListener("click", function (ev) {
+        var btn = ev.currentTarget;
+        state.speed = Number(btn.getAttribute("data-abs-speed")) || 1;
+        for (var j = 0; j < speedBtns.length; j++) {
+          speedBtns[j].setAttribute(
+            "aria-pressed",
+            speedBtns[j] === btn ? "true" : "false"
+          );
+        }
+      });
+    }
+
+    if (typeof IntersectionObserver === "function") {
+      visibilityObserver = new IntersectionObserver(
+        function (entries) {
+          if (entries.length && !entries[0].isIntersecting && playing) {
+            stopAnimation();
+          }
+        },
+        { threshold: 0.05 }
+      );
+      visibilityObserver.observe(host);
+    }
+
+    activeGraphRenderers.push(function () {
+      var p = ctx.applyTheme();
+      centreGuide.setAttribute({ strokeColor: p.guide });
+      vLeft.setAttribute({ strokeColor: p.curve });
+      vRight.setAttribute({ strokeColor: p.curve });
+      centrePt.setAttribute({
+        strokeColor: p.point,
+        fillColor: p.point,
+        label: { strokeColor: p.text }
+      });
+      hLine.setAttribute({ strokeColor: p.secondary });
+      guideL.seg.setAttribute({ strokeColor: p.guide });
+      guideR.seg.setAttribute({ strokeColor: p.guide });
+      guideL.inter.setAttribute({ strokeColor: p.secondary, fillColor: p.secondary });
+      guideR.inter.setAttribute({ strokeColor: p.secondary, fillColor: p.secondary });
+      guideL.sol.setAttribute({ strokeColor: p.point, fillColor: p.point });
+      guideR.sol.setAttribute({ strokeColor: p.point, fillColor: p.point });
+      board.update();
+    });
+
+    setPlayButton();
+    updateUI();
+  }
+
   function initLinearFunctionGraph(JXG, host) {
     var bounds = [
       Number(host.getAttribute("data-xmin") || -5),
@@ -1529,6 +1999,886 @@
     updateUI();
   }
 
+  /* ------------------------------------------------------------------------
+     نمودار مرحله‌ای قدر مطلق: مرکز، فاصله و تعداد جواب
+     ------------------------------------------------------------------------ */
+
+  var AV_SUM_LO = 1;
+  var AV_SUM_HI = 4;
+  var AV_EQ_L = 2;
+  var AV_EQ_R = 8;
+
+  /* هر مرحله یک جمله توضیح دارد؛ trans مدت گذار از مرحله‌ی قبل (میلی‌ثانیه) */
+  var AV_STAGES = [
+    {
+      mode: "single",
+      a: 3,
+      b: 5,
+      trans: 0,
+      hold: 2000,
+      caption:
+        "مرکز روی ۳ است و خط افقی در ارتفاع ۵. شکل V را در دو نقطه می‌بُریم: ۸ و ۲−. هر دو دقیقاً پنج واحد با مرکز فاصله دارند."
+    },
+    {
+      mode: "single",
+      a: 3,
+      b: 0,
+      trans: 1500,
+      hold: 2400,
+      caption:
+        "خط افقی پایین می‌آید تا روی رأس V بنشیند. فاصله صفر فقط یک نقطه دارد، خودِ مرکز: S = {3}."
+    },
+    {
+      mode: "single",
+      a: 3,
+      b: -1.6,
+      trans: 1400,
+      hold: 2600,
+      caption:
+        "حالا خط افقی زیر محور رفته است. فاصله هیچ‌وقت منفی نمی‌شود، پس برخوردی نیست و مجموعه جواب تهی است: S = ∅."
+    },
+    {
+      mode: "single",
+      a: -2,
+      b: 4,
+      trans: 1900,
+      hold: 2800,
+      caption:
+        "علامتِ داخل قدر مطلق مرکز را جابه‌جا می‌کند: معادله‌ی |x + 2| = 4 یعنی فاصله تا ۲− برابر ۴، پس جواب‌ها ۲ و ۶− هستند."
+    },
+    {
+      mode: "sum",
+      a: 2.5,
+      b: 3,
+      trans: 1700,
+      hold: 3000,
+      caption:
+        "جمع دو فاصله: |x − 1| + |x − 4| تا وقتی x میان ۱ و ۴ است برابر ۳ می‌ماند؛ کف نمودار یک پلّانِ صاف است، پس کل بازه‌ی [1, 4] جواب است."
+    },
+    {
+      mode: "sum",
+      a: 2.5,
+      b: 5,
+      trans: 1600,
+      hold: 3000,
+      caption:
+        "اگر مجموع را ۵ بگیریم، باید از بازه بیرون بزنیم: (۵−۳)÷۲ = ۱ واحد از هر طرف. جواب‌ها ۰ و ۵ می‌شوند."
+    },
+    {
+      mode: "equal",
+      a: 5,
+      b: 3,
+      trans: 1700,
+      hold: 3200,
+      caption:
+        "دو قدر مطلق روبه‌روی هم: |x − 2| = |x − 8| نقطه‌ای می‌خواهد که از دو عدد فاصله‌ی برابر داشته باشد. فقط وسط آن‌ها، یعنی x = 5."
+    }
+  ];
+
+  function avRound(value) {
+    var r = Math.round(value * 100) / 100;
+    if (Object.is(r, -0)) r = 0;
+    return String(r).replace(/-/g, "\u2212");
+  }
+
+  function avEase(t) {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function avValuesAt(stage) {
+    return { mode: stage.mode, a: stage.a, b: stage.b };
+  }
+
+  function initAbsoluteValueGraph(JXG, host) {
+    var bounds = [
+      Number(host.getAttribute("data-xmin") || -7),
+      Number(host.getAttribute("data-ymax") || 9),
+      Number(host.getAttribute("data-xmax") || 11),
+      Number(host.getAttribute("data-ymin") || -4)
+    ];
+
+    var fig = host.closest ? host.closest(".graph-figure") : null;
+    if (!fig && host.parentElement) fig = host.parentElement.parentElement;
+
+    var ctx = createResponsiveBoard(JXG, host, bounds);
+    var board = ctx.board;
+    var palette = getGraphPalette();
+
+    var captionEl = fig ? fig.querySelector(".anim-caption") : null;
+    var controlsEl = fig ? fig.querySelector(".anim-controls") : null;
+    var timelineEl = controlsEl ? controlsEl.querySelector('input[type="range"]') : null;
+    var stepLabelEl = controlsEl ? controlsEl.querySelector(".slider-field__val") : null;
+    var stepsHost = controlsEl ? controlsEl.querySelector(".anim-steps") : null;
+    var buttons = controlsEl ? controlsEl.querySelectorAll("[data-anim-act]") : [];
+    var readoutEls = fig ? fig.querySelectorAll(".graph-readout .readout-item__value") : [];
+    var freeHost = fig ? fig.querySelector(".graph-controls") : null;
+    var freeInputs = freeHost ? freeHost.querySelectorAll('input[type="range"]') : [];
+    var resetBtn = freeHost ? freeHost.querySelector(".btn") : null;
+
+    var outEq = readoutEls.length > 0 ? readoutEls[0] : null;
+    var outCenter = readoutEls.length > 1 ? readoutEls[1] : null;
+    var outDist = readoutEls.length > 2 ? readoutEls[2] : null;
+    var outSol = readoutEls.length > 3 ? readoutEls[3] : null;
+
+    var state = {
+      mode: "single",
+      a: Number(host.getAttribute("data-a") || 3),
+      b: Number(host.getAttribute("data-b") || 5)
+    };
+
+    var stripY = Math.max(bounds[3] + 0.7, -2.2);
+
+    /* -------------------------------------------------- نمودارهای تابع */
+
+    var vSingle = board.create(
+      "functiongraph",
+      [
+        function (x) {
+          return Math.abs(x - state.a);
+        },
+        bounds[0],
+        bounds[2]
+      ],
+      { strokeColor: palette.curve, strokeWidth: 2.8, highlight: false }
+    );
+
+    var sumCurve = board.create(
+      "functiongraph",
+      [
+        function (x) {
+          return Math.abs(x - AV_SUM_LO) + Math.abs(x - AV_SUM_HI);
+        },
+        bounds[0],
+        bounds[2]
+      ],
+      { strokeColor: palette.curve, strokeWidth: 2.8, highlight: false, visible: false }
+    );
+
+    var eqLeft = board.create(
+      "functiongraph",
+      [
+        function (x) {
+          return Math.abs(x - AV_EQ_L);
+        },
+        bounds[0],
+        bounds[2]
+      ],
+      { strokeColor: palette.curve, strokeWidth: 2.6, highlight: false, visible: false }
+    );
+
+    var eqRight = board.create(
+      "functiongraph",
+      [
+        function (x) {
+          return Math.abs(x - AV_EQ_R);
+        },
+        bounds[0],
+        bounds[2]
+      ],
+      { strokeColor: palette.secondary, strokeWidth: 2.6, highlight: false, visible: false }
+    );
+
+    /* -------------------------------------------------- خط افقی فاصله */
+
+    var hLeft = board.create(
+      "point",
+      [
+        function () {
+          return bounds[0];
+        },
+        function () {
+          return state.b;
+        }
+      ],
+      { visible: false, fixed: true, highlight: false }
+    );
+
+    var hRight = board.create(
+      "point",
+      [
+        function () {
+          return bounds[2];
+        },
+        function () {
+          return state.b;
+        }
+      ],
+      { visible: false, fixed: true, highlight: false }
+    );
+
+    var hLine = board.create("segment", [hLeft, hRight], {
+      strokeColor: palette.secondary,
+      strokeWidth: 2.1,
+      highlight: false,
+      fixed: true,
+      straightLast: false,
+      name: ""
+    });
+
+    /* -------------------------------------------------- نقطه‌های جواب */
+
+    var solLo = 0;
+    var solHi = 0;
+
+    var ptL = board.create(
+      "point",
+      [
+        function () {
+          return solLo;
+        },
+        function () {
+          return state.mode === "equal" ? Math.abs(solLo - AV_EQ_L) : state.b;
+        }
+      ],
+      { size: 4, strokeColor: palette.point, fillColor: palette.point, fixed: true, highlight: false, withLabel: false }
+    );
+
+    var ptR = board.create(
+      "point",
+      [
+        function () {
+          return solHi;
+        },
+        function () {
+          return state.mode === "equal" ? Math.abs(solHi - AV_EQ_L) : state.b;
+        }
+      ],
+      { size: 4, strokeColor: palette.point, fillColor: palette.point, fixed: true, highlight: false, withLabel: false }
+    );
+
+    var footL = board.create(
+      "point",
+      [
+        function () {
+          return solLo;
+        },
+        0
+      ],
+      { size: 3, strokeColor: palette.secondary, fillColor: palette.secondary, fixed: true, highlight: false, withLabel: false }
+    );
+
+    var footR = board.create(
+      "point",
+      [
+        function () {
+          return solHi;
+        },
+        0
+      ],
+      { size: 3, strokeColor: palette.secondary, fillColor: palette.secondary, fixed: true, highlight: false, withLabel: false }
+    );
+
+    /* نوار جدا از خط اعداد که پایین نمودار کشیده می‌شود */
+
+    var stripPtL = board.create(
+      "point",
+      [
+        function () {
+          return solLo;
+        },
+        stripY
+      ],
+      { visible: false, fixed: true, highlight: false }
+    );
+
+    var stripPtR = board.create(
+      "point",
+      [
+        function () {
+          return solHi;
+        },
+        stripY
+      ],
+      { visible: false, fixed: true, highlight: false }
+    );
+
+    var stripPtC = board.create(
+      "point",
+      [
+        function () {
+          if (state.mode === "sum") return (AV_SUM_LO + AV_SUM_HI) / 2;
+          if (state.mode === "equal") return (AV_EQ_L + AV_EQ_R) / 2;
+          return state.a;
+        },
+        stripY
+      ],
+      { visible: false, fixed: true, highlight: false }
+    );
+
+    var stripBar = board.create("segment", [stripPtL, stripPtR], {
+      strokeColor: palette.point,
+      strokeWidth: 5,
+      highlight: false,
+      fixed: true,
+      straightFirst: false,
+      straightLast: false
+    });
+
+    var connectorL = board.create(
+      "segment",
+      [
+        stripPtL,
+        board.create(
+          "point",
+          [
+            function () {
+              return solLo;
+            },
+            function () {
+              return state.mode === "equal" ? Math.abs(solLo - AV_EQ_L) : state.b;
+            }
+          ],
+          { visible: false, fixed: true, highlight: false }
+        )
+      ],
+      { strokeColor: palette.guide, strokeWidth: 1.2, dash: 2, highlight: false, fixed: true, straightFirst: false, straightLast: false }
+    );
+
+    var connectorR = board.create(
+      "segment",
+      [
+        stripPtR,
+        board.create(
+          "point",
+          [
+            function () {
+              return solHi;
+            },
+            function () {
+              return state.mode === "equal" ? Math.abs(solHi - AV_EQ_L) : state.b;
+            }
+          ],
+          { visible: false, fixed: true, highlight: false }
+        )
+      ],
+      { strokeColor: palette.guide, strokeWidth: 1.2, dash: 2, highlight: false, fixed: true, straightFirst: false, straightLast: false }
+    );
+
+    var centerPt = board.create(
+      "point",
+      [
+        function () {
+          if (state.mode === "sum") return (AV_SUM_LO + AV_SUM_HI) / 2;
+          if (state.mode === "equal") return (AV_EQ_L + AV_EQ_R) / 2;
+          return state.a;
+        },
+        0
+      ],
+      { size: 3, strokeColor: palette.curve, fillColor: palette.curve, fixed: true, highlight: false, withLabel: false }
+    );
+
+    /* -------------------------------------------------- برچسب‌ها */
+
+    var labelOpts = {
+      strokeColor: palette.text,
+      fontSize: 12,
+      cssClass: "graph-label",
+      anchorX: "middle",
+      anchorY: "top",
+      highlight: false,
+      fixed: true
+    };
+
+    var lblSolL = board.create(
+      "text",
+      [
+        function () {
+          return solLo;
+        },
+        stripY - 0.25,
+        function () {
+          return avRound(solLo);
+        }
+      ],
+      labelOpts
+    );
+
+    var lblSolR = board.create(
+      "text",
+      [
+        function () {
+          return solHi;
+        },
+        stripY - 0.25,
+        function () {
+          return avRound(solHi);
+        }
+      ],
+      labelOpts
+    );
+
+    var lblCenter = board.create(
+      "text",
+      [
+        function () {
+          if (state.mode === "sum") return (AV_SUM_LO + AV_SUM_HI) / 2;
+          if (state.mode === "equal") return (AV_EQ_L + AV_EQ_R) / 2;
+          return state.a;
+        },
+        stripY - 0.25,
+        function () {
+          if (state.mode === "sum") return "مرکز بازه";
+          if (state.mode === "equal") return "وسط دو عدد";
+          return "مرکز " + avRound(state.a);
+        }
+      ],
+      labelOpts
+    );
+
+    var lblDist = board.create(
+      "text",
+      [
+        function () {
+          return (solLo + solHi) / 2;
+        },
+        function () {
+          return state.b + 0.3;
+        },
+        function () {
+          if (state.mode === "sum") return "مجموع فاصله‌ها = " + avRound(state.b);
+          return "فاصله = " + avRound(state.b);
+        }
+      ],
+      {
+        strokeColor: palette.secondary,
+        fontSize: 12,
+        cssClass: "graph-label",
+        anchorX: "middle",
+        anchorY: "bottom",
+        highlight: false,
+        fixed: true
+      }
+    );
+
+    var intervalBar = board.create(
+      "segment",
+      [
+        board.create(
+          "point",
+          [AV_SUM_LO, 0],
+          { visible: false, fixed: true, highlight: false }
+        ),
+        board.create(
+          "point",
+          [AV_SUM_HI, 0],
+          { visible: false, fixed: true, highlight: false }
+        )
+      ],
+      {
+        strokeColor: palette.point,
+        strokeWidth: 9,
+        strokeOpacity: 0.28,
+        highlight: false,
+        fixed: true,
+        straightFirst: false,
+        straightLast: false,
+        visible: false
+      }
+    );
+
+    /* -------------------------------------------------- محاسبه‌ی جواب‌ها */
+
+    function solve() {
+      var tol = 1e-6;
+      if (state.mode === "single") {
+        if (state.b < -tol) return { kind: "none", pts: [] };
+        if (Math.abs(state.b) < tol) return { kind: "one", pts: [state.a] };
+        return { kind: "two", pts: [state.a - state.b, state.a + state.b] };
+      }
+      if (state.mode === "sum") {
+        var d = AV_SUM_HI - AV_SUM_LO;
+        if (state.b < d - tol) return { kind: "none", pts: [] };
+        if (Math.abs(state.b - d) < tol) return { kind: "interval", pts: [AV_SUM_LO, AV_SUM_HI] };
+        var off = (state.b - d) / 2;
+        return { kind: "two", pts: [AV_SUM_LO - off, AV_SUM_HI + off] };
+      }
+      return { kind: "one", pts: [(AV_EQ_L + AV_EQ_R) / 2] };
+    }
+
+    function solutionText(kind, pts) {
+      if (kind === "none") return "\u2205  (هیچ جوابی)";
+      if (kind === "one") return "{" + avRound(pts[0]) + "}";
+      if (kind === "interval") return "[" + avRound(pts[0]) + ", " + avRound(pts[1]) + "]";
+      return "{" + avRound(pts[0]) + ", " + avRound(pts[1]) + "}";
+    }
+
+    function equationText() {
+      if (state.mode === "sum") {
+        return "|x \u2212 1| + |x \u2212 4| = " + avRound(state.b);
+      }
+      if (state.mode === "equal") {
+        return "|x \u2212 2| = |x \u2212 8|";
+      }
+      var inner = state.a >= 0 ? "x \u2212 " + avRound(state.a) : "x + " + avRound(-state.a);
+      return "| " + inner + " | = " + avRound(state.b);
+    }
+
+    /* -------------------------------------------------- اعمال وضعیت */
+
+    var manual = false;
+
+    function applyState() {
+      var res = solve();
+      var pts = res.pts;
+      solLo = pts.length ? pts[0] : state.a;
+      solHi = pts.length > 1 ? pts[1] : solLo;
+
+      var hasPts = res.kind !== "none";
+      var showSecond = res.kind === "two" || res.kind === "interval";
+      var isSingle = state.mode === "single";
+      var isSum = state.mode === "sum";
+      var isEqual = state.mode === "equal";
+
+      board.suspendUpdate();
+
+      vSingle.setAttribute({ visible: isSingle });
+      sumCurve.setAttribute({ visible: isSum });
+      eqLeft.setAttribute({ visible: isEqual });
+      eqRight.setAttribute({ visible: isEqual });
+      hLine.setAttribute({ visible: !isEqual });
+      lblDist.setAttribute({ visible: !isEqual && hasPts });
+
+      ptL.setAttribute({ visible: hasPts });
+      ptR.setAttribute({ visible: showSecond });
+      footL.setAttribute({ visible: hasPts });
+      footR.setAttribute({ visible: showSecond });
+      stripBar.setAttribute({ visible: hasPts });
+      connectorL.setAttribute({ visible: hasPts && !isEqual });
+      connectorR.setAttribute({ visible: showSecond && !isEqual });
+      stripPtL.setAttribute({ visible: hasPts });
+      stripPtR.setAttribute({ visible: hasPts });
+      stripPtC.setAttribute({ visible: hasPts });
+      centerPt.setAttribute({ visible: hasPts });
+      lblSolL.setAttribute({ visible: hasPts });
+      lblSolR.setAttribute({ visible: showSecond });
+      lblCenter.setAttribute({ visible: hasPts });
+      intervalBar.setAttribute({ visible: res.kind === "interval" });
+
+      board.unsuspendUpdate();
+      board.update();
+
+      if (outEq) outEq.textContent = equationText();
+      if (outCenter) {
+        outCenter.textContent = isSum
+          ? "d = " + (AV_SUM_HI - AV_SUM_LO)
+          : isEqual
+            ? "x = " + avRound((AV_EQ_L + AV_EQ_R) / 2)
+            : "x = " + avRound(state.a);
+      }
+      if (outDist) {
+        outDist.textContent = isEqual ? "\u2014" : avRound(state.b);
+      }
+      if (outSol) outSol.textContent = solutionText(res.kind, pts);
+
+      if (!manual) {
+        if (freeInputs.length > 0) freeInputs[0].value = String(Math.round(state.a * 2) / 2);
+        if (freeInputs.length > 1) freeInputs[1].value = String(Math.round(state.b * 2) / 2);
+      }
+      if (freeHost) {
+        var vals = freeHost.querySelectorAll(".slider-field__val");
+        if (vals.length > 0) vals[0].textContent = avRound(state.a);
+        if (vals.length > 1) vals[1].textContent = avRound(state.b);
+      }
+    }
+
+    /* -------------------------------------------------- ماشین زمان */
+
+    var segStart = [];
+    var totalMs = 0;
+    for (var s = 0; s < AV_STAGES.length; s++) {
+      segStart.push(totalMs);
+      totalMs += (s === 0 ? 0 : AV_STAGES[s].trans) + AV_STAGES[s].hold;
+    }
+    if (totalMs <= 0) totalMs = 1000;
+
+    var playhead = 0;
+    var playing = false;
+    var speed = 1;
+    var lastTick = 0;
+    var rafId = null;
+    var inView = true;
+    var activeStage = -1;
+
+    function stageAt(ms) {
+      for (var i = AV_STAGES.length - 1; i >= 0; i--) {
+        var trans = i === 0 ? 0 : AV_STAGES[i].trans;
+        if (ms >= segStart[i] - 1e-6) return { index: i, phase: ms - segStart[i], trans: trans };
+      }
+      return { index: 0, phase: 0, trans: 0 };
+    }
+
+    function applyPlayhead(ms) {
+      var at = stageAt(ms);
+      var stage = AV_STAGES[at.index];
+      var prev = at.index > 0 ? AV_STAGES[at.index - 1] : stage;
+      var frac = stage.trans > 0 ? Math.min(1, Math.max(0, at.phase / stage.trans)) : 1;
+
+      if (at.index !== activeStage) {
+        activeStage = at.index;
+        if (captionEl) captionEl.textContent = stage.caption;
+        if (stepLabelEl) {
+          stepLabelEl.textContent = toFaDigits(at.index + 1) + " / " + toFaDigits(AV_STAGES.length);
+        }
+        syncStepList();
+      }
+
+      var from = avValuesAt(prev);
+      var to = avValuesAt(stage);
+      var e = avEase(frac);
+      state.mode = to.mode;
+      state.a = from.a + (to.a - from.a) * e;
+      state.b = from.b + (to.b - from.b) * e;
+      applyState();
+
+      if (timelineEl && document.activeElement !== timelineEl) {
+        timelineEl.value = String(Math.round((ms / totalMs) * Number(timelineEl.max || 100)));
+      }
+    }
+
+    function tick(now) {
+      if (!playing) {
+        rafId = null;
+        return;
+      }
+      if (!lastTick) lastTick = now;
+      var dt = now - lastTick;
+      lastTick = now;
+      if (dt > 250) dt = 250;
+
+      playhead += dt * speed;
+      if (playhead >= totalMs) {
+        playhead = totalMs;
+        applyPlayhead(playhead);
+        setPlaying(false);
+        return;
+      }
+      applyPlayhead(playhead);
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function setPlaying(next) {
+      playing = next;
+      lastTick = 0;
+      if (playing && rafId === null) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+      if (!playing && rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      syncPlayButton();
+    }
+
+    function syncPlayButton() {
+      for (var i = 0; i < buttons.length; i++) {
+        var btn = buttons[i];
+        if (btn.getAttribute("data-anim-act") !== "toggle") continue;
+        var atEnd = playhead >= totalMs - 1;
+        btn.setAttribute("aria-pressed", playing ? "true" : "false");
+        var txt = btn.querySelector(".anim-toggle-label");
+        if (!txt) continue;
+        txt.textContent = playing ? "مکث" : atEnd ? "پخش از ابتدا" : "پخش انیمیشن";
+      }
+    }
+
+    function goStage(index) {
+      var i = Math.max(0, Math.min(AV_STAGES.length - 1, index));
+      playhead = segStart[i] + (prefersReducedMotion() ? AV_STAGES[i].trans : 0);
+      manual = false;
+      applyPlayhead(Math.min(playhead, totalMs));
+    }
+
+    function syncStepList() {
+      if (!stepsHost) return;
+      var items = stepsHost.querySelectorAll(".anim-step");
+      for (var i = 0; i < items.length; i++) {
+        items[i].classList.toggle("is-active", i === activeStage);
+        items[i].classList.toggle("is-done", i < activeStage);
+        if (i === activeStage) {
+          items[i].setAttribute("aria-current", "step");
+        } else {
+          items[i].removeAttribute("aria-current");
+        }
+      }
+    }
+
+    if (stepsHost) {
+      var frag = document.createDocumentFragment();
+      for (var k = 0; k < AV_STAGES.length; k++) {
+        (function (index) {
+          var li = document.createElement("li");
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "anim-step";
+          btn.setAttribute("data-stage", String(index));
+          var num = document.createElement("span");
+          num.className = "anim-step__num";
+          num.textContent = toFaDigits(index + 1);
+          var txt = document.createElement("span");
+          txt.className = "anim-step__text";
+          txt.textContent = AV_STAGES[index].caption;
+          btn.appendChild(num);
+          btn.appendChild(txt);
+          btn.addEventListener("click", function () {
+            setPlaying(false);
+            goStage(index);
+          });
+          li.appendChild(btn);
+          frag.appendChild(li);
+        })(k);
+      }
+      stepsHost.innerHTML = "";
+      stepsHost.appendChild(frag);
+    }
+
+    /* تیکل با برچسب فارسی روی دکمه‌ی پخش */
+    for (var t = 0; t < buttons.length; t++) {
+      if (buttons[t].getAttribute("data-anim-act") === "toggle") {
+        var label = buttons[t].lastChild;
+        if (label && label.nodeType === 3) {
+          var span = document.createElement("span");
+          span.className = "anim-toggle-label";
+          span.textContent = label.textContent;
+          buttons[t].replaceChild(span, label);
+        }
+      }
+    }
+
+    for (var i = 0; i < buttons.length; i++) {
+      (function (btn) {
+        var act = btn.getAttribute("data-anim-act");
+        btn.addEventListener("click", function () {
+          manual = false;
+          if (act === "toggle") {
+            if (playing) {
+              setPlaying(false);
+            } else {
+              if (playhead >= totalMs - 1) playhead = 0;
+              setPlaying(true);
+            }
+          } else if (act === "next") {
+            setPlaying(false);
+            goStage(stageAt(playhead).index + 1);
+          } else if (act === "prev") {
+            setPlaying(false);
+            goStage(stageAt(playhead).index - 1);
+          } else if (act === "restart") {
+            setPlaying(false);
+            goStage(0);
+          } else if (act === "speed") {
+            speed = speed >= 2 ? 0.5 : speed * 2;
+            var speedLabels = { 0.5: "۰٫۵×", 1: "۱×", 2: "۲×" };
+            var speedNames = { 0.5: "نیم", 1: "یک", 2: "دو" };
+            btn.textContent = speedLabels[speed];
+            btn.setAttribute("aria-label", "سرعت پخش انیمیشن: " + speedNames[speed] + " برابر");
+          }
+        });
+      })(buttons[i]);
+    }
+
+    if (timelineEl) {
+      timelineEl.max = String(AV_STAGES.length * 100);
+      timelineEl.addEventListener("input", function () {
+        setPlaying(false);
+        manual = false;
+        var ratio = Number(timelineEl.value) / Number(timelineEl.max || 100);
+        playhead = Math.max(0, Math.min(1, ratio)) * totalMs;
+        applyPlayhead(playhead);
+      });
+    }
+
+    /* اسلایدرهای آزاد: حالت دستی (خارج از ماشین زمان) */
+    function onFreeSlide() {
+      manual = true;
+      setPlaying(false);
+      if (state.mode !== "single") state.mode = "single";
+      if (freeInputs.length > 0) {
+        var na = Number(freeInputs[0].value);
+        if (isFinite(na)) state.a = na;
+      }
+      if (freeInputs.length > 1) {
+        var nb = Number(freeInputs[1].value);
+        if (isFinite(nb)) state.b = nb;
+      }
+      if (captionEl) {
+        captionEl.textContent =
+          "حالت آزاد: خط افقی را بالا و پایین ببرید و ببینید کی دو جواب، کی یک جواب و کی بدون جواب می‌شوید.";
+      }
+      if (stepLabelEl) stepLabelEl.textContent = "آزاد";
+      if (stepsHost) {
+        var items = stepsHost.querySelectorAll(".anim-step");
+        for (var q = 0; q < items.length; q++) items[q].classList.remove("is-active", "is-done");
+      }
+      applyState();
+    }
+
+    for (var f = 0; f < freeInputs.length; f++) {
+      freeInputs[f].addEventListener("input", onFreeSlide);
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        setPlaying(false);
+        manual = false;
+        state.mode = AV_STAGES[0].mode;
+        playhead = 0;
+        applyPlayhead(0);
+        if (timelineEl) timelineEl.value = "0";
+      });
+    }
+
+    /* توقف وقتی نمودار بیرون از دید است */
+    if (typeof IntersectionObserver === "function") {
+      var io = new IntersectionObserver(
+        function (entries) {
+          for (var n = 0; n < entries.length; n++) {
+            inView = entries[n].isIntersecting;
+          }
+          if (!inView && playing) setPlaying(false);
+        },
+        { threshold: 0.12 }
+      );
+      io.observe(host);
+      onPageCleanup(function () {
+        io.disconnect();
+        setPlaying(false);
+      });
+    } else {
+      onPageCleanup(function () {
+        setPlaying(false);
+      });
+    }
+
+    activeGraphRenderers.push(function () {
+      var p = ctx.applyTheme();
+      vSingle.setAttribute({ strokeColor: p.curve });
+      sumCurve.setAttribute({ strokeColor: p.curve });
+      eqLeft.setAttribute({ strokeColor: p.curve });
+      eqRight.setAttribute({ strokeColor: p.secondary });
+      hLine.setAttribute({ strokeColor: p.secondary });
+      stripBar.setAttribute({ strokeColor: p.point });
+      intervalBar.setAttribute({ strokeColor: p.point });
+      connectorL.setAttribute({ strokeColor: p.guide });
+      connectorR.setAttribute({ strokeColor: p.guide });
+      ptL.setAttribute({ strokeColor: p.point, fillColor: p.point });
+      ptR.setAttribute({ strokeColor: p.point, fillColor: p.point });
+      footL.setAttribute({ strokeColor: p.secondary, fillColor: p.secondary });
+      footR.setAttribute({ strokeColor: p.secondary, fillColor: p.secondary });
+      centerPt.setAttribute({ strokeColor: p.curve, fillColor: p.curve });
+      lblSolL.setAttribute({ strokeColor: p.text });
+      lblSolR.setAttribute({ strokeColor: p.text });
+      lblCenter.setAttribute({ strokeColor: p.text });
+      lblDist.setAttribute({ strokeColor: p.secondary });
+      board.update();
+    });
+
+    applyPlayhead(0);
+    if (captionEl) captionEl.textContent = AV_STAGES[0].caption;
+    syncPlayButton();
+  }
+
   function initMathGraphs() {
     var hosts = document.querySelectorAll("[data-graph]");
     if (!hosts.length) {
@@ -1551,8 +2901,12 @@
 
           if (graphType === "quadratic-vertex") {
             initQuadraticVertexGraph(JXG, host);
+          } else if (graphType === "absolute-value-geometry") {
+            initAbsoluteValueGraph(JXG, host);
           } else if (graphType === "linear-function") {
             initLinearFunctionGraph(JXG, host);
+          } else if (graphType === "absolute-value-equation") {
+            initAbsoluteEquationsGraph(JXG, host);
           } else if (typeof window.initCustomMathGraph === "function") {
             var customBounds = [
               Number(host.getAttribute("data-xmin") || -5),
@@ -2001,7 +3355,8 @@
     subs: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 14h4m3 0h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     pip: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12" y="12" width="7" height="5" rx="1.5" fill="currentColor"/></svg>',
     full: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    download: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+    download: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    more: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="19" r="1.9" fill="currentColor"/></svg>'
   };
 
   function readVideoStart(src) {
@@ -2046,6 +3401,11 @@
     var subsTrack = video.querySelector('track[kind="subtitles"]');
     var reduceMotion = prefersReducedMotion();
     var manifestUrl = video.getAttribute("data-manifest");
+    /* هر درس کلید خودش را در manifest دارد (پیش‌فرض: ویدیوی معرفی صفحه‌ی اصلی) */
+    var mediaKey = video.getAttribute("data-media-key") || "intro";
+    var unavailNote =
+      video.getAttribute("data-note-unavailable") ||
+      "ویدیوی معرفی هنوز منتشر نشده است؛ به‌زودی همین‌جا پخش می‌شود.";
 
     /* منبع‌ها فقط وقتی به ویدیو چسبانده می‌شوند که فایل واقعاً منتشر شده باشد؛
        این‌طور تا زمان انتشار، مرورگر هیچ درخواست ۴۰۴ نمی‌فرستد و کاور می‌ماند. */
@@ -2065,15 +3425,20 @@
 
     var wrapper = document.createElement("div");
     wrapper.className = "player";
+    /* نوار کنترل مینیمال: فقط پخش/مکث، نوار زمان، زیرنویس، صدا، گزینه‌های بیشتر و
+       تمام‌صفحه روی تصویر می‌نشینند؛ سرعت، پرش ۱۰ ثانیه‌ای، تصویر در تصویر،
+       میزان صدا و دانلود داخل منوی «گزینه‌های بیشتر» هستند تا نوار در موبایل
+       شلوغ و چندردیفه نشود. */
     wrapper.innerHTML =
       '<div class="player__stage">' +
       '<button type="button" class="player__bigplay" data-act="toggle" aria-label="پخش ویدیو">' +
       PLAYER_ICONS.play +
       "</button>" +
       '<p class="player__note" hidden></p>' +
+      '<p class="player__skip" aria-hidden="true"></p>' +
       "</div>" +
       '<div class="player__bar">' +
-      '<button type="button" class="player__btn" data-act="toggle" aria-label="پخش">' +
+      '<button type="button" class="player__btn player__btn--toggle" data-act="toggle" aria-label="پخش">' +
       PLAYER_ICONS.play +
       "</button>" +
       '<button type="button" class="player__btn" data-act="back" aria-label="۱۰ ثانیه عقب">' +
@@ -2084,24 +3449,42 @@
       "</button>" +
       '<div class="player__seek-wrap">' +
       '<input type="range" class="player__seek" min="0" max="1000" value="0" step="1" aria-label="نوار زمان ویدیو">' +
-      '<span class="player__time"><span data-time-current>۰:۰۰</span> / <span data-time-total>۰:۰۰</span></span>' +
+      '<span class="player__time"><span data-time-current>۰:۰۰</span><span class="player__time-total"> / <span data-time-total>۰:۰۰</span></span></span>' +
       "</div>" +
-      '<button type="button" class="player__btn" data-act="mute" aria-label="صدا" aria-pressed="false">' +
-      PLAYER_ICONS.volume +
-      "</button>" +
-      '<input type="range" class="player__volume" min="0" max="100" value="100" step="1" aria-label="میزان صدا">' +
       '<button type="button" class="player__btn" data-act="subs" aria-label="زیرنویس" aria-pressed="false" hidden>' +
       PLAYER_ICONS.subs +
       "</button>" +
-      '<button type="button" class="player__btn player__btn--speed" data-act="speed" aria-label="سرعت پخش">۱×</button>' +
-      '<button type="button" class="player__btn" data-act="pip" aria-label="تصویر در تصویر" hidden>' +
-      PLAYER_ICONS.pip +
+      '<button type="button" class="player__btn" data-act="mute" aria-label="صدا" aria-pressed="false">' +
+      PLAYER_ICONS.volume +
+      "</button>" +
+      '<button type="button" class="player__btn" data-act="more" aria-label="گزینه‌های بیشتر" aria-haspopup="true" aria-expanded="false">' +
+      PLAYER_ICONS.more +
       "</button>" +
       '<button type="button" class="player__btn" data-act="full" aria-label="تمام‌صفحه">' +
       PLAYER_ICONS.full +
       "</button>" +
+      "</div>" +
+      '<div class="player__menu" hidden>' +
+      '<div class="player__menu-row">' +
+      '<span class="player__menu-label">صدا</span>' +
+      '<input type="range" class="player__volume" min="0" max="100" value="100" step="1" aria-label="میزان صدا">' +
+      "</div>" +
+      '<button type="button" class="player__menu-item" data-act="speed" aria-label="سرعت پخش">' +
+      '<span>سرعت پخش</span><span class="player__menu-value">۱×</span>' +
+      "</button>" +
+      '<button type="button" class="player__menu-item" data-act="back">' +
+      "<span>۱۰ ثانیه عقب</span>" + PLAYER_ICONS.back +
+      "</button>" +
+      '<button type="button" class="player__menu-item" data-act="fwd">' +
+      "<span>۱۰ ثانیه جلو</span>" + PLAYER_ICONS.fwd +
+      "</button>" +
+      '<button type="button" class="player__menu-item" data-act="pip" hidden>' +
+      "<span>تصویر در تصویر</span>" + PLAYER_ICONS.pip +
+      "</button>" +
       (downloadHref
-        ? '<a class="player__btn" href="' + downloadHref + '" download aria-label="دانلود ویدیو">' + PLAYER_ICONS.download + "</a>"
+        ? '<a class="player__menu-item player__menu-download" href="' + downloadHref + '" download aria-label="دانلود ویدیو">' +
+          "<span>دانلود ویدیو</span>" + PLAYER_ICONS.download +
+          "</a>"
         : "") +
       "</div>";
 
@@ -2123,12 +3506,92 @@
     var pipBtn = wrapper.querySelector('[data-act="pip"]');
     var fullBtn = wrapper.querySelector('[data-act="full"]');
     var note = wrapper.querySelector(".player__note");
+    var menu = wrapper.querySelector(".player__menu");
+    var moreBtn = wrapper.querySelector('[data-act="more"]');
+    var skipToast = wrapper.querySelector(".player__skip");
+    var speedValue = speedBtn ? speedBtn.querySelector(".player__menu-value") : null;
 
     var speeds = [1, 1.25, 1.5, 0.75, 2];
     var speedIndex = 0;
     var subsOn = false;
     var startAt = video.loop ? 0 : readVideoStart(downloadHref || video.currentSrc);
     var resumed = false;
+
+    /* پنهان‌شدن خودکار نوار کنترل هنگام پخش: با هر حرکت یا لمس برمی‌گردد و
+       وقتی ویدیو متوقف است همیشه دیده می‌شود. */
+    var idleTimer = null;
+    var skipTimer = null;
+
+    function pokeControls() {
+      wrapper.classList.remove("is-idle");
+      if (idleTimer) window.clearTimeout(idleTimer);
+      idleTimer = null;
+      if (video.paused || !menu.hidden) return;
+      idleTimer = window.setTimeout(function () {
+        if (!video.paused && menu.hidden) wrapper.classList.add("is-idle");
+      }, 2500);
+    }
+
+    function setMenuOpen(open) {
+      if (!menu || !moreBtn) return;
+      menu.hidden = !open;
+      moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        wrapper.classList.remove("is-idle");
+        if (idleTimer) window.clearTimeout(idleTimer);
+        idleTimer = null;
+      } else {
+        pokeControls();
+      }
+    }
+
+    function showSkip(text) {
+      if (!skipToast) return;
+      skipToast.textContent = text;
+      skipToast.classList.add("is-show");
+      if (skipTimer) window.clearTimeout(skipTimer);
+      skipTimer = window.setTimeout(function () {
+        skipToast.classList.remove("is-show");
+      }, 900);
+    }
+
+    function paintSeek() {
+      var pct = Math.max(0, Math.min(100, Number(seek.value) / 10));
+      seek.style.setProperty("--seek-pct", pct + "%");
+    }
+
+    function seekBy(delta, label) {
+      if (!isFinite(video.duration)) return;
+      video.currentTime = Math.max(
+        0,
+        Math.min(Math.max(0, video.duration - 0.1), video.currentTime + delta)
+      );
+      if (label) showSkip(label);
+      pokeControls();
+    }
+
+    wrapper.addEventListener("pointermove", pokeControls);
+    wrapper.addEventListener("pointerdown", pokeControls);
+    wrapper.addEventListener("touchstart", pokeControls, { passive: true });
+    wrapper.addEventListener("focusin", pokeControls);
+
+    if (moreBtn) {
+      moreBtn.addEventListener("click", function () {
+        setMenuOpen(menu.hidden);
+      });
+    }
+
+    function onDocPointerDown(ev) {
+      if (!menu.hidden && !wrapper.contains(ev.target)) setMenuOpen(false);
+    }
+    document.addEventListener("pointerdown", onDocPointerDown);
+    document.addEventListener("fullscreenchange", pokeControls);
+    onPageCleanup(function () {
+      if (idleTimer) window.clearTimeout(idleTimer);
+      if (skipTimer) window.clearTimeout(skipTimer);
+      document.removeEventListener("pointerdown", onDocPointerDown);
+      document.removeEventListener("fullscreenchange", pokeControls);
+    });
 
     if (subsTrack) {
       subsBtn.hidden = false;
@@ -2143,20 +3606,12 @@
 
     /* کاور تا وقتی ویدیو واقعاً موجود است */
     function markUnavailable() {
+      setMenuOpen(false);
       host.classList.add("is-unavailable");
       wrapper.classList.add("is-unavailable");
       note.hidden = false;
-      note.textContent =
-        video.getAttribute("data-unavailable-note") ||
-        "ویدیوی معرفی هنوز منتشر نشده است؛ به‌زودی همین‌جا پخش می‌شود.";
+      note.textContent = unavailNote;
       bigPlay.hidden = true;
-      /* اگر مرورگر کدک را نداشته باشد، کاور همان‌جا بماند تا کادر خالی نشود */
-      var poster = video.getAttribute("poster");
-      if (poster) {
-        stage.style.backgroundImage = 'url("' + poster + '")';
-        stage.style.backgroundSize = "cover";
-        stage.style.backgroundPosition = "center";
-      }
     }
 
     function markAvailable() {
@@ -2168,6 +3623,7 @@
     video.addEventListener("loadedmetadata", function () {
       markAvailable();
       timeTotal.textContent = formatClock(video.duration);
+      paintSeek();
       if (startAt > 2 && startAt < video.duration - 2) {
         video.currentTime = startAt;
         resumed = true;
@@ -2192,6 +3648,7 @@
         toggleBtns[i].setAttribute("aria-label", paused ? "پخش" : "مکث");
       }
       bigPlay.hidden = !paused || host.classList.contains("is-unavailable");
+      pokeControls();
     }
 
     function toggle() {
@@ -2207,16 +3664,24 @@
       toggleBtns[t].addEventListener("click", toggle);
     }
 
-    wrapper.querySelector('[data-act="back"]').addEventListener("click", function () {
-      video.currentTime = Math.max(0, video.currentTime - 10);
-    });
-
-    wrapper.querySelector('[data-act="fwd"]').addEventListener("click", function () {
-      if (!isFinite(video.duration)) return;
-      video.currentTime = Math.min(video.duration - 0.1, video.currentTime + 10);
-    });
+    /* دکمه‌های پرش هم در نوار اصلی هستند و هم داخل منوی بیشتر (برای موبایل) */
+    var backBtns = wrapper.querySelectorAll('[data-act="back"]');
+    for (var b = 0; b < backBtns.length; b++) {
+      backBtns[b].addEventListener("click", function () {
+        seekBy(-10, "۱۰ ثانیه عقب");
+        setMenuOpen(false);
+      });
+    }
+    var fwdBtns = wrapper.querySelectorAll('[data-act="fwd"]');
+    for (var f = 0; f < fwdBtns.length; f++) {
+      fwdBtns[f].addEventListener("click", function () {
+        seekBy(10, "۱۰ ثانیه جلو");
+        setMenuOpen(false);
+      });
+    }
 
     seek.addEventListener("input", function () {
+      paintSeek();
       if (!isFinite(video.duration)) return;
       video.currentTime = (Number(seek.value) / 1000) * video.duration;
     });
@@ -2225,6 +3690,7 @@
       if (isFinite(video.duration) && video.duration > 0) {
         seek.value = String(Math.round((video.currentTime / video.duration) * 1000));
         timeCurrent.textContent = formatClock(video.currentTime);
+        paintSeek();
       }
     });
 
@@ -2285,12 +3751,14 @@
     speedBtn.addEventListener("click", function () {
       speedIndex = (speedIndex + 1) % speeds.length;
       video.playbackRate = speeds[speedIndex];
-      speedBtn.textContent = speedLabels[speedIndex];
+      if (speedValue) speedValue.textContent = speedLabels[speedIndex];
+      else speedBtn.textContent = speedLabels[speedIndex];
       speedBtn.setAttribute("aria-label", "سرعت پخش: " + speedLabels[speedIndex]);
     });
 
     if (!pipBtn.hidden) {
       pipBtn.addEventListener("click", function () {
+        setMenuOpen(false);
         if (document.pictureInPictureElement) {
           document.exitPictureInPicture().catch(function () {});
         } else {
@@ -2298,6 +3766,40 @@
         }
       });
     }
+
+    var downloadLink = wrapper.querySelector("a.player__menu-download");
+    if (downloadLink) {
+      downloadLink.addEventListener("click", function () {
+        setMenuOpen(false);
+      });
+    }
+
+    /* میانبرهای صفحه‌کلید؛ روی اسلایدرها و دکمه‌ها رفتار بومی مرورگر دست‌نخورده می‌ماند */
+    wrapper.addEventListener("keydown", function (ev) {
+      var tag = ev.target && ev.target.tagName ? ev.target.tagName : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      var key = ev.key;
+      if (key === " " || key === "k" || key === "K") {
+        if (tag === "BUTTON" || tag === "A") return;
+        ev.preventDefault();
+        toggle();
+        pokeControls();
+      } else if (key === "ArrowLeft") {
+        ev.preventDefault();
+        seekBy(5, "۵ ثانیه جلو");
+      } else if (key === "ArrowRight") {
+        ev.preventDefault();
+        seekBy(-5, "۵ ثانیه عقب");
+      } else if (key === "m" || key === "M") {
+        muteBtn.click();
+      } else if (key === "f" || key === "F") {
+        toggleFull();
+      } else if (key === "c" || key === "C") {
+        if (subsTrack && !subsBtn.hidden) subsBtn.click();
+      } else if (key === "Escape") {
+        if (!menu.hidden) setMenuOpen(false);
+      }
+    });
 
     function toggleFull() {
       if (document.fullscreenElement) {
@@ -2314,13 +3816,9 @@
     fullBtn.addEventListener("click", toggleFull);
 
     function tryAutoplay() {
+      /* ویدیوی درس‌ها هرگز خودکار پخش نمی‌شود؛ فقط تگ autoplay پخش خودکار را می‌آورد */
+      if (!video.autoplay && !video.hasAttribute("autoplay")) return;
       if (reduceMotion) return;
-      /* فقط ویدیویی که صریحاً data-autoplay دارد (هیرو) خودکار پخش می‌شود؛
-         پخش‌کنندهٔ درس با کاور و دکمهٔ پخش می‌ماند تا صدا ناگهانی شروع نشود. */
-      if (!video.hasAttribute("data-autoplay")) {
-        bigPlay.hidden = false;
-        return;
-      }
       var playing = video.play();
       if (playing && typeof playing.catch === "function") {
         playing.catch(function () {
@@ -2338,6 +3836,41 @@
       host.classList.add("is-reduced");
     }
 
+    /* مسیرهای داخل manifest نسبت به ریشه‌ی سایت نوشته شده‌اند (./media/x)،
+       پس باید به همان ریشه ساخته شوند؛ وگرنه از صفحه‌ی درس به lessons/media/
+       اشاره می‌کنند. آدرس کامل (https://) و مسیر / از ریشه دست‌نخورده می‌مانند. */
+    function resolveMediaUrl(url) {
+      if (!url) return "";
+      if (/^(https?:)?\//i.test(url) || /^data:/i.test(url)) return url;
+      var base;
+      try {
+        base = new URL("../", new URL(manifestUrl, window.location.href).href).href;
+      } catch (_) {
+        base = window.location.href;
+      }
+      return new URL(url.replace(/^\.\/+/, ""), base).href;
+    }
+
+    /* اگر manifest فایل را جایی جز media/ سایت نشان دهد (مثلاً ریلیز YT)،
+       همان آدرس جای data-srcهای صفحه را می‌گیرد. */
+    function applyManifestEntry(entry) {
+      var byType = { "video/mp4": entry.mp4, "video/webm": entry.webm };
+      var lazySources = video.querySelectorAll("source[data-src]");
+      for (var i = 0; i < lazySources.length; i++) {
+        var fromManifest = byType[lazySources[i].getAttribute("type") || ""];
+        if (fromManifest) lazySources[i].setAttribute("data-src", resolveMediaUrl(fromManifest));
+      }
+      if (entry.vtt) {
+        var lazyTracks = video.querySelectorAll("track[data-src]");
+        for (var j = 0; j < lazyTracks.length; j++) {
+          lazyTracks[j].setAttribute("data-src", resolveMediaUrl(entry.vtt));
+        }
+      }
+      if (entry.poster) video.setAttribute("poster", resolveMediaUrl(entry.poster));
+      var link = wrapper.querySelector("a.player__menu-download");
+      if (link && entry.mp4) link.setAttribute("href", resolveMediaUrl(entry.mp4));
+    }
+
     if (manifestUrl) {
       fetch(manifestUrl, { credentials: "same-origin" })
         .then(function (res) {
@@ -2345,12 +3878,12 @@
           return res.json();
         })
         .then(function (manifest) {
-          var entry = (manifest && (manifest.entry || manifest.intro)) || null;
+          var entry = (manifest && manifest[mediaKey]) || null;
           if (!entry || !entry.available) {
             markUnavailable();
             return;
           }
-          if (entry.poster) video.setAttribute("poster", entry.poster);
+          applyManifestEntry(entry);
           attachMediaSources();
           tryAutoplay();
         })
@@ -2384,6 +3917,7 @@
 
     syncPlayState();
     syncVolume();
+    paintSeek();
   }
 
   /* ------------------------------------------------------------------------
