@@ -27,6 +27,29 @@
         "ریاضی دهم"
       ],
       updatedAt: "۱۴۰۴/۱۰/۰۴"
+    },
+    {
+      slug: "absolute-value-equations",
+      file: "lessons/absolute-value-equations.html",
+      title: "روش حل معادلات قدرمطلقی",
+      summary:
+        "قدر مطلق را تنها کن، علامت سمت راست را ببین، دو حالت بنویس و هر جواب را جاگذاری کن؛ با مثال‌های یک قدر مطلق، دو قدر مطلق برابر و جمع دو قدر مطلق.",
+      topic: "جبر و توابع",
+      grade: "پایه نهم و دهم",
+      lessonType: "graphing",
+      lessonTypeLabel: "نموداری و جبری",
+      hasGraph: true,
+      sections: ["explain", "graph", "steps", "tip", "practice"],
+      tags: [
+        "معادله قدرمطلقی",
+        "قدر مطلق",
+        "فاصله روی محور عددها",
+        "دو حالت قدر مطلق",
+        "جمع قدر مطلق‌ها",
+        "ریاضی نهم",
+        "ریاضی دهم"
+      ],
+      updatedAt: "۱۴۰۵/۱۰/۰۴"
     }
   ];
 })();
