@@ -223,6 +223,14 @@ for (const url of targets) {
   dom.window.close();
 }
 
+/** سرصفحهٔ فایل ویدیو: جعبهٔ ftyp برای mp4 یا EBML برای webm */
+function looksLikeVideo(buf) {
+  if (!buf || buf.length < 12) return false;
+  const box = buf.toString("latin1", 4, 8);
+  if (box === "ftyp" || box === "moov" || box === "mdat") return true;
+  return buf[0] === 0x1a && buf[1] === 0x45 && buf[2] === 0xdf && buf[3] === 0xa3;
+}
+
 /* فایل ویدیو را همان‌طور که مرورگر می‌گیرد بررسی می‌کند: اگر سرور محلی بالا باشد
    از راه HTTP (با نوع و سرصفحه)، وگرنه مستقیم از دیسک. در هر دو حالت باید
    bytes=0..1023 یک جعبهٔ ftyp باشد و نوع رسانه video/* باشد. */
@@ -244,8 +252,8 @@ async function probeVideoFile(label, src) {
       errors.push(`${label}: سرور ویدیو را با Content-Disposition: attachment می‌فرستد`);
     }
     const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.length < 12 || buf.toString("latin1", 4, 8) !== "ftyp") {
-      errors.push(`${label}: ۱۰۲۴ بایت اول ویدیو جعبهٔ ftyp نیست (${buf.length}B)`);
+    if (!looksLikeVideo(buf)) {
+      errors.push(`${label}: ۱۰۲۴ بایت اول ویدیو سرصفحهٔ mp4/webm نیست (${buf.length}B، ${buf.subarray(0, 4).toString("hex")})`);
     }
     return;
   } catch {
@@ -254,9 +262,8 @@ async function probeVideoFile(label, src) {
   const rel = new URL(src).pathname.replace(/^\/math-teach-skill\//, "").replace(/^\//, "");
   try {
     const buf = await readFile(join(ROOT, rel));
-    const okBox = buf.length > 1000 && buf.toString("latin1", 4, 8) === "ftyp";
-    checkRow(`  ویدیو (دیسک): ${rel} → ${(buf.length / 1024 / 1024).toFixed(1)}MB، ftyp=${okBox}`);
-    if (!okBox) errors.push(`${label}: فایل ویدیو روی دیسک معتبر نیست (${rel})`);
+    checkRow(`  ویدیو (دیسک): ${rel} → ${(buf.length / 1024 / 1024).toFixed(1)}MB، جعبه=${looksLikeVideo(buf) ? "درست" : "نامشخص"}`);
+    if (!looksLikeVideo(buf)) errors.push(`${label}: فایل ویدیو روی دیسک معتبر نیست (${rel})`);
   } catch (error) {
     errors.push(`${label}: فایل ویدیو وجود ندارد (${rel}: ${error.code || error.message})`);
   }

@@ -1,25 +1,25 @@
 #!/usr/bin/env node
 /**
- * سرور ایستای محلی با پشتیبانی Range — برای آزمون‌ها.
+ * سرور ایستای محلی برای آزمون‌ها — با پشتیبانی Range (۲۰۶).
  *
- * چرا لازم است: `python3 -m http.server` به درخواست Range پاسخ ۲۰۰ با کل فایل
- * می‌دهد، نه ۲۰۶. تگ <video> در Chromium روی چنین سروری منتظر می‌ماند و
- * readyState صفر می‌ماند؛ نتیجه‌اش «ویدیو پخش نمی‌شود»ی است که تقصیر سرور است نه
- * سایت. GitHub Pages (و Cloudflare)Range را پشتیبانی می‌کنند، پس آزمون باید با
- * همان رفتار اجرا شود.
+ * چرا لازم است: Chromium برای رسانه دو درخواست هم‌زمان می‌زند (سر فایل و، اگر
+ * ایندکس ته فایل باشد، دُم فایل). `python3 -m http.server` به Range پاسخ ۲۰۰ با
+ * کل فایل می‌دهد، پس جریان رسانه گیر می‌کند و آزمون می‌گوید «ویدیو پخش نمی‌شود»
+ * درحالی‌که تقصیر سرور آزمون است، نه سایت. GitHub Pages و Cloudflare هر دو
+ * Accept-Ranges: bytes و پاسخ ۲۰۶ می‌دهند؛ این سرور همان رفتار را تقلید می‌کند.
  *
- * اجرا:
- *   node tests/serve-site.mjs <port> <root>
- * آدرس‌ها همان شکل Pages هستند: اگر ریپو را در پوشه‌ای به نام ریپو بگذارید،
- * مسیر /math-teach-skill/… کار می‌کند.
+ * اجرا: node tests/serve-site.mjs <port> <root> [prefix]
+ *   prefix پیشوند مسیر است تا شکل Pages (زیرمسیر ریپو) بازسازی شود؛
+ *   اگر ندهید، ریشه‌ی فعلی مستقیم سرو می‌شود.
  */
 
 import { createServer } from "node:http";
 import { createReadStream, promises as fs } from "node:fs";
-import { extname, join, normalize, sep } from "node:path";
+import { extname, join, normalize, resolve, sep } from "node:path";
 
 const port = Number(process.argv[2] || 8123);
-const root = process.argv[3] || process.cwd();
+const root = resolve(process.argv[3] || ".");
+const prefix = (process.argv[4] || "").replace(/\/+$/, "");
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -28,77 +28,84 @@ const TYPES = {
   ".mjs": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".mp4": "video/mp4",
+  ".m4a": "audio/mp4",
   ".webm": "video/webm",
   ".vtt": "text/vtt; charset=utf-8",
-  ".srt": "text/plain; charset=utf-8",
+  ".srt": "application/x-subrip; charset=utf-8",
   ".webp": "image/webp",
   ".png": "image/png",
   ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".gif": "image/gif",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
   ".txt": "text/plain; charset=utf-8",
+  ".md": "text/markdown; charset=utf-8",
   ".woff": "font/woff",
   ".woff2": "font/woff2",
   ".ttf": "font/ttf",
-  ".map": "application/json",
-  ".xml": "application/xml",
-  ".webmanifest": "application/manifest+json",
+  ".otf": "font/otf",
+  ".map": "application/json; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
+  ".webmanifest": "application/manifest+json; charset=utf-8",
 };
 
+function relPath(pathname) {
+  let p = decodeURIComponent(pathname.split("?")[0].split("#")[0]);
+  if (prefix && (p === prefix || p.startsWith(prefix + "/"))) p = p.slice(prefix.length);
+  if (p.startsWith("/")) p = p.slice(1);
+  return p;
+}
+
 const server = createServer(async (req, res) => {
-  const send = (code, body, headers = {}) => {
-    res.writeHead(code, { "Cache-Control": "no-store", ...headers });
-    res.end(body);
+  const close = (code, text) => {
+    res.writeHead(code, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
+    res.end(text);
   };
 
-  let pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-  if (pathname.endsWith("/")) pathname += "index.html";
-  const file = normalize(join(root, pathname));
-  if (!file.startsWith(normalize(root) + sep) && file !== normalize(root)) {
-    return send(403, "forbidden");
-  }
+  let rel = relPath(new URL(req.url, "http://x").pathname);
+  if (rel === "" || rel.endsWith("/")) rel += "index.html";
+  const file = normalize(join(root, rel));
+  if (file !== root && !file.startsWith(root + sep)) return close(403, "forbidden");
 
   let stat;
   try {
     stat = await fs.stat(file);
-    if (stat.isDirectory()) return send(404, "not found");
+    if (stat.isDirectory()) return close(404, "not found");
   } catch {
-    return send(404, "not found");
+    return close(404, "not found");
   }
 
   const type = TYPES[extname(file).toLowerCase()] || "application/octet-stream";
-  const range = req.headers.range;
-
-  // ۲۰۶ مثل Pages: فقط بایت‌های خواسته‌شده، با Accept-Ranges
-  if (range) {
-    const m = /^bytes=(\d*)-(\d*)$/.exec(range);
-    if (m) {
-      const total = stat.size;
-      let start = m[1] === "" ? total - Number(m[2] || 0) : Number(m[1]);
-      let end = m[1] === "" || m[2] === "" ? total - 1 : Number(m[2]);
-      start = Math.max(0, Math.min(start, total - 1));
-      end = Math.max(start, Math.min(end, total - 1));
-      res.writeHead(206, {
-        "Content-Type": type,
-        "Accept-Ranges": "bytes",
-        "Content-Range": `bytes ${start}-${end}/${total}`,
-        "Content-Length": end - start + 1,
-        "Cache-Control": "no-store",
-      });
-      createReadStream(file, { start, end }).pipe(res);
-      return;
-    }
-  }
-
-  res.writeHead(200, {
+  const total = stat.size;
+  const base = {
     "Content-Type": type,
-    "Content-Length": stat.size,
     "Accept-Ranges": "bytes",
     "Cache-Control": "no-store",
-  });
+    "Last-Modified": stat.mtime.toUTCString(),
+  };
+
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+  if (m && (m[1] !== "" || m[2] !== "")) {
+    let start = m[1] === "" ? Math.max(0, total - Number(m[2])) : Number(m[1]);
+    let end = m[1] === "" || m[2] === "" ? total - 1 : Math.min(Number(m[2]), total - 1);
+    if (Number.isNaN(start) || Number.isNaN(end) || start > end || start >= total) {
+      res.writeHead(416, { ...base, "Content-Range": `bytes */${total}` });
+      return res.end();
+    }
+    res.writeHead(206, {
+      ...base,
+      "Content-Range": `bytes ${start}-${end}/${total}`,
+      "Content-Length": end - start + 1,
+    });
+    createReadStream(file, { start, end }).pipe(res);
+    return;
+  }
+
+  res.writeHead(200, { ...base, "Content-Length": total });
   createReadStream(file).pipe(res);
 });
 
 server.listen(port, "127.0.0.1", () => {
-  console.log(`serve-site: http://127.0.0.1:${port}/ ← ${root} (Range پشتیبانی می‌شود)`);
+  console.log(`serve-site: http://127.0.0.1:${port}${prefix}/ ← ${root} (Range: 206 پشتیبانی می‌شود)`);
 });

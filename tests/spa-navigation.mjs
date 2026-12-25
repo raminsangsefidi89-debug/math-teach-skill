@@ -402,6 +402,12 @@ async function runMediaProbe(browser) {
         const v = document.querySelector("main video:not([data-hero-video])") || document.querySelector("main video");
         if (!v || !v.querySelector("source")) return { none: true };
         const before = { src: v.currentSrc, ready: v.readyState, error: v.error ? v.error.code : null };
+        /* توالی رویدادها می‌گوید گیر کجاست: loadstart بدون progress یعنی درخواست
+           رسانه بالا نیامده، progress بدون loadedmetadata یعنی فایل خوانده نمی‌شود. */
+        const events = [];
+        for (const t of ["loadstart", "progress", "loadedmetadata", "loadeddata", "canplay", "stalled", "waiting", "suspend", "error"]) {
+          v.addEventListener(t, () => events.push(t + "@" + Math.round(performance.now())));
+        }
         try {
           v.muted = true;
           /* page.evaluate هیچ timeoutی ندارد؛ اگر play() معلق بماند کل آزمون
@@ -420,6 +426,10 @@ async function runMediaProbe(browser) {
           none: false,
           noteVisible: noteEl ? !noteEl.hidden : null,
           src: v.currentSrc,
+          events: events.slice(0, 14),
+          networkState: v.networkState,
+          bufferedRanges: v.buffered.length,
+          preload: v.preload,
           readyBefore: before.ready,
           readyAfter: v.readyState,
           time: v.currentTime,
@@ -441,7 +451,7 @@ async function runMediaProbe(browser) {
           check(
             `${label}: فایل ویدیو بار می‌شود و پخش می‌شود`,
             video.errorCode === null && (video.readyAfter || 0) >= 2 && (video.time || 0) > 0.2,
-            `${detail} | src=${video.src || "خالی"} | note=${video.noteVisible}`,
+            `${detail} | net=${video.networkState} buf=${video.bufferedRanges} preload=${video.preload} src=${video.src || "خالی"} | events=${(video.events || []).join(",")}`,
           );
           check(
             `${label}: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)`,
@@ -456,6 +466,35 @@ async function runMediaProbe(browser) {
             `note=${video.noteVisible} key=${target.key || "-"}`,
           );
         }
+      }
+
+      /* فایل کنترل: media/intro.mp4 را همان‌جا بار می‌کنیم. اگر آن کار کرد و
+         فایل این درس نه، مشکل از خودِ فایل است نه سرور یا مسیر. */
+      if (shouldPlay) {
+        const control = await page.evaluate(async () => {
+          const rootAttr = document.documentElement.getAttribute("data-root") || "../";
+          const t = document.createElement("video");
+          t.muted = true;
+          t.preload = "auto";
+          t.src = rootAttr + "media/intro.mp4";
+          document.body.appendChild(t);
+          const got = await new Promise((r) => {
+            const timer = setTimeout(() => r("timeout"), 4000);
+            t.addEventListener("loadedmetadata", () => {
+              clearTimeout(timer);
+              r("ok:" + Math.round(t.duration) + "s ready=" + t.readyState);
+            });
+            t.addEventListener("error", () => {
+              clearTimeout(timer);
+              r("error:" + (t.error ? t.error.code : "?"));
+            });
+            t.play().catch(() => {});
+          });
+          t.pause();
+          t.remove();
+          return got;
+        });
+        check(`${label}: فایل کنترل media/intro.mp4 هم بار می‌شود`, /^ok:/.test(String(control)), String(control));
       }
 
       await page.screenshot({ path: path.join(OUT, `media-${label}.png`), fullPage: false });

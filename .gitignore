@@ -19,6 +19,7 @@ media/*.gif
 # attachment تمام می‌شود و در <video> پخش نمی‌شود (پلیر آن را «ناموجود» می‌زند).
 # نسخه‌ی ۱۰۸۰p در out/ می‌ماند و فقط روی ریلیز YT بایگانی می‌شود.
 !media/absolute-value-geometry.mp4
+!media/absolute-value-geometry.webm
 
 # خروجی‌های میانی Manim
 .media/

@@ -129,7 +129,7 @@ try {
   );
   check(
     "آدرس ویدیو هم‌ریشه است (فایل سایت، نه لینک ریلیز)",
-    /\/media\/[a-z0-9-]+\.mp4$/i.test(clean(v.src || v.sources?.[0])),
+    /\/media\/[a-z0-9-]+\.(mp4|webm)$/i.test(clean(v.src || v.sources?.[0])),
     clean(v.src || (v.sources || [])[0]) || "خالی"
   );
   check("بدون خطای MediaError", v.errorCode == null, v.errorCode ? (MEDIA_NAMES[v.errorCode] || "کد " + v.errorCode) : "none");
