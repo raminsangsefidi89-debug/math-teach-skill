@@ -1,0 +1,168 @@
+[intro] 5 فونت TTF ساخته شد در /home/runner/work/math-teach-skill/math-teach-skill/video/intro/fonts
+[intro] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m manim render /home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py Intro -o intro.mp4 --media_dir /home/runner/work/math-teach-skill/math-teach-skill/.media -r 960,540 --fps 15 --disable_caching -v WARNING
+Manim Community v0.22.1
+
+[info] 5 فونت ثبت شد از /home/runner/work/math-teach-skill/math-teach-skill/video/intro/fonts
+
+
+Animation 0: _MethodAnimation(VGroup of 3 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]
+Animation 0: _MethodAnimation(VGroup of 3 submobjects):  93%|█████████▎| 14/15 [00:00<00:00, 131.75it/s]
+                                                                                                        
+
+Animation 1: GrowFromPoint(Line):   0%|          | 0/15 [00:00<?, ?it/s]
+                                                                        
+
+Animation 2: _MethodAnimation(VGroup of 3 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]
+                                                                                              
+
+Animation 3: _MethodAnimation(Rectangle):   0%|          | 0/9 [00:00<?, ?it/s]
+                                                                               
+/home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:177: DeprecationWarning: This method is not guaranteed to stay around. Please prefer setting the attribute normally or with Mobject.set().
+  mobject.set_max_width(FRAME_W * 0.60)
+
+Animation 4: FadeIn(Text('همه\u200cچیز از یک نقطه شروع می\u200cشود')):   0%|          | 0/7 [00:00<?, ?it/s]
+                                                                                                            
+
+Animation 6: FadeOut(Line), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
+Animation 6: FadeOut(Line), etc.:  82%|████████▏ | 14/17 [00:00<00:00, 132.40it/s]
+                                                                                  
+
+Animation 7: Create(Line):   0%|          | 0/6 [00:00<?, ?it/s]
+                                                                
+
+Animation 8: _MethodAnimation(ValueTracker):   0%|          | 0/39 [00:00<?, ?it/s]
+Animation 8: _MethodAnimation(ValueTracker):  23%|██▎       | 9/39 [00:00<00:00, 83.36it/s]
+Animation 8: _MethodAnimation(ValueTracker):  46%|████▌     | 18/39 [00:00<00:00, 61.54it/s]
+Animation 8: _MethodAnimation(ValueTracker):  64%|██████▍   | 25/39 [00:00<00:00, 49.48it/s]
+Animation 8: _MethodAnimation(ValueTracker):  79%|███████▉  | 31/39 [00:00<00:00, 42.22it/s]
+Animation 8: _MethodAnimation(ValueTracker):  92%|█████████▏| 36/39 [00:00<00:00, 37.29it/s]
+                                                                                            
+
+Animation 9: FadeIn(Text('یک دایره، یک موج می\u200cسازد')):   0%|          | 0/7 [00:00<?, ?it/s]
+Animation 9: FadeIn(Text('یک دایره، یک موج می\u200cسازد')):  71%|███████▏  | 5/7 [00:00<00:00, 43.87it/s]
+                                                                                                         
+
+Animation 11: FadeOut(Circle), etc.:   0%|          | 0/18 [00:00<?, ?it/s]
+Animation 11: FadeOut(Circle), etc.:  56%|█████▌    | 10/18 [00:00<00:00, 98.02it/s]
+                                                                                    
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/c │
+│ li/render/commands.py:122 in render                                          │
+│                                                                              │
+│   119 │   │   │   │   │   scene = SceneClass()                               │
+│   120 │   │   │   │   │   # Attach explicitly, but preserve custom Scene.ren │
+│   121 │   │   │   │   │   Manager(scene)                                     │
+│ ❱ 122 │   │   │   │   │   scene.render()                                     │
+│   123 │   except Exception:                                                  │
+│   124 │   │   error_console.print_exception()                                │
+│   125 │   │   sys.exit(1)                                                    │
+│                                                                              │
+│ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/s │
+│ cene/scene.py:320 in render                                                  │
+│                                                                              │
+│    317 │   │   bool                                                          │
+│    318 │   │   │   Whether an interactive rerun was requested.               │
+│    319 │   │   """                                                           │
+│ ❱  320 │   │   return self._get_manager().render(preview)                    │
+│    321 │                                                                     │
+│    322 │   def _get_manager(self) -> Manager[Self]:                          │
+│    323 │   │   """Return this scene's manager, creating it for legacy entry  │
+│                                                                              │
+│ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/m │
+│ anager.py:155 in render                                                      │
+│                                                                              │
+│   152 │   │                                                                  │
+│   153 │   │   self.setup()                                                   │
+│   154 │   │   try:                                                           │
+│ ❱ 155 │   │   │   self.construct()                                           │
+│   156 │   │   except EndSceneEarlyException:                                 │
+│   157 │   │   │   # Reaching the configured animation boundary ends the scen │
+│   158 │   │   │   pass                                                       │
+│                                                                              │
+│ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/m │
+│ anager.py:193 in construct                                                   │
+│                                                                              │
+│   190 │                                                                      │
+│   191 │   def construct(self) -> None:                                       │
+│   192 │   │   """Run the managed scene's :meth:`~manim.scene.scene.Scene.con │
+│ ❱ 193 │   │   self.scene.construct()                                         │
+│   194 │                                                                      │
+│   195 │   def post_construct(self) -> None:                                  │
+│   196 │   │   """Finalize output after scene construction and tear-down.     │
+│                                                                              │
+│ /home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:69 │
+│ 7 in construct                                                               │
+│                                                                              │
+│   694 │   def construct(self) -> None:                                       │
+│   695 │   │   part1 = self.part_one()                                        │
+│   696 │   │   part2 = self.part_two(part1)                                   │
+│ ❱ 697 │   │   part3 = self.part_three(part2)                                 │
+│   698 │   │   part4 = self.part_four(part3)                                  │
+│   699 │   │   part5 = self.part_five(part4)                                  │
+│   700 │   │   self.part_six(part5)                                           │
+│                                                                              │
+│ /home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:38 │
+│ 1 in part_three                                                              │
+│                                                                              │
+│   378 │   │   )                                                              │
+│   379 │   │                                                                  │
+│   380 │   │   self.add(tangent_line, slope_label)                            │
+│ ❱ 381 │   │   self.anim(x0.animate.set_value(2 * PI - 0.45), run_time=2.5, r │
+│   382 │   │                                                                  │
+│   383 │   │   caption = self.show_caption(fa_text("تغییر را می‌شود دید", size │
+│   384 │   │   self.wait_to(SCENE_WINDOWS[2][1])                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+NameError: name 'ease_in_out_sine' is not defined
+
+[error] خروجی خطای دستور:
+urn self._get_manager().render(preview)                    │
+│    321 │                                                                     │
+│    322 │   def _get_manager(self) -> Manager[Self]:                          │
+│    323 │   │   """Return this scene's manager, creating it for legacy entry  │
+│                                                                              │
+│ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/m │
+│ anager.py:155 in render                                                      │
+│                                                                              │
+│   152 │   │                                                                  │
+│   153 │   │   self.setup()                                                   │
+│   154 │   │   try:                                                           │
+│ ❱ 155 │   │   │   self.construct()                                           │
+│   156 │   │   except EndSceneEarlyException:                                 │
+│   157 │   │   │   # Reaching the configured animation boundary ends the scen │
+│   158 │   │   │   pass                                                       │
+│                                                                              │
+│ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/m │
+│ anager.py:193 in construct                                                   │
+│                                                                              │
+│   190 │                                                                      │
+│   191 │   def construct(self) -> None:                                       │
+│   192 │   │   """Run the managed scene's :meth:`~manim.scene.scene.Scene.con │
+│ ❱ 193 │   │   self.scene.construct()                                         │
+│   194 │                                                                      │
+│   195 │   def post_construct(self) -> None:                                  │
+│   196 │   │   """Finalize output after scene construction and tear-down.     │
+│                                                                              │
+│ /home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:69 │
+│ 7 in construct                                                               │
+│                                                                              │
+│   694 │   def construct(self) -> None:                                       │
+│   695 │   │   part1 = self.part_one()                                        │
+│   696 │   │   part2 = self.part_two(part1)                                   │
+│ ❱ 697 │   │   part3 = self.part_three(part2)                                 │
+│   698 │   │   part4 = self.part_four(part3)                                  │
+│   699 │   │   part5 = self.part_five(part4)                                  │
+│   700 │   │   self.part_six(part5)                                           │
+│                                                                              │
+│ /home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:38 │
+│ 1 in part_three                                                              │
+│                                                                              │
+│   378 │   │   )                                                              │
+│   379 │   │                                                                  │
+│   380 │   │   self.add(tangent_line, slope_label)                            │
+│ ❱ 381 │   │   self.anim(x0.animate.set_value(2 * PI - 0.45), run_time=2.5, r │
+│   382 │   │                                                                  │
+│   383 │   │   caption = self.show_caption(fa_text("تغییر را می‌شود دید", size │
+│   384 │   │   self.wait_to(SCENE_WINDOWS[2][1])                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+NameError: name 'ease_in_out_sine' is not defined
+
