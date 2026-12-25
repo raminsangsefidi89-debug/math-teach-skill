@@ -6,14 +6,16 @@ Manim Community v0.22.1
 
 
 Animation 0: _MethodAnimation(VGroup of 3 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]
-Animation 0: _MethodAnimation(VGroup of 3 submobjects): 100%|██████████| 15/15 [00:00<00:00, 147.57it/s]
-                                                                                                        
+Animation 0: _MethodAnimation(VGroup of 3 submobjects):  53%|█████▎    | 8/15 [00:00<00:00, 74.82it/s]
+                                                                                                      
 
 Animation 1: GrowFromPoint(Line):   0%|          | 0/15 [00:00<?, ?it/s]
-                                                                        
+Animation 1: GrowFromPoint(Line):  53%|█████▎    | 8/15 [00:00<00:00, 74.95it/s]
+                                                                                
 
 Animation 2: _MethodAnimation(VGroup of 3 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]
-                                                                                              
+Animation 2: _MethodAnimation(VGroup of 3 submobjects): 100%|██████████| 11/11 [00:00<00:00, 109.85it/s]
+                                                                                                        
 
 Animation 3: _MethodAnimation(Rectangle):   0%|          | 0/9 [00:00<?, ?it/s]
                                                                                
@@ -24,79 +26,93 @@ Animation 4: FadeIn(Text('همه\u200cچیز از یک نقطه شروع می\u2
                                                                                                             
 
 Animation 6: FadeOut(Line), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
-                                                                        
+Animation 6: FadeOut(Line), etc.:  53%|█████▎    | 9/17 [00:00<00:00, 81.18it/s]
+                                                                                
 
 Animation 7: Create(Line):   0%|          | 0/6 [00:00<?, ?it/s]
                                                                 
 
 Animation 8: _MethodAnimation(ValueTracker):   0%|          | 0/39 [00:00<?, ?it/s]
-Animation 8: _MethodAnimation(ValueTracker):  28%|██▊       | 11/39 [00:00<00:00, 97.18it/s]
-Animation 8: _MethodAnimation(ValueTracker):  54%|█████▍    | 21/39 [00:00<00:00, 68.67it/s]
-Animation 8: _MethodAnimation(ValueTracker):  74%|███████▍  | 29/39 [00:00<00:00, 55.26it/s]
-Animation 8: _MethodAnimation(ValueTracker):  90%|████████▉ | 35/39 [00:00<00:00, 47.27it/s]
+Animation 8: _MethodAnimation(ValueTracker):  15%|█▌        | 6/39 [00:00<00:00, 55.79it/s]
+Animation 8: _MethodAnimation(ValueTracker):  31%|███       | 12/39 [00:00<00:00, 50.42it/s]
+Animation 8: _MethodAnimation(ValueTracker):  46%|████▌     | 18/39 [00:00<00:00, 44.79it/s]
+Animation 8: _MethodAnimation(ValueTracker):  59%|█████▉    | 23/39 [00:00<00:00, 40.51it/s]
+Animation 8: _MethodAnimation(ValueTracker):  72%|███████▏  | 28/39 [00:00<00:00, 37.04it/s]
+Animation 8: _MethodAnimation(ValueTracker):  82%|████████▏ | 32/39 [00:00<00:00, 34.56it/s]
+Animation 8: _MethodAnimation(ValueTracker):  92%|█████████▏| 36/39 [00:00<00:00, 32.48it/s]
                                                                                             
 
 Animation 9: FadeIn(Text('یک دایره، یک موج می\u200cسازد')):   0%|          | 0/7 [00:00<?, ?it/s]
-Animation 9: FadeIn(Text('یک دایره، یک موج می\u200cسازد')):  86%|████████▌ | 6/7 [00:00<00:00, 50.64it/s]
+Animation 9: FadeIn(Text('یک دایره، یک موج می\u200cسازد')):  43%|████▎     | 3/7 [00:00<00:00, 25.11it/s]
+Animation 9: FadeIn(Text('یک دایره، یک موج می\u200cسازد')):  86%|████████▌ | 6/7 [00:00<00:00, 25.52it/s]
                                                                                                          
 
 Animation 11: FadeOut(Circle), etc.:   0%|          | 0/18 [00:00<?, ?it/s]
-Animation 11: FadeOut(Circle), etc.:  67%|██████▋   | 12/18 [00:00<00:00, 114.83it/s]
-                                                                                     
+Animation 11: FadeOut(Circle), etc.:  33%|███▎      | 6/18 [00:00<00:00, 58.92it/s]
+Animation 11: FadeOut(Circle), etc.:  67%|██████▋   | 12/18 [00:00<00:00, 58.42it/s]
+Animation 11: FadeOut(Circle), etc.: 100%|██████████| 18/18 [00:00<00:00, 58.74it/s]
+                                                                                    
 
 Animation 12: _MethodAnimation(ValueTracker):   0%|          | 0/38 [00:00<?, ?it/s]
-Animation 12: _MethodAnimation(ValueTracker):   8%|▊         | 3/38 [00:00<00:02, 17.32it/s]
-Animation 12: _MethodAnimation(ValueTracker):  13%|█▎        | 5/38 [00:00<00:03,  9.87it/s]
-Animation 12: _MethodAnimation(ValueTracker):  18%|█▊        | 7/38 [00:00<00:03,  8.35it/s]
-Animation 12: _MethodAnimation(ValueTracker):  21%|██        | 8/38 [00:00<00:03,  7.90it/s]
-Animation 12: _MethodAnimation(ValueTracker):  24%|██▎       | 9/38 [00:01<00:04,  7.10it/s]
-Animation 12: _MethodAnimation(ValueTracker):  26%|██▋       | 10/38 [00:01<00:03,  7.06it/s]
-Animation 12: _MethodAnimation(ValueTracker):  29%|██▉       | 11/38 [00:01<00:03,  7.00it/s]
-Animation 12: _MethodAnimation(ValueTracker):  32%|███▏      | 12/38 [00:01<00:03,  6.90it/s]
-Animation 12: _MethodAnimation(ValueTracker):  34%|███▍      | 13/38 [00:01<00:03,  6.86it/s]
-Animation 12: _MethodAnimation(ValueTracker):  37%|███▋      | 14/38 [00:01<00:03,  6.76it/s]
-Animation 12: _MethodAnimation(ValueTracker):  39%|███▉      | 15/38 [00:01<00:03,  6.74it/s]
-Animation 12: _MethodAnimation(ValueTracker):  42%|████▏     | 16/38 [00:02<00:03,  6.64it/s]
-Animation 12: _MethodAnimation(ValueTracker):  45%|████▍     | 17/38 [00:02<00:03,  6.53it/s]
-Animation 12: _MethodAnimation(ValueTracker):  47%|████▋     | 18/38 [00:02<00:03,  6.46it/s]
-Animation 12: _MethodAnimation(ValueTracker):  50%|█████     | 19/38 [00:02<00:02,  6.45it/s]
-Animation 12: _MethodAnimation(ValueTracker):  53%|█████▎    | 20/38 [00:02<00:02,  6.42it/s]
-Animation 12: _MethodAnimation(ValueTracker):  55%|█████▌    | 21/38 [00:02<00:02,  6.33it/s]
-Animation 12: _MethodAnimation(ValueTracker):  58%|█████▊    | 22/38 [00:03<00:02,  6.26it/s]
-Animation 12: _MethodAnimation(ValueTracker):  61%|██████    | 23/38 [00:03<00:02,  5.54it/s]
-Animation 12: _MethodAnimation(ValueTracker):  63%|██████▎   | 24/38 [00:03<00:02,  5.75it/s]
-Animation 12: _MethodAnimation(ValueTracker):  66%|██████▌   | 25/38 [00:03<00:02,  5.99it/s]
-Animation 12: _MethodAnimation(ValueTracker):  71%|███████   | 27/38 [00:03<00:01,  7.72it/s]
-Animation 12: _MethodAnimation(ValueTracker):  74%|███████▎  | 28/38 [00:03<00:01,  7.39it/s]
-Animation 12: _MethodAnimation(ValueTracker):  76%|███████▋  | 29/38 [00:04<00:01,  7.14it/s]
-Animation 12: _MethodAnimation(ValueTracker):  79%|███████▉  | 30/38 [00:04<00:01,  6.92it/s]
-Animation 12: _MethodAnimation(ValueTracker):  82%|████████▏ | 31/38 [00:04<00:01,  6.73it/s]
-Animation 12: _MethodAnimation(ValueTracker):  87%|████████▋ | 33/38 [00:04<00:00,  8.33it/s]
-Animation 12: _MethodAnimation(ValueTracker):  92%|█████████▏| 35/38 [00:04<00:00,  9.42it/s]
-Animation 12: _MethodAnimation(ValueTracker):  97%|█████████▋| 37/38 [00:04<00:00, 10.21it/s]
+Animation 12: _MethodAnimation(ValueTracker):   8%|▊         | 3/38 [00:00<00:03, 10.93it/s]
+Animation 12: _MethodAnimation(ValueTracker):  13%|█▎        | 5/38 [00:00<00:05,  6.32it/s]
+Animation 12: _MethodAnimation(ValueTracker):  16%|█▌        | 6/38 [00:00<00:05,  5.71it/s]
+Animation 12: _MethodAnimation(ValueTracker):  18%|█▊        | 7/38 [00:01<00:05,  5.28it/s]
+Animation 12: _MethodAnimation(ValueTracker):  21%|██        | 8/38 [00:01<00:05,  5.02it/s]
+Animation 12: _MethodAnimation(ValueTracker):  24%|██▎       | 9/38 [00:01<00:06,  4.53it/s]
+Animation 12: _MethodAnimation(ValueTracker):  26%|██▋       | 10/38 [00:01<00:06,  4.46it/s]
+Animation 12: _MethodAnimation(ValueTracker):  29%|██▉       | 11/38 [00:02<00:06,  4.42it/s]
+Animation 12: _MethodAnimation(ValueTracker):  32%|███▏      | 12/38 [00:02<00:05,  4.40it/s]
+Animation 12: _MethodAnimation(ValueTracker):  34%|███▍      | 13/38 [00:02<00:05,  4.36it/s]
+Animation 12: _MethodAnimation(ValueTracker):  37%|███▋      | 14/38 [00:02<00:05,  4.34it/s]
+Animation 12: _MethodAnimation(ValueTracker):  39%|███▉      | 15/38 [00:03<00:05,  4.34it/s]
+Animation 12: _MethodAnimation(ValueTracker):  42%|████▏     | 16/38 [00:03<00:05,  4.23it/s]
+Animation 12: _MethodAnimation(ValueTracker):  45%|████▍     | 17/38 [00:03<00:05,  4.19it/s]
+Animation 12: _MethodAnimation(ValueTracker):  47%|████▋     | 18/38 [00:03<00:04,  4.20it/s]
+Animation 12: _MethodAnimation(ValueTracker):  50%|█████     | 19/38 [00:04<00:04,  4.22it/s]
+Animation 12: _MethodAnimation(ValueTracker):  53%|█████▎    | 20/38 [00:04<00:04,  4.25it/s]
+Animation 12: _MethodAnimation(ValueTracker):  55%|█████▌    | 21/38 [00:04<00:04,  4.24it/s]
+Animation 12: _MethodAnimation(ValueTracker):  58%|█████▊    | 22/38 [00:04<00:03,  4.24it/s]
+Animation 12: _MethodAnimation(ValueTracker):  61%|██████    | 23/38 [00:05<00:03,  3.96it/s]
+Animation 12: _MethodAnimation(ValueTracker):  63%|██████▎   | 24/38 [00:05<00:03,  4.01it/s]
+Animation 12: _MethodAnimation(ValueTracker):  66%|██████▌   | 25/38 [00:05<00:03,  4.00it/s]
+Animation 12: _MethodAnimation(ValueTracker):  71%|███████   | 27/38 [00:05<00:02,  5.07it/s]
+Animation 12: _MethodAnimation(ValueTracker):  74%|███████▎  | 28/38 [00:06<00:02,  4.78it/s]
+Animation 12: _MethodAnimation(ValueTracker):  76%|███████▋  | 29/38 [00:06<00:01,  4.61it/s]
+Animation 12: _MethodAnimation(ValueTracker):  79%|███████▉  | 30/38 [00:06<00:01,  4.49it/s]
+Animation 12: _MethodAnimation(ValueTracker):  82%|████████▏ | 31/38 [00:06<00:01,  4.40it/s]
+Animation 12: _MethodAnimation(ValueTracker):  87%|████████▋ | 33/38 [00:07<00:00,  5.38it/s]
+Animation 12: _MethodAnimation(ValueTracker):  92%|█████████▏| 35/38 [00:07<00:00,  5.98it/s]
+Animation 12: _MethodAnimation(ValueTracker):  97%|█████████▋| 37/38 [00:07<00:00,  6.40it/s]
                                                                                              
 /home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:177: DeprecationWarning: This method is not guaranteed to stay around. Please prefer setting the attribute normally or with Mobject.set().
   mobject.set_max_width(FRAME_W * 0.60)
 
 Animation 13: FadeIn(Text('تغییر را می\u200cشود دید')):   0%|          | 0/7 [00:00<?, ?it/s]
-Animation 13: FadeIn(Text('تغییر را می\u200cشود دید')):  86%|████████▌ | 6/7 [00:00<00:00, 56.99it/s]
+Animation 13: FadeIn(Text('تغییر را می\u200cشود دید')):  43%|████▎     | 3/7 [00:00<00:00, 28.74it/s]
+Animation 13: FadeIn(Text('تغییر را می\u200cشود دید')):  86%|████████▌ | 6/7 [00:00<00:00, 28.71it/s]
                                                                                                      
 
 Animation 15: FadeOut(VGroup of 7 submobjects), etc.:   0%|          | 0/15 [00:00<?, ?it/s]
-Animation 15: FadeOut(VGroup of 7 submobjects), etc.:  80%|████████  | 12/15 [00:00<00:00, 119.11it/s]
-                                                                                                      
+Animation 15: FadeOut(VGroup of 7 submobjects), etc.:  47%|████▋     | 7/15 [00:00<00:00, 62.80it/s]
+Animation 15: FadeOut(VGroup of 7 submobjects), etc.:  93%|█████████▎| 14/15 [00:00<00:00, 63.02it/s]
+                                                                                                     
 
 Animation 16: Create(Polygon), etc.:   0%|          | 0/15 [00:00<?, ?it/s]
-                                                                           
+Animation 16: Create(Polygon), etc.:  73%|███████▎  | 11/15 [00:00<00:00, 109.92it/s]
+                                                                                     
 
 Animation 17: Create(Polygon), etc.:   0%|          | 0/12 [00:00<?, ?it/s]
-                                                                           
+Animation 17: Create(Polygon), etc.:  92%|█████████▏| 11/12 [00:00<00:00, 103.04it/s]
+                                                                                     
 
 Animation 18: FadeIn(VGroup of 9 submobjects), etc.:   0%|          | 0/14 [00:00<?, ?it/s]
-                                                                                           
+Animation 18: FadeIn(VGroup of 9 submobjects), etc.:  64%|██████▍   | 9/14 [00:00<00:00, 87.15it/s]
+                                                                                                   
 
 Animation 19: ReplacementTransform(VGroup of 9 submobjects), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
-                                                                                                         
+Animation 19: ReplacementTransform(VGroup of 9 submobjects), etc.:  53%|█████▎    | 9/17 [00:00<00:00, 86.74it/s]
+                                                                                                                 
 
 Animation 20: FadeIn(VGroup of 6 submobjects):   0%|          | 0/8 [00:00<?, ?it/s]
                                                                                     
@@ -107,9 +123,10 @@ Animation 21: FadeIn(Text('فرمول را حفظ نکن، ببینش')):   0%| 
                                                                                             
 
 Animation 23: FadeOut(VGroup of 10 submobjects), etc.:   0%|          | 0/14 [00:00<?, ?it/s]
-Animation 23: FadeOut(VGroup of 10 submobjects), etc.:  86%|████████▌ | 12/14 [00:00<00:00, 111.73it/s]
-                                                                                                       
-/home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:616: DeprecationWarning: This method is not guaranteed to stay around. Please prefer setting the attribute normally or with Mobject.set().
+Animation 23: FadeOut(VGroup of 10 submobjects), etc.:  43%|████▎     | 6/14 [00:00<00:00, 54.87it/s]
+Animation 23: FadeOut(VGroup of 10 submobjects), etc.:  86%|████████▌ | 12/14 [00:00<00:00, 53.73it/s]
+                                                                                                      
+/home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:617: DeprecationWarning: This method is not guaranteed to stay around. Please prefer setting the attribute normally or with Mobject.set().
   title_text.set_max_width(2.7)
 ╭───────────────────── Traceback (most recent call last) ──────────────────────╮
 │ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/c │
@@ -156,38 +173,38 @@ Animation 23: FadeOut(VGroup of 10 submobjects), etc.:  86%|██████�
 │   195 │   def post_construct(self) -> None:                                  │
 │   196 │   │   """Finalize output after scene construction and tear-down.     │
 │                                                                              │
-│ /home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:69 │
-│ 9 in construct                                                               │
+│ /home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:70 │
+│ 0 in construct                                                               │
 │                                                                              │
-│   696 │   │   part2 = self.part_two(part1)                                   │
-│   697 │   │   part3 = self.part_three(part2)                                 │
-│   698 │   │   part4 = self.part_four(part3)                                  │
-│ ❱ 699 │   │   part5 = self.part_five(part4)                                  │
-│   700 │   │   self.part_six(part5)                                           │
-│   701 │   │   self.wait_to(SCENE_WINDOWS[-1][1])                             │
-│   702                                                                        │
-│                                                                              │
-│ /home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:62 │
-│ 7 in part_five                                                               │
-│                                                                              │
-│   624 │   │   │   return VGroup(card, badge, badge_text, title_text, state)  │
-│   625 │   │                                                                  │
-│   626 │   │   cards = VGroup(                                                │
-│ ❱ 627 │   │   │   make_card("معادله درجه دوم و رأس سهمی", "جبر و توابع", Tru │
-│   628 │   │   │   make_card("تابع خطی و شیب", "توابع", False),               │
-│   629 │   │   │   make_card("موج سینوسی و دامنه", "مثلثات", False),          │
-│   630 │   │   ).arrange(RIGHT, buff=0.36)                                    │
+│   697 │   │   part2 = self.part_two(part1)                                   │
+│   698 │   │   part3 = self.part_three(part2)                                 │
+│   699 │   │   part4 = self.part_four(part3)                                  │
+│ ❱ 700 │   │   part5 = self.part_five(part4)                                  │
+│   701 │   │   self.part_six(part5)                                           │
+│   702 │   │   self.wait_to(SCENE_WINDOWS[-1][1])                             │
+│   703                                                                        │
 │                                                                              │
 │ /home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:62 │
-│ 3 in make_card                                                               │
+│ 8 in part_five                                                               │
 │                                                                              │
-│   620 │   │   │   │   size=14,                                               │
-│   621 │   │   │   │   color=SIENNA if ready else "#6e6256",                  │
-│   622 │   │   │   )                                                          │
-│ ❱ 623 │   │   │   state.next_to(title_text, DOWN, buff=0.18).align_to(title_ │
-│   624 │   │   │   return VGroup(card, badge, badge_text, title_text, state)  │
-│   625 │   │                                                                  │
-│   626 │   │   cards = VGroup(                                                │
+│   625 │   │   │   return VGroup(card, badge, badge_text, title_text, state)  │
+│   626 │   │                                                                  │
+│   627 │   │   cards = VGroup(                                                │
+│ ❱ 628 │   │   │   make_card("معادله درجه دوم و رأس سهمی", "جبر و توابع", Tru │
+│   629 │   │   │   make_card("تابع خطی و شیب", "توابع", False),               │
+│   630 │   │   │   make_card("موج سینوسی و دامنه", "مثلثات", False),          │
+│   631 │   │   ).arrange(RIGHT, buff=0.36)                                    │
+│                                                                              │
+│ /home/runner/work/math-teach-skill/math-teach-skill/video/intro/scenes.py:62 │
+│ 4 in make_card                                                               │
+│                                                                              │
+│   621 │   │   │   │   size=14,                                               │
+│   622 │   │   │   │   color=SIENNA if ready else "#6e6256",                  │
+│   623 │   │   │   )                                                          │
+│ ❱ 624 │   │   │   state.next_to(title_text, DOWN, buff=0.18).align_to(title_ │
+│   625 │   │   │   return VGroup(card, badge, badge_text, title_text, state)  │
+│   626 │   │                                                                  │
+│   627 │   │   cards = VGroup(                                                │
 │                                                                              │
 │ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/m │
 │ object/mobject.py:2621 in align_to                                           │
@@ -238,9 +255,9 @@ indexed
 
 [error] خروجی خطای دستور:
 uff=0.18).align_to(title_ │
-│   624 │   │   │   return VGroup(card, badge, badge_text, title_text, state)  │
-│   625 │   │                                                                  │
-│   626 │   │   cards = VGroup(                                                │
+│   625 │   │   │   return VGroup(card, badge, badge_text, title_text, state)  │
+│   626 │   │                                                                  │
+│   627 │   │   cards = VGroup(                                                │
 │                                                                              │
 │ /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manim/m │
 │ object/mobject.py:2621 in align_to                                           │
