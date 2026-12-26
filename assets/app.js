@@ -3674,15 +3674,30 @@
       note.hidden = true;
     }
 
-    video.addEventListener("loadedmetadata", function () {
-      markAvailable();
-      timeTotal.textContent = formatClock(video.duration);
+    /* طول ویدیو را در یک تابع می‌گذاریم و هم روی loadedmetadata و هم روی
+       durationchange صدا می‌زنیم. چرا: فایل‌های webm این ریپو اندیس (Cues/SeekHead)
+       ندارند — ساخت‌ِ ffmpeg ما آن‌ها را نمی‌نویسد — و Chromium در نتیجه طول را در
+       نخستین خواندن ناقص گزارش می‌کند (روی سایت زنده ۳:۳۳ به‌جای ۴:۴۱ دیدیم) و
+       بعداً با durationchange درستش می‌کند. بی این گوش، برچسبِ طول تا آخر نشست
+       همان عدد غلط می‌ماند و پرش به «ادامه از آخرین نقطه» هم بر پایهٔ همان عدد
+       غلط تصمیم می‌گیرد. */
+    function syncDuration() {
+      var d = video.duration;
+      if (!isFinite(d) || d <= 0) return;
+      timeTotal.textContent = formatClock(d);
       paintSeek();
-      if (startAt > 2 && startAt < video.duration - 2) {
+      if (!resumed && startAt > 2 && startAt < d - 2) {
         video.currentTime = startAt;
         resumed = true;
       }
+    }
+
+    video.addEventListener("loadedmetadata", function () {
+      markAvailable();
+      syncDuration();
     });
+
+    video.addEventListener("durationchange", syncDuration);
 
     video.addEventListener("error", function () {
       if (video.error) markUnavailable();
