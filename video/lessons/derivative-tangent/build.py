@@ -653,7 +653,8 @@ def main() -> int:
     os.environ["INTRO_FONT_DIR"] = str(fonts_dir)
 
     clips = []
-    if args.stage == "final" and not args.skip_tts:
+    if not args.skip_tts:
+        # در استوری‌بورد هم صدا ساخته می‌شود تا بازهٔ صحنه‌ها با طول واقعی صدا هم‌خوان باشد
         clips = synthesize(out_dir)
     plan_timing(clips, out_dir)
     if clips:
