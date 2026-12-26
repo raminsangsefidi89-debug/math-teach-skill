@@ -1,6 +1,6 @@
 {
   "url": "http://127.0.0.1:8124/math-teach-skill/lessons/absolute-value-geometry.html",
-  "at": "2026-12-26T04:45:58.708Z",
+  "at": "2026-12-26T04:50:20.436Z",
   "consoleErrors": [],
   "pageErrors": [],
   "failedRequests": [
@@ -26,12 +26,12 @@
     "durChanges": 0,
     "playResult": "playing",
     "readyState": 4,
-    "currentTime": 2.425001,
-    "duration": 281.033,
+    "currentTime": 2.430987,
+    "duration": 212.5,
     "paused": false,
     "errorCode": null,
-    "totalLabel": "۴:۴۱",
-    "settledDuration": 281.033
+    "totalLabel": "۳:۳۲",
+    "settledDuration": 212.5
   },
   "graph": {
     "hasHost": true,
@@ -93,17 +93,17 @@
     {
       "name": "طول ویدیو خوانده شد",
       "pass": true,
-      "detail": "281 ثانیه"
+      "detail": "213 ثانیه"
     },
     {
       "name": "طول ویدیو با manifest می‌خواند",
       "pass": true,
-      "detail": "manifest=281s خوانده‌شده=281s تغییراتِ طول=0"
+      "detail": "manifest=212s خوانده‌شده=213s تغییراتِ طول=0"
     },
     {
       "name": "برچسب طولِ پلیر همان عدد درست را نشان می‌دهد",
       "pass": true,
-      "detail": "برچسب=۴:۴۱ (باید ≈281s، durationchange=0)"
+      "detail": "برچسب=۳:۳۲ (باید ≈212s، durationchange=0)"
     },
     {
       "name": "زیرنویس فارسی بسته شده",
