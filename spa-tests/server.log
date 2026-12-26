@@ -1,1 +1,195 @@
-serve-site: http://127.0.0.1:8123/ ← /tmp/site (Range: 206 پشتیبانی می‌شود)
+127.0.0.1 - - [26/Dec/2026 04:25:24] "GET /math-teach-skill/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/ HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/media/hero-loop.webm HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Regular.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/vendor/vazirmatn/fonts/Vazirmatn-Variable.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Math-Italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/lessons/quadratic-vertex.html HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/vendor/jsxgraph/jsxgraph.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/vendor/jsxgraph/jsxgraphcore.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/media/manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:43] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Bold.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:44] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:44] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:44] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:44] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:45] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:45] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:45] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:45] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:45] "GET /math-teach-skill/media/manifest.json HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:46] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:46] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:46] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:46] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:46] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:46] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:47] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:47] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:47] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:47] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:47] "GET /math-teach-skill/media/manifest.json HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:48] "GET /math-teach-skill/lessons/quadratic-vertex.html HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:48] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:48] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:48] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:48] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:48] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:48] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:48] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:48] "GET /math-teach-skill/assets/app.js HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:48] "GET /math-teach-skill/vendor/jsxgraph/jsxgraph.css HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:48] "GET /math-teach-skill/vendor/jsxgraph/jsxgraphcore.js HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:48] "GET /math-teach-skill/ HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:48] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:48] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:48] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:48] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:48] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/ HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/media/hero-loop.webm HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Regular.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/vendor/vazirmatn/fonts/Vazirmatn-Variable.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Math-Italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/lessons/quadratic-vertex.html HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/vendor/jsxgraph/jsxgraph.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/vendor/jsxgraph/jsxgraphcore.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:49] "GET /math-teach-skill/media/manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:50] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Bold.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:50] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:50] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:51] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:51] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:51] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:51] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:51] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:51] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:52] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:52] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:52] "GET /math-teach-skill/media/manifest.json HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:52] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:52] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:53] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:53] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:53] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:53] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:53] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:53] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:54] "GET /math-teach-skill/lessons/quadratic-vertex.html HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:54] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:54] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:54] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:54] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:54] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:54] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:54] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:54] "GET /math-teach-skill/assets/app.js HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:54] "GET /math-teach-skill/vendor/jsxgraph/jsxgraph.css HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:54] "GET /math-teach-skill/vendor/jsxgraph/jsxgraphcore.js HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:54] "GET /math-teach-skill/ HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:54] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:54] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:54] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:54] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:54] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/ HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/media/hero-loop.webm HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/vendor/vazirmatn/fonts/Vazirmatn-Variable.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Regular.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Math-Italic.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/lessons/quadratic-vertex.html HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/vendor/jsxgraph/jsxgraphcore.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/vendor/jsxgraph/jsxgraph.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/media/manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Bold.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:55] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:55] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:56] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:56] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:56] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:56] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:57] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:57] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:57] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:57] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:57] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:57] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:58] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:58] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:58] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:58] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:58] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:58] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:58] "GET /math-teach-skill/media/manifest.json HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/lessons/quadratic-vertex.html HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/media/quadratic-vertex-poster.webp HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/assets/app.js HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/vendor/jsxgraph/jsxgraph.css HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/vendor/jsxgraph/jsxgraphcore.js HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/ HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 304 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/ HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/vendor/katex/katex.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/media/poster-hero.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/assets/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/assets/logo/logo-mark-96.png HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/assets/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/assets/lessons.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/vendor/katex/katex.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/media/hero-loop.webm HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/assets/decor/icon-steps.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/assets/decor/icon-graph.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/assets/decor/icon-practice.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Main-Regular.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/assets/decor/ornament-divider.webp HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/vendor/vazirmatn/fonts/Vazirmatn-Variable.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:25:59] "GET /math-teach-skill/vendor/katex/fonts/KaTeX_Math-Italic.woff2 HTTP/1.1" 200 -
