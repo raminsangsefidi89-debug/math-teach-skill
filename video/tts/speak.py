@@ -1,8 +1,8 @@
 """یک درگاه برای همهٔ موتورهای گویندگی محلی فارسی.
 
-ویدیوها این‌جا فقط صدا را می‌خواهند؛ انتخاب موتور با متغیر محیطی ``TTS_ENGINE``
-و انتخاب گوینده با ``PIPER_VOICE`` انجام می‌شود، پس عوض کردن صدا نیازی به دست
-زدن به کد صحنه‌ها ندارد.
+ویدیوها این‌جا فقط صدا را می‌خواهند؛ موتور با ``TTS_ENGINE`` و گوینده با
+``TTS_VOICE`` (یا ``PIPER_VOICE``) انتخاب می‌شود، پس عوض کردن صدا نیازی به دست
+زدن به کد صحنه‌ها ندارد. پیش‌فرض: ``chatterbox`` با صدای ``voice1``.
 
 موتورها:
 
@@ -23,7 +23,7 @@ from pathlib import Path
 
 from video.tts import piper_engine
 
-DEFAULT_ENGINE = os.environ.get("TTS_ENGINE", "piper").strip().lower()
+DEFAULT_ENGINE = os.environ.get("TTS_ENGINE", "chatterbox").strip().lower()
 DEFAULT_VOICE = os.environ.get("PIPER_VOICE", os.environ.get("TTS_VOICE", "")).strip() or None
 
 

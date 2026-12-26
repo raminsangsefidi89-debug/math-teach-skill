@@ -1,7 +1,9 @@
 name: Render lesson videos
 
-# ویدیوی هر مبحث با Manim + گویندگی محلی Piper رندر می‌شود و روی شاخه‌ی
+# ویدیوی هر مبحث با Manim + گویندگی محلی رندر می‌شود و روی شاخه‌ی
 # render-artifacts می‌نشیند (ویدیو در git commit نمی‌شود).
+# گویندگی پیش‌فرض: Chatterbox فارسی (amirzandi/Chatterbox-Persian-TTS، صدای voice1)
+# — کاملاً محلی روی همان رانر؛ اگر نصب نشود، خودِ build.py به Piper برمی‌گردد.
 on:
   push:
     branches:
@@ -37,6 +39,8 @@ jobs:
     env:
       SLUG: ${{ github.event.inputs.slug || 'derivative-tangent' }}
       STAGE: ${{ github.event.inputs.stage || 'final' }}
+      TTS_ENGINE: chatterbox
+      TTS_VOICE: ${{ vars.TTS_VOICE || 'voice1' }}
       PIPER_VOICE: ${{ vars.PIPER_VOICE || 'fa_IR-gyro-medium' }}
     steps:
       - name: دریافت ریپو
@@ -58,17 +62,23 @@ jobs:
           sudo apt-get install -y --no-install-recommends dvisvgm || true
           which latex dvisvgm || true
 
-      - name: وابستگی‌های پایتون (Manim + Piper محلی)
+      - name: وابستگی‌های پایتون (Manim + موتورهای گویندگی محلی)
         run: |
           python -m pip install --upgrade pip wheel setuptools
           pip install -r video/requirements.txt 2>&1 | tee /tmp/pip.log
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu torch torchaudio 2>&1 | tee -a /tmp/pip.log
+          pip install git+https://github.com/resemble-ai/chatterbox.git 2>&1 | tee -a /tmp/pip.log || true
+          pip install "transformers==4.46.3" safetensors soundfile huggingface_hub imageio-ffmpeg 2>&1 | tee -a /tmp/pip.log || true
           python -c "import manim, piper; print('manim', manim.__version__)"
+          python -c "import chatterbox; print('chatterbox ok')" || echo "::warning title=tts::چترباکس نصب نشد؛ Piper جای آن را می‌گیرد"
 
       - name: کش مدل‌های گویندگی
         uses: actions/cache@v4
         with:
-          path: .cache/piper-voices
-          key: piper-voices-${{ env.PIPER_VOICE }}
+          path: |
+            .cache/hf-voices
+            .cache/piper-voices
+          key: tts-models-${{ env.TTS_ENGINE }}-${{ env.TTS_VOICE }}-${{ env.PIPER_VOICE }}-v2
 
       - name: فهرست صداهای فارسی
         run: python -m video.tts.piper_engine voices | tee /tmp/voices.json || true
@@ -123,8 +133,14 @@ jobs:
           {
             echo "### رندر ویدیوی درس: \`$SLUG\` (مرحله \`$STAGE\`)"
             echo ""
-            echo "صدا: \`$PIPER_VOICE\` (مدل محلی Piper)"
+            echo "صدا: \`$TTS_ENGINE:$TTS_VOICE\` (مدل محلی؛ پشتیبان: Piper \`$PIPER_VOICE\`)"
             echo ""
+            if [ -f out/timing.json ]; then
+              echo ""
+              echo '```json'
+              cat out/timing.json
+              echo '```'
+            fi
             if [ -f out/report.json ]; then
               echo '```json'
               cat out/report.json

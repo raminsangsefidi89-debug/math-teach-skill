@@ -165,4 +165,8 @@
 - نام صدا باید `xx_YY-name-quality` باشد؛ نام با خط تیره باعث خطای Piper و ویدیوی بی‌صدا می‌شود (اعتبارسنجی در `resolve_voice`).
 - از خروجی‌های نهایی فقط `mp4` + کاور + زیرنویس + manifest در `media/` نگه داشته می‌شوند (مثل `media/intro.mp4`)؛ بقیه در artifact می‌مانند تا مخزن سنگین نشود.
 - زیرنویس از متن گویندگی تولید می‌شود تا با صدا هم‌خوان باشد.
+- **صدای برگزیده: Chatterbox فارسی** (`amirzandi/Chatterbox-Persian-TTS`، مجوز MIT) با صدای مرجع `demo/voice1.wav`؛ مدل کامل روی همان رانر اجرا می‌شود (`video/tts/torch_tts.py`, `video/tts/speak.py`) و هیچ API ابری در کار نیست. انتخاب با `TTS_ENGINE=chatterbox` و `TTS_VOICE=voice1` است و همین‌ها پیش‌فرض `build.py` شدند؛ اگر چترباکس روی ماشین نصب نباشد، `build.py` خودش با اخطار به Piper برمی‌گردد تا رندر بی‌صدا نشود.
+- وزن‌های چترباکس و نمونه‌های صدا در `.cache/hf-voices/` کش می‌شوند (کلید کش در `render-lesson-videos.yml`). نصب: torch/torchaudio از ایندکس CPU + `git+https://github.com/resemble-ai/chatterbox.git` + `transformers==4.46.3`.
+- **مکث‌ها کوتاه‌اند**: بین جمله‌ها ۰٫۵ ثانیه (`GAP`)، سکوت دو سر هر فایل صوتی با ffmpeg (`silenceremove`) زده می‌شود، و بازهٔ هر صحنه از طول واقعی صدا محاسبه می‌شود (`plan_timing` → `out/timing.json` → `LESSON_TIMING`/`LESSON_SPEED`). کل ویدیو حدود ۳۰ تا ۴۲ ثانیه است؛ اگر گویندگی از سقف `MAX_TOTAL` بلندتر شود، همهٔ خط‌ها کمی جمع می‌شوند (`atempo`) تا ویدیو کش نیاید.
+- هر صحنه کم‌تر از `MIN_SCENE` ثانیه نمی‌شود؛ زیادیِ زمان بین جمله‌ها (تا سقف `MAX_GAP`) و کارت پایانی پخش می‌شود تا نه جمله‌ها به هم بچسبند و نه آخر ویدیو سکوت طولانی داشته باشد.
 - [ ] پس از سبز بودن CI، Pull Request به سمت `main` مرج شده باشد و وجود صفحه تازه روی شاخه `main` بررسی شده باشد.
