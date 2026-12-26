@@ -1,0 +1,47 @@
+{
+  "engine": "piper-hf",
+  "results": [
+    {
+      "voice": "alifthi_s0",
+      "label": "alifthi/persian-TTS · گویندهٔ 0",
+      "seconds": 20.44,
+      "file": "alifthi_s0.mp3"
+    },
+    {
+      "voice": "alifthi_s1",
+      "label": "alifthi/persian-TTS · گویندهٔ 1",
+      "seconds": 20.82,
+      "file": "alifthi_s1.mp3"
+    },
+    {
+      "voice": "alifthi_s2",
+      "label": "alifthi/persian-TTS · گویندهٔ 2",
+      "seconds": 19.73,
+      "file": "alifthi_s2.mp3"
+    },
+    {
+      "voice": "alifthi_s3",
+      "label": "alifthi/persian-TTS · گویندهٔ 3",
+      "seconds": 18.46,
+      "file": "alifthi_s3.mp3"
+    },
+    {
+      "voice": "alifthi_s4",
+      "label": "alifthi/persian-TTS · گویندهٔ 4",
+      "seconds": 17.84,
+      "file": "alifthi_s4.mp3"
+    },
+    {
+      "voice": "alifthi_s5",
+      "label": "alifthi/persian-TTS · گویندهٔ 5",
+      "seconds": 17.12,
+      "file": "alifthi_s5.mp3"
+    },
+    {
+      "voice": "alifthi_s6",
+      "label": "alifthi/persian-TTS · گویندهٔ 6",
+      "seconds": 17.67,
+      "file": "alifthi_s6.mp3"
+    }
+  ]
+}

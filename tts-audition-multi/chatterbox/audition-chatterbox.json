@@ -1,0 +1,17 @@
+{
+  "engine": "chatterbox",
+  "results": [
+    {
+      "voice": "chatterbox_voice1",
+      "label": "amirzandi/Chatterbox-Persian-TTS · voice1",
+      "seconds": 16.92,
+      "file": "chatterbox_voice1.mp3"
+    },
+    {
+      "voice": "chatterbox_voice2",
+      "label": "amirzandi/Chatterbox-Persian-TTS · voice2",
+      "seconds": 23.16,
+      "file": "chatterbox_voice2.mp3"
+    }
+  ]
+}
