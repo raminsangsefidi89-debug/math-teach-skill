@@ -1,21 +1,50 @@
-MIT License
+Proprietary License — All Rights Reserved
 
-Copyright (c) 2026 ramin
+Copyright (c) 2026 ramin. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Ownership
+   This repository, including its source code, content, lessons, videos,
+   images, text, scripts, and documentation (together, the "Work"), is the
+   proprietary property of its owner, ramin (the "Owner").
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. No permission is granted to anyone other than the Owner
+   Except as stated in Section 4, no person other than the Owner may, without
+   prior written permission from the Owner:
+   a) copy, reproduce, or duplicate the Work, in whole or in part;
+   b) use, run, or execute the Work, or any part of it;
+   c) modify, adapt, translate, or create derivative works of the Work;
+   d) distribute, publish, sublicense, sell, rent, lease, or otherwise make the
+      Work available to others, including by hosting or mirroring it; or
+   e) use the Work or any part of it to train, fine-tune, or evaluate any
+      machine-learning model or AI system.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. Viewing
+   Viewing the Work in a web browser or on the hosting platform does not grant
+   any right listed in Section 2. Any access that the hosting platform allows
+   is not a license.
+
+4. Third-party components
+   Third-party components in this repository keep their own licenses. Those
+   licenses apply to those components only and are not affected by this file.
+   They include, among others:
+   - vendor/Audio8-Persian-TTS/ — Apache License 2.0 (see the LICENSE and
+     NOTICE files in that folder, and SOURCE.md for its origin);
+   - vendor/katex/ — MIT;
+   - vendor/jsxgraph/ — MIT OR LGPL-3.0-or-later (see vendor/VERSIONS.md);
+   - vendor/vazirmatn/ — SIL Open Font License 1.1.
+   Nothing in this file restricts any right that those licenses grant.
+
+5. Prior licensing
+   Earlier versions of this repository were released under the MIT License.
+   This file governs the Work from the date it is merged into the main branch.
+   It does not revoke rights that were granted for copies obtained under an
+   earlier license, if that earlier license applies to those copies.
+
+6. No warranty
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED. IN NO EVENT SHALL THE OWNER BE LIABLE FOR ANY CLAIM, DAMAGES, OR
+   OTHER LIABILITY ARISING FROM THE WORK OR ITS USE.
+
+7. Contact
+   To request permission for any use not allowed above, contact the Owner
+   through the repository on GitHub.
