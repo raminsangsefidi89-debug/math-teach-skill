@@ -126,7 +126,8 @@ try {
     /* برچسبِ داخل پلیر همان چیزی است که کاربر می‌بیند؛ اگر پلیر durationchange را
        دنبال نکند، این عدد همان مقدار ناقصِ webm بی‌اندیس می‌ماند */
     const label = document.querySelector("[data-time-total]");
-    out.totalLabel = label ? clean(label.textContent) : null;
+    /* توجه: داخل page.evaluate توابع سمت Node (مثل clean) در دسترس نیستند */
+    out.totalLabel = label ? String(label.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40) : null;
     out.settledDuration = Number.isFinite(v.duration) ? v.duration : null;
     v.pause();
     return out;
