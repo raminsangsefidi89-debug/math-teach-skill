@@ -1,0 +1,72 @@
+{
+  "slug": "absolute-value-geometry",
+  "siteCopyMB": 4.3,
+  "seconds": 212.49,
+  "fps": 30,
+  "size": 1920,
+  "scenes": [
+    {
+      "sid": "scene-01",
+      "start": 1.0,
+      "dur": 24.13,
+      "speech": 22.68
+    },
+    {
+      "sid": "scene-02",
+      "start": 25.13,
+      "dur": 15.99,
+      "speech": 14.54
+    },
+    {
+      "sid": "scene-03",
+      "start": 41.12,
+      "dur": 18.17,
+      "speech": 16.72
+    },
+    {
+      "sid": "scene-04",
+      "start": 59.29,
+      "dur": 19.53,
+      "speech": 18.08
+    },
+    {
+      "sid": "scene-05",
+      "start": 78.82,
+      "dur": 23.31,
+      "speech": 21.86
+    },
+    {
+      "sid": "scene-06",
+      "start": 102.14,
+      "dur": 21.22,
+      "speech": 19.77
+    },
+    {
+      "sid": "scene-07",
+      "start": 123.35,
+      "dur": 19.53,
+      "speech": 18.08
+    },
+    {
+      "sid": "scene-08",
+      "start": 142.88,
+      "dur": 18.82,
+      "speech": 17.37
+    },
+    {
+      "sid": "scene-09",
+      "start": 161.71,
+      "dur": 23.89,
+      "speech": 22.44
+    },
+    {
+      "sid": "scene-10",
+      "start": 185.6,
+      "dur": 27.29,
+      "speech": 25.84
+    }
+  ],
+  "subtitle_cues": 53,
+  "voice": "Piper (مدل محلی) — fa_IR-gyro-medium",
+  "note": "گویندگی با موتور تبدیل متن به گفتار فارسی ساخته شد؛ فایل‌های MP3 در narration/ هستند."
+}
