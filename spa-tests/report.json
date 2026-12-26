@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-26T04:29:08.468Z",
+  "startedAt": "2026-12-26T04:31:26.816Z",
   "runs": [
     {
       "name": "desktop",
@@ -62,7 +62,7 @@
         {
           "label": "desktop: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
           "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"hero-loop.webm\",\"fallback\":false,\"srcAttrCleared\":true,\"staticClass\":false,\"muted\":true,\"paused\":false,\"time\":\"2.41\"}"
+          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"hero-loop.webm\",\"fallback\":true,\"srcAttrCleared\":true,\"staticClass\":false,\"muted\":true,\"paused\":false,\"time\":\"2.44\"}"
         },
         {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
@@ -153,7 +153,7 @@
         {
           "label": "mobile: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
           "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"hero-loop.webm\",\"fallback\":false,\"srcAttrCleared\":true,\"staticClass\":false,\"muted\":true,\"paused\":false,\"time\":\"2.31\"}"
+          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"hero-loop.webm\",\"fallback\":true,\"srcAttrCleared\":true,\"staticClass\":false,\"muted\":true,\"paused\":false,\"time\":\"2.32\"}"
         },
         {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
@@ -333,7 +333,7 @@
         {
           "label": "absolute-value-geometry: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.53 dur=281s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2445,suspend@2445"
+          "detail": "error=none ready=4→4 t=1.53 dur=281s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2414,suspend@2414,progress@2447,suspend@2448"
         },
         {
           "label": "absolute-value-geometry: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -357,10 +357,10 @@
         }
       ],
       "roundTrips": 0,
-      "consoleErrors": 1
+      "consoleErrors": 2
     }
   ],
   "errors": [],
   "ok": true,
-  "finishedAt": "2026-12-26T04:29:40.974Z"
+  "finishedAt": "2026-12-26T04:31:59.140Z"
 }
