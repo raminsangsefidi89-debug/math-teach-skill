@@ -21,6 +21,7 @@ import argparse
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -357,6 +358,55 @@ def speaker() -> tuple[str, str]:
     return ENGINE, VOICE
 
 
+def _concat_wavs(parts: list[Path], target: Path) -> Path:
+    """چسباندن چند WAV هم‌فرمت (برای وقتی یک جمله را تکه‌تکه می‌خوانیم)."""
+    with wave.open(str(target), "wb") as out:
+        first = True
+        for part in parts:
+            with wave.open(str(part), "rb") as handle:
+                if first:
+                    out.setnchannels(handle.getnchannels())
+                    out.setsampwidth(handle.getsampwidth())
+                    out.setframerate(handle.getframerate())
+                    first = False
+                out.writeframes(handle.readframes(handle.getnframes()))
+    return target
+
+
+def synth_robust(text: str, wav: Path, engine: str, voice: str, attempts: int = 3) -> float:
+    """گویندگی یک خط با چند تلاش؛ اگر مدل خطا داد، جمله به تکه‌های کوتاه شکسته می‌شود."""
+    from video.tts import speak  # noqa: PLC0415
+
+    last: object = "نامشخص"
+    for attempt in range(1, attempts + 1):
+        try:
+            speak.synth_line(text, wav, voice=voice or None, engine=engine)
+            trim_silence(wav)
+            duration = speak.wav_seconds(wav)
+            if duration > 0.6:
+                return duration
+            last = "خروجی خالی"
+        except Exception as exc:  # noqa: BLE001 - خطای مدل/توکنایزر
+            last = exc
+            log(f"[warn] تلاش {attempt} برای گویندگی شکست خورد ({exc})")
+    parts = [piece.strip() for piece in re.split(r"[،؛:]", text) if piece.strip()]
+    if len(parts) > 1:
+        log(f"[info] جمله به {len(parts)} تکهٔ کوتاه شکسته شد تا صدا ساخته شود")
+        pieces: list[Path] = []
+        for index, part in enumerate(parts):
+            piece = wav.with_name(f"{wav.stem}-part{index + 1}.wav")
+            speak.synth_line(part, piece, voice=voice or None, engine=engine)
+            trim_silence(piece)
+            pieces.append(piece)
+        _concat_wavs(pieces, wav)
+        for piece in pieces:
+            piece.unlink(missing_ok=True)
+        duration = speak.wav_seconds(wav)
+        if duration > 0.6:
+            return duration
+    raise RuntimeError(str(last))
+
+
 def synthesize(out_dir: Path) -> list[dict]:
     """گویندگی محلی با موتور انتخاب‌شده؛ طول هر خط از خودِ صدا اندازه‌گیری می‌شود."""
     sys.path.insert(0, str(ROOT))
@@ -373,17 +423,14 @@ def synthesize(out_dir: Path) -> list[dict]:
         expected = max(1.6, len(text.split()) / EST_RATE)
         duration = 0.0
         try:
-            speak.synth_line(text, wav, voice=voice or None, engine=engine)
-            trim_silence(wav)
-            duration = speak.wav_seconds(wav)
+            duration = synth_robust(text, wav, engine, voice)
             if duration > expected * 1.9:
                 # خروجی پرت (تکرار/کشیدگی): یک بار دیگر خوانده می‌شود
                 log(f"[warn] {key} خروجی پرت داد ({duration:.1f}s ≈ {expected:.1f}s)؛ یک بار دیگر")
-                speak.synth_line(text, wav, voice=voice or None, engine=engine)
-                trim_silence(wav)
-                duration = speak.wav_seconds(wav)
+                duration = synth_robust(text, wav, engine, voice)
         except Exception as exc:  # pragma: no cover - مدل/شبکه
             log(f"[warn] گویندگی {key} شکست خورد ({exc}); این خط بی‌صدا می‌ماند")
+            duration = 0.0
         clips.append(
             {
                 "key": key,
