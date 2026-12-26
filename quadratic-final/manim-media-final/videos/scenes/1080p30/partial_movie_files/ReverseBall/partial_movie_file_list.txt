@@ -1,0 +1,8 @@
+# This file records the segment order used by Manim.
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-final/videos/scenes/1080p30/partial_movie_files/ReverseBall/41029faf59451e6cf655a6fdac78083da45860a5189ba7fd59fa62b6e3dc069d.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-final/videos/scenes/1080p30/partial_movie_files/ReverseBall/25c5a750175fb1fc91357140a8f3f12bd4ec760c0871bf786cd006c6cf8ae268.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-final/videos/scenes/1080p30/partial_movie_files/ReverseBall/40df4555f492bc4b106de36f8473fe83ed03eae3a4f6d7336d6c7f7d7462f908.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-final/videos/scenes/1080p30/partial_movie_files/ReverseBall/3020d2d7aae0ef963675d9bcd2e0550c01cbebb26050d85d359b4baa5a855cc5.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-final/videos/scenes/1080p30/partial_movie_files/ReverseBall/249c50392439364296f7b7db96f49d29f6b7552051df582c10f0afae78c9f73b.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-final/videos/scenes/1080p30/partial_movie_files/ReverseBall/9cde1f3d49e3066f8d20777a24ec905b0a64d5e821d62220171a7d437d32c33b.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-final/videos/scenes/1080p30/partial_movie_files/ReverseBall/65f8f915c948621f1919e8c87cc4e4cfbb776f3b441a38dd7ec845cd54e6604b.mp4'

@@ -1,0 +1,100 @@
+{
+  "stage": "final",
+  "voice": "fa-IR-DilaraNeural",
+  "total_duration": 117.384,
+  "mp4": "out/quadratic-vertex.mp4",
+  "vtt": "out/quadratic-vertex.fa.vtt",
+  "poster": "out/quadratic-vertex-poster.webp",
+  "scenes": [
+    {
+      "index": 1,
+      "slug": "ball-hook",
+      "class": "BallHook",
+      "video_duration": 7.1,
+      "audio_duration": 9.696,
+      "has_voice": true,
+      "segment_duration": 9.696,
+      "start": 0.0
+    },
+    {
+      "index": 2,
+      "slug": "symmetry",
+      "class": "Symmetry",
+      "video_duration": 6.5,
+      "audio_duration": 13.728,
+      "has_voice": true,
+      "segment_duration": 13.728,
+      "start": 9.696
+    },
+    {
+      "index": 3,
+      "slug": "main-example",
+      "class": "MainExample",
+      "video_duration": 7.9,
+      "audio_duration": 13.008,
+      "has_voice": true,
+      "segment_duration": 13.008,
+      "start": 23.424
+    },
+    {
+      "index": 4,
+      "slug": "find-h",
+      "class": "FindH",
+      "video_duration": 7.1,
+      "audio_duration": 13.656,
+      "has_voice": true,
+      "segment_duration": 13.656,
+      "start": 36.432
+    },
+    {
+      "index": 5,
+      "slug": "find-k",
+      "class": "FindK",
+      "video_duration": 8.1,
+      "audio_duration": 14.856,
+      "has_voice": true,
+      "segment_duration": 14.856,
+      "start": 50.088
+    },
+    {
+      "index": 6,
+      "slug": "roots",
+      "class": "Roots",
+      "video_duration": 6.8,
+      "audio_duration": 10.752,
+      "has_voice": true,
+      "segment_duration": 10.752,
+      "start": 64.944
+    },
+    {
+      "index": 7,
+      "slug": "shortcut-delta",
+      "class": "ShortcutDelta",
+      "video_duration": 8.2,
+      "audio_duration": 11.928,
+      "has_voice": true,
+      "segment_duration": 11.928,
+      "start": 75.696
+    },
+    {
+      "index": 8,
+      "slug": "reverse-ball",
+      "class": "ReverseBall",
+      "video_duration": 8.4,
+      "audio_duration": 14.544,
+      "has_voice": true,
+      "segment_duration": 14.544,
+      "start": 87.624
+    },
+    {
+      "index": 9,
+      "slug": "summary",
+      "class": "Summary",
+      "video_duration": 6.2,
+      "audio_duration": 15.216,
+      "has_voice": true,
+      "segment_duration": 15.216,
+      "start": 102.168
+    }
+  ]
+}

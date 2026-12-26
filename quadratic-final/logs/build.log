@@ -1,0 +1,78 @@
+[quadratic-vertex] 5 فونت TTF ساخته شد در /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/fonts
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m manim render /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/scenes.py BallHook -o ball-hook.mp4 --media_dir out/manim-media-final -r 1920,1080 --fps 30 -v WARNING
+Manim Community v0.22.1
+
+[info] 5 فونت ثبت شد از /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/fonts
+[warn] متن رندر نشد: '؟'
+
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m edge_tts --voice fa-IR-DilaraNeural --text توپ را پرتاب می‌کنی؛ بالا می‌رود، بالا می‌رود… و درست در یک لحظه، قبل از برگشتن، به اوج می‌رسد. آن لحظه کجاست؟ --write-media out/narration/ball-hook.mp3
+[quadratic-vertex] $ /usr/bin/ffmpeg -y -v error -i out/manim-media-final/videos/scenes/1080p30/ball-hook.mp4 -i out/narration/ball-hook.mp3 -filter_complex [0:v]tpad=stop_mode=clone:stop_duration=2.596,trim=duration=9.696,setpts=PTS-STARTPTS[v];[1:a]apad,atrim=duration=9.696,asetpts=PTS-STARTPTS[a] -map [v] -map [a] -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -profile:v high -c:a aac -b:a 160k -ar 48000 out/segments/segment-01-ball-hook.mp4
+[quadratic-vertex] final صحنه‌ی 1 (BallHook): ویدیو 7.1s صدا 9.7s
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m manim render /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/scenes.py Symmetry -o symmetry.mp4 --media_dir out/manim-media-final -r 1920,1080 --fps 30 -v WARNING
+Manim Community v0.22.1
+
+[info] 5 فونت ثبت شد از /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/fonts
+
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m edge_tts --voice fa-IR-DilaraNeural --text نمودار هر تابع درجه دوم یک سهمی است و کاملاً قرینه است. اگر از نقطه‌ای به نام رأس، یک خط عمودی بکشی، دو طرف سهمی مثل آینه روی هم می‌افتند. این خط، محور تقارن است. --write-media out/narration/symmetry.mp3
+[quadratic-vertex] $ /usr/bin/ffmpeg -y -v error -i out/manim-media-final/videos/scenes/1080p30/symmetry.mp4 -i out/narration/symmetry.mp3 -filter_complex [0:v]tpad=stop_mode=clone:stop_duration=7.228,trim=duration=13.728,setpts=PTS-STARTPTS[v];[1:a]apad,atrim=duration=13.728,asetpts=PTS-STARTPTS[a] -map [v] -map [a] -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -profile:v high -c:a aac -b:a 160k -ar 48000 out/segments/segment-02-symmetry.mp4
+[quadratic-vertex] final صحنه‌ی 2 (Symmetry): ویدیو 6.5s صدا 13.7s
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m manim render /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/scenes.py MainExample -o main-example.mp4 --media_dir out/manim-media-final -r 1920,1080 --fps 30 -v WARNING
+Manim Community v0.22.1
+
+[info] 5 فونت ثبت شد از /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/fonts
+
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m edge_tts --voice fa-IR-DilaraNeural --text مثال اصلی ما: ایگرگ برابر ایکس به توان دو، منهای چهار ایکس، به‌علاوه‌ی سه. چون ضریب ایکس دو، یعنی یک، مثبت است، دهانه رو به بالا باز می‌شود و رأس، پایین‌ترین نقطه‌ی نمودار است. --write-media out/narration/main-example.mp3
+[quadratic-vertex] $ /usr/bin/ffmpeg -y -v error -i out/manim-media-final/videos/scenes/1080p30/main-example.mp4 -i out/narration/main-example.mp3 -filter_complex [0:v]tpad=stop_mode=clone:stop_duration=5.108,trim=duration=13.008,setpts=PTS-STARTPTS[v];[1:a]apad,atrim=duration=13.008,asetpts=PTS-STARTPTS[a] -map [v] -map [a] -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -profile:v high -c:a aac -b:a 160k -ar 48000 out/segments/segment-03-main-example.mp4
+[quadratic-vertex] final صحنه‌ی 3 (MainExample): ویدیو 7.9s صدا 13.0s
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m manim render /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/scenes.py FindH -o find-h.mp4 --media_dir out/manim-media-final -r 1920,1080 --fps 30 -v WARNING
+Manim Community v0.22.1
+
+[info] 5 فونت ثبت شد از /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/fonts
+
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m edge_tts --voice fa-IR-DilaraNeural --text طول رأس از فرمول اچ برابر منفی ب تقسیم بر دو آ به دست می‌آید. این‌جا دو منفی داریم؛ حواست باشد و با پرانتز بنویس تا اچ برابر دو شود. پس محور تقارن، خط ایکس برابر دو است. --write-media out/narration/find-h.mp3
+[quadratic-vertex] $ /usr/bin/ffmpeg -y -v error -i out/manim-media-final/videos/scenes/1080p30/find-h.mp4 -i out/narration/find-h.mp3 -filter_complex [0:v]tpad=stop_mode=clone:stop_duration=6.556,trim=duration=13.656,setpts=PTS-STARTPTS[v];[1:a]apad,atrim=duration=13.656,asetpts=PTS-STARTPTS[a] -map [v] -map [a] -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -profile:v high -c:a aac -b:a 160k -ar 48000 out/segments/segment-04-find-h.mp4
+[quadratic-vertex] final صحنه‌ی 4 (FindH): ویدیو 7.1s صدا 13.7s
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m manim render /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/scenes.py FindK -o find-k.mp4 --media_dir out/manim-media-final -r 1920,1080 --fps 30 -v WARNING
+Manim Community v0.22.1
+
+[info] 5 فونت ثبت شد از /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/fonts
+
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m edge_tts --voice fa-IR-DilaraNeural --text حالا اچ را در خود معادله بگذار تا کا به دست آید: چهار منهای هشت به‌علاوه‌ی سه می‌شود منفی یک. رأس، نقطه‌ی دو و منفی یک است؛ و شکل رأس تابع می‌شود: ایگرگ برابر ایکس منهای دو به توان دو، منهای یک. --write-media out/narration/find-k.mp3
+[quadratic-vertex] $ /usr/bin/ffmpeg -y -v error -i out/manim-media-final/videos/scenes/1080p30/find-k.mp4 -i out/narration/find-k.mp3 -filter_complex [0:v]tpad=stop_mode=clone:stop_duration=6.756,trim=duration=14.856,setpts=PTS-STARTPTS[v];[1:a]apad,atrim=duration=14.856,asetpts=PTS-STARTPTS[a] -map [v] -map [a] -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -profile:v high -c:a aac -b:a 160k -ar 48000 out/segments/segment-05-find-k.mp4
+[quadratic-vertex] final صحنه‌ی 5 (FindK): ویدیو 8.1s صدا 14.9s
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m manim render /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/scenes.py Roots -o roots.mp4 --media_dir out/manim-media-final -r 1920,1080 --fps 30 -v WARNING
+Manim Community v0.22.1
+
+[info] 5 فونت ثبت شد از /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/fonts
+
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m edge_tts --voice fa-IR-DilaraNeural --text ریشه‌ها یعنی جاهایی که سهمی محور افقی را قطع می‌کند. با تجزیه، ایکس برابر یک یا سه به دست می‌آید؛ و برخورد با محور عمودی در عدد سه است. --write-media out/narration/roots.mp3
+[quadratic-vertex] $ /usr/bin/ffmpeg -y -v error -i out/manim-media-final/videos/scenes/1080p30/roots.mp4 -i out/narration/roots.mp3 -filter_complex [0:v]tpad=stop_mode=clone:stop_duration=3.952,trim=duration=10.752,setpts=PTS-STARTPTS[v];[1:a]apad,atrim=duration=10.752,asetpts=PTS-STARTPTS[a] -map [v] -map [a] -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -profile:v high -c:a aac -b:a 160k -ar 48000 out/segments/segment-06-roots.mp4
+[quadratic-vertex] final صحنه‌ی 6 (Roots): ویدیو 6.8s صدا 10.8s
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m manim render /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/scenes.py ShortcutDelta -o shortcut-delta.mp4 --media_dir out/manim-media-final -r 1920,1080 --fps 30 -v WARNING
+Manim Community v0.22.1
+
+[info] 5 فونت ثبت شد از /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/fonts
+
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m edge_tts --voice fa-IR-DilaraNeural --text یک راه سریع برای چک‌کردن: طول رأس، دقیقاً میانگین دو ریشه است. و علامت دلتا می‌گوید سهمی چند بار محور را قطع می‌کند؛ این‌جا دلتا مثبت است، پس دو ریشه داریم. --write-media out/narration/shortcut-delta.mp3
+[quadratic-vertex] $ /usr/bin/ffmpeg -y -v error -i out/manim-media-final/videos/scenes/1080p30/shortcut-delta.mp4 -i out/narration/shortcut-delta.mp3 -filter_complex [0:v]tpad=stop_mode=clone:stop_duration=3.728,trim=duration=11.928,setpts=PTS-STARTPTS[v];[1:a]apad,atrim=duration=11.928,asetpts=PTS-STARTPTS[a] -map [v] -map [a] -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -profile:v high -c:a aac -b:a 160k -ar 48000 out/segments/segment-07-shortcut-delta.mp4
+[quadratic-vertex] final صحنه‌ی 7 (ShortcutDelta): ویدیو 8.2s صدا 11.9s
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m manim render /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/scenes.py ReverseBall -o reverse-ball.mp4 --media_dir out/manim-media-final -r 1920,1080 --fps 30 -v WARNING
+Manim Community v0.22.1
+
+[info] 5 فونت ثبت شد از /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/fonts
+
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m edge_tts --voice fa-IR-DilaraNeural --text حالا دهانه را برعکس کن؛ مثل مسیر توپ. ضریب ایکس دو منفی است، پس سهمی رو به پایین باز می‌شود و رأس بالاترین نقطه است — همان اوج توپ! رأس این سهمی، سه و چهار است و ریشه‌هایش یک و پنج‌اند. --write-media out/narration/reverse-ball.mp3
+[quadratic-vertex] $ /usr/bin/ffmpeg -y -v error -i out/manim-media-final/videos/scenes/1080p30/reverse-ball.mp4 -i out/narration/reverse-ball.mp3 -filter_complex [0:v]tpad=stop_mode=clone:stop_duration=6.144,trim=duration=14.544,setpts=PTS-STARTPTS[v];[1:a]apad,atrim=duration=14.544,asetpts=PTS-STARTPTS[a] -map [v] -map [a] -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -profile:v high -c:a aac -b:a 160k -ar 48000 out/segments/segment-08-reverse-ball.mp4
+[quadratic-vertex] final صحنه‌ی 8 (ReverseBall): ویدیو 8.4s صدا 14.5s
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m manim render /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/scenes.py Summary -o summary.mp4 --media_dir out/manim-media-final -r 1920,1080 --fps 30 -v WARNING
+Manim Community v0.22.1
+
+[info] 5 فونت ثبت شد از /home/runner/work/math-teach-skill/math-teach-skill/video/quadratic-vertex/fonts
+
+[quadratic-vertex] $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python -m edge_tts --voice fa-IR-DilaraNeural --text روش در سه قدم: ضرایب را بخوان، رأس را پیدا کن، بعد رسم کن و ریشه‌ها را مشخص کن. و دو خطای رایج را به خاطر بسپار: منفی فرمول را جا نینداز و برای عدد منفی پرانتز بگذار. حالا نوبت توست. --write-media out/narration/summary.mp3
+[quadratic-vertex] $ /usr/bin/ffmpeg -y -v error -i out/manim-media-final/videos/scenes/1080p30/summary.mp4 -i out/narration/summary.mp3 -filter_complex [0:v]tpad=stop_mode=clone:stop_duration=9.016,trim=duration=15.216,setpts=PTS-STARTPTS[v];[1:a]apad,atrim=duration=15.216,asetpts=PTS-STARTPTS[a] -map [v] -map [a] -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -profile:v high -c:a aac -b:a 160k -ar 48000 out/segments/segment-09-summary.mp4
+[quadratic-vertex] final صحنه‌ی 9 (Summary): ویدیو 6.2s صدا 15.2s
+[quadratic-vertex] $ /usr/bin/ffmpeg -y -v error -f concat -safe 0 -i out/concat.txt -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -profile:v high -c:a aac -b:a 160k -ar 48000 -movflags +faststart out/quadratic-vertex.mp4
+[quadratic-vertex] $ /usr/bin/ffmpeg -y -v error -ss 7.50 -i out/manim-media-final/videos/scenes/1080p30/find-k.mp4 -frames:v 1 -vf scale=960:-2 out/quadratic-vertex-poster.png
+[quadratic-vertex] گزارش: out/report.json
+[quadratic-vertex] مرحله‌ی final تمام شد
