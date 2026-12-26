@@ -109,18 +109,29 @@ def synth_to_wav(
     noise_scale: float = 0.667,
     noise_w_scale: float = 0.8,
     sentence_silence: float = 0.18,
+    speaker_id: int | None = None,
 ) -> Path:
-    """یک خط متن را به WAV تبدیل می‌کند."""
+    """یک خط متن را به WAV تبدیل می‌کند.
+
+    ``speaker_id`` برای مدل‌های چندگوینده (مثل alifthi/persian-TTS) استفاده می‌شود.
+    """
     piper = _piper()
-    model_path = ensure_model(voice_name)
+    model_path = ensure_model(voice_name) if not Path(voice_name).exists() else Path(voice_name)
     voice = piper.PiperVoice.load(str(model_path))
-    config = piper.SynthesisConfig(
+    options = dict(
         length_scale=length_scale,
         noise_scale=noise_scale,
         noise_w_scale=noise_w_scale,
         normalize_audio=True,
         sentence_silence=sentence_silence,
     )
+    if speaker_id is not None:
+        options["speaker_id"] = int(speaker_id)
+    try:
+        config = piper.SynthesisConfig(**options)
+    except TypeError:  # نسخه‌های قدیمی‌تر speaker_id ندارند
+        options.pop("speaker_id", None)
+        config = piper.SynthesisConfig(**options)
     wav_path.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(wav_path), "wb") as handle:
         voice.synthesize_wav(text, handle, syn_config=config)

@@ -3,7 +3,8 @@
 یک منحنی، دو نقطه، یک خط قاطع که آرام‌آرام مماس می‌شود و در پایان فرمول مشتق.
 همان زبان بصری ویدیوی معرفی: کاغذ گرم، سبز-آبی، اُخرایی و نقطهٔ طلایی همیشگی.
 
-رندر: Manim Community. گویندگی محلی (Piper) و زیرنویس در build.py اضافه می‌شوند.
+رندر: Manim Community. گویندگی محلی (Chatterbox فارسی، صدای voice1) و زیرنویس
+در build.py اضافه می‌شوند؛ بازهٔ صحنه‌ها از طول واقعی صدا می‌آید.
 """
 
 from __future__ import annotations
@@ -32,9 +33,30 @@ FONT_NAME = os.environ.get("INTRO_FONT", "Vazirmatn")
 FRAME_W = config.frame_width
 FRAME_H = config.frame_height
 
-# بازه‌ی صحنه‌ها (ثانیه) — گویندگی با همین ریتم نوشته شده است
-SEG = [(0.0, 9.0), (9.0, 18.0), (18.0, 28.0), (28.0, 38.0), (38.0, 48.0), (48.0, 58.0)]
-TOTAL = SEG[-1][1]
+# بازه‌ی صحنه‌ها (ثانیه) — پیش‌فرض؛ build.py در صورت نیاز فایل زمان‌بندی
+# واقعیِ گویندگی را در LESSON_TIMING می‌دهد تا تصویر و صدا دقیقاً هم‌طول شوند.
+DEFAULT_SEG = [(0.0, 6.7), (6.7, 13.4), (13.4, 20.2), (20.2, 27.0), (27.0, 33.8), (33.8, 41.0)]
+
+
+def _load_timing() -> tuple[list[tuple[float, float]], float]:
+    path = os.environ.get("LESSON_TIMING")
+    if path:
+        try:
+            import json
+
+            data = json.loads(Path(path).read_text(encoding="utf-8"))
+            seg = [(float(a), float(b)) for a, b in data["seg"]]
+            if seg:
+                return seg, float(data.get("total", seg[-1][1]))
+        except Exception as exc:  # pragma: no cover
+            print(f"[warn] زمان‌بندی خوانده نشد ({exc})؛ پیش‌فرض استفاده می‌شود")
+    return DEFAULT_SEG, DEFAULT_SEG[-1][1]
+
+
+SEG, TOTAL = _load_timing()
+
+# ضریب سرعت پویانمایی: با کوتاه‌تر شدن صحنه‌ها از build.py تنظیم می‌شود
+SPEED = float(os.environ.get("LESSON_SPEED", "1") or 1)
 
 X_START = 1.0  # نقطهٔ A
 H_START = 0.9  # فاصلهٔ اولیهٔ نقطهٔ B
@@ -103,7 +125,7 @@ class DerivativeTangent(Scene):
         return 0.95 - 0.35 * progress
 
     def anim(self, *anims, run_time: float = 1.0, rate_func=None, **kwargs):
-        rt = max(0.18, run_time * self.tempo())
+        rt = max(0.16, run_time * self.tempo() * SPEED)
         kw = dict(kwargs)
         kw["rate_func"] = ramp if rate_func is None else rate_func
         self.play(*anims, run_time=rt, **kw)

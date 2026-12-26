@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مقایسهٔ صداهای فارسی · مرحلهٔ دوم</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem 3rem;
+      background: #f6f1e7;
+      color: #241f1a;
+      font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.8;
+    }
+    main { max-width: 52rem; margin: 0 auto; }
+    h1 { font-size: 1.4rem; margin: 0 0 .4rem; }
+    p.lead { margin: 0 0 1.6rem; color: #524940; font-size: .95rem; }
+    section { margin-bottom: 1.6rem; }
+    h2 { font-size: 1.05rem; margin: 0 0 .6rem; color: #2b5c59; }
+    article {
+      background: #fcf9f3;
+      border: 1px solid #e0d5c2;
+      border-radius: .9rem;
+      padding: .8rem 1rem;
+      margin-bottom: .6rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: .4rem .8rem;
+      align-items: center;
+    }
+    .name { font-weight: 700; }
+    .meta { color: #6e6256; font-size: .82rem; }
+    audio { width: 220px; max-width: 100%; }
+    code { background: #efe8da; padding: .1rem .35rem; border-radius: .3rem; font-size: .85em; }
+    .text { margin: 1.5rem 0 0; padding: 1rem; background: #efe8da; border-radius: .8rem; font-size: .9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>مقایسهٔ صداهای فارسی — مرحلهٔ دوم</h1>
+  <p class="lead">
+    هر سه مدل روی ماشین خودمان (GitHub Actions) و بدون هیچ سرویس ابری اجرا شدند. همهٔ نمونه‌ها با
+    همان دو جملهٔ واقعی ویدیوی درس خوانده شده‌اند تا هم صدا و هم ریتم مکث‌ها سنجیده شود.
+  </p>
+
+  <section>
+    <h2>Chatterbox فارسی (amirzandi/Chatterbox-Persian-TTS) — فاین‌تیون ۴۱۷ ساعته، MIT</h2>
+    <article>
+      <div>
+        <div class="name">صدای مرجع ۱ (voice1)</div>
+        <div class="meta">۱۶٫۹ ثانیه · جنسیت/لحن از نمونهٔ خود مخزن مدل</div>
+      </div>
+      <audio controls preload="none" src="./chatterbox_voice1.mp3"></audio>
+    </article>
+    <article>
+      <div>
+        <div class="name">صدای مرجع ۲ (voice2)</div>
+        <div class="meta">۲۳٫۲ ثانیه · آرام‌تر و کشیده‌تر</div>
+      </div>
+      <audio controls preload="none" src="./chatterbox_voice2.mp3"></audio>
+    </article>
+  </section>
+
+  <section>
+    <h2>alifthi/persian-TTS — VITS سازگار با Piper، ۷ گوینده (CC-BY-4.0)</h2>
+    <article>
+      <div><div class="name">گویندهٔ ۰</div><div class="meta">۲۰٫۴ ثانیه</div></div>
+      <audio controls preload="none" src="./alifthi_s0.mp3"></audio>
+    </article>
+    <article>
+      <div><div class="name">گویندهٔ ۱</div><div class="meta">۲۰٫۸ ثانیه</div></div>
+      <audio controls preload="none" src="./alifthi_s1.mp3"></audio>
+    </article>
+    <article>
+      <div><div class="name">گویندهٔ ۲</div><div class="meta">۱۹٫۷ ثانیه</div></div>
+      <audio controls preload="none" src="./alifthi_s2.mp3"></audio>
+    </article>
+    <article>
+      <div><div class="name">گویندهٔ ۳</div><div class="meta">۱۸٫۵ ثانیه</div></div>
+      <audio controls preload="none" src="./alifthi_s3.mp3"></audio>
+    </article>
+    <article>
+      <div><div class="name">گویندهٔ ۴</div><div class="meta">۱۷٫۸ ثانیه</div></div>
+      <audio controls preload="none" src="./alifthi_s4.mp3"></audio>
+    </article>
+    <article>
+      <div><div class="name">گویندهٔ ۵</div><div class="meta">۱۷٫۱ ثانیه · تندترین</div></div>
+      <audio controls preload="none" src="./alifthi_s5.mp3"></audio>
+    </article>
+    <article>
+      <div><div class="name">گویندهٔ ۶</div><div class="meta">۱۷٫۷ ثانیه</div></div>
+      <audio controls preload="none" src="./alifthi_s6.mp3"></audio>
+    </article>
+  </section>
+
+  <section>
+    <h2>facebook/mms-tts-fas — VITS از Meta، گویندهٔ ثابت</h2>
+    <article>
+      <div><div class="name">mms_fas</div><div class="meta">۲۳٫۰ ثانیه · ۱۶ کیلوهرتز</div></div>
+      <audio controls preload="none" src="./mms_fas.mp3"></audio>
+    </article>
+  </section>
+
+  <p class="text">
+    متن نمونه: «در نقطهٔ یک و یک، شیب مماس دو می‌شود، پس معادلهٔ خط مماس می‌شود ایگرگ برابر دو ایکس
+    منهای یک، خطی که در همان نقطه فقط منحنی را لمس می‌کند. و این‌جاست که به جانِ مطلب می‌رسیم، مشتق
+    همین شیب خط مماس است، ابزاری که نرخ تغییر را در هر لحظه به ما می‌گوید.»
+  </p>
+  <p class="lead" style="margin-top:1rem">
+    انتخاب هر صدا با <code>TTS_ENGINE</code> و <code>TTS_VOICE</code> انجام می‌شود؛ بعد از انتخاب،
+    ویدیوی مشتق با آن صدا و با مکث‌های پیوسته (بدون سکوت‌های ۴ ثانیه‌ای) دوباره ساخته می‌شود.
+  </p>
+</main>
+</body>
+</html>

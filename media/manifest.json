@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "intro": {
     "available": true,
     "hero": {
@@ -35,11 +35,11 @@
     "mp4": "./media/derivative-tangent.mp4",
     "vtt": "./media/derivative-tangent.fa.vtt",
     "poster": "./media/derivative-tangent-poster.webp",
-    "duration": "0:58",
-    "size": "2.3MB (mp4) + 5.8MB (webm)",
+    "duration": "0:37",
+    "size": "1.58MB (mp4) + 3.58MB (webm)",
     "language": "fa",
-    "voice": "fa_IR-gyro-medium (مدل محلی Piper؛ روی رانر خودمان اجرا می‌شود)",
-    "note": "منبع webm (VP9) اول می‌آید تا مرورگرهای بدون کدک H.264 هم پخش کنند؛ صدا از مدل محلی Piper و زیرنویس از متن گویندگی ساخته شده است."
+    "voice": "chatterbox:voice1 (amirzandi/Chatterbox-Persian-TTS، MIT؛ روی رانر خودمان)",
+    "note": "منبع webm (VP9) اول می‌آید تا مرورگرهای بدون کدک H.264 هم پخش کنند. گویندگی با مدل محلی Chatterbox فارسی (صدای voice1) و زیرنویس از متن گویندگی ساخته شده؛ بازهٔ صحنه‌ها از طول واقعی صدا می‌آید، پس مکث اضافه بین جمله‌ها نیست."
   },
   "quadraticVertex": {
     "available": true,

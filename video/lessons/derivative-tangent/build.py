@@ -3,8 +3,9 @@
 
 مرحله‌ها:
   1) ساخت فونت TTF از woff2 موجود در ریپو (برای Pango/Manim)
-  2) گویندگی فارسی با مدل محلی Piper — بدون هیچ API ابری
-     (صدا با متغیر PIPER_VOICE یا خروجی `python -m video.tts.piper_engine voices` انتخاب می‌شود)
+  2) گویندگی فارسی با مدل محلی — بدون هیچ API ابری
+     پیش‌فرض: ``chatterbox`` با صدای ``voice1`` از ``amirzandi/Chatterbox-Persian-TTS``
+     (تغییر با متغیرهای TTS_ENGINE و TTS_VOICE؛ مثلاً piper یا hf یا mms)
   3) موسیقی آزاد: پد محیطی ساخته‌شده با numpy
   4) رندر صحنه با Manim Community
   5) ترکیب صدا، ساخت MP4/WebM/کاور/نسخه‌ی عمودی و زیرنویس VTT
@@ -20,6 +21,7 @@ import argparse
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -34,30 +36,46 @@ FONT_SRC = ROOT / "vendor" / "vazirmatn" / "fonts"
 FONT_OUT = HERE / "fonts"
 
 FPS = 30
-TOTAL = 58.0
-VOICE = os.environ.get("PIPER_VOICE", "fa_IR-gyro-medium")
+TOTAL = 34.0
+# گویندگی: پیش‌فرض چترباکس فارسی (صدای natural)؛ همه موتورها محلی اجرا می‌شوند
+ENGINE = os.environ.get("TTS_ENGINE", "chatterbox").strip().lower()
+DEFAULT_VOICES = {
+    "chatterbox": "voice1",
+    "piper": "fa_IR-gyro-medium",
+    "hf": "alifthi_s0",
+    "mms": "mms_fas",
+}
+VOICE = (
+    os.environ.get("TTS_VOICE")
+    or os.environ.get("PIPER_VOICE")
+    or DEFAULT_VOICES.get(ENGINE, "")
+).strip()
 
 # متن گویندگی و زمان شروع هر خط (ثانیه) — با بازه‌های صحنه در scenes.py هم‌خوان است
-NARRATION = [
-    ("s1", "شیب منحنی در یک نقطه یعنی چه؟ برویم سراغ سهمی و نقطهٔ یک و یک.", 0.6),
-    ("s2", "دو نقطه روی منحنی انتخاب می‌کنیم؛ خطی که از هر دو می‌گذرد، خط قاطع است.", 9.6),
-    ("s3", "نقطهٔ دوم را آرام نزدیک می‌آوریم؛ خط قاطع کم‌کم به خط مماس تبدیل می‌شود.", 18.6),
-    ("s4", "شیب قاطع می‌شود دو ایکس به‌علاوهٔ اچ؛ وقتی اچ به صفر برسد، شیب مماس دو ایکس می‌شود.", 28.6),
-    ("s5", "در نقطهٔ یک و یک شیب دو است؛ پس خط مماس می‌شود ایگرگ برابر دو ایکس منهای یک.", 38.6),
-    ("s6", "مشتق، شیب خط مماس است. ریاضی را تماشا کن.", 48.8),
+# متن هر صحنه یک نفسِ پیوسته است (ویرگول به‌جای نقطه) تا مکثِ اضافه نماند.
+# زمان شروع هر خط پس از ساخت صدا و از روی طول واقعیِ آن محاسبه می‌شود.
+NARRATION: list[tuple[str, str, float | None]] = [
+    ("s1", "شیب منحنی در یک نقطه یعنی چه؟ سهمیِ ایکس مربع و نقطهٔ یک و یک را برداریم.", None),
+    ("s2", "یک نقطهٔ دوم می‌گذاریم و خط قاطع را از هر دو می‌کشیم، شیبش تغییر ارتفاع بر تغییر افق است.", None),
+    ("s3", "نقطهٔ دوم را نزدیک می‌آوریم، قاطع به منحنی می‌چسبد و در حد، خط مماس می‌شود.", None),
+    ("s4", "شیب قاطع دو ایکس به علاوهٔ اچ است، با صفر شدن اچ، شیب مماس دو ایکس می‌ماند.", None),
+    ("s5", "در نقطهٔ یک و یک شیب دو است، پس مماس می‌شود ایگرگ مساوی دو ایکس منهای یک.", None),
+    ("s6", "و این یعنی مشتق، همان شیب خط مماس.", None),
 ]
 
-# بازه‌ی هر صحنه برای زیرنویس
-SCENE_SPANS = [
-    ("شیب در یک نقطه", 0.0, 9.0),
-    ("خط قاطع", 9.0, 18.0),
-    ("قاطع نزدیک می‌شود", 18.0, 28.0),
-    ("فرمول مشتق", 28.0, 38.0),
-    ("خط مماس در A", 38.0, 48.0),
-    ("مشتق = شیب مماس", 48.0, 58.0),
-]
+LEAD_IN = 0.5      # پیش از اولین جمله
+GAP = 0.5          # بین دو جمله (کوتاه: مکثِ اضافه نماند)
+TAIL = 1.6         # نگه‌داشتن کارت پایانی بعد از آخرین جمله
+MIN_SCENE = 5.6    # کمترین زمان هر صحنه تا پویانمایی‌ها جا شوند
+MAX_GAP = 1.0      # بیشترین مکث بین دو جمله (فاصلهٔ اضافه در پایان پخش می‌شود)
+DESIGN_SCENE = 9.5  # طول صحنه‌ای که پویانمایی‌ها برایش تنظیم شده‌اند
+MAX_TOTAL = 42.5   # سقف طول ویدیو؛ بیشتر از این، گویندگی کمی جمع می‌شود
+TRIM = 0.10        # سکوتی که از دو سر هر خط زده می‌شود (ثانیه)
+EST_RATE = 3.6     # کلمه بر ثانیه برای برآورد طول، وقتی صدای واقعی در دست نیست
 
-STORYBOARD_TIMES = [4.5, 13.5, 23.0, 33.0, 43.0, 54.0]
+# بازه‌ی هر صحنه برای زیرنویس (پس از ساخت صدا با plan_timing پر می‌شود)
+SCENE_SPANS: list[tuple[str, float, float]] = []
+STORYBOARD_TIMES: list[float] = [4.0, 10.5, 17.0, 23.5, 30.0, 37.0]
 
 
 def log(message: str) -> None:
@@ -177,24 +195,242 @@ def prepare_fonts() -> Path:
 # ---------------------------------------------------------------------------
 
 
+def plan_timing(clips: list[dict] | None = None, out_dir: Path | None = None) -> dict:
+    """زمان‌بندی صحنه‌ها را از طول واقعی گویندگی می‌سازد.
+
+    نتیجه: نه سکوتِ چندثانیه‌ای بین جمله‌ها می‌ماند، نه تصویر از صدا جدا می‌شود.
+    """
+    global TOTAL, STORYBOARD_TIMES, SCENE_SPANS
+
+    durations = {clip["key"]: max(0.0, float(clip["duration"])) for clip in (clips or [])}
+    line_count = len(NARRATION)
+    estimated = [
+        round(max(1.6, len(text.split()) / EST_RATE), 3) for _key, text, _start in NARRATION
+    ]
+    # خطی که صدایش ساخته نشده (مثلاً --skip-tts)، با برآوردِ تعداد کلمه زمان می‌گیرد
+    need = [
+        durations[key] if durations.get(key) else estimated[index]
+        for index, (key, _text, _start) in enumerate(NARRATION)
+    ]
+    measured = sum(1 for index, (key, _t, _s) in enumerate(NARRATION) if durations.get(key))
+    for index, (key, _text, _start) in enumerate(NARRATION):
+        durations[key] = need[index]
+
+    # اگر پویانمایی هر صحنه به کمترین زمان (MIN_SCENE) نیاز دارد، زیادیِ زمان
+    # بین جمله‌ها (تا سقف MAX_GAP) و کارت پایانی پخش می‌شود تا نه جمله‌ها به هم
+    # بچسبند و نه آخرِ ویدیو سکوتِ طولانی بماند.
+    natural_total = LEAD_IN + sum(need) + GAP * max(0, line_count - 1) + TAIL
+    min_total = MIN_SCENE * line_count
+    extra = max(0.0, min_total - natural_total)
+    gap = GAP
+    if extra > 0 and line_count > 1:
+        gap = min(MAX_GAP, GAP + extra / (line_count - 1))
+        extra -= (gap - GAP) * (line_count - 1)
+    tail = TAIL + max(0.0, extra)
+
+    starts: list[float] = []
+    cursor = LEAD_IN
+    for index in range(line_count):
+        starts.append(round(cursor, 3))
+        cursor += need[index] + gap
+    total = round(cursor - gap + tail, 3)
+
+    boundaries = [0.0]
+    for start in starts[1:]:
+        boundaries.append(round(max(boundaries[-1] + MIN_SCENE, start - gap / 2), 3))
+    seg = [[boundaries[index], 0.0] for index in range(len(starts))]
+    for index in range(len(seg) - 1):
+        seg[index][1] = boundaries[index + 1]
+    seg[-1][1] = round(max(seg[-2][1] + MIN_SCENE, total), 3)
+    total = seg[-1][1]
+
+    speed = max(0.55, min(1.0, (total / len(seg)) / DESIGN_SCENE))
+
+    NARRATION[:] = [
+        (key, text, starts[index]) for index, (key, text, _old) in enumerate(NARRATION)
+    ]
+    TOTAL = round(total, 3)
+    labels = ["پیش‌درآمد", "خط قاطع", "حد", "جبر", "خط مماس", "جمع‌بندی"]
+    SCENE_SPANS = [
+        (labels[index], round(seg[index][0], 1), round(seg[index][1], 1))
+        for index in range(len(seg))
+    ]
+    STORYBOARD_TIMES = [round((a + b) / 2, 2) for a, b in seg]
+
+    timing = {
+        "seg": [[round(a, 3), round(b, 3)] for a, b in seg],
+        "total": TOTAL,
+        "speed": round(speed, 3),
+        "starts": starts,
+        "durations": durations,
+        "measured_lines": measured,
+        "gap": round(gap, 3),
+        "tail": round(tail, 3),
+        "engine": ENGINE,
+        "voice": VOICE,
+    }
+    if out_dir is not None:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        path = out_dir / "timing.json"
+        path.write_text(json.dumps(timing, ensure_ascii=False, indent=2), encoding="utf-8")
+        os.environ["LESSON_TIMING"] = str(path)
+    os.environ["LESSON_SPEED"] = f"{speed:.3f}"
+    if clips:
+        by_key = {clip["key"]: clip for clip in clips}
+        for key, _text, start in NARRATION:
+            if key in by_key:
+                by_key[key]["start"] = start
+    log(
+        f"زمان‌بندی: {TOTAL:.1f}s، سرعت پویانمایی {speed:.2f}، "
+        f"صحنه‌ها {[round(b - a, 1) for a, b in seg]}"
+    )
+    return timing
+
+
+def poster_moment() -> float:
+    """لحظه‌ای که خط مماس و فرمول روی صفحه کامل است (برای کاور)."""
+    first, last = SCENE_SPANS[4][1], SCENE_SPANS[4][2]
+    return round(max(first + 1.2, min(TOTAL - 1.2, last - 1.0)), 2)
+
+
+def _ffmpeg_quiet(args: list[str]) -> bool:
+    """اجرای ffmpeg بدون پرتاب خطا؛ True اگر موفق بود."""
+    try:
+        exe = ffmpeg_bin()
+    except SystemExit:
+        return False
+    result = subprocess.run(
+        [exe, "-y", "-hide_banner", "-loglevel", "error", *args],
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        log(f"[warn] ffmpeg: {result.stderr.strip()[:200]}")
+        return False
+    return True
+
+
+def trim_silence(wav: Path) -> Path:
+    """سکوت دو سر هر خط را می‌زند تا مکثِ اضافه بین جمله‌ها نماند."""
+    tmp = wav.with_name(wav.stem + ".trim.wav")
+    graph = (
+        "silenceremove=start_periods=1:start_threshold=-45dB:"
+        f"start_silence={TRIM:.2f}:stop_periods=-1:stop_threshold=-45dB:"
+        f"stop_silence={TRIM:.2f}"
+    )
+    ok = _ffmpeg_quiet(
+        ["-i", str(wav), "-af", graph, "-ac", "1", "-ar", "44100", "-c:a", "pcm_s16le", str(tmp)]
+    )
+    if not ok or not tmp.exists() or tmp.stat().st_size <= 44:
+        tmp.unlink(missing_ok=True)
+        return wav
+    tmp.replace(wav)
+    return wav
+
+
+def speed_up(wav: Path, factor: float) -> Path:
+    """گویندگی را کمی جمع می‌کند (بدون تغییر زیر و بمی) تا ویدیو از حد نگذرد."""
+    if factor <= 1.01:
+        return wav
+    tmp = wav.with_name(wav.stem + ".fast.wav")
+    ok = _ffmpeg_quiet(
+        ["-i", str(wav), "-filter:a", f"atempo={factor:.3f}", "-ac", "1", "-ar", "44100",
+         "-c:a", "pcm_s16le", str(tmp)]
+    )
+    if not ok or not tmp.exists() or tmp.stat().st_size <= 44:
+        tmp.unlink(missing_ok=True)
+        return wav
+    tmp.replace(wav)
+    return wav
+
+
+def speaker() -> tuple[str, str]:
+    """موتور و صدای گویندگی؛ اگر موتور پیش‌فرض نصب نبود، به Piper برمی‌گردیم."""
+    global ENGINE, VOICE
+
+    if ENGINE == "chatterbox":
+        try:
+            import chatterbox  # noqa: F401,PLC0415
+        except Exception as exc:
+            log(f"[warn] chatterbox در دسترس نیست ({exc})؛ گویندگی با piper انجام می‌شود")
+            ENGINE = "piper"
+            VOICE = os.environ.get("PIPER_VOICE", DEFAULT_VOICES["piper"])
+    return ENGINE, VOICE
+
+
+def _concat_wavs(parts: list[Path], target: Path) -> Path:
+    """چسباندن چند WAV هم‌فرمت (برای وقتی یک جمله را تکه‌تکه می‌خوانیم)."""
+    with wave.open(str(target), "wb") as out:
+        first = True
+        for part in parts:
+            with wave.open(str(part), "rb") as handle:
+                if first:
+                    out.setnchannels(handle.getnchannels())
+                    out.setsampwidth(handle.getsampwidth())
+                    out.setframerate(handle.getframerate())
+                    first = False
+                out.writeframes(handle.readframes(handle.getnframes()))
+    return target
+
+
+def synth_robust(text: str, wav: Path, engine: str, voice: str, attempts: int = 3) -> float:
+    """گویندگی یک خط با چند تلاش؛ اگر مدل خطا داد، جمله به تکه‌های کوتاه شکسته می‌شود."""
+    from video.tts import speak  # noqa: PLC0415
+
+    last: object = "نامشخص"
+    for attempt in range(1, attempts + 1):
+        try:
+            speak.synth_line(text, wav, voice=voice or None, engine=engine)
+            trim_silence(wav)
+            duration = speak.wav_seconds(wav)
+            if duration > 0.6:
+                return duration
+            last = "خروجی خالی"
+        except Exception as exc:  # noqa: BLE001 - خطای مدل/توکنایزر
+            last = exc
+            log(f"[warn] تلاش {attempt} برای گویندگی شکست خورد ({exc})")
+    parts = [piece.strip() for piece in re.split(r"[،؛:]", text) if piece.strip()]
+    if len(parts) > 1:
+        log(f"[info] جمله به {len(parts)} تکهٔ کوتاه شکسته شد تا صدا ساخته شود")
+        pieces: list[Path] = []
+        for index, part in enumerate(parts):
+            piece = wav.with_name(f"{wav.stem}-part{index + 1}.wav")
+            speak.synth_line(part, piece, voice=voice or None, engine=engine)
+            trim_silence(piece)
+            pieces.append(piece)
+        _concat_wavs(pieces, wav)
+        for piece in pieces:
+            piece.unlink(missing_ok=True)
+        duration = speak.wav_seconds(wav)
+        if duration > 0.6:
+            return duration
+    raise RuntimeError(str(last))
+
+
 def synthesize(out_dir: Path) -> list[dict]:
-    """گویندگی با مدل محلی Piper؛ اگر مدل صدا نبود، خط بی‌صدا می‌ماند."""
+    """گویندگی محلی با موتور انتخاب‌شده؛ طول هر خط از خودِ صدا اندازه‌گیری می‌شود."""
     sys.path.insert(0, str(ROOT))
-    from video.tts import piper_engine  # noqa: PLC0415
+    from video.tts import speak  # noqa: PLC0415
 
     tts_dir = out_dir / "tts"
     tts_dir.mkdir(parents=True, exist_ok=True)
-    voice_name = piper_engine.resolve_voice(VOICE)
-    log(f"گویندگی محلی با صدای {voice_name}")
+    engine, voice = speaker()
+    log(f"گویندگی محلی با موتور {engine} و صدای {voice or 'پیش‌فرض'}")
+
     clips: list[dict] = []
     for key, text, start in NARRATION:
         wav = tts_dir / f"{key}.wav"
+        expected = max(1.6, len(text.split()) / EST_RATE)
         duration = 0.0
         try:
-            piper_engine.synth_to_wav(text, wav, voice_name, length_scale=0.98)
-            duration = piper_engine.wav_seconds(wav)
+            duration = synth_robust(text, wav, engine, voice)
+            if duration > expected * 1.9:
+                # خروجی پرت (تکرار/کشیدگی): یک بار دیگر خوانده می‌شود
+                log(f"[warn] {key} خروجی پرت داد ({duration:.1f}s ≈ {expected:.1f}s)؛ یک بار دیگر")
+                duration = synth_robust(text, wav, engine, voice)
         except Exception as exc:  # pragma: no cover - مدل/شبکه
             log(f"[warn] گویندگی {key} شکست خورد ({exc}); این خط بی‌صدا می‌ماند")
+            duration = 0.0
         clips.append(
             {
                 "key": key,
@@ -204,8 +440,21 @@ def synthesize(out_dir: Path) -> list[dict]:
                 "file": str(wav) if duration > 0 else None,
             }
         )
-        log(f"گویندگی {key}: {duration:.2f}s")
-    (out_dir / "voice.txt").write_text(voice_name + "\n", encoding="utf-8")
+        log(f"گویندگی {key}: {duration:.2f}s (برآورد {expected:.2f}s)")
+
+    # سقف طول: اگر مجموع گویندگی از بودجهٔ MAX_TOTAL بیشتر شد، همهٔ خط‌ها کمی جمع می‌شوند
+    speech = sum(clip["duration"] for clip in clips)
+    budget = MAX_TOTAL - LEAD_IN - GAP * max(0, len(clips) - 1) - TAIL
+    if speech > budget > 0:
+        factor = min(1.3, speech / budget)
+        log(f"[info] گویندگی {speech:.1f}s از بودجهٔ {budget:.1f}s بیشتر است؛ {factor:.2f}× جمع می‌شود")
+        for clip in clips:
+            if clip["file"]:
+                path = Path(clip["file"])
+                speed_up(path, factor)
+                clip["duration"] = round(speak.wav_seconds(path), 3)
+
+    (out_dir / "voice.txt").write_text(f"{ENGINE}:{VOICE}\n", encoding="utf-8")
     return clips
 
 
@@ -214,7 +463,8 @@ def synthesize(out_dir: Path) -> list[dict]:
 # ---------------------------------------------------------------------------
 
 
-def make_music(path: Path, seconds: float = TOTAL) -> Path:
+def make_music(path: Path, seconds: float | None = None) -> Path:
+    seconds = float(seconds or TOTAL)
     rate = 44100
     t = np.linspace(0.0, seconds, int(rate * seconds), endpoint=False)
     # آکورد گرم لا ماژور با ارتعاش آرام
@@ -311,10 +561,10 @@ def mix_audio(video: Path, clips: list[dict], music: Path, target: Path) -> Path
         filters.append(
             "".join(mix_labels)
             + f"amix=inputs={len(mix_labels)}:duration=longest:normalize=0,"
-            + "alimiter=limit=0.95,aresample=48000[aout]"
+            + "alimiter=limit=0.95,aresample=48000,apad[aout]"
         )
     else:
-        filters.append("[amusic]alimiter=limit=0.95,aresample=48000[aout]")
+        filters.append("[amusic]alimiter=limit=0.95,aresample=48000,apad[aout]")
 
     cmd = [ffmpeg_bin(), "-y", *inputs, "-filter_complex", ";".join(filters),
            "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
@@ -450,8 +700,11 @@ def main() -> int:
     os.environ["INTRO_FONT_DIR"] = str(fonts_dir)
 
     clips = []
-    if args.stage == "final" and not args.skip_tts:
+    if not args.skip_tts:
+        # در استوری‌بورد هم صدا ساخته می‌شود تا بازهٔ صحنه‌ها با طول واقعی صدا هم‌خوان باشد
         clips = synthesize(out_dir)
+    plan_timing(clips, out_dir)
+    if clips:
         (out_dir / "timings.json").write_text(
             json.dumps(clips, ensure_ascii=False, indent=2), encoding="utf-8"
         )
@@ -479,23 +732,35 @@ def main() -> int:
 
     # مرحله‌ی نهایی
     raw = render_scene(media_dir, "1920,1080", FPS)
-    music = make_music(out_dir / "music.wav")
+    rendered = probe_duration(raw)
+    if rendered and rendered > TOTAL + 0.4:
+        log(
+            f"[warn] رندر {rendered:.1f}s از زمان‌بندی ({TOTAL:.1f}s) بلندتر شد؛ "
+            "پویانمایی یک صحنه جا نشده است"
+        )
+    music = make_music(out_dir / "music.wav", seconds=max(TOTAL, rendered or 0) + 1.0)
     with_audio = mix_audio(raw, clips, music, out_dir / "derivative-tangent-with-audio.mp4")
 
     name = "derivative-tangent"
     encode_mp4(with_audio, out_dir / f"{name}.mp4")
     encode_webm(with_audio, out_dir / f"{name}.webm", max_bytes=8 * 1024 * 1024)
     make_vertical(with_audio, out_dir / f"{name}-vertical.mp4")
-    make_poster(with_audio, out_dir / "poster.webp", at=43.5, width=1280)
-    make_poster(out_dir / f"{name}-vertical.mp4", out_dir / "poster-vertical.webp", at=43.5, width=720)
+    poster_at = poster_moment()
+    make_poster(with_audio, out_dir / "poster.webp", at=poster_at, width=1280)
+    make_poster(out_dir / f"{name}-vertical.mp4", out_dir / "poster-vertical.webp", at=poster_at, width=720)
     write_vtt(out_dir / f"{name}.fa.vtt", clips)
     extract_storyboard(with_audio, out_dir / "storyboard")
 
     durations = {clip["key"]: clip["duration"] for clip in clips}
     missing = [key for key, value in durations.items() if value <= 0]
     report = {
+        "engine": ENGINE,
         "voice": VOICE,
+        "voice_label": f"{ENGINE}:{VOICE}",
         "total_seconds": probe_duration(with_audio),
+        "planned_seconds": TOTAL,
+        "rendered_seconds": rendered,
+        "poster_at": poster_at,
         "files": {
             item.name: round(item.stat().st_size / 1024, 1)
             for item in (
