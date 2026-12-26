@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-26T05:06:22.696Z",
+  "startedAt": "2026-12-26T05:07:50.078Z",
   "runs": [
     {
       "name": "desktop",
@@ -62,7 +62,7 @@
         {
           "label": "desktop: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
           "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.30\"}"
+          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"hero-loop.webm\",\"fallback\":true,\"srcAttrCleared\":true,\"staticClass\":false,\"muted\":true,\"paused\":false,\"time\":\"2.41\"}"
         },
         {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
@@ -153,7 +153,7 @@
         {
           "label": "mobile: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
           "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.22\"}"
+          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"hero-loop.webm\",\"fallback\":true,\"srcAttrCleared\":true,\"staticClass\":false,\"muted\":true,\"paused\":false,\"time\":\"2.30\"}"
         },
         {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
@@ -172,7 +172,7 @@
         }
       ],
       "roundTrips": 10,
-      "consoleErrors": 2
+      "consoleErrors": 4
     },
     {
       "name": "reduced-motion",
@@ -333,7 +333,7 @@
         {
           "label": "absolute-value-geometry: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.55 dur=213s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2575,suspend@2575"
+          "detail": "error=none ready=4→4 t=1.53 dur=213s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2467,suspend@2467"
         },
         {
           "label": "absolute-value-geometry: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -358,7 +358,7 @@
         {
           "label": "quadratic-vertex: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.55 dur=117s play=playing | net=1 buf=2 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/quadratic-vertex.webm | events=progress@2429,suspend@2429"
+          "detail": "error=none ready=4→4 t=1.55 dur=117s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/quadratic-vertex.webm | events=progress@2382,suspend@2382,progress@2411,suspend@2411"
         },
         {
           "label": "quadratic-vertex: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -372,10 +372,10 @@
         }
       ],
       "roundTrips": 0,
-      "consoleErrors": 2
+      "consoleErrors": 3
     }
   ],
   "errors": [],
   "ok": true,
-  "finishedAt": "2026-12-26T05:07:00.315Z"
+  "finishedAt": "2026-12-26T05:08:25.818Z"
 }
