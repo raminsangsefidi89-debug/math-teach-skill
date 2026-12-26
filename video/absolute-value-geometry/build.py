@@ -1516,6 +1516,23 @@ def make_poster(rend: Render, out_dir: Path) -> None:
     log(f"کاور: {webp.name}")
 
 
+def generate_edge_narration(voice_name: str) -> str:
+    """ساخت گویندگی هر صحنه با صدای Neural فارسی Edge و ذخیره در narration/."""
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from video.tts.edge_engine import synth_to_mp3
+
+    log(f"ساخت گویندگی با Edge TTS — صدا: {voice_name}")
+    NARR_DIR.mkdir(parents=True, exist_ok=True)
+    for sc in SCENES:
+        mp3 = NARR_DIR / f"{sc.sid}.mp3"
+        synth_to_mp3(sc.text, mp3, voice_name)
+        if not mp3.exists():
+            raise SystemExit(f"ساخت گویندگی Edge برای {sc.sid} ناموفق بود؛ MP3 ساخته نشد")
+        log(f"گویندگی Edge ساخته شد: {sc.sid}")
+    return voice_name
+
+
 def generate_piper_narration(voice_name: str) -> str:
     """ساخت گویندگی هر صحنه با مدل محلی Piper و جایگزینی MP3های narration/.
 
@@ -1556,6 +1573,12 @@ def main() -> None:
     ap.add_argument("--site-crf", type=int, default=30)
     ap.add_argument("--no-site-copy", action="store_true", help="نسخه‌ی 720p داخل media/ نساز")
     ap.add_argument(
+        "--edge-voice",
+        default=None,
+        help="نام صدای Edge برای ساخت دوباره‌ی گویندگی (بهترین صدای فارسی: fa-IR-DilaraNeural)؛ "
+        "پیش‌فرض از متغیر محیطی EDGE_VOICE و بر Piper مقدم است",
+    )
+    ap.add_argument(
         "--piper-voice",
         default=None,
         help="نام صدای فارسی Piper برای ساخت دوباره‌ی گویندگی (مثل fa_IR-gyro-medium)؛ "
@@ -1567,10 +1590,14 @@ def main() -> None:
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # ۰) گویندگی تازه با Piper (اگر صدا خواسته شده باشد)
+    # ۰) گویندگی تازه (Edge مقدم بر Piper است؛ اگر صدا خواسته شده باشد)
     voice_label = "Arena TTS (fa) — صدای انتخاب‌شده‌ی کاربر"
+    requested_edge = args.edge_voice or os.environ.get("EDGE_VOICE") or None
     requested_voice = args.piper_voice or os.environ.get("PIPER_VOICE") or None
-    if requested_voice:
+    if requested_edge:
+        resolved_edge = generate_edge_narration(requested_edge)
+        voice_label = f"Microsoft Edge TTS (fa) — {resolved_edge}"
+    elif requested_voice:
         resolved_voice = generate_piper_narration(requested_voice)
         voice_label = f"Piper (مدل محلی) — {resolved_voice}"
 
