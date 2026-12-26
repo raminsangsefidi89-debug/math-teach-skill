@@ -6,9 +6,9 @@
   ✓ بدون خطای MediaError — none
   ✓ فایل بار می‌شود (readyState ≥ 2) — readyState=4 play=playing
   ✓ زمان ویدیو جلو می‌رود — currentTime=2.43s
-  ✓ طول ویدیو خوانده شد — 213 ثانیه
-  ✓ طول ویدیو با manifest می‌خواند — manifest=212s خوانده‌شده=213s تغییراتِ طول=0
-  ✓ برچسب طولِ پلیر همان عدد درست را نشان می‌دهد — برچسب=۳:۳۲ (باید ≈212s، durationchange=0)
+  ✓ طول ویدیو خوانده شد — 249 ثانیه
+  ✓ طول ویدیو با manifest می‌خواند — manifest=249s خوانده‌شده=249s تغییراتِ طول=0
+  ✓ برچسب طولِ پلیر همان عدد درست را نشان می‌دهد — برچسب=۴:۰۹ (باید ≈249s، durationchange=0)
   ✓ زیرنویس فارسی بسته شده — http://127.0.0.1:8124/math-teach-skill/media/absolute-value-geometry.fa.vtt
   ✓ میز نمودار در DOM هست — absolute-value-geometry
   ✓ JSXGraph.svg ساخته شده — گره‌ها: 47، اندازه: 636×398
