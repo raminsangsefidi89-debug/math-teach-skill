@@ -2,6 +2,9 @@
 """ساخت ویدیوی «روش هندسی حل معادله‌های قدر مطلق».
 
 خط تولید:
+  ۰) (اختیاری) ساخت گویندگی هر صحنه با مدل محلی Piper و صدای فارسی
+     (با `--piper-voice fa_IR-gyro-medium` یا متغیر محیطی PIPER_VOICE؛
+     مدل صدا در `.cache/piper-voices/` کش می‌شود و در CI دانلود می‌شود)
   ۱) ساخت فونت TTF از woff2 ریپو (برای رندر متن فارسی با Pillow)
   ۲) خواندن طول هر قطعه‌ی گویندگی (MP3 در narration/) و ساخت زمان‌بندی صحنه‌ها
   ۳) ساخت نوار صدای مستر (گویندگی + پد آرام ساخته‌شده با numpy)
@@ -1513,6 +1516,34 @@ def make_poster(rend: Render, out_dir: Path) -> None:
     log(f"کاور: {webp.name}")
 
 
+def generate_piper_narration(voice_name: str) -> str:
+    """ساخت گویندگی هر صحنه با مدل محلی Piper و جایگزینی MP3های narration/.
+
+    موتور همان `video/tts/piper_engine.py` ریپو است (بسته‌ی piper-tts،
+    همان پروژه‌ی Piper). نام برگشتی، صدای نهاییِ تأییدشده است.
+    """
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from video.tts.piper_engine import resolve_voice, synth_to_wav, to_mp3
+
+    voice = resolve_voice(voice_name)
+    log(f"ساخت گویندگی با Piper — صدا: {voice}")
+    NARR_DIR.mkdir(parents=True, exist_ok=True)
+    for sc in SCENES:
+        wav = NARR_DIR / f"{sc.sid}.wav"
+        mp3 = NARR_DIR / f"{sc.sid}.mp3"
+        try:
+            synth_to_wav(sc.text, wav, voice)
+            to_mp3(wav, mp3)
+        finally:
+            if wav.exists():
+                wav.unlink()
+        if not mp3.exists():
+            raise SystemExit(f"ساخت گویندگی Piper برای {sc.sid} ناموفق بود؛ MP3 ساخته نشد")
+        log(f"گویندگی Piper ساخته شد: {sc.sid}")
+    return voice
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=["storyboard", "final", "check"], default="check")
@@ -1524,11 +1555,24 @@ def main() -> None:
     ap.add_argument("--site-out", default=str(ROOT / "media"), help="پوشه‌ی نسخه‌ی سایت (media/)")
     ap.add_argument("--site-crf", type=int, default=30)
     ap.add_argument("--no-site-copy", action="store_true", help="نسخه‌ی 720p داخل media/ نساز")
+    ap.add_argument(
+        "--piper-voice",
+        default=None,
+        help="نام صدای فارسی Piper برای ساخت دوباره‌ی گویندگی (مثل fa_IR-gyro-medium)؛ "
+        "پیش‌فرض از متغیر محیطی PIPER_VOICE خوانده می‌شود و نبودنش یعنی MP3های فعلی narration/",
+    )
     args = ap.parse_args()
 
     ensure_fonts()
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    # ۰) گویندگی تازه با Piper (اگر صدا خواسته شده باشد)
+    voice_label = "Arena TTS (fa) — صدای انتخاب‌شده‌ی کاربر"
+    requested_voice = args.piper_voice or os.environ.get("PIPER_VOICE") or None
+    if requested_voice:
+        resolved_voice = generate_piper_narration(requested_voice)
+        voice_label = f"Piper (مدل محلی) — {resolved_voice}"
 
     # ۱) زمان‌بندی صحنه‌ها از روی طول گویندگی
     timeline: list[dict] = []
@@ -1593,6 +1637,14 @@ def main() -> None:
     encode_video(rend, audio_wav, full_mp4, args.preset, args.crf)
     make_poster(rend, out_dir)
 
+    # قطعه‌های گویندگی هم کنار خروجی بروند تا در artifact قابل برداشتن و commit باشند
+    narr_out = out_dir / "narration"
+    narr_out.mkdir(parents=True, exist_ok=True)
+    for sc in SCENES:
+        src = NARR_DIR / f"{sc.sid}.mp3"
+        if src.exists():
+            shutil.copyfile(src, narr_out / src.name)
+
     # ۵) نسخه‌ی سایت: همان فایل باید در media/ commit شود تا مرورگر پخشش کند
     site_size = None
     if not args.no_site_copy:
@@ -1618,7 +1670,7 @@ def main() -> None:
             for i in timeline
         ],
         "subtitle_cues": len(cues),
-        "voice": "Arena TTS (fa) — صدای انتخاب‌شده‌ی کاربر",
+        "voice": voice_label,
         "note": "گویندگی با موتور تبدیل متن به گفتار فارسی ساخته شد؛ فایل‌های MP3 در narration/ هستند.",
     }
     (out_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
