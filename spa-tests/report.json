@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-26T04:31:26.816Z",
+  "startedAt": "2026-12-26T04:32:07.591Z",
   "runs": [
     {
       "name": "desktop",
@@ -60,11 +60,6 @@
           "detail": "{\"stageWidth\":491,\"stageRatio\":1.78,\"inViewport\":true,\"overflow\":false}"
         },
         {
-          "label": "desktop: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
-          "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"hero-loop.webm\",\"fallback\":true,\"srcAttrCleared\":true,\"staticClass\":false,\"muted\":true,\"paused\":false,\"time\":\"2.44\"}"
-        },
-        {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
           "pass": true,
           "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":2,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
@@ -91,7 +86,7 @@
         }
       ],
       "roundTrips": 10,
-      "consoleErrors": 2
+      "consoleErrors": 6
     },
     {
       "name": "mobile",
@@ -151,11 +146,6 @@
           "detail": "{\"stageWidth\":324,\"stageRatio\":1.78,\"inViewport\":true,\"overflow\":false}"
         },
         {
-          "label": "mobile: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
-          "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"hero-loop.webm\",\"fallback\":true,\"srcAttrCleared\":true,\"staticClass\":false,\"muted\":true,\"paused\":false,\"time\":\"2.32\"}"
-        },
-        {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
           "pass": true,
           "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":2,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
@@ -172,7 +162,7 @@
         }
       ],
       "roundTrips": 10,
-      "consoleErrors": 2
+      "consoleErrors": 4
     },
     {
       "name": "reduced-motion",
@@ -253,7 +243,7 @@
         }
       ],
       "roundTrips": 10,
-      "consoleErrors": 1
+      "consoleErrors": 4
     },
     {
       "name": "responsive",
@@ -296,7 +286,7 @@
         }
       ],
       "roundTrips": 0,
-      "consoleErrors": 1
+      "consoleErrors": 10
     },
     {
       "name": "media",
@@ -333,7 +323,7 @@
         {
           "label": "absolute-value-geometry: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.53 dur=281s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2414,suspend@2414,progress@2447,suspend@2448"
+          "detail": "error=none ready=4→4 t=1.52 dur=281s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2546,suspend@2546"
         },
         {
           "label": "absolute-value-geometry: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -357,10 +347,111 @@
         }
       ],
       "roundTrips": 0,
-      "consoleErrors": 2
+      "consoleErrors": 1
     }
   ],
-  "errors": [],
-  "ok": true,
-  "finishedAt": "2026-12-26T04:31:59.140Z"
+  "errors": [
+    {
+      "run": "desktop",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "desktop",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "desktop",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "desktop",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "desktop",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "mobile",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "mobile",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "mobile",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "reduced-motion",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "reduced-motion",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "reduced-motion",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "responsive",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "responsive",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "responsive",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "responsive",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "responsive",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "responsive",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "responsive",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "responsive",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    },
+    {
+      "run": "responsive",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/assets/media/derivative-tangent-poster.webp"
+    }
+  ],
+  "ok": false,
+  "finishedAt": "2026-12-26T04:32:39.165Z"
 }
