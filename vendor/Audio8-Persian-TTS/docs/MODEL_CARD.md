@@ -128,7 +128,9 @@ Apache-2.0, as a derivative of [Audio8 TTS](https://github.com/Edge0-AI/Audio8_T
 }
 
 @inproceedings{qharabagh-etal-2025-manatts,
+{% raw %}
   title     = {{M}ana{TTS} {P}ersian: A Recipe for Creating {TTS} Datasets for Lower-Resource Languages},
+{% endraw %}
   author    = {Qharabagh, Mahta Fetrat and Dehghanian, Zahra and Rabiee, Hamid R.},
   booktitle = {Proceedings of NAACL 2025 (Volume 1: Long Papers)},
   year      = {2025},
