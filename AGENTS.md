@@ -88,7 +88,7 @@
   - https://github.com/Yusuke710/manim-skill (روند گویندگی و زیرنویس)
   - https://github.com/adithya-s-k/manim_skill (مرجع)
 - قبل از نصب، محتوای هر اسکیل و اسکریپت‌هایش را بخوان و اگر چیز مشکوکی دیدی خبر بده.
-- گویندگی فارسی: مدل محلی Piper با `video/tts/piper_engine.py` و صدای فارسی (پیش‌فرض `fa_IR-gyro-medium`؛ مدل‌ها در `.cache/piper-voices/` کش می‌شوند). هیچ API ابری برای صدا استفاده نمی‌شود؛ ساخت صدا و رندر ویدیو در GitHub Actions انجام می‌شود.
+- گویندگی فارسی: بهترین صدای فارسی انتخاب‌شده `fa-IR-DilaraNeural` (Microsoft Edge TTS، با `video/tts/edge_engine.py`)؛ صدا یک بار در GitHub Actions ساخته و MP3ها در `narration/` ذخیره می‌شوند تا رندرهای بعدی آفلاین باشند. گزینهٔ جایگزین آفلاین: مدل محلی Piper با `video/tts/piper_engine.py` (پیش‌فرض `fa_IR-gyro-medium`).
 - متن فارسی را با `Text` و فونت وزیرمتن بنویس، نه `Tex`. فرمول‌ها جدا با `MathTex`. یک فریم آزمایشی بگیر و اتصال حروف و جهت متن را بررسی کن.
 - اول فیلم‌نامه و درستی ریاضی را نشان بده، بعد رندر کن.
 - **لوگو و آدرس سایت کوچک، پایین سمت چپ، در تمام فریم‌ها** و داخل خود ویدیو. زیرنویس روی آن‌ها نیفتد. اگر لوگو یا آدرس در ریپو نیست، از کاربر بپرس.
@@ -161,7 +161,7 @@
 ### ویدیوی درس (مشتق و خط مماس)
 
 - ساخت با `python video/lessons/derivative-tangent/build.py --stage storyboard|final` یا اجرای دستی workflow «Render lesson videos» (`render-lesson-videos.yml`).
-- گویندگی فقط با مدل محلی Piper (`video/tts/piper_engine.py`)؛ هیچ API ابری و هیچ کلیدی لازم نیست. مدل‌ها در `.cache/piper-voices` کش می‌شوند.
+- گویندگی: بهترین صدای فارسی `fa-IR-DilaraNeural` (Edge، با `video/tts/edge_engine.py`؛ در CI ساخته و در `narration/` ذخیره می‌شود) یا مدل محلی Piper (`video/tts/piper_engine.py`، کش در `.cache/piper-voices`).
 - نام صدا باید `xx_YY-name-quality` باشد؛ نام با خط تیره باعث خطای Piper و ویدیوی بی‌صدا می‌شود (اعتبارسنجی در `resolve_voice`).
 - از خروجی‌های نهایی فقط `mp4` + کاور + زیرنویس + manifest در `media/` نگه داشته می‌شوند (مثل `media/intro.mp4`)؛ بقیه در artifact می‌مانند تا مخزن سنگین نشود.
 - زیرنویس از متن گویندگی تولید می‌شود تا با صدا هم‌خوان باشد.

@@ -23,10 +23,10 @@
     "poster": "./media/absolute-value-geometry-poster.webp",
     "archive": "https://github.com/raminsangsefidi89-debug/math-teach-skill/releases/download/YT/absolute-value-geometry.mp4",
     "siteFile": "./media/absolute-value-geometry.mp4",
-    "duration": "3:32",
-    "size": "4.3MB (mp4) + 5.8MB (webm)",
+    "duration": "4:09",
+    "size": "4.8MB (mp4) + 6.5MB (webm)",
     "language": "fa",
-    "voice": "fa_IR-gyro-medium (مدل محلی Piper؛ ساخته‌شده در GitHub Actions)",
+    "voice": "fa-IR-DilaraNeural (Microsoft Edge TTS؛ ساخته‌شده در GitHub Actions و ذخیره در narration/)",
     "note": "فایل ۷۲۰p (هم mp4 هم webm) در همین پوشه commit شده تا مرورگر مستقیم پخشش کند؛ نسخهٔ ۱۰۸۰p در دارایی‌های ریلیز YT بایگانی شده (کلید archive) و به‌دلیل Content-Disposition: attachment برای پخش در صفحه مناسب نیست. منبع webm اول می‌آید تا Chromium بدون کدک H.264 هم بتواند پخش کند."
   },
   "derivativeTangent": {

@@ -26,8 +26,12 @@ on:
         default: "final"
         required: false
       voice:
-        description: "صدای فارسی Piper برای ساخت دوباره‌ی گویندگی"
+        description: "صدای فارسی Piper برای ساخت دوباره‌ی گویندگی (وقتی edge_voice خالی است)"
         default: "fa_IR-gyro-medium"
+        required: false
+      edge_voice:
+        description: "صدای Edge برای ساخت دوباره‌ی گویندگی؛ خالی یعنی Piper. بهترین فارسی: fa-IR-DilaraNeural"
+        default: ""
         required: false
       publish:
         description: "پس از رندر نهایی، فایل MP4 را در ریلیز YT منتشر کن"
@@ -89,6 +93,7 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           PIPER_VOICE: ${{ inputs.voice || 'fa_IR-gyro-medium' }}
+          EDGE_VOICE: ${{ inputs.edge_voice || '' }}
 
       - name: آماده‌سازی نسخه‌ی سایت و گویندگی برای artifact
         if: ${{ steps.stage.outputs.stage == 'final' }}

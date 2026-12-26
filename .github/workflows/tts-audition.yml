@@ -30,10 +30,10 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: نصب موتور محلی
+      - name: نصب موتورهای صدا
         run: |
           python -m pip install --upgrade pip
-          pip install piper-tts imageio-ffmpeg
+          pip install piper-tts imageio-ffmpeg edge-tts
 
       - name: فهرست صداهای فارسی
         run: python -m video.tts.piper_engine voices | tee /tmp/voices.json
@@ -43,6 +43,24 @@ jobs:
           python -m video.tts.piper_engine audition \
             --out out/tts-audition \
             --text-file video/tts/audition-text.txt
+
+      - name: ساخت نمونه‌های Edge برای مقایسه
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import asyncio
+          import pathlib
+          import edge_tts
+          text = pathlib.Path("video/tts/audition-text.txt").read_text(encoding="utf-8").strip()
+          out = pathlib.Path("out/tts-audition")
+          out.mkdir(parents=True, exist_ok=True)
+          async def main():
+              for voice in ("fa-IR-DilaraNeural", "fa-IR-FaridNeural"):
+                  dest = out / f"edge-{voice}.mp3"
+                  await edge_tts.Communicate(text, voice).save(str(dest))
+                  print("edge ساخته شد:", dest)
+          asyncio.run(main())
+          PY
 
       - name: گزارش
         if: always()
