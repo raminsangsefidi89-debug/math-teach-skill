@@ -37,8 +37,16 @@
 
 | کلید | فایل پخش | بایگانی | وضعیت |
 | --- | --- | --- | --- |
-| `absoluteValueGeometry` | `absolute-value-geometry.webm` (VP9، ۹٫۱ مگابایت) + `absolute-value-geometry.mp4` (H.264، ۵٫۴ مگابایت)، ۴:۴۱ ۷۲۰p | ریلیز `YT` (۱۰۸۰p، ۱۸٫۳ مگابایت) | منتشر شده، پخش از `media/` (webm اول، mp4 برای Safari) |
-| `intro` | `intro.mp4` + لوپ `hero-loop.*` | — | در ریپو commit شده، بدون ریلیز |
+| `absoluteValueGeometry` | `absolute-value-geometry.webm` (VP9+Opus، ۵٫۸ مگابایت) + `absolute-value-geometry.mp4` (H.264+AAC، ۴٫۳ مگابایت)، ۳:۳۲ ۷۲۰p | ریلیز `YT` (۱۰۸۰p، ۱۴٫۲ مگابایت) | منتشر شده، پخش از `media/` (webm اول، mp4 برای Safari) |
+| `intro` | `intro.webm` (۱٫۶ مگابایت) + `intro.mp4` (۱٫۸ مگابایت)، ۰:۳۰ + لوپ `hero-loop.*` (۰:۲۵) | — | در ریپو commit شده، بدون ریلیز |
+
+## اعلام‌ها باید با فایل بخواند
+
+`node tests/static-check.mjs` طول و اندازهٔ هر فایل `media/` را از سرصفحهٔ کانتینر
+(mp4 → `mvhd`، webm → `SegmentInfo/Duration`) می‌خواند و با کلیدهای `duration` و
+`size` در `manifest.json` مقایسه می‌کند؛ اگر دو منبع یک درس فیلمِ یکی نباشند
+(مثلاً webm از انکود قبیمی) همان‌جا خطا می‌دهد. وقتی ویدیو باز‌سازی می‌شود، پس از
+اینکه اعداد درست شد، متن درس («سه دقیقه و نیم…») را هم هم‌سنج کن.
 
 ## تازه‌سازی ویدیوی یک درس
 

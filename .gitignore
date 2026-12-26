@@ -14,6 +14,7 @@ media/*.gif
 !media/hero-loop.mp4
 !media/hero-loop.webm
 !media/intro.mp4
+!media/intro.webm
 
 # ویدیوی ۷۲۰p هر درس عمداً commit می‌شود: لینک ریلیز با Content-Disposition:
 # attachment تمام می‌شود و در <video> پخش نمی‌شود (پلیر آن را «ناموجود» می‌زند).

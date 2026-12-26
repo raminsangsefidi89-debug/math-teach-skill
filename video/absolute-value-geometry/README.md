@@ -52,7 +52,7 @@ python video/absolute-value-geometry/build.py --stage final --out out        # �
 | مسیر | چه چیزی | چه‌کار می‌شود |
 | --- | --- | --- |
 | `out/av/absolute-value-geometry.mp4` | ۱۰۸۰p کامل (≈ ۱۹ مگابایت) | بایگانی روی ریلیز `YT` |
-| `media/absolute-value-geometry.mp4` | ۷۲۰p فشرده (≈ ۵٫۴ مگابایت) | **commit می‌شود؛ مرورگر از همین پخش می‌کند** |
+| `media/absolute-value-geometry.mp4` | ۷۲۰p فشرده (≈ ۴٫۳ مگابایت، ۳:۳۲) | **commit می‌شود؛ مرورگر از همین پخش می‌کند** |
 
 فشرده‌سازی ۷۲۰p با ffmpeg در همان اجرای `--stage final` انجام می‌شود؛ اگر ffmpeg
 در دسترس نبود، اسکریپت هشدار می‌دهد و فایل `media/` ساخته نمی‌شود.
@@ -90,7 +90,7 @@ git add media/absolute-value-geometry.mp4 && git commit
 | ریاضی مراحل | جدول `SCRIPT.md` + بازخوانی `tests/dom-qa.mjs` روی مقادیر پیش‌فرض | هر هفت مرحله درست |
 | فریم‌ها و صدا | `--stage check --frames 12` (۲۴ بررسی)؛ مقایسهٔ `duration` هر MP3 با `SCENES[n].dur` | ۲۴/۲۴ درست، بیشترین اختلاف زمان ۰٫۱۶ ثانیه |
 | جهت و اتصال حروف در ویدیوی واقعی | استخراج فریم از `t=41s` و `t=262s` و نگاه‌کردن به تصویر | فارسی راست‌به‌چپ و لاتین چپ‌به‌راست، اعداد فرمول لاتین |
-| کانتینر ویدیو | `ffprobe` | `h264 High yuv420p` + `aac`، `1920×1080@30`، `+faststart`، ۴:۴۱ |
+| کانتینر ویدیو | `ffprobe` | `h264` + `aac`، `1920×1080@30`، `+faststart`؛ پس از گویندگی Piper (commit ‏ec2eb2e) طول فیلم ۳:۳۲.۵ شد و نسخهٔ `media/` ۷۲۰p است |
 | صفحه در مرورگر | `node tests/live-lesson-qa.mjs` (Chromium) | نمودار ساخته می‌شود، انیمیشن جلو می‌رود، ویدیو پخش می‌شود |
 | دسترس‌پذیری صفحه | `node tests/dom-qa.mjs` | بدون خطا: برچسب‌ها، نقش‌ها، `aria-value*`، `sr-only` |
 | لینک‌های داخلی | `node tests/static-check.mjs` | بدون خطا و بدون هشدار |
