@@ -4091,6 +4091,32 @@
           usingAudio = true;
           video.muted = false;
           video.setAttribute("src", audioSrc);
+          /* اگر این مرورگر کدک فایل گویندگی‌دار را ندارد (بعضی ساخت‌های Chromium
+             و Firefox لینوکس H.264 ندارند)، `error` می‌آید و `loadedmetadata` هرگز
+             نمی‌آید؛ بی‌این بازگشت هیرو روی کاور بی‌حرکت می‌ماند. پس لوپ بی‌صدای
+             خودش را پس می‌گیریم و سایت همان‌طور که بود ادامه می‌دهد. */
+          video.addEventListener(
+            "error",
+            function onAudioFail() {
+              video.removeEventListener("error", onAudioFail);
+              if (!usingAudio) return;
+              usingAudio = false;
+              video.removeAttribute("src");
+              video.muted = true;
+              /* showStatic هم روی همین خطا اجرا می‌شود و preload را none می‌کند؛
+                 برای لوپ برگشتی باید دوباره اجازه بارگیری بدهیم */
+              video.preload = "auto";
+              try {
+                video.load();
+                video.currentTime = at;
+              } catch (_) {}
+              hero.classList.remove("hero--static");
+              hero.setAttribute("data-hero-audio-fallback", "true");
+              playHero();
+              syncSound();
+            },
+            { once: true }
+          );
           try {
             video.load();
           } catch (_) {}
@@ -4101,6 +4127,7 @@
               try {
                 video.currentTime = at;
               } catch (_) {}
+              hero.removeAttribute("data-hero-audio-fallback");
               bindCues();
               playHero();
             },
