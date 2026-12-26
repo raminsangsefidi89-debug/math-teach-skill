@@ -26,6 +26,12 @@ const PAGE = process.env.QA_PAGE || "lessons/absolute-value-geometry.html";
 const OUT = process.env.QA_OUT_DIR || resolve(ROOT, "tests/qa");
 const url = BASE + PAGE;
 
+/** "4:41" یا "۰:۵۸" → ثانیه */
+function parseClock(text) {
+  const m = /(\d+):(\d\d)/.exec(String(text).trim());
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+}
+
 const report = {
   url,
   at: new Date().toISOString(),
@@ -99,6 +105,8 @@ try {
         return t ? t.src || t.getAttribute("data-src") : null;
       })(),
     };
+    out.durChanges = 0;
+    v.addEventListener("durationchange", () => { out.durChanges++; });
     v.muted = true;
     try {
       /* page.evaluate timeout ندارد؛ play() معلق = آزمون معلق تا سقف رانر */
@@ -115,6 +123,12 @@ try {
     out.duration = Number.isFinite(v.duration) ? v.duration : null;
     out.paused = v.paused;
     out.errorCode = v.error ? v.error.code : null;
+    /* برچسبِ داخل پلیر همان چیزی است که کاربر می‌بیند؛ اگر پلیر durationchange را
+       دنبال نکند، این عدد همان مقدار ناقصِ webm بی‌اندیس می‌ماند */
+    const label = document.querySelector("[data-time-total]");
+    /* توجه: داخل page.evaluate توابع سمت Node (مثل clean) در دسترس نیستند */
+    out.totalLabel = label ? String(label.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40) : null;
+    out.settledDuration = Number.isFinite(v.duration) ? v.duration : null;
     v.pause();
     return out;
   });
@@ -141,6 +155,39 @@ try {
     "currentTime=" + (v.currentTime ?? 0).toFixed(2) + "s" + (codecMissing ? " (این Chromium کدک H.264 ندارد؛ منبع webm کنارش بگذارید)" : "")
   );
   check("طول ویدیو خوانده شد", (v.duration || 0) > 60, Math.round(v.duration || 0) + " ثانیه");
+
+  /* طول واقعی را با چیزی که manifest تعهد داده می‌سنجیم. فایل‌های webm این ریپو
+     اندیس (Cues) ندارند، پس Chromium طول را اول ناقص می‌گوید و با durationchange
+     درست می‌کند؛ اگر پلیر آن رویداد را گوش نکند، برچسب روی عدد غلط می‌ماند. */
+  let claim = null;
+  try {
+    const mf = await fetch(new URL("media/manifest.json", BASE).href).then((r) => (r.ok ? r.json() : null));
+    const name = (clean(v.src || (v.sources || [])[0] || "").split("/").pop() || "").replace(/\.(webm|mp4)$/, "");
+    for (const key of Object.keys(mf || {})) {
+      const e = mf[key];
+      if (!e || typeof e !== "object") continue;
+      const files = [e.webm, e.mp4, e.siteFile].filter(Boolean).map((x) => String(x).split("/").pop().replace(/\.(webm|mp4)$/, ""));
+      if (files.includes(name)) {
+        claim = e.duration ? parseClock(e.duration) : null;
+        break;
+      }
+    }
+  } catch (e) {
+    claim = null;
+  }
+  const shown = v.totalLabel ? parseClock(String(v.totalLabel).replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))) : null;
+  if (claim) {
+    check(
+      "طول ویدیو با manifest می‌خواند",
+      Math.abs((v.settledDuration || 0) - claim) <= 6,
+      `manifest=${claim}s خوانده‌شده=${Math.round(v.settledDuration || 0)}s تغییراتِ طول=${v.durChanges}`
+    );
+    check(
+      "برچسب طولِ پلیر همان عدد درست را نشان می‌دهد",
+      shown !== null && Math.abs(shown - claim) <= 6,
+      `برچسب=${v.totalLabel} (باید ≈${Math.round(claim)}s، durationchange=${v.durChanges})`
+    );
+  }
   check("زیرنویس فارسی بسته شده", /fa\.vtt/i.test(clean(v.trackSrc)), clean(v.trackSrc));
   await page.evaluate(() => window.scrollTo(0, 0));
 
