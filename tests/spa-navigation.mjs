@@ -222,11 +222,26 @@ async function runSuite(browser, name, contextOptions) {
               time: Number(video.currentTime || 0).toFixed(2),
             };
           });
+          /* سه حالت پذیرفتنی، دو حالت ردشدنی:
+             پذیرفتنی: (الف) فایل صدا پخش شد (b) مرورگر کدک نداشت و بازگشت به لوپ
+             انجام شد (پخش، بی‌صدا، src پاک) — یا (ج) زمانه‌ای که خطا هنوز نیامده
+             ولی هیرو سالم و در حال پخش است.
+             رد: هیرو روی کاور (hero--static)، pause شدن، یا هیچ‌کدام از اینها
+             (یعنی کلیک چیزی را سواپ نکرده و آزمون بی‌مصرف است). */
+          const audioPlaying =
+            soundProbe.fallback === false &&
+            /intro\.mp4/.test(soundProbe.afterSrc) &&
+            soundProbe.muted === false;
+          const cleanFallback =
+            soundProbe.fallback === true &&
+            soundProbe.muted === true &&
+            soundProbe.srcAttrCleared === true &&
+            /hero-loop/.test(soundProbe.afterSrc);
           const okPlaying =
             !soundProbe.missing &&
             soundProbe.staticClass === false &&
             soundProbe.paused === false &&
-            (soundProbe.fallback ? soundProbe.muted === true && soundProbe.srcAttrCleared === true : true);
+            (audioPlaying || cleanFallback);
           check(
             `${name}: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)`,
             okPlaying,
