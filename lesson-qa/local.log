@@ -5,7 +5,7 @@
   ✓ آدرس ویدیو هم‌ریشه است (فایل سایت، نه لینک ریلیز) — http://127.0.0.1:8124/math-teach-skill/media/absolute-value-geometry.webm
   ✓ بدون خطای MediaError — none
   ✓ فایل بار می‌شود (readyState ≥ 2) — readyState=4 play=playing
-  ✓ زمان ویدیو جلو می‌رود — currentTime=2.42s
+  ✓ زمان ویدیو جلو می‌رود — currentTime=2.41s
   ✓ طول ویدیو خوانده شد — 281 ثانیه
   ✓ زیرنویس فارسی بسته شده — http://127.0.0.1:8124/math-teach-skill/media/absolute-value-geometry.fa.vtt
   ✓ میز نمودار در DOM هست — absolute-value-geometry
