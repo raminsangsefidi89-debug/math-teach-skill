@@ -48,3 +48,7 @@ dist/
 !media/quadratic-vertex.webm
 !media/quadratic-vertex-poster.webp
 !media/quadratic-vertex.fa.vtt
+
+# Audio8 (کپی وندورشده از RenderingReal): مُهر نصب و کش مدل Hugging Face
+vendor/Audio8-Persian-TTS/.installed
+.cache/hf-audio8/

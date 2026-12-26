@@ -2,14 +2,17 @@
 
 ویدیوها این‌جا فقط صدا را می‌خواهند؛ موتور با ``TTS_ENGINE`` و گوینده با
 ``TTS_VOICE`` (یا ``PIPER_VOICE``) انتخاب می‌شود، پس عوض کردن صدا نیازی به دست
-زدن به کد صحنه‌ها ندارد. پیش‌فرض: ``chatterbox`` با صدای ``voice1``.
+زدن به کد صحنه‌ها ندارد. پیش‌فرض: ``chatterbox`` با صدای ``voice1``؛
+برای استفاده از Audio8 (از RenderingReal) ``TTS_ENGINE=audio8`` بگذارید.
 
 موتورها:
 
+- ``audio8`` — ``ArminRahimi/Audio8-TTS-Persian`` از کپی وندورشده‌ی
+  ``vendor/Audio8-Persian-TTS`` (آداپتر ``video/tts/audio8_engine.py``)
+- ``chatterbox`` — ``amirzandi/Chatterbox-Persian-TTS`` (``chatterbox_voice1/2``)
 - ``piper`` — صداهای رسمی Piper (``fa_IR-*``)
 - ``hf`` — مدل‌های VITS سازگار با Piper روی Hugging Face (``alifthi_s0``..``alifthi_s6``)
 - ``mms`` — ``facebook/mms-tts-fas``
-- ``chatterbox`` — ``amirzandi/Chatterbox-Persian-TTS`` (``chatterbox_voice1/2``)
 
 همه روی ماشین خودمان اجرا می‌شوند.
 """
@@ -83,6 +86,12 @@ def synth_line(
     voice = voice or DEFAULT_VOICE
     wav_path.parent.mkdir(parents=True, exist_ok=True)
 
+    if engine == "audio8":
+        from video.tts import audio8_engine  # noqa: PLC0415
+
+        # Audio8 کد صدای نامدار ندارد؛ voice فقط اگر مسیر کلیپ مرجع باشد استفاده می‌شود.
+        audio8_engine.synth_line(text, wav_path, voice=voice)
+        return normalize(wav_path)
     if engine == "piper":
         piper_engine.synth_to_wav(
             text,
