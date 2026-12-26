@@ -3575,6 +3575,8 @@
        وقتی ویدیو متوقف است همیشه دیده می‌شود. */
     var idleTimer = null;
     var skipTimer = null;
+    var bigPlayTimer = null;
+    var hasPlayed = false;
 
     function pokeControls() {
       wrapper.classList.remove("is-idle");
@@ -3584,6 +3586,48 @@
       idleTimer = window.setTimeout(function () {
         if (!video.paused && menu.hidden) wrapper.classList.add("is-idle");
       }, 2500);
+    }
+
+    /* دکمه‌ی پلی وسط ویدیو:
+       - روی کاور (قبل از اولین پخش) و در پایان ویدیو: همیشه و برجسته دیده می‌شود.
+       - هنگام پخش: با انیمیشن جمع و محو می‌شود و می‌رود.
+       - مکث وسط تماشا: فقط یک فلش کوتاه (~۱ ثانیه) می‌زند و خودش می‌رود تا
+         وسط قاب را نپوشاند؛ کلیک روی خود ویدیو همیشه پخش/مکث می‌کند. */
+    function setBigPlayVisible(visible) {
+      if (!bigPlay) return;
+      bigPlay.classList.toggle("is-hidden", !visible);
+      bigPlay.setAttribute("aria-hidden", visible ? "false" : "true");
+      bigPlay.tabIndex = visible ? 0 : -1;
+    }
+
+    function syncBigPlay() {
+      if (!bigPlay) return;
+      if (bigPlayTimer) {
+        window.clearTimeout(bigPlayTimer);
+        bigPlayTimer = null;
+      }
+      if (host.classList.contains("is-unavailable")) {
+        setBigPlayVisible(false);
+        return;
+      }
+      if (!video.paused) hasPlayed = true;
+      var showPersistent =
+        video.paused && (!hasPlayed || video.ended || video.currentTime < 0.5);
+      if (showPersistent) {
+        setBigPlayVisible(true);
+        return;
+      }
+      if (video.paused) {
+        setBigPlayVisible(true);
+        bigPlayTimer = window.setTimeout(function () {
+          bigPlayTimer = null;
+          if (video.paused && !video.ended && video.currentTime >= 0.5) {
+            setBigPlayVisible(false);
+          }
+        }, 950);
+        return;
+      }
+      setBigPlayVisible(false);
     }
 
     function setMenuOpen(open) {
@@ -3642,6 +3686,7 @@
     document.addEventListener("fullscreenchange", pokeControls);
     onPageCleanup(function () {
       if (idleTimer) window.clearTimeout(idleTimer);
+      if (bigPlayTimer) window.clearTimeout(bigPlayTimer);
       if (skipTimer) window.clearTimeout(skipTimer);
       document.removeEventListener("pointerdown", onDocPointerDown);
       document.removeEventListener("fullscreenchange", pokeControls);
@@ -3665,13 +3710,14 @@
       wrapper.classList.add("is-unavailable");
       note.hidden = false;
       note.textContent = unavailNote;
-      bigPlay.hidden = true;
+      syncBigPlay();
     }
 
     function markAvailable() {
       host.classList.remove("is-unavailable");
       wrapper.classList.remove("is-unavailable");
       note.hidden = true;
+      syncBigPlay();
     }
 
     /* طول ویدیو را در یک تابع می‌گذاریم و هم روی loadedmetadata و هم روی
@@ -3699,6 +3745,13 @@
 
     video.addEventListener("durationchange", syncDuration);
 
+    video.addEventListener("playing", function () {
+      hasPlayed = true;
+      syncBigPlay();
+    });
+
+    video.addEventListener("ended", syncBigPlay);
+
     video.addEventListener("error", function () {
       if (video.error) markUnavailable();
     });
@@ -3716,7 +3769,7 @@
         toggleBtns[i].innerHTML = paused ? PLAYER_ICONS.play : PLAYER_ICONS.pause;
         toggleBtns[i].setAttribute("aria-label", paused ? "پخش" : "مکث");
       }
-      bigPlay.hidden = !paused || host.classList.contains("is-unavailable");
+      syncBigPlay();
       pokeControls();
     }
 
@@ -3892,7 +3945,7 @@
       if (playing && typeof playing.catch === "function") {
         playing.catch(function () {
           /* مرورگر پخش خودکار را نپذیرفت؛ کاور با دکمه‌ی پخش می‌ماند */
-          bigPlay.hidden = false;
+          syncBigPlay();
         });
       }
     }
