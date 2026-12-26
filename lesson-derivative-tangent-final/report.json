@@ -1,0 +1,26 @@
+{
+  "engine": "chatterbox",
+  "voice": "voice1",
+  "voice_label": "chatterbox:voice1",
+  "total_seconds": 36.396419,
+  "planned_seconds": 35.831,
+  "rendered_seconds": 36.396419,
+  "poster_at": 29.2,
+  "files": {
+    "derivative-tangent.mp4": 1609.2,
+    "derivative-tangent.webm": 3507.6,
+    "derivative-tangent-vertical.mp4": 1115.9,
+    "poster.webp": 17.2
+  },
+  "narration_seconds": {
+    "s1": 5.332,
+    "s2": 5.829,
+    "s3": 5.494,
+    "s4": 5.726,
+    "s5": 0.0,
+    "s6": 2.471
+  },
+  "missing_narration": [
+    "s5"
+  ]
+}
