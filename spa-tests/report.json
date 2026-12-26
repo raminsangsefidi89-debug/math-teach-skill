@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-26T06:34:36.046Z",
+  "startedAt": "2026-12-26T07:50:04.825Z",
   "runs": [
     {
       "name": "desktop",
@@ -62,7 +62,7 @@
         {
           "label": "desktop: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
           "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.29\"}"
+          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.34\"}"
         },
         {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
@@ -153,7 +153,7 @@
         {
           "label": "mobile: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
           "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.24\"}"
+          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.22\"}"
         },
         {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
@@ -172,7 +172,7 @@
         }
       ],
       "roundTrips": 10,
-      "consoleErrors": 4
+      "consoleErrors": 3
     },
     {
       "name": "reduced-motion",
@@ -308,7 +308,7 @@
         {
           "label": "صفحه‌های دارای رسانه پیدا شد",
           "pass": true,
-          "detail": "[object Object], [object Object], [object Object]"
+          "detail": "[object Object], [object Object], [object Object], [object Object]"
         },
         {
           "label": "absolute-value-equations: تخته‌ی absolute-value-equation رسم شد",
@@ -333,7 +333,7 @@
         {
           "label": "absolute-value-geometry: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.55 dur=249s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2431,suspend@2431,progress@2448,suspend@2448"
+          "detail": "error=none ready=4→4 t=1.55 dur=249s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2427,suspend@2427"
         },
         {
           "label": "absolute-value-geometry: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -344,6 +344,16 @@
           "label": "absolute-value-geometry: فایل کنترل media/hero-loop.webm بار می‌شود",
           "pass": true,
           "detail": "ok:25s ready=1"
+        },
+        {
+          "label": "hesaban1-chapter1: تخته‌ی discriminant-cases رسم شد",
+          "pass": true,
+          "detail": "گره‌ها 27، اندازه 636×398"
+        },
+        {
+          "label": "hesaban1-chapter1: پیام «در حال آماده‌سازی» پنهان است",
+          "pass": true,
+          "detail": "shown=false"
         },
         {
           "label": "quadratic-vertex: تخته‌ی quadratic-vertex رسم شد",
@@ -358,7 +368,7 @@
         {
           "label": "quadratic-vertex: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.55 dur=117s play=playing | net=1 buf=2 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/quadratic-vertex.webm | events=progress@2366,suspend@2366"
+          "detail": "error=none ready=4→4 t=1.55 dur=117s play=playing | net=1 buf=2 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/quadratic-vertex.webm | events=progress@2359,suspend@2359"
         },
         {
           "label": "quadratic-vertex: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -372,10 +382,10 @@
         }
       ],
       "roundTrips": 0,
-      "consoleErrors": 3
+      "consoleErrors": 2
     }
   ],
   "errors": [],
   "ok": true,
-  "finishedAt": "2026-12-26T06:35:10.642Z"
+  "finishedAt": "2026-12-26T07:50:41.599Z"
 }
