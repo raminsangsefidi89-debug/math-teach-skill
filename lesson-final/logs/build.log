@@ -1,49 +1,49 @@
 [absolute-value-geometry] ساخت فونت: Vazirmatn-Regular.ttf
 [absolute-value-geometry] ساخت فونت: Vazirmatn-Medium.ttf
 [absolute-value-geometry] ساخت فونت: Vazirmatn-Bold.ttf
-[absolute-value-geometry] ساخت گویندگی با Piper — صدا: fa_IR-gyro-medium
-[0;93m2026-12-26 05:06:16.105838195 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-[tts] دانلود صدای fa_IR-gyro-medium …
-[absolute-value-geometry] گویندگی Piper ساخته شد: scene-01
-[absolute-value-geometry] گویندگی Piper ساخته شد: scene-02
-[absolute-value-geometry] گویندگی Piper ساخته شد: scene-03
-[absolute-value-geometry] گویندگی Piper ساخته شد: scene-04
-[absolute-value-geometry] گویندگی Piper ساخته شد: scene-05
-[absolute-value-geometry] گویندگی Piper ساخته شد: scene-06
-[absolute-value-geometry] گویندگی Piper ساخته شد: scene-07
-[absolute-value-geometry] گویندگی Piper ساخته شد: scene-08
-[absolute-value-geometry] گویندگی Piper ساخته شد: scene-09
-[absolute-value-geometry] گویندگی Piper ساخته شد: scene-10
-[absolute-value-geometry] scene-01: گفتار 22.5s → صحنه 23.9s
-[absolute-value-geometry] scene-02: گفتار 14.5s → صحنه 15.9s
-[absolute-value-geometry] scene-03: گفتار 16.8s → صحنه 18.2s
-[absolute-value-geometry] scene-04: گفتار 17.9s → صحنه 19.3s
-[absolute-value-geometry] scene-05: گفتار 21.5s → صحنه 22.9s
-[absolute-value-geometry] scene-06: گفتار 19.9s → صحنه 21.3s
-[absolute-value-geometry] scene-07: گفتار 18.4s → صحنه 19.8s
-[absolute-value-geometry] scene-08: گفتار 17.1s → صحنه 18.6s
-[absolute-value-geometry] scene-09: گفتار 22.1s → صحنه 23.5s
-[absolute-value-geometry] scene-10: گفتار 26.3s → صحنه 27.8s
+[absolute-value-geometry] ساخت گویندگی با Edge TTS — صدا: fa-IR-DilaraNeural
+[absolute-value-geometry] گویندگی Edge ساخته شد: scene-01
+[absolute-value-geometry] گویندگی Edge ساخته شد: scene-02
+[absolute-value-geometry] گویندگی Edge ساخته شد: scene-03
+[absolute-value-geometry] گویندگی Edge ساخته شد: scene-04
+[absolute-value-geometry] گویندگی Edge ساخته شد: scene-05
+[absolute-value-geometry] گویندگی Edge ساخته شد: scene-06
+[absolute-value-geometry] گویندگی Edge ساخته شد: scene-07
+[absolute-value-geometry] گویندگی Edge ساخته شد: scene-08
+[absolute-value-geometry] گویندگی Edge ساخته شد: scene-09
+[absolute-value-geometry] گویندگی Edge ساخته شد: scene-10
+[absolute-value-geometry] scene-01: گفتار 26.6s → صحنه 28.0s
+[absolute-value-geometry] scene-02: گفتار 18.2s → صحنه 19.7s
+[absolute-value-geometry] scene-03: گفتار 20.1s → صحنه 21.6s
+[absolute-value-geometry] scene-04: گفتار 20.5s → صحنه 22.0s
+[absolute-value-geometry] scene-05: گفتار 26.0s → صحنه 27.5s
+[absolute-value-geometry] scene-06: گفتار 22.5s → صحنه 24.0s
+[absolute-value-geometry] scene-07: گفتار 21.1s → صحنه 22.5s
+[absolute-value-geometry] scene-08: گفتار 21.3s → صحنه 22.7s
+[absolute-value-geometry] scene-09: گفتار 27.6s → صحنه 29.1s
+[absolute-value-geometry] scene-10: گفتار 30.1s → صحنه 31.6s
 [absolute-value-geometry] زیرنویس: 53 کيو در absolute-value-geometry.fa.vtt
-[absolute-value-geometry] طول ویدیو: 211.9 ثانیه، 6356 فریم
-[absolute-value-geometry] صدای مستر: 212.5 ثانیه، پیک 0.84
-[absolute-value-geometry] پیشرفت رندر: 0/6357 فریم (0%)
-[absolute-value-geometry] پیشرفت رندر: 450/6357 فریم (7%)
-[absolute-value-geometry] پیشرفت رندر: 900/6357 فریم (14%)
-[absolute-value-geometry] پیشرفت رندر: 1350/6357 فریم (21%)
-[absolute-value-geometry] پیشرفت رندر: 1800/6357 فریم (28%)
-[absolute-value-geometry] پیشرفت رندر: 2250/6357 فریم (35%)
-[absolute-value-geometry] پیشرفت رندر: 2700/6357 فریم (42%)
-[absolute-value-geometry] پیشرفت رندر: 3150/6357 فریم (50%)
-[absolute-value-geometry] پیشرفت رندر: 3600/6357 فریم (57%)
-[absolute-value-geometry] پیشرفت رندر: 4050/6357 فریم (64%)
-[absolute-value-geometry] پیشرفت رندر: 4500/6357 فریم (71%)
-[absolute-value-geometry] پیشرفت رندر: 4950/6357 فریم (78%)
-[absolute-value-geometry] پیشرفت رندر: 5400/6357 فریم (85%)
-[absolute-value-geometry] پیشرفت رندر: 5850/6357 فریم (92%)
-[absolute-value-geometry] پیشرفت رندر: 6300/6357 فریم (99%)
-[absolute-value-geometry] ویدیو ساخته شد: out/absolute-value-geometry.mp4 (14.8 MB)
+[absolute-value-geometry] طول ویدیو: 249.2 ثانیه، 7475 فریم
+[absolute-value-geometry] صدای مستر: 249.8 ثانیه، پیک 0.84
+[absolute-value-geometry] پیشرفت رندر: 0/7476 فریم (0%)
+[absolute-value-geometry] پیشرفت رندر: 450/7476 فریم (6%)
+[absolute-value-geometry] پیشرفت رندر: 900/7476 فریم (12%)
+[absolute-value-geometry] پیشرفت رندر: 1350/7476 فریم (18%)
+[absolute-value-geometry] پیشرفت رندر: 1800/7476 فریم (24%)
+[absolute-value-geometry] پیشرفت رندر: 2250/7476 فریم (30%)
+[absolute-value-geometry] پیشرفت رندر: 2700/7476 فریم (36%)
+[absolute-value-geometry] پیشرفت رندر: 3150/7476 فریم (42%)
+[absolute-value-geometry] پیشرفت رندر: 3600/7476 فریم (48%)
+[absolute-value-geometry] پیشرفت رندر: 4050/7476 فریم (54%)
+[absolute-value-geometry] پیشرفت رندر: 4500/7476 فریم (60%)
+[absolute-value-geometry] پیشرفت رندر: 4950/7476 فریم (66%)
+[absolute-value-geometry] پیشرفت رندر: 5400/7476 فریم (72%)
+[absolute-value-geometry] پیشرفت رندر: 5850/7476 فریم (78%)
+[absolute-value-geometry] پیشرفت رندر: 6300/7476 فریم (84%)
+[absolute-value-geometry] پیشرفت رندر: 6750/7476 فریم (90%)
+[absolute-value-geometry] پیشرفت رندر: 7200/7476 فریم (96%)
+[absolute-value-geometry] ویدیو ساخته شد: out/absolute-value-geometry.mp4 (17.3 MB)
 [absolute-value-geometry] کاور: absolute-value-geometry-poster.webp
 [absolute-value-geometry] ساخت نسخه‌ی سایت (720p) در /home/runner/work/math-teach-skill/math-teach-skill/media/absolute-value-geometry.mp4
-[absolute-value-geometry] نسخه‌ی سایت: absolute-value-geometry.mp4 = 4.3MB (منبع 14.1MB)
+[absolute-value-geometry] نسخه‌ی سایت: absolute-value-geometry.mp4 = 4.9MB (منبع 16.5MB)
 [absolute-value-geometry] گزارش ساخت در report.json ذخیره شد

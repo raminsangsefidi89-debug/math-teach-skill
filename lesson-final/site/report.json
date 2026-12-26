@@ -1,72 +1,72 @@
 {
   "slug": "absolute-value-geometry",
-  "siteCopyMB": 4.3,
-  "seconds": 211.9,
+  "siteCopyMB": 4.9,
+  "seconds": 249.2,
   "fps": 30,
   "size": 1920,
   "scenes": [
     {
       "sid": "scene-01",
       "start": 1.0,
-      "dur": 23.93,
-      "speech": 22.48
+      "dur": 28.02,
+      "speech": 26.57
     },
     {
       "sid": "scene-02",
-      "start": 24.93,
-      "dur": 15.91,
-      "speech": 14.46
+      "start": 29.02,
+      "dur": 19.69,
+      "speech": 18.24
     },
     {
       "sid": "scene-03",
-      "start": 40.84,
-      "dur": 18.24,
-      "speech": 16.79
+      "start": 48.71,
+      "dur": 21.59,
+      "speech": 20.14
     },
     {
       "sid": "scene-04",
-      "start": 59.08,
-      "dur": 19.31,
-      "speech": 17.86
+      "start": 70.29,
+      "dur": 21.99,
+      "speech": 20.54
     },
     {
       "sid": "scene-05",
-      "start": 78.39,
-      "dur": 22.92,
-      "speech": 21.47
+      "start": 92.29,
+      "dur": 27.47,
+      "speech": 26.02
     },
     {
       "sid": "scene-06",
-      "start": 101.31,
-      "dur": 21.32,
-      "speech": 19.87
+      "start": 119.75,
+      "dur": 23.96,
+      "speech": 22.51
     },
     {
       "sid": "scene-07",
-      "start": 122.63,
-      "dur": 19.81,
-      "speech": 18.36
+      "start": 143.72,
+      "dur": 22.52,
+      "speech": 21.07
     },
     {
       "sid": "scene-08",
-      "start": 142.44,
-      "dur": 18.58,
-      "speech": 17.13
+      "start": 166.24,
+      "dur": 22.71,
+      "speech": 21.26
     },
     {
       "sid": "scene-09",
-      "start": 161.02,
-      "dur": 23.52,
-      "speech": 22.07
+      "start": 188.95,
+      "dur": 29.05,
+      "speech": 27.6
     },
     {
       "sid": "scene-10",
-      "start": 184.54,
-      "dur": 27.75,
-      "speech": 26.3
+      "start": 218.0,
+      "dur": 31.59,
+      "speech": 30.14
     }
   ],
   "subtitle_cues": 53,
-  "voice": "Piper (مدل محلی) — fa_IR-gyro-medium",
+  "voice": "Microsoft Edge TTS (fa) — fa-IR-DilaraNeural",
   "note": "گویندگی با موتور تبدیل متن به گفتار فارسی ساخته شد؛ فایل‌های MP3 در narration/ هستند."
 }
