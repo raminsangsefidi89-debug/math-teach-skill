@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-25T19:59:22.400Z",
+  "startedAt": "2026-12-26T04:24:14.186Z",
   "runs": [
     {
       "name": "desktop",
@@ -52,7 +52,7 @@
         {
           "label": "هیرو تنها ویدیوی خودکار است و ویدیوی درس جدا با زیرنویس ساخته شد",
           "pass": true,
-          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":2,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
         },
         {
           "label": "بخش ویدیوی درس چیده شد و سرریز افقی ندارد",
@@ -62,7 +62,7 @@
         {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
           "pass": true,
-          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":2,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
         },
         {
           "label": "بازکردن مستقیم آدرس درس کار کرد",
@@ -138,7 +138,7 @@
         {
           "label": "هیرو تنها ویدیوی خودکار است و ویدیوی درس جدا با زیرنویس ساخته شد",
           "pass": true,
-          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":2,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
         },
         {
           "label": "بخش ویدیوی درس چیده شد و سرریز افقی ندارد",
@@ -148,7 +148,7 @@
         {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
           "pass": true,
-          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":2,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
         },
         {
           "label": "بازکردن مستقیم آدرس درس کار کرد",
@@ -214,7 +214,7 @@
         {
           "label": "هیرو تنها ویدیوی خودکار است و ویدیوی درس جدا با زیرنویس ساخته شد",
           "pass": true,
-          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":true}"
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":2,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":true}"
         },
         {
           "label": "بخش ویدیوی درس چیده شد و سرریز افقی ندارد",
@@ -224,7 +224,7 @@
         {
           "label": "در حالت کاهش حرکت هیرو خودکار پخش نمی‌شود",
           "pass": true,
-          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":true}"
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":2,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":true}"
         },
         {
           "label": "بازکردن مستقیم آدرس درس کار کرد",
@@ -323,7 +323,7 @@
         {
           "label": "absolute-value-geometry: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.52 dur=281s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2546,suspend@2546"
+          "detail": "error=none ready=4→4 t=1.52 dur=281s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2470,suspend@2470"
         },
         {
           "label": "absolute-value-geometry: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -352,5 +352,5 @@
   ],
   "errors": [],
   "ok": true,
-  "finishedAt": "2026-12-25T19:59:52.725Z"
+  "finishedAt": "2026-12-26T04:24:43.027Z"
 }
