@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-theme="light" data-font-size="md" data-reduce-motion="false" data-focus-mode="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حسابان ۱ — فصل ۱: جبر و معادله (درسنامهٔ کامل) | آموزش ریاضی</title>
+  <meta name="description" content="درسنامهٔ کامل فصل ۱ حسابان ۱: مجموع جملات دنباله‌های حسابی و هندسی، معادله‌های درجه دوم و دلتا، معادله‌های گویا و گنگ، قدر مطلق و هندسهٔ تحلیلی، همراه با مثال حل‌شده، انیمیشن تعاملی و تمرین با پاسخ تشریحی.">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/logo/favicon-16.png">
+  <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png">
+
+  <!-- اعمال زودهنگام تنظیمات حالت راحتی بدون پرش رنگ یا اندازه متن -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("math-teach-settings-v1");
+        var s = raw ? JSON.parse(raw) : null;
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var prefersReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var root = document.documentElement;
+        root.setAttribute("data-theme", s && (s.theme === "dark" || s.theme === "light") ? s.theme : (prefersDark ? "dark" : "light"));
+        root.setAttribute("data-font-size", s && /^(sm|md|lg|xl)$/.test(s.fontSize) ? s.fontSize : "md");
+        root.setAttribute("data-reduce-motion", s && typeof s.reduceMotion === "boolean" ? (s.reduceMotion ? "true" : "false") : (prefersReduce ? "true" : "false"));
+        root.setAttribute("data-focus-mode", s && s.focusMode ? "true" : "false");
+      } catch (_) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../assets/styles.css?v=6">
+</head>
+
+<body
+  class="lesson-page"
+  data-page="lesson"
+  data-lesson-type="graphing"
+  data-lesson-slug="hesaban1-chapter1"
+  data-has-graph="true"
+>
+
+  <!-- نوار حالت تمرکز -->
+  <div class="focus-bar" role="region" aria-label="حالت تمرکز">
+    <div class="container container--reading focus-bar__inner">
+      <span class="focus-bar__status">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+        </svg>
+        حالت تمرکز فعال است
+      </span>
+      <div class="header-nav">
+        <button type="button" class="btn btn--sm" data-comfort-open>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
+          </svg>
+          تنظیمات
+        </button>
+        <button type="button" class="btn btn--sm btn--subtle" data-focus-exit>خروج از تمرکز</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- سربرگ مشترک -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../index.html" aria-label="آموزش ریاضی — صفحه اصلی">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="../assets/logo/logo-mark-96.png" alt="" width="38" height="38" class="brand__logo">
+        </span>
+        <span class="brand__text">آموزش ریاضی</span>
+      </a>
+
+      <nav class="header-nav" aria-label="ناوبری و ابزارهای مطالعه">
+        <a class="btn btn--quiet" href="../index.html" aria-label="فهرست درس‌ها">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span class="header-nav__home-full">فهرست درس‌ها</span>
+        </a>
+
+        <button type="button" class="btn btn--quiet btn--icon" data-focus-toggle aria-pressed="false" aria-label="حالت تمرکز" title="حالت تمرکز">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn--quiet btn--icon" data-theme-quick-toggle aria-pressed="false" aria-label="تغییر به حالت تاریک" title="حالت تاریک">
+          <svg class="icon" data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon" data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn" data-comfort-open>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
+          </svg>
+          <span class="btn__label--desktop">حالت راحتی</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- محتوای اصلی درس -->
+  <main class="container container--reading lesson-main">
+    <nav class="site-breadcrumb" aria-label="مسیر صفحه">
+      <a href="../index.html">فهرست درس‌ها</a>
+      <span aria-hidden="true">/</span>
+      <span>حسابان ۱ — فصل ۱</span>
+    </nav>
+
+    <header class="lesson-header">
+      <div class="lesson-header__meta">
+        <span class="badge badge--accent">حسابان ۱ · فصل ۱</span>
+        <span class="badge">پایه یازدهم ریاضی و فیزیک</span>
+        <span class="badge badge--warm">درسنامهٔ کامل فصل</span>
+      </div>
+      <h1 class="lesson-header__title">جبر و معادله — درسنامهٔ کامل فصل ۱ حسابان ۱</h1>
+      <p class="lesson-header__lead">
+        هر پنج درس فصل اول، از مجموع جملات دنباله‌ها تا هندسهٔ تحلیلی، در یک صفحه: تعریف‌های دقیق، فرمول‌های کلیدی، مثال‌های حل‌شده، دو انیمیشن تعاملی برای «چرا»ی دلتا و فاصلهٔ نقطه از خط، و تمرین با پاسخ تشریحی.
+      </p>
+    </header>
+
+    <nav id="lesson-toc" class="lesson-toc" aria-label="بخش‌های این درس">
+      <p class="lesson-toc__label">بخش‌های این درس</p>
+      <ul id="lesson-toc-list" class="lesson-toc__list"></ul>
+    </nav>
+
+    <div class="lesson-body">
+
+      <!-- ===================== ۱. نقشهٔ فصل ===================== -->
+      <section id="roadmap" class="lesson-section" data-module="explain" data-title="نقشهٔ فصل و پیش‌نیازها">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 20l-5.5 1.5V6L9 4.5m0 15.5l6-1.5m-6 1.5V4.5m6 14l5.5 1.5V4.5L15 6m0 12.5V6m-6-1.5l6 1.5"></path>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">نقشهٔ فصل: پنج درس، یک هدف</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <p>
+            فصل اول حسابان ۱ اسمش «جبر و معادله» است، ولی در واقع دارد یک مهارت واحد را کامل می‌کند: <strong>حل کردن معادله‌هایی که دیگر خطی نیستند</strong> و <strong>خواندن جواب‌ها از روی نمودار</strong>. همین دو مهارت بعداً در تابع، لگاریتم، حد و مشتق مدام برمی‌گردند. پس اگر این فصل را محکم ببندید، بقیهٔ سال برایتان سبک‌تر می‌شود.
+          </p>
+
+          <ul class="tip-list">
+            <li class="tip-item">
+              <h3 class="tip-item__title">درس ۱ — مجموع جملات دنباله‌های حسابی و هندسی</h3>
+              <p>
+                قبل از حسابان، فقط جمله‌های یک دنباله را می‌شناختید. اینجا یاد می‌گیرید مجموع چند جملهٔ اول را با یک فرمول بسته حساب کنید، بدون اینکه جمله‌ها را تک‌تک بنویسید. کلید درس:
+                <bdi dir="ltr" class="math-inline" data-math="S_n">S_n</bdi>
+                و تفاوت دنبالهٔ حسابی (تفاضل ثابت) با هندسی (نسبت ثابت).
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">درس ۲ — معادله‌های درجه دوم</h3>
+              <p>
+                قلب فصل. دلتا، تعداد ریشه‌ها، رابطهٔ ریشه‌ها با ضرایب (ویت)، ساختن معادله از روی ریشه‌ها و تعیین علامت. اگر این درس را کامل بلد باشید، دو درس بعدی فقط تمرین همین درس‌اند.
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">درس ۳ — معادله‌های گویا و گنگ</h3>
+              <p>
+                معادله‌هایی که در مخرج کسر یا زیر رادیکال متغیر دارند. نکتهٔ اصلی، «جواب خارجی» است: جوابی که از حل معادله بیرون می‌آید اما در معادلهٔ اصلی جواب نیست. تنها راه امن، جاگذاری و بررسی است.
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">درس ۴ — قدر مطلق و ویژگی‌های آن</h3>
+              <p>
+                قدر مطلق را از سال‌های قبل می‌شناسید؛ اینجا با آن مثل یک تابع و یک «فاصله» کار می‌کنید: معادله، نامعادله و عبارت‌هایی مثل جمع دو قدر مطلق که با روش بازه‌بندی یا با مفهوم فاصله حل می‌شوند.
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">درس ۵ — آشنایی با هندسهٔ تحلیلی</h3>
+              <p>
+                همان هندسه، این بار روی دستگاه مختصات: فاصلهٔ دو نقطه، وسط پاره‌خط، شیب، معادلهٔ خط، عمودمنصف و فاصلهٔ نقطه از خط. بخش زیادی از این درس، فقط فرمول نیست؛ ترجمهٔ شکل به عبارت جبری است.
+              </p>
+            </li>
+          </ul>
+
+          <div class="concept-callout">
+            <h3 class="concept-callout__title">پیش‌نیازها در یک نگاه</h3>
+            <p>
+              اتحادها و تجزیه (مخصوصاً
+              <bdi dir="ltr" class="math-inline" data-math="a^2 - b^2 = (a-b)(a+b)">a^2 - b^2 = (a-b)(a+b)</bdi>
+              و
+              <bdi dir="ltr" class="math-inline" data-math="a^2 \pm 2ab + b^2 = (a \pm b)^2">(a\pm b)^2</bdi>),
+              حل معادلهٔ درجه اول، دنباله‌های ریاضی دهم، قدر مطلق، شیب و معادلهٔ خط، و تقسیم چندجمله‌ای بر چندجمله‌ای. اگر هر کدام لنگ می‌زند، قبل از ادامه همان یکی را ترمیم کنید؛ بقیهٔ فصل روی همین‌ها سوار است.
+            </p>
+          </div>
+
+          <div class="formula-box">
+            <span class="formula-box__label">برنامهٔ پیشنهادی برای مرور فصل (پنج روز، هر روز ۴۵ دقیقه)</span>
+            <p class="formula-box__note">
+              روز اول: دنباله‌ها (فرمول‌ها + ۱۰ تمرین) · روز دوم: دلتا و ویت · روز سوم: گویا و گنگ (همه با بررسی جواب) · روز چهارم: قدر مطلق و بازه‌بندی · روز پنجم: هندسهٔ تحلیلی + حل یک آزمون کامل از انتهای همین صفحه. هر روز ده دقیقهٔ آخر را به «بازخوانی خطاها» بدهید، نه به تمرین تازه.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== ۲. درس ۱ ===================== -->
+      <section id="lesson-1" class="lesson-section" data-module="explain" data-title="درس ۱: مجموع جملات دنباله‌ها">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19V5m0 14h16"></path>
+                <path d="M7 15l3-4 3 2 4-6"></path>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">درس ۱: مجموع جملات دنباله‌های حسابی و هندسی</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <p>
+            در دنبالهٔ حسابی، از هر جمله به جملهٔ بعدی یک عدد ثابت اضافه می‌شود؛ به آن عدد <strong>تفاضل مشترک</strong>
+            <bdi dir="ltr" class="math-inline" data-math="d">d</bdi>
+            می‌گوییم. در دنبالهٔ هندسی، هر جمله از ضرب جملهٔ قبلی در یک عدد ثابت به دست می‌آید؛ به آن <strong>قدر نسبت</strong>
+            <bdi dir="ltr" class="math-inline" data-math="q">q</bdi>
+            می‌گوییم.
+          </p>
+
+          <div class="formula-box">
+            <span class="formula-box__label">جملهٔ عمومی و مجموع n جملهٔ اول</span>
+            <div class="math-block" dir="ltr">
+              <span data-math-display="\begin{aligned} a_n &= a_1 + (n-1)d \\[2pt] S_n &= \frac{n}{2}\left(a_1 + a_n\right) = \frac{n}{2}\left(2a_1 + (n-1)d\right) \end{aligned}">a_n = a_1 + (n-1)d ، S_n = n/2 (a_1 + a_n)</span>
+            </div>
+            <div class="math-block" dir="ltr">
+              <span data-math-display="\begin{aligned} a_n &= a_1 q^{\,n-1} \\[2pt] S_n &= a_1\,\frac{q^{\,n} - 1}{q - 1} \quad (q \neq 1) \\[2pt] S_n &= n\,a_1 \quad (q = 1) \end{aligned}">a_n = a_1 q^{n-1} ، S_n = a_1 (q^n - 1)/(q - 1)</span>
+            </div>
+            <p class="formula-box__note">
+              در فرمول حسابی هر دو شکل درست است: اگر جملهٔ آخر
+              <bdi dir="ltr" class="math-inline" data-math="a_n">a_n</bdi>
+              را داشته باشید شکل ساده‌تر، و اگر فقط
+              <bdi dir="ltr" class="math-inline" data-math="a_1">a_1</bdi>
+              و
+              <bdi dir="ltr" class="math-inline" data-math="d">d</bdi>
+              را داشته باشید شکل دوم.
+            </p>
+          </div>
+
+          <div class="concept-callout">
+            <h3 class="concept-callout__title">چرا مجموع حسابی نصف «تعداد ضربدر (اولی + آخری)» است؟</h3>
+            <p>
+              جمله‌ها را دو به دو از دو سر به هم جفت کنید: اولی با آخری، دومی با یکی‌مانده به آخر و همین‌طور تا وسط. مجموع هر جفت ثابت و برابر
+              <bdi dir="ltr" class="math-inline" data-math="a_1 + a_n">a_1 + a_n</bdi>
+              است، چون هر بار یک
+              <bdi dir="ltr" class="math-inline" data-math="d">d</bdi>
+              به یکی اضافه و از دیگری کم می‌شود. تعداد جفت‌ها هم
+              <bdi dir="ltr" class="math-inline" data-math="\frac{n}{2}">n/2</bdi>
+              است. پس مجموع کل همان فرمول بالا می‌شود. همین ایده، داستان معروف جمع ۱ تا ۱۰۰ است.
+            </p>
+          </div>
+
+          <div class="concept-callout">
+            <h3 class="concept-callout__title">چرا فرمول هندسی کار می‌کند؟</h3>
+            <p>
+              مجموع را
+              <bdi dir="ltr" class="math-inline" data-math="S">S</bdi>
+              بگیرید و یک بار در
+              <bdi dir="ltr" class="math-inline" data-math="q">q</bdi>
+              ضرب کنید. تقریباً همهٔ جمله‌ها جابه‌جا می‌شوند و با کم کردن دو عبارت، همه حذف می‌شوند جز دوتا:
+            </p>
+            <div class="math-block" dir="ltr">
+              <span data-math-display="qS - S = a_1 q^{\,n} - a_1 \;\Longrightarrow\; S = a_1\,\frac{q^{\,n}-1}{q-1}">qS - S = a_1 q^n - a_1</span>
+            </div>
+            <p>
+              به همین دلیل شرط
+              <bdi dir="ltr" class="math-inline" data-math="q \neq 1">q \neq 1</bdi>
+              لازم است؛ چون در مخرج
+              <bdi dir="ltr" class="math-inline" data-math="q-1">q-1</bdi>
+              ظاهر می‌شود. حالت
+              <bdi dir="ltr" class="math-inline" data-math="q = 1">q = 1</bdi>
+              هم ساده است: همهٔ جمله‌ها برابر
+              <bdi dir="ltr" class="math-inline" data-math="a_1">a_1</bdi>
+              هستند و مجموع
+              <bdi dir="ltr" class="math-inline" data-math="n a_1">n a_1</bdi>
+              می‌شود.
+            </p>
+          </div>
+
+          <h3 class="lesson-subhead">مثال ۱: مجموع ۲۰ جملهٔ اول</h3>
+          <p>
+            در دنبالهٔ حسابی با
+            <bdi dir="ltr" class="math-inline" data-math="a_1 = 3">a_1 = 3</bdi>
+            و
+            <bdi dir="ltr" class="math-inline" data-math="d = 4">d = 4</bdi>
+            ، مجموع بیست جملهٔ اول را حساب کنید.
+          </p>
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">فرمول مناسب را انتخاب کنید</h3>
+                <p>
+                  جملهٔ آخر را نداریم، پس شکل دومی را برمی‌داریم:
+                  <bdi dir="ltr" class="math-inline" data-math="S_n = \frac{n}{2}\left(2a_1 + (n-1)d\right)">S_n = n/2 (2a_1 + (n-1)d)</bdi>.
+                </p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">جاگذاری</h3>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="S_{20} = \frac{20}{2}\left(2(3) + 19(4)\right) = 10 \times (6 + 76)">S_20 = 10(6 + 76)</span>
+                </div>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">نتیجه و بررسی</h3>
+                <p>
+                  <bdi dir="ltr" class="math-inline" data-math="S_{20} = 10 \times 82 = 820">S_20 = 820</bdi>.
+                  برای بررسی از شکل اول استفاده می‌کنیم:
+                  <bdi dir="ltr" class="math-inline" data-math="a_{20} = 3 + 19(4) = 79">a_20 = 79</bdi>
+                  و بعد
+                  <bdi dir="ltr" class="math-inline" data-math="S_{20} = \frac{20}{2}(3 + 79) = 820">S_20 = 820</bdi>.
+                  دو مسیر، یک جواب؛ پس حساب درست است.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <h3 class="lesson-subhead">مثال ۲: پیدا کردن d از روی مجموع</h3>
+          <p>
+            در دنبالهٔ حسابی با
+            <bdi dir="ltr" class="math-inline" data-math="a_1 = 2">a_1 = 2</bdi>
+            ، مجموع ده جملهٔ اول برابر ۱۵۵ است. تفاضل مشترک چقدر است؟
+          </p>
+          <div class="math-block" dir="ltr">
+            <span data-math-display="155 = \frac{10}{2}\left(2(2) + 9d\right) \;\Longrightarrow\; 31 = 4 + 9d \;\Longrightarrow\; d = 3">155 = 5(4 + 9d) ⇒ d = 3</span>
+          </div>
+          <p>
+            بررسی: جمله‌ها ۲، ۵، ۸، ...، ۲۹ هستند و مجموعشان
+            <bdi dir="ltr" class="math-inline" data-math="\frac{10}{2}(2 + 29) = 155">\frac{10}{2}(2+29) = 155</bdi>
+            می‌شود.
+          </p>
+
+          <h3 class="lesson-subhead">مثال ۳: مجموع هندسی با نسبت ۳</h3>
+          <p>
+            در دنبالهٔ هندسی
+            <bdi dir="ltr" class="math-inline" data-math="2,\ 6,\ 18,\ \dots">2, 6, 18, …</bdi>
+            مجموع پنج جملهٔ اول را حساب کنید.
+          </p>
+          <div class="math-block" dir="ltr">
+            <span data-math-display="S_5 = 2 \times \frac{3^5 - 1}{3 - 1} = 2 \times \frac{242}{2} = 242">S_5 = 2 × (3^5 - 1)/(3 - 1) = 242</span>
+          </div>
+          <p>
+            بررسی با جمع دستی:
+            <bdi dir="ltr" class="math-inline" data-math="2 + 6 + 18 + 54 + 162 = 242">2 + 6 + 18 + 54 + 162 = 242</bdi>.
+            اگر
+            <bdi dir="ltr" class="math-inline" data-math="q">q</bdi>
+            منفی باشد (مثلاً
+            <bdi dir="ltr" class="math-inline" data-math="q = -2">q = -2</bdi>)
+            همان فرمول درست است و جمله‌ها یک در میان علامت عوض می‌کنند.
+          </p>
+
+          <div class="concept-callout">
+            <h3 class="concept-callout__title">یک افزودهٔ کاربردی: مجموع بی‌نهایت جملات هندسی</h3>
+            <p>
+              اگر
+              <bdi dir="ltr" class="math-inline" data-math="|q| \lt 1">|q| \lt 1</bdi>
+              باشد، جمله‌ها کوچک و کوچک‌تر می‌شوند و مجموع به یک عدد متناهی می‌رسد:
+              <bdi dir="ltr" class="math-inline" data-math="S = \frac{a_1}{1-q}">S = a_1/(1-q)</bdi>.
+              مثلاً
+              <bdi dir="ltr" class="math-inline" data-math="8 + 4 + 2 + 1 + \dots = \frac{8}{1 - \frac{1}{2}} = 16">8 + 4 + 2 + … = 16</bdi>.
+              همین ایده بعداً در حد و سری‌ها برمی‌گردد.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== ۳. درس ۲ ===================== -->
+      <section id="lesson-2" class="lesson-section" data-module="explain" data-title="درس ۲: معادله‌های درجه دوم">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4c4 14 12 14 16 0"></path>
+                <path d="M3 12h18"></path>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">درس ۲: معادله‌های درجه دوم</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <p>
+            هر معادله‌ای که بتوان آن را به شکل
+            <bdi dir="ltr" class="math-inline" data-math="ax^2 + bx + c = 0">ax^2 + bx + c = 0</bdi>
+            با
+            <bdi dir="ltr" class="math-inline" data-math="a \neq 0">a \neq 0</bdi>
+            نوشت، درجه دوم است. چهار راه برای حل داریم و انتخاب راه، بیشترِ کار است:
+          </p>
+          <ul class="tip-list">
+            <li class="tip-item">
+              <h3 class="tip-item__title">۱) تجزیه</h3>
+              <p>
+                وقتی دو عدد پیدا کنید که حاصل‌ضربشان
+                <bdi dir="ltr" class="math-inline" data-math="ac">ac</bdi>
+                و مجموعشان
+                <bdi dir="ltr" class="math-inline" data-math="b">b</bdi>
+                باشد، سریع‌ترین راه است. مثال:
+                <bdi dir="ltr" class="math-inline" data-math="x^2 - 5x + 6 = (x-2)(x-3)">x^2 - 5x + 6 = (x-2)(x-3)</bdi>.
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">۲) مربع کامل</h3>
+              <p>
+                وقتی معادله شکل
+                <bdi dir="ltr" class="math-inline" data-math="(x + m)^2 = k">(x + m)^2 = k</bdi>
+                بگیرد، با ریشه‌گیری حل می‌شود؛ و اگر
+                <bdi dir="ltr" class="math-inline" data-math="k \lt 0">k \lt 0</bdi>
+                باشد، بی‌درنگ می‌فهمیم جواب حقیقی ندارد.
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">۳) فرمول کلی (دلتا)</h3>
+              <p>
+                راه همگانی؛ وقتی تجزیه سخت است یا ضریب‌ها پارامتر دارند، همیشه جواب می‌دهد و همزمان تعداد ریشه‌ها را هم می‌گوید.
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">۴) نمودار</h3>
+              <p>
+                ریشه‌ها همان محل‌های برخورد سهمی با محور افقی‌اند. برای درک و برای کنترل جواب، عالی است.
+              </p>
+            </li>
+          </ul>
+
+          <div class="formula-box">
+            <span class="formula-box__label">فرمول کلی و دلتا</span>
+            <div class="math-block" dir="ltr">
+              <span data-math-display="x = \frac{-b \pm \sqrt{\Delta}}{2a}, \qquad \Delta = b^2 - 4ac">x = (-b ± √Δ)/(2a) ، Δ = b² - 4ac</span>
+            </div>
+            <p class="formula-box__note">
+              اگر
+              <bdi dir="ltr" class="math-inline" data-math="\Delta \gt 0">Δ &gt; 0</bdi>
+              دو ریشهٔ حقیقی متمایز، اگر
+              <bdi dir="ltr" class="math-inline" data-math="\Delta = 0">Δ = 0</bdi>
+              یک ریشهٔ مضاعف
+              <bdi dir="ltr" class="math-inline" data-math="x = -\frac{b}{2a}">x = -b/2a</bdi>
+              و اگر
+              <bdi dir="ltr" class="math-inline" data-math="\Delta \lt 0">Δ &lt; 0</bdi>
+              هیچ ریشهٔ حقیقی نداریم.
+            </p>
+          </div>
+
+          <div class="formula-box">
+            <span class="formula-box__label">رابطهٔ ریشه‌ها با ضرایب (ویت)</span>
+            <div class="math-block" dir="ltr">
+              <span data-math-display="x_1 + x_2 = -\frac{b}{a}, \qquad x_1 x_2 = \frac{c}{a}">x1 + x2 = -b/a ، x1·x2 = c/a</span>
+            </div>
+            <p class="formula-box__note">
+              و برعکسش خیلی به کار می‌آید: اگر مجموع ریشه‌ها
+              <bdi dir="ltr" class="math-inline" data-math="S">S</bdi>
+              و حاصل‌ضربشان
+              <bdi dir="ltr" class="math-inline" data-math="P">P</bdi>
+              باشد، معادلهٔ درجه دومی که این دو ریشه را دارد،
+              <bdi dir="ltr" class="math-inline" data-math="x^2 - Sx + P = 0">x^2 - Sx + P = 0</bdi>
+              است.
+            </p>
+          </div>
+
+          <h3 class="lesson-subhead">مثال ۱: حل با دلتا و بررسی با ویت</h3>
+          <p>
+            معادلهٔ
+            <bdi dir="ltr" class="math-inline" data-math="2x^2 - 7x + 3 = 0">2x^2 - 7x + 3 = 0</bdi>
+            را حل کنید.
+          </p>
+          <div class="math-block" dir="ltr">
+            <span data-math-display="\Delta = (-7)^2 - 4(2)(3) = 49 - 24 = 25 \gt 0">Δ = 49 - 24 = 25 &gt; 0</span>
+          </div>
+          <div class="math-block" dir="ltr">
+            <span data-math-display="x = \frac{7 \pm 5}{4} \;\Longrightarrow\; x_1 = 3,\quad x_2 = \frac{1}{2}">x = (7 ± 5)/4 ⇒ x = 3 , 1/2</span>
+          </div>
+          <p>
+            بررسی با ویت:
+            <bdi dir="ltr" class="math-inline" data-math="3 + \frac{1}{2} = \frac{7}{2} = -\frac{b}{a}">3 + 1/2 = 7/2</bdi>
+            و
+            <bdi dir="ltr" class="math-inline" data-math="3 \times \frac{1}{2} = \frac{3}{2} = \frac{c}{a}">3 × 1/2 = 3/2</bdi>.
+            هر دو درست است.
+          </p>
+
+          <h3 class="lesson-subhead">مثال ۲: ریشهٔ مضاعف با پارامتر</h3>
+          <p>
+            مقدار
+            <bdi dir="ltr" class="math-inline" data-math="m">m</bdi>
+            را طوری پیدا کنید که معادلهٔ
+            <bdi dir="ltr" class="math-inline" data-math="x^2 - 6x + m = 0">x^2 - 6x + m = 0</bdi>
+            یک ریشهٔ مضاعف داشته باشد.
+          </p>
+          <div class="math-block" dir="ltr">
+            <span data-math-display="\Delta = 36 - 4m = 0 \;\Longrightarrow\; m = 9">Δ = 36 - 4m = 0 ⇒ m = 9</span>
+          </div>
+          <p>
+            در این حالت معادله
+            <bdi dir="ltr" class="math-inline" data-math="x^2 - 6x + 9 = 0">x^2 - 6x + 9 = 0</bdi>
+            یعنی
+            <bdi dir="ltr" class="math-inline" data-math="(x-3)^2 = 0">(x-3)^2 = 0</bdi>
+            می‌شود و ریشهٔ مضاعف
+            <bdi dir="ltr" class="math-inline" data-math="x = 3">x = 3</bdi>
+            است. این همان نقطه‌ای است که سهمی محور افقی را فقط لمس می‌کند.
+          </p>
+
+          <h3 class="lesson-subhead">مثال ۳: ساختن معادله از ریشه‌های مزدوج</h3>
+          <p>
+            معادلهٔ درجه دومی بنویسید که ریشه‌هایش
+            <bdi dir="ltr" class="math-inline" data-math="2 + \sqrt{3}">2 + √3</bdi>
+            و
+            <bdi dir="ltr" class="math-inline" data-math="2 - \sqrt{3}">2 - √3</bdi>
+            باشند.
+          </p>
+          <div class="math-block" dir="ltr">
+            <span data-math-display="S = (2+\sqrt{3}) + (2-\sqrt{3}) = 4, \qquad P = (2+\sqrt{3})(2-\sqrt{3}) = 4 - 3 = 1">S = 4 ، P = 1</span>
+          </div>
+          <div class="math-block" dir="ltr">
+            <span data-math-display="x^2 - Sx + P = 0 \;\Longrightarrow\; x^2 - 4x + 1 = 0">x^2 - 4x + 1 = 0</span>
+          </div>
+          <p>
+            توجه کنید که حاصل‌ضرب را با اتحاد مزدوج حساب کردیم؛ این دقیقاً همان دلیلی است که ریشه‌های مزدوج، ضرایب گنگ ندارند.
+          </p>
+
+          <div class="concept-callout">
+            <h3 class="concept-callout__title">تعیین علامت عبارت درجه دوم</h3>
+            <p>
+              اگر
+              <bdi dir="ltr" class="math-inline" data-math="a \gt 0">a &gt; 0</bdi>
+              و دو ریشهٔ حقیقی داشته باشیم، عبارت بیرون بازهٔ ریشه‌ها مثبت و بین دو ریشه منفی است؛ اگر
+              <bdi dir="ltr" class="math-inline" data-math="a \lt 0">a &lt; 0</bdi>
+              باشد همه‌چیز برعکس می‌شود. وقتی
+              <bdi dir="ltr" class="math-inline" data-math="\Delta \lt 0">Δ &lt; 0</bdi>
+              باشد عبارت هیچ‌جا صفر نمی‌شود و همه‌جا هم‌علامت
+              <bdi dir="ltr" class="math-inline" data-math="a">a</bdi>
+              است. جدول علامت را همیشه از راست (بزرگ‌ترین بازه) شروع کنید تا هم‌علامتِ
+              <bdi dir="ltr" class="math-inline" data-math="a">a</bdi>
+              درست دربیاید.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== ۴. انیمیشن دلتا ===================== -->
+      <section id="graph-discriminant" class="lesson-section" data-module="graph" data-title="انیمیشن: دلتا و تعداد ریشه">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"></path>
+                <path d="M7 15l4-6 4 4 5-8"></path>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">انیمیشن تعاملی: دلتا عدد جادویی نیست</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <p>
+            دلتا چیزی را «حساب» نمی‌کند؛ فقط <strong>گزارش</strong> می‌دهد سهمی محور افقی را چند بار قطع کرده است. در این انیمیشن مقدار
+            <bdi dir="ltr" class="math-inline" data-math="c">c</bdi>
+            آرام تغییر می‌کند، سهمی بالا و پایین می‌رود و شما هر سه حالت را پشت سر هم می‌بینید: دو برخورد، یک لمس، هیچ برخوردی. با اسلایدرها خودتان آزمایش کنید و ببینید کدام ضریب روی چه چیزی اثر می‌گذارد.
+          </p>
+
+          <figure class="graph-figure">
+            <div class="graph-stage-wrap">
+              <div
+                id="disc-graph-board"
+                class="graph-stage"
+                data-graph
+                data-graph-type="discriminant-cases"
+                data-a="1"
+                data-b="1"
+                data-c="-2"
+                data-xmin="-4"
+                data-xmax="4"
+                data-ymin="-4"
+                data-ymax="8"
+                role="img"
+                aria-label="انیمیشن تعاملی سهمی، دلتا و تعداد ریشه‌های حقیقی"
+              ></div>
+              <div class="graph-loading">در حال آماده‌سازی نمودار...</div>
+            </div>
+
+            <p id="disc-graph-board-caption" class="anim-caption" aria-live="polite">
+              در حال آماده‌سازی نمودار...
+            </p>
+
+            <div class="graph-readout" aria-live="polite">
+              <div class="readout-item">
+                <span class="readout-item__label">معادله</span>
+                <span id="disc-graph-board-out-eq" class="readout-item__value">y = x^2 + x - 2</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-item__label">دلتا</span>
+                <span id="disc-graph-board-out-delta" class="readout-item__value">9</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-item__label">وضعیت</span>
+                <span id="disc-graph-board-out-case" class="readout-item__value">دو ریشهٔ حقیقی</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-item__label">ریشه‌ها</span>
+                <span id="disc-graph-board-out-roots" class="readout-item__value">x1 = -2 ، x2 = 1</span>
+              </div>
+            </div>
+
+            <div class="graph-controls graph-controls--grid">
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <label for="disc-graph-board-ctrl-a">ضریب <bdi dir="ltr">a</bdi> (جهت دهانه)</label>
+                  <span id="disc-graph-board-val-a" class="slider-field__val">1</span>
+                </div>
+                <input id="disc-graph-board-ctrl-a" type="range" min="-2" max="2" step="0.5" value="1">
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <label for="disc-graph-board-ctrl-b">ضریب <bdi dir="ltr">b</bdi> (جابه‌جایی رأس)</label>
+                  <span id="disc-graph-board-val-b" class="slider-field__val">1</span>
+                </div>
+                <input id="disc-graph-board-ctrl-b" type="range" min="-4" max="4" step="1" value="1">
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <label for="disc-graph-board-ctrl-c">ضریب <bdi dir="ltr">c</bdi> (بالا و پایین)</label>
+                  <span id="disc-graph-board-val-c" class="slider-field__val">-2</span>
+                </div>
+                <input id="disc-graph-board-ctrl-c" type="range" min="-4" max="5" step="0.25" value="-2">
+              </div>
+
+              <div class="graph-controls__actions">
+                <button id="disc-graph-board-play" type="button" class="btn btn--sm btn--primary" aria-pressed="false">پخش انیمیشن</button>
+                <button id="disc-graph-board-reset" type="button" class="btn btn--sm">بازنشانی</button>
+                <span class="anim-hint">اگر «کاهش حرکت» روشن باشد، سه حالت با مکث نشان داده می‌شوند.</span>
+              </div>
+            </div>
+
+            <figcaption class="graph-caption">
+              نقطهٔ <bdi dir="ltr" class="math-inline" data-math="S">S</bdi> رأس سهمی و دو نقطهٔ نارنجی ریشه‌های حقیقی‌اند. با تغییر <bdi dir="ltr" class="math-inline" data-math="c">c</bdi> سهمی بالا و پایین می‌رود؛ وقتی سهمی دیگر محور افقی را قطع نکند، دلتا منفی می‌شود و ریشه‌ها ناپدید می‌شوند.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===================== ۵. درس ۳ ===================== -->
+      <section id="lesson-3" class="lesson-section" data-module="explain" data-title="درس ۳: معادله‌های گویا و گنگ">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v18M5 8l7-5 7 5"></path>
+                <circle cx="12" cy="12" r="9"></circle>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">درس ۳: معادله‌های گویا و گنگ، و دام جواب خارجی</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <p>
+            تا اینجا متغیر در صورت یا در یک جملهٔ ساده بود. حالا متغیر به مخرج کسر می‌رود (معادلهٔ گویا) یا زیر رادیکال (معادلهٔ گنگ). در هر دو حالت یک قدم تازه اضافه می‌شود که مهم‌ترین قدم درس است: <strong>بررسی جواب در معادلهٔ اصلی</strong>.
+          </p>
+
+          <h3 class="lesson-subhead">الف) معادله‌های گویا</h3>
+          <p>
+            روش کار سه بخش دارد: اول دامنه را بنویسید (هر چه در مخرج است، مخالف صفر)، بعد دو طرف را در مخرج مشترک ضرب کنید تا کسرها بروند، و در آخر جواب‌های به‌دست‌آمده را با دامنه بسنجید.
+          </p>
+          <div class="concept-callout">
+            <h3 class="concept-callout__title">مثال گویا با جواب خارجی</h3>
+            <p>
+              معادلهٔ
+              <bdi dir="ltr" class="math-inline" data-math="\frac{1}{x-1} + \frac{1}{x+1} = \frac{2}{x^2-1}">1/(x-1) + 1/(x+1) = 2/(x²-1)</bdi>
+              را حل کنید.
+            </p>
+            <p>
+              دامنه:
+              <bdi dir="ltr" class="math-inline" data-math="x \neq 1,\ x \neq -1">x ≠ ±1</bdi>.
+              با ضرب در
+              <bdi dir="ltr" class="math-inline" data-math="(x-1)(x+1)">(x-1)(x+1)</bdi>
+              داریم
+              <bdi dir="ltr" class="math-inline" data-math="(x+1) + (x-1) = 2">(x+1) + (x-1) = 2</bdi>
+              ، یعنی
+              <bdi dir="ltr" class="math-inline" data-math="2x = 2">2x = 2</bdi>
+              و
+              <bdi dir="ltr" class="math-inline" data-math="x = 1">x = 1</bdi>.
+              اما
+              <bdi dir="ltr" class="math-inline" data-math="x = 1">1</bdi>
+              در دامنه نیست. پس مجموعهٔ جواب
+              <bdi dir="ltr" class="math-inline" data-math="S = \varnothing">S = ∅</bdi>
+              است.
+              اگر بدون بررسی جواب را بنویسید، کل مسئله را از دست داده‌اید.
+            </p>
+          </div>
+          <p>
+            نمونهٔ سالم:
+            <bdi dir="ltr" class="math-inline" data-math="\frac{3}{x-2} = \frac{x}{x-2} + 2">3/(x-2) = x/(x-2) + 2</bdi>
+            با شرط
+            <bdi dir="ltr" class="math-inline" data-math="x \neq 2">x ≠ 2</bdi>.
+            ضرب در
+            <bdi dir="ltr" class="math-inline" data-math="x-2">x-2</bdi>
+            می‌دهد
+            <bdi dir="ltr" class="math-inline" data-math="3 = x + 2(x-2)">3 = x + 2(x-2)</bdi>
+            ، یعنی
+            <bdi dir="ltr" class="math-inline" data-math="x = \frac{7}{3}">x = 7/3</bdi>.
+            این جواب مجاز است؛ بررسی:
+            <bdi dir="ltr" class="math-inline" data-math="9 = 7 + 2">9 = 7 + 2</bdi>.
+          </p>
+
+          <h3 class="lesson-subhead">ب) معادله‌های گنگ</h3>
+          <p>
+            روش استاندارد سه گام است: رادیکال را تنها کنید (یک طرف تنها بماند)، دو طرف را به توان دو برسانید، معادلهٔ حاصل را حل کنید و در پایان <strong>هر جواب را در معادلهٔ اصلی جاگذاری کنید</strong>.
+          </p>
+          <div class="concept-callout">
+            <h3 class="concept-callout__title">چرا بررسی اجباری است؟</h3>
+            <p>
+              چون به توان دو رساندن، اطلاعات علامت را از بین می‌برد:
+              <bdi dir="ltr" class="math-inline" data-math="(-3)^2 = 3^2">(-3)^2 = 3^2</bdi>
+              ولی
+              <bdi dir="ltr" class="math-inline" data-math="-3 \neq 3">-3 ≠ 3</bdi>.
+              پس ممکن است معادلهٔ ساده‌شده جوابی داشته باشد که در معادلهٔ اصلی جواب نیست. این جواب را «جواب خارجی» می‌نامیم و باید کنار گذاشته شود.
+            </p>
+          </div>
+
+          <h3 class="lesson-subhead">مثال گنگ با یک جواب خارجی</h3>
+          <p>
+            معادلهٔ
+            <bdi dir="ltr" class="math-inline" data-math="\sqrt{x+2} = x - 4">√(x+2) = x − 4</bdi>
+            را حل کنید.
+          </p>
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">شرط‌های پنهان را بنویسید</h3>
+                <p>
+                  زیر رادیکال:
+                  <bdi dir="ltr" class="math-inline" data-math="x \ge -2">x ≥ −2</bdi>.
+                  طرف راست برابر رادیکال است پس نامنفی است:
+                  <bdi dir="ltr" class="math-inline" data-math="x - 4 \ge 0 \Rightarrow x \ge 4">x − 4 ≥ 0 ⇒ x ≥ 4</bdi>.
+                  از همین‌جا معلوم است جواب‌های کوچک‌تر از ۴ مشکوک‌اند.
+                </p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">توان دو</h3>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="x + 2 = (x-4)^2 = x^2 - 8x + 16">x + 2 = x^2 - 8x + 16</span>
+                </div>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">مرتب کردن و تجزیه</h3>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="x^2 - 9x + 14 = 0 \;\Longrightarrow\; (x-7)(x-2) = 0 \;\Longrightarrow\; x = 7 \ \text{or}\ x = 2">x^2 - 9x + 14 = 0 ⇒ (x−7)(x−2)=0</span>
+                </div>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">جاگذاری در معادلهٔ اصلی</h3>
+                <p>
+                  برای
+                  <bdi dir="ltr" class="math-inline" data-math="x = 7">x = 7</bdi>
+                  داریم
+                  <bdi dir="ltr" class="math-inline" data-math="\sqrt{9} = 3">√9 = 3</bdi>
+                  و
+                  <bdi dir="ltr" class="math-inline" data-math="7 - 4 = 3">7 − 4 = 3</bdi>
+                  ، پس درست است. برای
+                  <bdi dir="ltr" class="math-inline" data-math="x = 2">x = 2</bdi>
+                  داریم
+                  <bdi dir="ltr" class="math-inline" data-math="\sqrt{4} = 2">√4 = 2</bdi>
+                  ولی
+                  <bdi dir="ltr" class="math-inline" data-math="2 - 4 = -2">2 − 4 = −2</bdi>
+                  ، پس رد می‌شود.
+                </p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">مجموعهٔ جواب</h3>
+                <p>
+                  <bdi dir="ltr" class="math-inline" data-math="S = \{7\}">S = {7}</bdi>. عدد ۲ جواب خارجی بود و حذف شد.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <p>
+            نمونهٔ دو رادیکالی:
+            <bdi dir="ltr" class="math-inline" data-math="\sqrt{x+5} - \sqrt{x} = 1">√(x+5) − √x = 1</bdi>.
+            اول یکی از رادیکال‌ها را تنها می‌کنیم:
+            <bdi dir="ltr" class="math-inline" data-math="\sqrt{x+5} = \sqrt{x} + 1">√(x+5) = √x + 1</bdi>؛
+            با توان دو:
+            <bdi dir="ltr" class="math-inline" data-math="x + 5 = x + 2\sqrt{x} + 1">x + 5 = x + 2√x + 1</bdi>؛
+            پس
+            <bdi dir="ltr" class="math-inline" data-math="2\sqrt{x} = 4">2√x = 4</bdi>
+            و
+            <bdi dir="ltr" class="math-inline" data-math="x = 4">x = 4</bdi>.
+            بررسی:
+            <bdi dir="ltr" class="math-inline" data-math="\sqrt{9} - \sqrt{4} = 3 - 2 = 1">3 − 2 = 1</bdi>. درست است.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================== ۶. درس ۴ ===================== -->
+      <section id="lesson-4" class="lesson-section" data-module="explain" data-title="درس ۴: قدر مطلق و ویژگی‌ها">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 3v18M19 3v18"></path>
+                <path d="M9 16l3-9 3 9"></path>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">درس ۴: قدر مطلق و ویژگی‌های آن</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <p>
+            قدر مطلق یعنی <strong>فاصله از صفر</strong>؛ و در حالت کلی‌تر
+            <bdi dir="ltr" class="math-inline" data-math="|x - a|">|x − a|</bdi>
+            یعنی فاصلهٔ
+            <bdi dir="ltr" class="math-inline" data-math="x">x</bdi>
+            از نقطهٔ
+            <bdi dir="ltr" class="math-inline" data-math="a">a</bdi>
+            روی خط اعداد. همهٔ ویژگی‌های این درس از همین یک جمله بیرون می‌آید.
+          </p>
+
+          <div class="formula-box">
+            <span class="formula-box__label">تعریف و ویژگی‌های پرکاربرد</span>
+            <div class="math-block" dir="ltr">
+              <span data-math-display="|x| = \begin{cases} x & x \ge 0 \\ -x & x \lt 0 \end{cases} \qquad \sqrt{x^2} = |x|">|x| = x (x≥0) ، -x (x<0)</span>
+            </div>
+            <div class="math-block" dir="ltr">
+              <span data-math-display="|ab| = |a|\,|b|, \qquad \left|\frac{a}{b}\right| = \frac{|a|}{|b|}, \qquad |a+b| \le |a| + |b|">|ab| = |a||b| ، |a+b| ≤ |a|+|b|</span>
+            </div>
+            <p class="formula-box__note">
+              تساوی در نامساوی مثلثی فقط وقتی رخ می‌دهد که
+              <bdi dir="ltr" class="math-inline" data-math="a">a</bdi>
+              و
+              <bdi dir="ltr" class="math-inline" data-math="b">b</bdi>
+              هم‌علامت باشند (یا یکی صفر باشد). این نکته در تست‌ها زیاد می‌آید.
+            </p>
+          </div>
+
+          <h3 class="lesson-subhead">معادله‌های قدر مطلقی</h3>
+          <p>
+            برای
+            <bdi dir="ltr" class="math-inline" data-math="|f| = k">|f| = k</bdi>
+            سه حالت داریم: اگر
+            <bdi dir="ltr" class="math-inline" data-math="k \lt 0">k &lt; 0</bdi>
+            باشد جواب ندارد، اگر
+            <bdi dir="ltr" class="math-inline" data-math="k = 0">k = 0</bdi>
+            باشد
+            <bdi dir="ltr" class="math-inline" data-math="f = 0">f = 0</bdi>
+            و اگر
+            <bdi dir="ltr" class="math-inline" data-math="k \gt 0">k &gt; 0</bdi>
+            باشد
+            <bdi dir="ltr" class="math-inline" data-math="f = k">f = k</bdi>
+            یا
+            <bdi dir="ltr" class="math-inline" data-math="f = -k">f = −k</bdi>.
+            برای دو قدر مطلق برابر هم:
+            <bdi dir="ltr" class="math-inline" data-math="|f| = |g|">|f| = |g|</bdi>
+            معادل
+            <bdi dir="ltr" class="math-inline" data-math="f = g">f = g</bdi>
+            یا
+            <bdi dir="ltr" class="math-inline" data-math="f = -g">f = −g</bdi>
+            است.
+          </p>
+
+          <h3 class="lesson-subhead">نامعادله‌های قدر مطلقی</h3>
+          <p>
+            الگوی «کوچک‌تر» بازه می‌دهد و الگوی «بزرگ‌تر» بیرونِ بازه:
+          </p>
+          <div class="math-block" dir="ltr">
+            <span data-math-display="|x| \lt a \iff -a \lt x \lt a \qquad , \qquad |x| \gt a \iff x \lt -a \ \ \text{or} \ \ x \gt a">|x| < a ⇔ -a < x < a</span>
+          </div>
+          <p>
+            مثال:
+            <bdi dir="ltr" class="math-inline" data-math="|2x - 3| \lt 5">|2x − 3| &lt; 5</bdi>
+            یعنی
+            <bdi dir="ltr" class="math-inline" data-math="-5 \lt 2x - 3 \lt 5">−5 &lt; 2x − 3 &lt; 5</bdi>؛
+            سه طرف را با هم کار می‌کنیم: به هر سه ۳ اضافه و بعد بر ۲ تقسیم می‌کنیم:
+            <bdi dir="ltr" class="math-inline" data-math="-1 \lt x \lt 4">−1 &lt; x &lt; 4</bdi>.
+          </p>
+
+          <h3 class="lesson-subhead">جمع دو قدر مطلق: روش فاصله</h3>
+          <p>
+            معادلهٔ
+            <bdi dir="ltr" class="math-inline" data-math="|x - 1| + |x - 4| = 5">|x − 1| + |x − 4| = 5</bdi>
+            را در نظر بگیرید. این عبارت، مجموع فاصلهٔ
+            <bdi dir="ltr" class="math-inline" data-math="x">x</bdi>
+            از دو نقطهٔ ۱ و ۴ است. فاصلهٔ خود این دو نقطه ۳ است، پس:
+          </p>
+          <ul class="tip-list">
+            <li class="tip-item">
+              <h3 class="tip-item__title">اگر سمت راست کمتر از ۳ باشد</h3>
+              <p>هیچ جوابی نیست؛ چون مجموع فاصله‌ها هیچ‌وقت از فاصلهٔ خود دو نقطه کمتر نمی‌شود.</p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">اگر برابر ۳ باشد</h3>
+              <p>هر نقطهٔ بین ۱ و ۴ جواب است؛ بی‌شمار جواب، یعنی یک بازه.</p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">اگر بیشتر از ۳ باشد</h3>
+              <p>
+                دو جواب داریم و هر دو بیرون بازه‌اند. مقدار بیرون‌زدگی از هر طرف
+                <bdi dir="ltr" class="math-inline" data-math="\frac{5 - 3}{2} = 1">(5 − 3)/2 = 1</bdi>
+                است، پس
+                <bdi dir="ltr" class="math-inline" data-math="x = 0">x = 0</bdi>
+                و
+                <bdi dir="ltr" class="math-inline" data-math="x = 5">x = 5</bdi>.
+              </p>
+            </li>
+          </ul>
+          <p>
+            بررسی:
+            <bdi dir="ltr" class="math-inline" data-math="|0-1| + |0-4| = 1 + 4 = 5">|0−1| + |0−4| = 1 + 4 = 5</bdi>
+            و
+            <bdi dir="ltr" class="math-inline" data-math="|5-1| + |5-4| = 4 + 1 = 5">|5−1| + |5−4| = 4 + 1 = 5</bdi>.
+            هر دو درست‌اند.
+          </p>
+
+          <p>
+            وقتی عبارت پیچیده‌تر شد (مثلاً
+            <bdi dir="ltr" class="math-inline" data-math="|x-2| + |2x+1|">|x−2| + |2x+1|</bdi>)
+            روش مطمئن، <strong>بازه‌بندی</strong> است: ریشه‌های داخل قدر مطلق‌ها را روی خط اعداد علامت بزنید، هر بازه را جدا بررسی کنید و بعد جواب‌ها را با شرط همان بازه بسنجید. در آخر اجتماع جواب‌ها را بنویسید.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================== ۷. درس ۵ ===================== -->
+      <section id="lesson-5" class="lesson-section" data-module="explain" data-title="درس ۵: هندسهٔ تحلیلی">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="18" r="2"></circle>
+                <circle cx="18" cy="6" r="2"></circle>
+                <path d="M7.5 16.5 16.5 7.5"></path>
+                <path d="M6 6h6M6 6v6"></path>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">درس ۵: آشنایی با هندسهٔ تحلیلی</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <p>
+            در هندسهٔ تحلیلی، هر شکل هندسی یک معادله دارد و هر معادله یک شکل. چهار ابزار اصلی این درس را باید بی‌درنگ و بدون فکر کردن بلد باشید:
+          </p>
+
+          <div class="formula-box">
+            <span class="formula-box__label">فاصله، وسط، شیب و معادلهٔ خط</span>
+            <div class="math-block" dir="ltr">
+              <span data-math-display="d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}">d = √((x2−x1)² + (y2−y1)²)</span>
+            </div>
+            <div class="math-block" dir="ltr">
+              <span data-math-display="M\left(\frac{x_1+x_2}{2},\ \frac{y_1+y_2}{2}\right), \qquad m = \frac{y_2 - y_1}{x_2 - x_1}">M((x1+x2)/2 , (y1+y2)/2) ، m = (y2−y1)/(x2−x1)</span>
+            </div>
+            <div class="math-block" dir="ltr">
+              <span data-math-display="y - y_1 = m\,(x - x_1) \qquad , \qquad ax + by + c = 0">y − y1 = m(x − x1) ، ax + by + c = 0</span>
+            </div>
+            <p class="formula-box__note">
+              دو خط موازی شیب برابر دارند
+              <bdi dir="ltr" class="math-inline" data-math="m_1 = m_2">m1 = m2</bdi>
+              و دو خط عمود، حاصل‌ضرب شیبشان
+              <bdi dir="ltr" class="math-inline" data-math="m_1 m_2 = -1">m1·m2 = −1</bdi>
+              است.
+            </p>
+          </div>
+
+          <div class="formula-box">
+            <span class="formula-box__label">فاصلهٔ نقطه از خط</span>
+            <div class="math-block" dir="ltr">
+              <span data-math-display="d = \frac{|a x_0 + b y_0 + c|}{\sqrt{a^2 + b^2}}">d = |a x0 + b y0 + c| / √(a² + b²)</span>
+            </div>
+            <p class="formula-box__note">
+              صورت کسر «جاگذاری نقطه در خط» است و مخرج، طول بردار عمود بر خط. اگر خط را به شکل
+              <bdi dir="ltr" class="math-inline" data-math="y = mx + k">y = mx + k</bdi>
+              داده باشند، اول آن را به شکل عمومی
+              <bdi dir="ltr" class="math-inline" data-math="mx - y + k = 0">mx - y + k = 0</bdi>
+              بنویسید.
+            </p>
+          </div>
+
+          <h3 class="lesson-subhead">مثال ۱: از دو نقطه تا عمودمنصف</h3>
+          <p>
+            نقاط
+            <bdi dir="ltr" class="math-inline" data-math="A(-2, 1)">A(−2, 1)</bdi>
+            و
+            <bdi dir="ltr" class="math-inline" data-math="B(3, 4)">B(3, 4)</bdi>
+            داده شده‌اند.
+          </p>
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">طول پاره‌خط</h3>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="AB = \sqrt{(3+2)^2 + (4-1)^2} = \sqrt{25 + 9} = \sqrt{34}">AB = √(25 + 9) = √34</span>
+                </div>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">وسط پاره‌خط</h3>
+                <p>
+                  <bdi dir="ltr" class="math-inline" data-math="M\left(\frac{-2+3}{2}, \frac{1+4}{2}\right) = \left(\frac{1}{2}, \frac{5}{2}\right)">M = (1/2 , 5/2)</bdi>.
+                </p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">شیب AB و شیب عمودمنصف</h3>
+                <p>
+                  <bdi dir="ltr" class="math-inline" data-math="m_{AB} = \frac{4-1}{3-(-2)} = \frac{3}{5}">m_AB = 3/5</bdi>
+                  و شیب عمودمنصف قرینهٔ معکوس آن است:
+                  <bdi dir="ltr" class="math-inline" data-math="-\frac{5}{3}">−5/3</bdi>.
+                </p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">معادلهٔ عمودمنصف</h3>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="y - \frac{5}{2} = -\frac{5}{3}\left(x - \frac{1}{2}\right) \;\Longrightarrow\; 5x + 3y - 10 = 0">y − 5/2 = −5/3 (x − 1/2) ⇒ 5x + 3y − 10 = 0</span>
+                </div>
+                <p>
+                  بررسی معنادار: هر نقطه روی عمودمنصف از A و B به یک فاصله است. فاصلهٔ خود A از این خط:
+                  <bdi dir="ltr" class="math-inline" data-math="\frac{|5(-2) + 3(1) - 10|}{\sqrt{34}} = \frac{17}{\sqrt{34}} = \frac{\sqrt{34}}{2}">17/√34 = √34/2</bdi>
+                  ، یعنی دقیقاً نصف AB. همان انتظاری که از عمودمنصف داریم.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <h3 class="lesson-subhead">مثال ۲: فاصلهٔ نقطه از خط</h3>
+          <p>
+            فاصلهٔ نقطهٔ
+            <bdi dir="ltr" class="math-inline" data-math="P(1, 2)">P(1, 2)</bdi>
+            از خط
+            <bdi dir="ltr" class="math-inline" data-math="3x + 4y - 5 = 0">3x + 4y − 5 = 0</bdi>:
+          </p>
+          <div class="math-block" dir="ltr">
+            <span data-math-display="d = \frac{|3(1) + 4(2) - 5|}{\sqrt{9 + 16}} = \frac{|6|}{5} = \frac{6}{5}">d = |6|/5 = 6/5</span>
+          </div>
+          <p>
+            عدد مثبت و کوچک است، یعنی نقطه به خط نزدیک است؛ قدر مطلق صورت را فراموش نکنید، وگرنه فاصلهٔ منفی به دست می‌آید که بی‌معناست.
+          </p>
+
+          <h3 class="lesson-subhead">مثال ۳: خط عمود بر یک خط معلوم</h3>
+          <p>
+            معادلهٔ خطی را بنویسید که از
+            <bdi dir="ltr" class="math-inline" data-math="(-1, 2)">(−1, 2)</bdi>
+            بگذرد و بر
+            <bdi dir="ltr" class="math-inline" data-math="y = 3x + 1">y = 3x + 1</bdi>
+            عمود باشد.
+          </p>
+          <div class="math-block" dir="ltr">
+            <span data-math-display="m = -\frac{1}{3} \;\Longrightarrow\; y - 2 = -\frac{1}{3}(x + 1) \;\Longrightarrow\; x + 3y - 5 = 0">y − 2 = −1/3 (x + 1) ⇒ x + 3y − 5 = 0</span>
+          </div>
+          <p>
+            بررسی: شیب خط حاصل
+            <bdi dir="ltr" class="math-inline" data-math="-\frac{1}{3}">−1/3</bdi>
+            است و
+            <bdi dir="ltr" class="math-inline" data-math="3 \times \left(-\frac{1}{3}\right) = -1">3 × (−1/3) = −1</bdi>؛
+            و نقطهٔ
+            <bdi dir="ltr" class="math-inline" data-math="(-1, 2)">(−1, 2)</bdi>
+            در معادله صدق می‌کند:
+            <bdi dir="ltr" class="math-inline" data-math="-1 + 6 - 5 = 0">−1 + 6 − 5 = 0</bdi>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================== ۸. انیمیشن فاصله ===================== -->
+      <section id="graph-distance" class="lesson-section" data-module="graph" data-title="انیمیشن: فاصلهٔ نقطه از خط">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"></path>
+                <path d="M7 15l4-6 4 4 5-8"></path>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">انیمیشن تعاملی: چرا کوتاه‌ترین فاصله، عمود است؟</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <p>
+            فاصلهٔ نقطه از خط یعنی <strong>کوتاه‌ترین</strong> فاصله از نقطه تا نقاط خط. در این انیمیشن نقطهٔ
+            <bdi dir="ltr" class="math-inline" data-math="Q">Q</bdi>
+            روی خط می‌لغزد و طول
+            <bdi dir="ltr" class="math-inline" data-math="PQ">PQ</bdi>
+            را می‌بینید: هرچه
+            <bdi dir="ltr" class="math-inline" data-math="Q">Q</bdi>
+            از پای عمود دورتر شود، پاره‌خط بلندتر می‌شود. همان کمترین طول، عددی است که فرمول
+            <bdi dir="ltr" class="math-inline" data-math="\frac{|ax_0 + by_0 + c|}{\sqrt{a^2+b^2}}">|ax0+by0+c|/√(a²+b²)</bdi>
+            می‌دهد.
+          </p>
+
+          <figure class="graph-figure">
+            <div class="graph-stage-wrap">
+              <div
+                id="dist-graph-board"
+                class="graph-stage"
+                data-graph
+                data-graph-type="point-line-distance"
+                data-px="5"
+                data-py="4.5"
+                data-m="-1"
+                data-k="5"
+                data-xmin="-2"
+                data-xmax="8"
+                data-ymin="-3"
+                data-ymax="8"
+                role="img"
+                aria-label="انیمیشن تعاملی فاصلهٔ نقطه از خط و پای عمود"
+              ></div>
+              <div class="graph-loading">در حال آماده‌سازی نمودار...</div>
+            </div>
+
+            <p id="dist-graph-board-caption" class="anim-caption" aria-live="polite">
+              در حال آماده‌سازی نمودار...
+            </p>
+
+            <div class="graph-readout" aria-live="polite">
+              <div class="readout-item">
+                <span class="readout-item__label">خط</span>
+                <span id="dist-graph-board-out-line" class="readout-item__value">y = -x + 5</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-item__label">نقطه</span>
+                <span id="dist-graph-board-out-point" class="readout-item__value">(5 , 4.5)</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-item__label">طول PQ</span>
+                <span id="dist-graph-board-out-length" class="readout-item__value">4.5</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-item__label">فاصله از خط</span>
+                <span id="dist-graph-board-out-distance" class="readout-item__value">3.18</span>
+              </div>
+            </div>
+
+            <div class="graph-controls graph-controls--grid">
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <label for="dist-graph-board-ctrl-px">طول نقطه <bdi dir="ltr">x_0</bdi></label>
+                  <span id="dist-graph-board-val-px" class="slider-field__val">5</span>
+                </div>
+                <input id="dist-graph-board-ctrl-px" type="range" min="-1" max="7" step="0.5" value="5">
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <label for="dist-graph-board-ctrl-py">عرض نقطه <bdi dir="ltr">y_0</bdi></label>
+                  <span id="dist-graph-board-val-py" class="slider-field__val">4.5</span>
+                </div>
+                <input id="dist-graph-board-ctrl-py" type="range" min="-2" max="6" step="0.5" value="4.5">
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <label for="dist-graph-board-ctrl-m">شیب خط <bdi dir="ltr">m</bdi></label>
+                  <span id="dist-graph-board-val-m" class="slider-field__val">-1</span>
+                </div>
+                <input id="dist-graph-board-ctrl-m" type="range" min="-2" max="2" step="0.5" value="-1">
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-field__head">
+                  <label for="dist-graph-board-ctrl-k">عرض از مبدأ <bdi dir="ltr">k</bdi></label>
+                  <span id="dist-graph-board-val-k" class="slider-field__val">5</span>
+                </div>
+                <input id="dist-graph-board-ctrl-k" type="range" min="-2" max="5" step="0.5" value="5">
+              </div>
+
+              <div class="graph-controls__actions">
+                <button id="dist-graph-board-play" type="button" class="btn btn--sm btn--primary" aria-pressed="false">پخش انیمیشن</button>
+                <button id="dist-graph-board-reset" type="button" class="btn btn--sm">بازنشانی</button>
+                <span class="anim-hint">حرکت دادن اسلایدرها انیمیشن را متوقف می‌کند.</span>
+              </div>
+            </div>
+
+            <figcaption class="graph-caption">
+              نقطهٔ <bdi dir="ltr" class="math-inline" data-math="P">P</bdi> ثابت است، <bdi dir="ltr" class="math-inline" data-math="F">F</bdi> پای عمود و <bdi dir="ltr" class="math-inline" data-math="Q">Q</bdi> روی خط می‌لغزد. عدد «فاصله از خط» همان طول PF است و هیچ‌وقت از طول PQ بیشتر نیست.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===================== ۹. مثال ترکیبی ===================== -->
+      <section id="mixed-example" class="lesson-section" data-module="steps" data-title="مثال ترکیبی گام‌به‌گام" data-interactive="true">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">مثال ترکیبی: پارامتر، دلتا و رابطهٔ ویت</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <p>
+            این الگو، پرتکرارترین سؤال امتحان نهایی فصل اول است: یک ضریب پارامتری، یک شرط روی تعداد ریشه‌ها و بعد یک محاسبهٔ ویتی.
+            <br>
+            <strong>صورت سؤال:</strong> در معادلهٔ
+            <bdi dir="ltr" class="math-inline" data-math="(m-1)x^2 + 2x + 1 = 0">(m−1)x^2 + 2x + 1 = 0</bdi>
+            ، الف) مقدار
+            <bdi dir="ltr" class="math-inline" data-math="m">m</bdi>
+            را طوری بیابید که دو ریشهٔ حقیقی متمایز داشته باشد. ب) برای
+            <bdi dir="ltr" class="math-inline" data-math="m = 0">m = 0</bdi>
+            ریشه‌ها را بنویسید و با ویت بررسی کنید.
+          </p>
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">شرط درجه دوم بودن</h3>
+                <p>
+                  برای اینکه معادله واقعاً درجه دوم باشد باید ضریب
+                  <bdi dir="ltr" class="math-inline" data-math="x^2">x^2</bdi>
+                  صفر نباشد:
+                  <bdi dir="ltr" class="math-inline" data-math="m - 1 \neq 0 \Rightarrow m \neq 1">m − 1 ≠ 0 ⇒ m ≠ 1</bdi>.
+                  این شرط را هیچ‌وقت جا نگذارید؛ اگر
+                  <bdi dir="ltr" class="math-inline" data-math="m = 1">m = 1</bdi>
+                  شود معادله خطی می‌شود و «دو ریشه» بی‌معنا.
+                </p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">دلتا را بنویسید</h3>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="\Delta = b^2 - 4ac = 2^2 - 4(m-1)(1) = 8 - 4m">Δ = 4 − 4(m−1) = 8 − 4m</span>
+                </div>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">شرط دو ریشهٔ متمایز</h3>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="8 - 4m \gt 0 \;\Longrightarrow\; m \lt 2">8 − 4m &gt; 0 ⇒ m &lt; 2</span>
+                </div>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">جمع‌بندی شرط‌ها</h3>
+                <p>
+                  <bdi dir="ltr" class="math-inline" data-math="m \lt 2">m &lt; 2</bdi>
+                  و
+                  <bdi dir="ltr" class="math-inline" data-math="m \neq 1">m ≠ 1</bdi>.
+                  دقت کنید که
+                  <bdi dir="ltr" class="math-inline" data-math="m = 1">1</bdi>
+                  داخل بازه است و باید حذف شود؛ نوشتن فقط
+                  <bdi dir="ltr" class="math-inline" data-math="m \lt 2">m &lt; 2</bdi>
+                  نیمی از نمره را از دست می‌دهد.
+                </p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">حالت m = 0</h3>
+                <p>
+                  معادله می‌شود
+                  <bdi dir="ltr" class="math-inline" data-math="-x^2 + 2x + 1 = 0">−x^2 + 2x + 1 = 0</bdi>؛
+                  با ضرب در ۱− :
+                  <bdi dir="ltr" class="math-inline" data-math="x^2 - 2x - 1 = 0">x^2 − 2x − 1 = 0</bdi>.
+                  دلتا
+                  <bdi dir="ltr" class="math-inline" data-math="4 + 4 = 8">4 + 4 = 8</bdi>
+                  است و ریشه‌ها
+                  <bdi dir="ltr" class="math-inline" data-math="x = 1 \pm \sqrt{2}">x = 1 ± √2</bdi>.
+                </p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge" aria-hidden="true"></span>
+              <div class="step-item__body">
+                <h3 class="step-item__title">بررسی با ویت</h3>
+                <p>
+                  جمع ریشه‌ها
+                  <bdi dir="ltr" class="math-inline" data-math="(1+\sqrt{2}) + (1-\sqrt{2}) = 2">2</bdi>
+                  و
+                  <bdi dir="ltr" class="math-inline" data-math="-\frac{b}{a} = -\frac{-2}{1} = 2">−b/a = 2</bdi>.
+                  حاصل‌ضرب
+                  <bdi dir="ltr" class="math-inline" data-math="(1+\sqrt{2})(1-\sqrt{2}) = -1">−1</bdi>
+                  و
+                  <bdi dir="ltr" class="math-inline" data-math="\frac{c}{a} = -1">c/a = −1</bdi>.
+                  هر دو موافق‌اند، پس جواب درست است.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===================== ۱۰. تمرین ===================== -->
+      <section id="practice" class="lesson-section" data-module="practice" data-title="تمرین و آزمونک">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">تمرین و آزمونک فصل</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <p>
+            ترتیب تمرین‌ها همان ترتیب درس‌هاست. سؤال‌های چهارگزینه‌ای بازخورد فوری می‌دهند و بقیه پاسخ تشریحی دارند؛ اول خودتان حل کنید، بعد پاسخ را باز کنید.
+          </p>
+
+          <div class="exercise-list">
+            <article class="exercise-item" data-mcq>
+              <div class="exercise-item__head">
+                <span class="exercise-item__num">تمرین ۱ — دنباله</span>
+              </div>
+              <p class="exercise-item__prompt">
+                در دنبالهٔ حسابی با
+                <bdi dir="ltr" class="math-inline" data-math="a_1 = 3">a_1 = 3</bdi>
+                و
+                <bdi dir="ltr" class="math-inline" data-math="d = 4">d = 4</bdi>
+                ، مجموع بیست جملهٔ اول کدام است؟
+              </p>
+              <div class="mcq-options">
+                <button type="button" class="mcq-option" data-correct="true" data-feedback="درست است. S = 20/2 (2×3 + 19×4) = 10 × 82 = 820. جملهٔ آخر 79 است و 20/2 (3 + 79) هم همان 820 می‌شود.">
+                  <bdi dir="ltr" class="math-inline" data-math="820">۸۲۰</bdi>
+                </button>
+                <button type="button" class="mcq-option" data-correct="false" data-feedback="این جواب از جاگذاری n = 19 می‌آید. در فرمول مجموع، تعداد جمله‌ها همان n است و ضریب (n−1) فقط برای جملهٔ عمومی به کار می‌رود.">
+                  <bdi dir="ltr" class="math-inline" data-math="780">۷۸۰</bdi>
+                </button>
+                <button type="button" class="mcq-option" data-correct="false" data-feedback="این جواب از جمع کردن ۲۰ بار جملهٔ اول یا از فراموشی ضریب n/2 به دست می‌آید. فرمول را دو بار بنویسید و جای n و a₁ را چک کنید.">
+                  <bdi dir="ltr" class="math-inline" data-math="800">۸۰۰</bdi>
+                </button>
+                <button type="button" class="mcq-option" data-correct="false" data-feedback="این عدد جملهٔ بیستم است، نه مجموع بیست جمله. a₂₀ = 3 + 19×4 = 79.">
+                  <bdi dir="ltr" class="math-inline" data-math="79">۷۹</bdi>
+                </button>
+              </div>
+              <div class="mcq-feedback" role="status" aria-live="polite" hidden></div>
+            </article>
+
+            <article class="exercise-item" data-mcq>
+              <div class="exercise-item__head">
+                <span class="exercise-item__num">تمرین ۲ — دلتا</span>
+              </div>
+              <p class="exercise-item__prompt">
+                مقدار دلتای معادلهٔ
+                <bdi dir="ltr" class="math-inline" data-math="2x^2 - 7x + 3 = 0">2x^2 − 7x + 3 = 0</bdi>
+                کدام است؟
+              </p>
+              <div class="mcq-options">
+                <button type="button" class="mcq-option" data-correct="true" data-feedback="درست است. Δ = (−7)² − 4(2)(3) = 49 − 24 = 25 و چون مثبت است، دو ریشهٔ متمایز داریم.">
+                  <bdi dir="ltr" class="math-inline" data-math="25">۲۵</bdi>
+                </button>
+                <button type="button" class="mcq-option" data-correct="false" data-feedback="دقت کنید که (−7)² = 49 است، نه −49. مربع هر عدد (منفی یا مثبت) نامنفی است؛ همین یک اشتباه، علامت کل محاسبه را برمی‌گرداند.">
+                  <bdi dir="ltr" class="math-inline" data-math="73">۷۳</bdi>
+                </button>
+                <button type="button" class="mcq-option" data-correct="false" data-feedback="در دلتا، جملهٔ 4ac باید کم شود؛ فراموش کردن آن باعث می‌شود مقدار بزرگ‌تری به دست آید.">
+                  <bdi dir="ltr" class="math-inline" data-math="49">۴۹</bdi>
+                </button>
+                <button type="button" class="mcq-option" data-correct="false" data-feedback="۵ همان √Δ است، نه Δ. در فرمول x = (−b ± √Δ)/2a اول دلتا حساب می‌شود و بعد جذر گرفته می‌شود.">
+                  <bdi dir="ltr" class="math-inline" data-math="5">۵</bdi>
+                </button>
+              </div>
+              <div class="mcq-feedback" role="status" aria-live="polite" hidden></div>
+            </article>
+
+            <article class="exercise-item" data-mcq>
+              <div class="exercise-item__head">
+                <span class="exercise-item__num">تمرین ۳ — معادلهٔ گنگ</span>
+              </div>
+              <p class="exercise-item__prompt">
+                مجموعهٔ جواب معادلهٔ
+                <bdi dir="ltr" class="math-inline" data-math="\sqrt{x+2} = x - 4">√(x+2) = x − 4</bdi>
+                کدام است؟
+              </p>
+              <div class="mcq-options">
+                <button type="button" class="mcq-option" data-correct="true" data-feedback="درست است. از حل به ۷ و ۲ می‌رسیم، ولی x = 2 در معادلهٔ اصلی می‌شود ۲ = −۲ که غلط است؛ پس فقط ۷ می‌ماند.">
+                  <bdi dir="ltr" class="math-inline" data-math="\{7\}">{۷}</bdi>
+                </button>
+                <button type="button" class="mcq-option" data-correct="false" data-feedback="هر دو جواب از حل معادلهٔ ساده‌شده می‌آیند، ولی ۲ جواب خارجی است: √4 = 2 و 2 − 4 = −2. بررسی جواب‌ها اجباری است.">
+                  <bdi dir="ltr" class="math-inline" data-math="\{7, 2\}">{۲، ۷}</bdi>
+                </button>
+                <button type="button" class="mcq-option" data-correct="false" data-feedback="این جواب همان جواب خارجی است. با جاگذاری در معادلهٔ اصلی معلوم می‌شود طرف راست منفی می‌شود، در حالی که رادیکال نامنفی است.">
+                  <bdi dir="ltr" class="math-inline" data-math="\{2\}">{۲}</bdi>
+                </button>
+                <button type="button" class="mcq-option" data-correct="false" data-feedback="دلتای معادلهٔ x² − 9x + 14 = 0 برابر ۲۵ است و ریشه دارد؛ فقط یکی از ریشه‌ها مردود می‌شود، نه هر دو.">
+                  <bdi dir="ltr" class="math-inline" data-math="\varnothing">∅</bdi>
+                </button>
+              </div>
+              <div class="mcq-feedback" role="status" aria-live="polite" hidden></div>
+            </article>
+
+            <article class="exercise-item">
+              <div class="exercise-item__head">
+                <span class="exercise-item__num">تمرین ۴ — دنبالهٔ هندسی</span>
+              </div>
+              <p class="exercise-item__prompt">
+                در دنبالهٔ هندسی با
+                <bdi dir="ltr" class="math-inline" data-math="a_1 = 2">a_1 = 2</bdi>
+                و
+                <bdi dir="ltr" class="math-inline" data-math="q = 3">q = 3</bdi>
+                ، مجموع پنج جملهٔ اول را حساب کنید و جملهٔ پنجم را بنویسید.
+              </p>
+              <button
+                type="button"
+                class="btn btn--sm btn--subtle"
+                data-reveal-toggle="ex-4-answer"
+                data-label-closed="مشاهده پاسخ و راه‌حل"
+                data-label-open="پنهان کردن پاسخ"
+              >مشاهده پاسخ و راه‌حل</button>
+              <div id="ex-4-answer" class="reveal-box" hidden>
+                <p>
+                  جملهٔ پنجم:
+                  <bdi dir="ltr" class="math-inline" data-math="a_5 = 2 \times 3^4 = 162">a_5 = 162</bdi>.
+                </p>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="S_5 = 2 \times \frac{3^5 - 1}{3 - 1} = 2 \times \frac{242}{2} = 242">S_5 = 2 × (242)/2 = 242</span>
+                </div>
+                <p>
+                  بررسی با جمع دستی:
+                  <bdi dir="ltr" class="math-inline" data-math="2 + 6 + 18 + 54 + 162 = 242">2+6+18+54+162 = 242</bdi>.
+                  اگر اشتباهی
+                  <bdi dir="ltr" class="math-inline" data-math="q^5">q^5</bdi>
+                  را در صورت کسر جا انداخته باشید، جواب ۷۲۶ به دست می‌آید که با جمع دستی نمی‌خواند.
+                </p>
+              </div>
+            </article>
+
+            <article class="exercise-item">
+              <div class="exercise-item__head">
+                <span class="exercise-item__num">تمرین ۵ — معادلهٔ گویا</span>
+              </div>
+              <p class="exercise-item__prompt">
+                مجموعهٔ جواب معادلهٔ
+                <bdi dir="ltr" class="math-inline" data-math="\frac{1}{x-1} + \frac{1}{x+1} = \frac{2}{x^2-1}">1/(x−1) + 1/(x+1) = 2/(x²−1)</bdi>
+                را پیدا کنید.
+              </p>
+              <button
+                type="button"
+                class="btn btn--sm btn--subtle"
+                data-reveal-toggle="ex-5-answer"
+                data-label-closed="مشاهده پاسخ و راه‌حل"
+                data-label-open="پنهان کردن پاسخ"
+              >مشاهده پاسخ و راه‌حل</button>
+              <div id="ex-5-answer" class="reveal-box" hidden>
+                <p>
+                  شرط:
+                  <bdi dir="ltr" class="math-inline" data-math="x \neq 1,\ x \neq -1">x ≠ ±1</bdi>.
+                  با ضرب دو طرف در
+                  <bdi dir="ltr" class="math-inline" data-math="(x-1)(x+1)">(x−1)(x+1)</bdi>:
+                </p>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="(x+1) + (x-1) = 2 \;\Longrightarrow\; 2x = 2 \;\Longrightarrow\; x = 1">(x+1) + (x−1) = 2 ⇒ x = 1</span>
+                </div>
+                <p>
+                  اما
+                  <bdi dir="ltr" class="math-inline" data-math="x = 1">1</bdi>
+                  مخرج را صفر می‌کند و در دامنه نیست. پس جواب خارجی است و
+                  <bdi dir="ltr" class="math-inline" data-math="S = \varnothing">S = ∅</bdi>.
+                </p>
+              </div>
+            </article>
+
+            <article class="exercise-item">
+              <div class="exercise-item__head">
+                <span class="exercise-item__num">تمرین ۶ — قدر مطلق</span>
+              </div>
+              <p class="exercise-item__prompt">
+                مجموعهٔ جواب معادلهٔ
+                <bdi dir="ltr" class="math-inline" data-math="|x-1| + |x-4| = 5">|x−1| + |x−4| = 5</bdi>
+                را با مفهوم فاصله به دست آورید.
+              </p>
+              <button
+                type="button"
+                class="btn btn--sm btn--subtle"
+                data-reveal-toggle="ex-6-answer"
+                data-label-closed="مشاهده پاسخ و راه‌حل"
+                data-label-open="پنهان کردن پاسخ"
+              >مشاهده پاسخ و راه‌حل</button>
+              <div id="ex-6-answer" class="reveal-box" hidden>
+                <p>
+                  فاصلهٔ دو نقطهٔ ۱ و ۴ برابر ۳ است. سمت راست ۵ از ۳ بیشتر است، پس دو جواب بیرون بازه داریم و مقدار بیرون‌زدگی از هر طرف:
+                </p>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="\frac{5 - 3}{2} = 1 \;\Longrightarrow\; x = 1 - 1 = 0 \quad , \quad x = 4 + 1 = 5">(5−3)/2 = 1 ⇒ x = 0 , 5</span>
+                </div>
+                <p>
+                  بررسی:
+                  <bdi dir="ltr" class="math-inline" data-math="|0-1| + |0-4| = 5">1 + 4 = 5</bdi>
+                  و
+                  <bdi dir="ltr" class="math-inline" data-math="|5-1| + |5-4| = 5">4 + 1 = 5</bdi>.
+                  پس
+                  <bdi dir="ltr" class="math-inline" data-math="S = \{0, 5\}">S = {0, 5}</bdi>.
+                </p>
+              </div>
+            </article>
+
+            <article class="exercise-item">
+              <div class="exercise-item__head">
+                <span class="exercise-item__num">تمرین ۷ — هندسهٔ تحلیلی</span>
+              </div>
+              <p class="exercise-item__prompt">
+                برای نقاط
+                <bdi dir="ltr" class="math-inline" data-math="A(-2, 1)">A(−2, 1)</bdi>
+                و
+                <bdi dir="ltr" class="math-inline" data-math="B(3, 4)">B(3, 4)</bdi>
+                طول AB، وسط پاره‌خط و معادلهٔ عمودمنصف را پیدا کنید.
+              </p>
+              <button
+                type="button"
+                class="btn btn--sm btn--subtle"
+                data-reveal-toggle="ex-7-answer"
+                data-label-closed="مشاهده پاسخ و راه‌حل"
+                data-label-open="پنهان کردن پاسخ"
+              >مشاهده پاسخ و راه‌حل</button>
+              <div id="ex-7-answer" class="reveal-box" hidden>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="AB = \sqrt{5^2 + 3^2} = \sqrt{34}, \qquad M\left(\frac{1}{2}, \frac{5}{2}\right)">AB = √34 ، M(1/2 , 5/2)</span>
+                </div>
+                <p>
+                  شیب AB برابر
+                  <bdi dir="ltr" class="math-inline" data-math="\frac{3}{5}">3/5</bdi>
+                  است، پس شیب عمودمنصف
+                  <bdi dir="ltr" class="math-inline" data-math="-\frac{5}{3}">−5/3</bdi>
+                  است و:
+                </p>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="y - \frac{5}{2} = -\frac{5}{3}\left(x - \frac{1}{2}\right) \;\Longrightarrow\; 5x + 3y - 10 = 0">5x + 3y − 10 = 0</span>
+                </div>
+                <p>
+                  بررسی سریع: فاصلهٔ A از این خط
+                  <bdi dir="ltr" class="math-inline" data-math="\frac{17}{\sqrt{34}} = \frac{\sqrt{34}}{2}">17/√34 = √34/2</bdi>
+                  است، یعنی نصف AB؛ همان چیزی که از عمودمنصف انتظار داریم.
+                </p>
+              </div>
+            </article>
+
+            <article class="exercise-item">
+              <div class="exercise-item__head">
+                <span class="exercise-item__num">تمرین ۸ — پارامتر و دلتا</span>
+              </div>
+              <p class="exercise-item__prompt">
+                مقادیر
+                <bdi dir="ltr" class="math-inline" data-math="m">m</bdi>
+                را طوری پیدا کنید که معادلهٔ
+                <bdi dir="ltr" class="math-inline" data-math="x^2 + (m-2)x + 4 = 0">x^2 + (m−2)x + 4 = 0</bdi>
+                دو ریشهٔ حقیقی متمایز داشته باشد.
+              </p>
+              <button
+                type="button"
+                class="btn btn--sm btn--subtle"
+                data-reveal-toggle="ex-8-answer"
+                data-label-closed="مشاهده پاسخ و راه‌حل"
+                data-label-open="پنهان کردن پاسخ"
+              >مشاهده پاسخ و راه‌حل</button>
+              <div id="ex-8-answer" class="reveal-box" hidden>
+                <p>
+                  ضریب
+                  <bdi dir="ltr" class="math-inline" data-math="x^2">x^2</bdi>
+                  برابر ۱ است، پس شرط
+                  <bdi dir="ltr" class="math-inline" data-math="a \neq 0">a ≠ 0</bdi>
+                  از پیش برقرار است. فقط دلتا باید مثبت باشد:
+                </p>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="\Delta = (m-2)^2 - 16 \gt 0 \;\Longrightarrow\; |m-2| \gt 4">(m−2)² − 16 &gt; 0 ⇒ |m−2| &gt; 4</span>
+                </div>
+                <div class="math-block" dir="ltr">
+                  <span data-math-display="m - 2 \gt 4 \ \ \text{or}\ \ m - 2 \lt -4 \;\Longrightarrow\; m \gt 6 \ \ \text{or}\ \ m \lt -2">m &gt; 6 یا m &lt; −2</span>
+                </div>
+                <p>
+                  بررسی با یک نمونه: برای
+                  <bdi dir="ltr" class="math-inline" data-math="m = 7">m = 7</bdi>
+                  معادله
+                  <bdi dir="ltr" class="math-inline" data-math="x^2 + 5x + 4 = 0">x^2 + 5x + 4 = 0</bdi>
+                  می‌شود که ریشه‌هایش ۱− و ۴− است؛ دو ریشهٔ متمایز، همان‌طور که انتظار داشتیم. برای
+                  <bdi dir="ltr" class="math-inline" data-math="m = 6">m = 6</bdi>
+                  دلتا صفر می‌شود و فقط یک ریشهٔ مضاعف داریم؛ پس علامت نامساوی باید اکید بماند.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== ۱۱. نکته‌ها ===================== -->
+      <section id="tip" class="lesson-section" data-module="tip" data-title="نکته‌ها و خطاهای رایج">
+        <div class="lesson-section__head">
+          <div class="lesson-section__title-wrap">
+            <span class="lesson-section__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </span>
+            <h2 class="lesson-section__title">نکته‌ها و خطاهای رایج فصل</h2>
+          </div>
+        </div>
+        <div class="lesson-section__content">
+          <ul class="tip-list">
+            <li class="tip-item">
+              <h3 class="tip-item__title">هر جواب را بررسی کنید، حتی وقتی مطمئن‌اید</h3>
+              <p>
+                در معادله‌های گویا (مخرج صفر) و گنگ (توان دو)، بررسی جواب بخشی از حل است، نه یک کار اختیاری. جواب خارجی را حذف کنید و در برگه بنویسید «رد شد، چون…».
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">دلتا منفی یعنی «ریشهٔ حقیقی ندارد»، نه «معادله غلط است»</h3>
+              <p>
+                اگر
+                <bdi dir="ltr" class="math-inline" data-math="\Delta \lt 0">Δ &lt; 0</bdi>
+                شد، لازم نیست دوباره حساب کنید؛ جواب همان «ندارد» است. فقط اگر انتظار داشتید ریشه داشته باشد، محاسبهٔ دلتا را یک بار چک کنید.
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title"><bdi dir="ltr" class="math-inline" data-math="|a+b| \neq |a| + |b|">|a+b| ≠ |a| + |b|</bdi></h3>
+              <p>
+                این تساوی فقط وقتی درست است که هم‌علامت باشند. برای نمونه
+                <bdi dir="ltr" class="math-inline" data-math="|3 + (-5)| = 2">|3 + (−5)| = 2</bdi>
+                ولی
+                <bdi dir="ltr" class="math-inline" data-math="|3| + |-5| = 8">|3| + |−5| = 8</bdi>. اشتباه در همین یک خط، بسیاری از نامعادله‌ها را خراب می‌کند.
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">قبل از هر چیز، دامنه</h3>
+              <p>
+                برای معادلهٔ گویا مخرج‌ها را مخالف صفر بگیرید و برای معادلهٔ گنگ عبارت زیر رادیکال را نامنفی. نوشتن دامنه اول کار، هم نمره دارد هم جلوی جواب خارجی را می‌گیرد.
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">در فرمول فاصله، قدر مطلق را نجات دهید</h3>
+              <p>
+                اگر از فرمول
+                <bdi dir="ltr" class="math-inline" data-math="\frac{ax_0+by_0+c}{\sqrt{a^2+b^2}}">(ax0+by0+c)/√(a²+b²)</bdi>
+                بدون قدر مطلق استفاده کنید، جواب منفی می‌گیرید؛ فاصله هرگز منفی نیست.
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">جمع دو قدر مطلق را با روش بازه هم می‌توان حل کرد</h3>
+              <p>
+                روش فاصله سریع‌تر است ولی فقط برای دو جملهٔ ساده کار می‌کند. وقتی ضریب‌ها فرق دارند (مثل
+                <bdi dir="ltr" class="math-inline" data-math="|x-2| + |2x+1|">|x−2| + |2x+1|</bdi>)
+                بازه‌بندی مطمئن‌تر است: نقاط بحرانی، سه بازه، حل در هر بازه، و در پایان اجتماع جواب‌ها.
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">در پارامترها شرط درجه دوم بودن را جدا بنویسید</h3>
+              <p>
+                وقتی ضریب
+                <bdi dir="ltr" class="math-inline" data-math="x^2">x^2</bdi>
+                شامل پارامتر است (مثل
+                <bdi dir="ltr" class="math-inline" data-math="(m-1)x^2">(m−1)x^2</bdi>)
+                ، همیشه اول
+                <bdi dir="ltr" class="math-inline" data-math="a \neq 0">a ≠ 0</bdi>
+                را بنویسید و بعد سراغ دلتا بروید.
+              </p>
+            </li>
+            <li class="tip-item">
+              <h3 class="tip-item__title">۶۰ ثانیهٔ چک نهایی</h3>
+              <p>
+                آخر هر تمرین: آیا همهٔ جواب‌ها در دامنه‌اند؟ آیا با ویت یا جاگذاری چک شده‌اند؟ آیا واحد و صورت جواب درست است (بازه با نامساوی، مجموعه با آکولاد)؟ همین سه پرسش، بیشتر نمره‌های از دست رفته را برمی‌گرداند.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+
+    <section id="related-lessons" class="related-lessons" aria-labelledby="related-lessons-title">
+      <h2 id="related-lessons-title" class="related-lessons__title">درس‌های دیگر</h2>
+      <div id="related-lessons-list" class="related-lessons__list"></div>
+    </section>
+  </main>
+
+  <!-- پاورقی مشترک -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <img class="site-footer__divider" src="../assets/decor/ornament-divider.webp" alt="" width="700" height="241" loading="lazy" decoding="async">
+      <span>آموزش ریاضی فارسی · قالب مشترک درس‌ها</span>
+      <a href="../index.html">بازگشت به فهرست درس‌ها</a>
+    </div>
+  </footer>
+
+  <!-- پنجره حالت راحتی (مشترک در همه صفحه‌ها) -->
+  <dialog id="comfort-dialog" class="comfort-dialog" aria-labelledby="comfort-dialog-title">
+    <div class="comfort-dialog__inner">
+      <div class="comfort-dialog__header">
+        <h2 id="comfort-dialog-title" class="comfort-dialog__title">تنظیمات حالت راحتی</h2>
+        <button type="button" class="btn btn--quiet btn--icon" data-comfort-close aria-label="بستن تنظیمات">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="comfort-dialog__body">
+        <div class="comfort-field">
+          <span class="comfort-field__label">رنگ صفحه</span>
+          <div class="segmented" role="group" aria-label="انتخاب رنگ صفحه">
+            <button type="button" class="segmented__btn" data-setting-theme="light" aria-pressed="true">روشن و گرم</button>
+            <button type="button" class="segmented__btn" data-setting-theme="dark" aria-pressed="false">تاریک و ملایم</button>
+          </div>
+        </div>
+
+        <div class="comfort-field">
+          <span class="comfort-field__label">اندازه متن و فرمول‌ها</span>
+          <div class="segmented segmented--fonts" role="group" aria-label="اندازه متن">
+            <button type="button" class="segmented__btn" data-setting-font="sm" aria-pressed="false">کوچک</button>
+            <button type="button" class="segmented__btn" data-setting-font="md" aria-pressed="true">متوسط</button>
+            <button type="button" class="segmented__btn" data-setting-font="lg" aria-pressed="false">بزرگ</button>
+            <button type="button" class="segmented__btn" data-setting-font="xl" aria-pressed="false">خیلی بزرگ</button>
+          </div>
+        </div>
+
+        <label class="switch-row" for="setting-reduce-motion">
+          <span class="switch-row__text">
+            <span class="switch-row__title">کاهش حرکت</span>
+            <span class="comfort-field__hint">خاموش کردن انیمیشن‌ها و جابه‌جایی‌های اضافی</span>
+          </span>
+          <input id="setting-reduce-motion" class="switch-control" type="checkbox">
+        </label>
+
+        <label class="switch-row" for="setting-focus-mode">
+          <span class="switch-row__text">
+            <span class="switch-row__title">حالت تمرکز</span>
+            <span class="comfort-field__hint">پنهان کردن فهرست و بخش‌های جانبی برای خواندن آرام‌تر</span>
+          </span>
+          <input id="setting-focus-mode" class="switch-control" type="checkbox">
+        </label>
+      </div>
+
+      <div class="comfort-dialog__footer">
+        <button type="button" class="btn btn--sm btn--quiet" id="comfort-reset-btn">بازنشانی</button>
+        <span id="comfort-save-status" class="comfort-status" aria-live="polite"></span>
+        <button type="button" class="btn btn--sm btn--primary" data-comfort-close>تمام</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../vendor/katex/katex.min.js" defer></script>
+  <script src="../assets/lessons.js" defer></script>
+  <script src="../assets/app.js?v=6" defer></script>
+</body>
+</html>
