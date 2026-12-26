@@ -39,12 +39,42 @@ VOICE = os.environ.get("PIPER_VOICE", "fa_IR-gyro-medium")
 
 # متن گویندگی و زمان شروع هر خط (ثانیه) — با بازه‌های صحنه در scenes.py هم‌خوان است
 NARRATION = [
-    ("s1", "شیب منحنی در یک نقطه یعنی چه؟ برویم سراغ سهمی و نقطهٔ یک و یک.", 0.6),
-    ("s2", "دو نقطه روی منحنی انتخاب می‌کنیم؛ خطی که از هر دو می‌گذرد، خط قاطع است.", 9.6),
-    ("s3", "نقطهٔ دوم را آرام نزدیک می‌آوریم؛ خط قاطع کم‌کم به خط مماس تبدیل می‌شود.", 18.6),
-    ("s4", "شیب قاطع می‌شود دو ایکس به‌علاوهٔ اچ؛ وقتی اچ به صفر برسد، شیب مماس دو ایکس می‌شود.", 28.6),
-    ("s5", "در نقطهٔ یک و یک شیب دو است؛ پس خط مماس می‌شود ایگرگ برابر دو ایکس منهای یک.", 38.6),
-    ("s6", "مشتق، شیب خط مماس است. ریاضی را تماشا کن.", 48.8),
+    (
+        "s1",
+        "برای این‌که بفهمیم شیب منحنی در یک نقطه یعنی چه، سهمیِ ایکس به توان دو را رسم می‌کنیم "
+        "و نقطهٔ یک و یک را روی آن علامت می‌زنیم، همان نقطه‌ای که می‌خواهیم شیبش را حساب کنیم.",
+        0.55,
+    ),
+    (
+        "s2",
+        "حالا یک نقطهٔ دوم روی منحنی می‌گذاریم و خطی می‌کشیم که از هر دو نقطه بگذرد، "
+        "به این خط، خط قاطع می‌گوییم و شیبش را با تقسیم تغییر ارتفاع بر تغییر افقی حساب می‌کنیم.",
+        9.55,
+    ),
+    (
+        "s3",
+        "حالا نقطهٔ دوم را آرام آرام به نقطهٔ اول نزدیک می‌کنیم، هر چه نزدیک‌تر می‌شود خط قاطع "
+        "بیشتر به منحنی می‌چسبد، تا جایی که در حدِ صفر شدن فاصله، همان خط مماس می‌شود.",
+        19.05,
+    ),
+    (
+        "s4",
+        "شیب خط قاطع می‌شود ایکس به علاوهٔ اچ، منهای ایکس، تقسیم بر اچ، که ساده می‌شود به دو ایکس "
+        "به علاوهٔ اچ، و وقتی اچ به سمت صفر می‌رود، فقط دو ایکس می‌ماند، یعنی شیب مماس.",
+        28.05,
+    ),
+    (
+        "s5",
+        "در نقطهٔ یک و یک، شیب مماس دو می‌شود، پس معادلهٔ خط مماس می‌شود ایگرگ برابر دو ایکس "
+        "منهای یک، خطی که در همان نقطه فقط منحنی را لمس می‌کند.",
+        38.05,
+    ),
+    (
+        "s6",
+        "و این‌جاست که به جانِ مطلب می‌رسیم، مشتق همین شیب خط مماس است، "
+        "ابزاری که نرخ تغییر را در هر لحظه به ما می‌گوید.",
+        48.55,
+    ),
 ]
 
 # بازه‌ی هر صحنه برای زیرنویس
@@ -177,22 +207,48 @@ def prepare_fonts() -> Path:
 # ---------------------------------------------------------------------------
 
 
+def _scene_windows() -> dict[str, tuple[float, float]]:
+    """پنجرهٔ زمانی هر خط: از شروع گویندگی تا کمی پیش از پایان همان صحنه."""
+    windows: dict[str, tuple[float, float]] = {}
+    starts = [item[2] for item in NARRATION]
+    for index, (key, _text, start) in enumerate(NARRATION):
+        if index + 1 < len(NARRATION):
+            end = NARRATION[index + 1][2] - 0.15
+        else:
+            end = TOTAL - 1.2
+        windows[key] = (start, end)
+    del starts
+    return windows
+
+
 def synthesize(out_dir: Path) -> list[dict]:
-    """گویندگی با مدل محلی Piper؛ اگر مدل صدا نبود، خط بی‌صدا می‌ماند."""
+    """گویندگی محلی با موتور انتخاب‌شده؛ برای هر صحنه، طول صدا خودکار تنظیم می‌شود."""
     sys.path.insert(0, str(ROOT))
-    from video.tts import piper_engine  # noqa: PLC0415
+    from video.tts import speak  # noqa: PLC0415
 
     tts_dir = out_dir / "tts"
     tts_dir.mkdir(parents=True, exist_ok=True)
-    voice_name = piper_engine.resolve_voice(VOICE)
-    log(f"گویندگی محلی با صدای {voice_name}")
+    engine = os.environ.get("TTS_ENGINE", "piper")
+    voice = VOICE or os.environ.get("PIPER_VOICE") or os.environ.get("TTS_VOICE") or ""
+    windows = _scene_windows()
+    log(f"گویندگی محلی با موتور {engine} و صدای {voice or 'پیش‌فرض'}")
+
     clips: list[dict] = []
     for key, text, start in NARRATION:
         wav = tts_dir / f"{key}.wav"
+        window = windows[key]
+        budget = max(2.5, window[1] - window[0])
         duration = 0.0
+        scale = 0.97
         try:
-            piper_engine.synth_to_wav(text, wav, voice_name, length_scale=0.98)
-            duration = piper_engine.wav_seconds(wav)
+            speak.synth_line(text, wav, voice=voice, engine=engine, length_scale=scale)
+            duration = speak.wav_seconds(wav)
+            # اگر صدا از پنجرهٔ صحنه بلندتر شد، یک بار تندتر خوانده می‌شود تا مکث نماند
+            if duration > budget:
+                scale = max(0.82, scale * budget / duration)
+                log(f"[info] {key} بلندتر از پنجره بود ({duration:.2f}s/{budget:.2f}s)؛ با سرعت {scale:.2f} دوباره")
+                speak.synth_line(text, wav, voice=voice, engine=engine, length_scale=scale)
+                duration = speak.wav_seconds(wav)
         except Exception as exc:  # pragma: no cover - مدل/شبکه
             log(f"[warn] گویندگی {key} شکست خورد ({exc}); این خط بی‌صدا می‌ماند")
         clips.append(
@@ -201,11 +257,13 @@ def synthesize(out_dir: Path) -> list[dict]:
                 "text": text,
                 "start": start,
                 "duration": round(duration, 3),
+                "length_scale": round(scale, 3),
                 "file": str(wav) if duration > 0 else None,
             }
         )
-        log(f"گویندگی {key}: {duration:.2f}s")
-    (out_dir / "voice.txt").write_text(voice_name + "\n", encoding="utf-8")
+        silence = max(0.0, budget - duration)
+        log(f"گویندگی {key}: {duration:.2f}s (پنجره {budget:.2f}s، سکوت پرشده {silence:.2f}s)")
+    (out_dir / "voice.txt").write_text(f"{engine}:{voice}\n", encoding="utf-8")
     return clips
 
 
