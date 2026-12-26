@@ -1,6 +1,6 @@
 {
   "url": "http://127.0.0.1:8124/math-teach-skill/lessons/absolute-value-geometry.html",
-  "at": "2026-12-26T04:42:55.368Z",
+  "at": "2026-12-26T04:45:58.708Z",
   "consoleErrors": [],
   "pageErrors": [],
   "failedRequests": [
@@ -10,9 +10,157 @@
     }
   ],
   "badStatus": [],
-  "video": {},
-  "graph": {},
-  "checks": [],
-  "ok": false,
-  "aborted": "page.evaluate: ReferenceError: clean is not defined\n    at eval (eval at evaluate (:234:30), <anonymous>:45:22)\n    at async <anonymous>:260:30\n    at /home/runner/work/math-teach-skill/math-teach-skill/tests/live-lesson-qa.mjs:85:29"
+  "video": {
+    "src": "http://127.0.0.1:8124/math-teach-skill/media/absolute-value-geometry.webm",
+    "sources": [
+      "http://127.0.0.1:8124/math-teach-skill/media/absolute-value-geometry.webm",
+      "http://127.0.0.1:8124/math-teach-skill/media/absolute-value-geometry.mp4"
+    ],
+    "poster": "http://127.0.0.1:8124/math-teach-skill/media/absolute-value-geometry-poster.webp",
+    "preload": "none",
+    "readyBefore": 4,
+    "noteVisible": false,
+    "noteText": null,
+    "hasPlayerChrome": true,
+    "trackSrc": "http://127.0.0.1:8124/math-teach-skill/media/absolute-value-geometry.fa.vtt",
+    "durChanges": 0,
+    "playResult": "playing",
+    "readyState": 4,
+    "currentTime": 2.425001,
+    "duration": 281.033,
+    "paused": false,
+    "errorCode": null,
+    "totalLabel": "۴:۴۱",
+    "settledDuration": 281.033
+  },
+  "graph": {
+    "hasHost": true,
+    "boardType": "absolute-value-geometry",
+    "hasSvg": true,
+    "svgNodes": 47,
+    "svgBox": [
+      636,
+      398
+    ],
+    "loaderShown": false,
+    "stepLabel": "۱ / ۷",
+    "caption": "مرکز روی ۳ است و خط افقی در ارتفاع ۵. شکل V را در دو نقطه می‌بُریم: ۸ و ۲−. هر دو دقیقاً پنج واحد با",
+    "readouts": [
+      "| x − 3 | = 5",
+      "x = 3",
+      "5",
+      "{−2, 8}"
+    ],
+    "steps": 7,
+    "reduceMotion": false
+  },
+  "checks": [
+    {
+      "name": "تگ ویدیو در صفحه هست",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "پلیر ساخته شده (نوار زمان دارد)",
+      "pass": true,
+      "detail": "true"
+    },
+    {
+      "name": "پلیر پیام «در دسترس نیست» نشان نمی‌دهد",
+      "pass": true,
+      "detail": "note hidden"
+    },
+    {
+      "name": "آدرس ویدیو هم‌ریشه است (فایل سایت، نه لینک ریلیز)",
+      "pass": true,
+      "detail": "http://127.0.0.1:8124/math-teach-skill/media/absolute-value-geometry.webm"
+    },
+    {
+      "name": "بدون خطای MediaError",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "فایل بار می‌شود (readyState ≥ 2)",
+      "pass": true,
+      "detail": "readyState=4 play=playing"
+    },
+    {
+      "name": "زمان ویدیو جلو می‌رود",
+      "pass": true,
+      "detail": "currentTime=2.43s"
+    },
+    {
+      "name": "طول ویدیو خوانده شد",
+      "pass": true,
+      "detail": "281 ثانیه"
+    },
+    {
+      "name": "طول ویدیو با manifest می‌خواند",
+      "pass": true,
+      "detail": "manifest=281s خوانده‌شده=281s تغییراتِ طول=0"
+    },
+    {
+      "name": "برچسب طولِ پلیر همان عدد درست را نشان می‌دهد",
+      "pass": true,
+      "detail": "برچسب=۴:۴۱ (باید ≈281s، durationchange=0)"
+    },
+    {
+      "name": "زیرنویس فارسی بسته شده",
+      "pass": true,
+      "detail": "http://127.0.0.1:8124/math-teach-skill/media/absolute-value-geometry.fa.vtt"
+    },
+    {
+      "name": "میز نمودار در DOM هست",
+      "pass": true,
+      "detail": "absolute-value-geometry"
+    },
+    {
+      "name": "JSXGraph.svg ساخته شده",
+      "pass": true,
+      "detail": "گره‌ها: 47، اندازه: 636×398"
+    },
+    {
+      "name": "پیام «در حال آماده‌سازی» پنهان است",
+      "pass": true,
+      "detail": "shown=false"
+    },
+    {
+      "name": "فهرست مراحل ساخته شده",
+      "pass": true,
+      "detail": "مرحله‌ها: 7"
+    },
+    {
+      "name": "خوانش‌های ریاضی پر و درست‌اند",
+      "pass": true,
+      "detail": "| x − 3 | = 5 | x = 3 | 5 | {−2, 8}"
+    },
+    {
+      "name": "انیمیشن داخل دید خودش جلو می‌رود",
+      "pass": true,
+      "detail": "۱ / ۷ → ۲ / ۷ (playing=true)"
+    },
+    {
+      "name": "دکمهٔ «بعدی» مرحله را عوض می‌کند",
+      "pass": true,
+      "detail": "۳ / ۷ — حالا خط افقی زیر محور رفته است. فاصله هیچ‌وقت منفی نمی‌شود، پس برخوردی"
+    },
+    {
+      "name": "درخواست شبکه‌ی بی‌نتیجه نداریم (ERR_ABORTED هنگام pause حساب نمی‌شود)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "پاسخ ۴۰۴+ نداریم",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "خطای کنسول نداریم",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "ok": true,
+  "aborted": null
 }
