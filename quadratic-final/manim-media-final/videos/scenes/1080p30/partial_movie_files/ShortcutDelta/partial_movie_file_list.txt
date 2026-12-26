@@ -4,5 +4,5 @@ file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-f
 file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-final/videos/scenes/1080p30/partial_movie_files/ShortcutDelta/7f2cca0c02f5ec21156f501be2cf4f299754f3df576b25b0ed7ed7da8295cc4c.mp4'
 file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-final/videos/scenes/1080p30/partial_movie_files/ShortcutDelta/e754135d0e62d26b77b5a8140a82f8f1eb8efb33e99a4f5a95289e157b68c2cc.mp4'
 file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-final/videos/scenes/1080p30/partial_movie_files/ShortcutDelta/70c429f7c9c7ef51f84fe951ff62bfb4de4b4d2289715eda9017126c696c5b6c.mp4'
-file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-final/videos/scenes/1080p30/partial_movie_files/ShortcutDelta/ee2284cfb8cbd0d4484b674889ae5a42920ab65fba1f07e95bd4c738baddfc8a.mp4'
-file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-final/videos/scenes/1080p30/partial_movie_files/ShortcutDelta/b0a6691361f1f327dedd164c40de40ffd1c22298591d6e05deca98da9f4ad730.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-final/videos/scenes/1080p30/partial_movie_files/ShortcutDelta/bf684632ba71938a379ffe262a93d328d1386ccf364802df49e15c6365e8e164.mp4'
+file 'file:/home/runner/work/math-teach-skill/math-teach-skill/out/manim-media-final/videos/scenes/1080p30/partial_movie_files/ShortcutDelta/23cf1145b947c42116374c5788d149ae0617b7aaa274fe1fb92d6e1ee88b9b82.mp4'
