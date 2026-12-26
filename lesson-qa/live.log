@@ -5,7 +5,7 @@
   ✓ آدرس ویدیو هم‌ریشه است (فایل سایت، نه لینک ریلیز) — https://raminsangsefidi89-debug.github.io/math-teach-skill/media/absolute-value-geometry.webm
   ✓ بدون خطای MediaError — none
   ✓ فایل بار می‌شود (readyState ≥ 2) — readyState=4 play=playing
-  ✓ زمان ویدیو جلو می‌رود — currentTime=2.41s
+  ✓ زمان ویدیو جلو می‌رود — currentTime=2.42s
   ✓ طول ویدیو خوانده شد — 213 ثانیه
   ✓ طول ویدیو با manifest می‌خواند — manifest=212s خوانده‌شده=213s تغییراتِ طول=0
   ✓ برچسب طولِ پلیر همان عدد درست را نشان می‌دهد — برچسب=۳:۳۲ (باید ≈212s، durationchange=0)
