@@ -1,6 +1,6 @@
 {
   "url": "http://127.0.0.1:8124/math-teach-skill/lessons/absolute-value-geometry.html",
-  "at": "2026-12-25T19:59:15.363Z",
+  "at": "2026-12-26T04:20:29.201Z",
   "consoleErrors": [],
   "pageErrors": [],
   "failedRequests": [
@@ -25,7 +25,7 @@
     "trackSrc": "http://127.0.0.1:8124/math-teach-skill/media/absolute-value-geometry.fa.vtt",
     "playResult": "playing",
     "readyState": 4,
-    "currentTime": 2.426794,
+    "currentTime": 2.422416,
     "duration": 281.033,
     "paused": false,
     "errorCode": null
@@ -85,7 +85,7 @@
     {
       "name": "زمان ویدیو جلو می‌رود",
       "pass": true,
-      "detail": "currentTime=2.43s"
+      "detail": "currentTime=2.42s"
     },
     {
       "name": "طول ویدیو خوانده شد",
