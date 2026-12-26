@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-26T05:48:20.486Z",
+  "startedAt": "2026-12-26T05:50:10.864Z",
   "runs": [
     {
       "name": "desktop",
@@ -62,7 +62,7 @@
         {
           "label": "desktop: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
           "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.29\"}"
+          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.30\"}"
         },
         {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
@@ -172,7 +172,7 @@
         }
       ],
       "roundTrips": 10,
-      "consoleErrors": 4
+      "consoleErrors": 5
     },
     {
       "name": "reduced-motion",
@@ -333,7 +333,7 @@
         {
           "label": "absolute-value-geometry: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.55 dur=249s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2480,suspend@2480"
+          "detail": "error=none ready=4→4 t=1.55 dur=249s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2513,suspend@2513"
         },
         {
           "label": "absolute-value-geometry: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -343,7 +343,7 @@
         {
           "label": "absolute-value-geometry: فایل کنترل media/hero-loop.webm بار می‌شود",
           "pass": true,
-          "detail": "ok:25s ready=4"
+          "detail": "ok:25s ready=1"
         },
         {
           "label": "quadratic-vertex: تخته‌ی quadratic-vertex رسم شد",
@@ -358,7 +358,7 @@
         {
           "label": "quadratic-vertex: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.55 dur=117s play=playing | net=1 buf=2 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/quadratic-vertex.webm | events=progress@2396,suspend@2396"
+          "detail": "error=none ready=4→4 t=1.47 dur=117s play=playing | net=1 buf=2 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/quadratic-vertex.webm | events=progress@3082,suspend@3082"
         },
         {
           "label": "quadratic-vertex: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -377,5 +377,5 @@
   ],
   "errors": [],
   "ok": true,
-  "finishedAt": "2026-12-26T05:48:55.919Z"
+  "finishedAt": "2026-12-26T05:50:48.262Z"
 }
