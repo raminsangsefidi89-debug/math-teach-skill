@@ -5,6 +5,12 @@ name: Publish quadratic video to YT release
 # ویدیو در ریپو (سایت) commit نمی‌شود و مثل درس قدر مطلق از ریلیز پخش می‌شود.
 
 on:
+  push:
+    branches:
+      - "arena/**"
+      - main
+    paths:
+      - ".github/workflows/publish-quadratic-release.yml"
   workflow_dispatch:
     inputs:
       release_tag:
