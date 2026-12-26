@@ -1447,6 +1447,699 @@
     updateUI();
   }
 
+  /* ------------------------------------------------------------------------
+     نمودار تعاملی «سهمی، دلتا و تعداد ریشه‌های حقیقی» — حسابان ۱، فصل ۱
+     ایده‌ی انیمیشن: دلتا عدد جادویی نیست؛ دلتا فقط گزارش می‌دهد که سهمی
+     محور افقی را چند بار قطع کرده است. با تغییر c سهمی بالا و پایین می‌رود
+     و هر سه حالت (دو ریشه، یک ریشه، بدون ریشه) پشت سر هم دیده می‌شود.
+     ------------------------------------------------------------------------ */
+  function initDiscriminantGraph(JXG, host) {
+    var bounds = [
+      Number(host.getAttribute("data-xmin") || -4),
+      Number(host.getAttribute("data-ymax") || 8),
+      Number(host.getAttribute("data-xmax") || 4),
+      Number(host.getAttribute("data-ymin") || -4)
+    ];
+    var initA = Number(host.getAttribute("data-a") || 1);
+    var initB = Number(host.getAttribute("data-b") || 1);
+    var initC = Number(host.getAttribute("data-c") || -2);
+
+    var ctx = createResponsiveBoard(JXG, host, bounds);
+    var board = ctx.board;
+    var palette = getGraphPalette();
+
+    var state = { a: initA, b: initB, c: initC, phase: 0.9, playing: false };
+
+    var ctrlA = document.getElementById(host.id + "-ctrl-a");
+    var ctrlB = document.getElementById(host.id + "-ctrl-b");
+    var ctrlC = document.getElementById(host.id + "-ctrl-c");
+    var valA = document.getElementById(host.id + "-val-a");
+    var valB = document.getElementById(host.id + "-val-b");
+    var valC = document.getElementById(host.id + "-val-c");
+    var outEq = document.getElementById(host.id + "-out-eq");
+    var outDelta = document.getElementById(host.id + "-out-delta");
+    var outRoots = document.getElementById(host.id + "-out-roots");
+    var outCase = document.getElementById(host.id + "-out-case");
+    var caption = document.getElementById(host.id + "-caption");
+    var playBtn = document.getElementById(host.id + "-play");
+    var resetBtn = document.getElementById(host.id + "-reset");
+
+    var curve = board.create(
+      "functiongraph",
+      [
+        function (x) {
+          return state.a * x * x + state.b * x + state.c;
+        },
+        bounds[0],
+        bounds[2]
+      ],
+      { strokeColor: palette.curve, strokeWidth: 2.6, highlight: false }
+    );
+
+    function delta() {
+      return state.b * state.b - 4 * state.a * state.c;
+    }
+
+    function vertexX() {
+      return -state.b / (2 * state.a);
+    }
+
+    function vertexY() {
+      var h = vertexX();
+      return state.a * h * h + state.b * h + state.c;
+    }
+
+    function rootX(sign) {
+      var d = delta();
+      if (d < 0) return NaN;
+      return (-state.b + sign * Math.sqrt(d)) / (2 * state.a);
+    }
+
+    function hasRealRoots() {
+      return delta() >= -1e-12;
+    }
+
+    function dynPoint(xFn, yFn, opts) {
+      return board.create(
+        "point",
+        [
+          function () {
+            return xFn();
+          },
+          function () {
+            return yFn();
+          }
+        ],
+        opts
+      );
+    }
+
+    var vertexPt = dynPoint(vertexX, vertexY, {
+      name: "S",
+      size: 4,
+      fixed: true,
+      highlight: false,
+      strokeColor: palette.point,
+      fillColor: palette.point,
+      label: { strokeColor: palette.text, fontSize: 12, offset: [8, 8] }
+    });
+
+    var rootLo = dynPoint(
+      function () {
+        return rootX(-1);
+      },
+      function () {
+        return 0;
+      },
+      {
+        name: "",
+        size: 3.6,
+        fixed: true,
+        highlight: false,
+        strokeColor: palette.secondary,
+        fillColor: palette.secondary,
+        visible: hasRealRoots
+      }
+    );
+
+    var rootHi = dynPoint(
+      function () {
+        return rootX(1);
+      },
+      function () {
+        return 0;
+      },
+      {
+        name: "",
+        size: 3.6,
+        fixed: true,
+        highlight: false,
+        strokeColor: palette.secondary,
+        fillColor: palette.secondary,
+        visible: hasRealRoots
+      }
+    );
+
+    var deltaText = board.create("text", [bounds[2] - 0.15, bounds[1] - 0.35, "Δ = 0"], {
+      anchorX: "right",
+      anchorY: "top",
+      fontSize: 14,
+      fixed: true,
+      highlight: false,
+      strokeColor: palette.text
+    });
+
+    function signedTerm(coef, variable) {
+      if (coef === 0) return "";
+      var sign = coef > 0 ? " + " : " - ";
+      var abs = Math.abs(coef);
+      if (variable && abs === 1) return sign + variable;
+      return sign + formatNum(abs) + (variable || "");
+    }
+
+    function formatEquation(a, b, c) {
+      var res = "";
+      if (a === -1) res += "-x^2";
+      else if (a === 1) res += "x^2";
+      else res += formatNum(a) + "x^2";
+      res += signedTerm(b, "x");
+      res += signedTerm(c, "");
+      return "y = " + res;
+    }
+
+    function describeCase() {
+      var d = delta();
+      if (d > 1e-9) {
+        return "Δ مثبت است: سهمی محور افقی را در دو نقطه قطع می‌کند، پس دو ریشهٔ حقیقی متمایز داریم.";
+      }
+      if (d < -1e-9) {
+        return "Δ منفی است: سهمی محور افقی را قطع نمی‌کند، پس ریشهٔ حقیقی نداریم.";
+      }
+      return "Δ صفر است: سهمی محور افقی را فقط در رأس لمس می‌کند، پس یک ریشهٔ مضاعف داریم.";
+    }
+
+    function updateAll() {
+      if (valA) valA.textContent = formatNum(state.a);
+      if (valB) valB.textContent = formatNum(state.b);
+      if (valC) valC.textContent = formatNum(state.c);
+
+      var d = delta();
+
+      if (outEq) outEq.textContent = formatEquation(state.a, state.b, state.c);
+      if (outDelta) outDelta.textContent = formatNum(d);
+      if (outCase) {
+        outCase.textContent =
+          d > 1e-9 ? "دو ریشهٔ حقیقی" : d < -1e-9 ? "بدون ریشهٔ حقیقی" : "یک ریشهٔ مضاعف";
+      }
+      if (outRoots) {
+        if (d > 1e-9) {
+          var r1 = (-state.b - Math.sqrt(d)) / (2 * state.a);
+          var r2 = (-state.b + Math.sqrt(d)) / (2 * state.a);
+          outRoots.textContent =
+            "x1 = " + formatNum(Math.min(r1, r2)) + " ، x2 = " + formatNum(Math.max(r1, r2));
+        } else if (d < -1e-9) {
+          outRoots.textContent = "—";
+        } else {
+          outRoots.textContent = "x = " + formatNum(vertexX());
+        }
+      }
+      if (caption) caption.textContent = describeCase();
+      if (deltaText) deltaText.setText("Δ = " + formatNum(d));
+      board.update();
+    }
+
+    var rafId = null;
+    var lastTs = 0;
+    var intervalId = null;
+    var DISCRETE_C = [-3, 0.25, 3];
+    var discreteIndex = 0;
+
+    function syncPlayButton() {
+      if (!playBtn) return;
+      playBtn.textContent = state.playing ? "مکث" : "پخش انیمیشن";
+      playBtn.setAttribute("aria-pressed", state.playing ? "true" : "false");
+    }
+
+    function stopPlayback() {
+      state.playing = false;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (intervalId) {
+        window.clearInterval(intervalId);
+        intervalId = null;
+      }
+      syncPlayButton();
+    }
+
+    function syncSliderC() {
+      if (!ctrlC) return;
+      ctrlC.value = String(state.c);
+    }
+
+    function tick(ts) {
+      if (!state.playing) return;
+      if (!lastTs) lastTs = ts;
+      var dt = Math.min(0.06, Math.max(0, (ts - lastTs) / 1000));
+      lastTs = ts;
+      state.phase += dt * 0.62;
+      state.c = Math.round((0.5 + 3.5 * Math.sin(state.phase)) * 4) / 4;
+      syncSliderC();
+      updateAll();
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function startPlayback() {
+      if (state.playing) return;
+      state.playing = true;
+      syncPlayButton();
+      /* در حالت «کاهش حرکت» حرکت پیوسته پخش نمی‌شود؛ سه حالت پشت سر هم
+         با مکث نشان داده می‌شوند تا مفهوم بدون حرکت آرام هم منتقل شود. */
+      if (prefersReducedMotion()) {
+        discreteIndex = 0;
+        state.c = DISCRETE_C[0];
+        syncSliderC();
+        updateAll();
+        intervalId = window.setInterval(function () {
+          discreteIndex = (discreteIndex + 1) % DISCRETE_C.length;
+          state.c = DISCRETE_C[discreteIndex];
+          syncSliderC();
+          updateAll();
+        }, 1600);
+        return;
+      }
+      lastTs = 0;
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    if (playBtn) {
+      playBtn.addEventListener("click", function () {
+        if (state.playing) stopPlayback();
+        else startPlayback();
+      });
+    }
+
+    function onSlide() {
+      stopPlayback();
+      if (ctrlA) {
+        var na = Number(ctrlA.value);
+        if (Math.abs(na) < 0.1) {
+          na = state.a >= 0 ? 0.5 : -0.5;
+          ctrlA.value = String(na);
+        }
+        state.a = na;
+      }
+      if (ctrlB) state.b = Number(ctrlB.value);
+      if (ctrlC) state.c = Number(ctrlC.value);
+      updateAll();
+    }
+
+    if (ctrlA) ctrlA.addEventListener("input", onSlide);
+    if (ctrlB) ctrlB.addEventListener("input", onSlide);
+    if (ctrlC) ctrlC.addEventListener("input", onSlide);
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        stopPlayback();
+        state.a = initA;
+        state.b = initB;
+        state.c = initC;
+        if (ctrlA) ctrlA.value = String(initA);
+        if (ctrlB) ctrlB.value = String(initB);
+        if (ctrlC) ctrlC.value = String(initC);
+        updateAll();
+      });
+    }
+
+    if (typeof IntersectionObserver === "function") {
+      var io = new IntersectionObserver(
+        function (entries) {
+          for (var n = 0; n < entries.length; n++) {
+            if (!entries[n].isIntersecting) stopPlayback();
+          }
+        },
+        { threshold: 0.08 }
+      );
+      io.observe(host);
+      onPageCleanup(function () {
+        io.disconnect();
+      });
+    }
+
+    onPageCleanup(function () {
+      stopPlayback();
+    });
+
+    activeGraphRenderers.push(function () {
+      var p = ctx.applyTheme();
+      curve.setAttribute({ strokeColor: p.curve });
+      vertexPt.setAttribute({
+        strokeColor: p.point,
+        fillColor: p.point,
+        label: { strokeColor: p.text }
+      });
+      rootLo.setAttribute({ strokeColor: p.secondary, fillColor: p.secondary });
+      rootHi.setAttribute({ strokeColor: p.secondary, fillColor: p.secondary });
+      if (deltaText) deltaText.setAttribute({ strokeColor: p.text });
+      board.update();
+    });
+
+    updateAll();
+  }
+
+  /* ------------------------------------------------------------------------
+     نمودار تعاملی «فاصلهٔ نقطه از خط» — حسابان ۱، فصل ۱، هندسهٔ تحلیلی
+     ایده‌ی انیمیشن: نقطه‌ای روی خط می‌لغزد و طول پاره‌خط تا نقطهٔ P را
+     نشان می‌دهد؛ کوتاه‌ترین طول دقیقاً وقتی است که پاره‌خط عمود باشد.
+     همان کوتاه‌ترین طول، همان فرمول فاصلهٔ نقطه از خط است.
+     ------------------------------------------------------------------------ */
+  function initPointLineDistanceGraph(JXG, host) {
+    var bounds = [
+      Number(host.getAttribute("data-xmin") || -2),
+      Number(host.getAttribute("data-ymax") || 8),
+      Number(host.getAttribute("data-xmax") || 8),
+      Number(host.getAttribute("data-ymin") || -3)
+    ];
+    var initPx = Number(host.getAttribute("data-px") || 5);
+    var initPy = Number(host.getAttribute("data-py") || 4.5);
+    var initM = Number(host.getAttribute("data-m") || -1);
+    var initK = Number(host.getAttribute("data-k") || 5);
+
+    var ctx = createResponsiveBoard(JXG, host, bounds);
+    var board = ctx.board;
+    var palette = getGraphPalette();
+
+    var state = { px: initPx, py: initPy, m: initM, k: initK, q: 0, phase: 0, playing: false };
+
+    var ctrlPx = document.getElementById(host.id + "-ctrl-px");
+    var ctrlPy = document.getElementById(host.id + "-ctrl-py");
+    var ctrlM = document.getElementById(host.id + "-ctrl-m");
+    var ctrlK = document.getElementById(host.id + "-ctrl-k");
+    var valPx = document.getElementById(host.id + "-val-px");
+    var valPy = document.getElementById(host.id + "-val-py");
+    var valM = document.getElementById(host.id + "-val-m");
+    var valK = document.getElementById(host.id + "-val-k");
+    var outLine = document.getElementById(host.id + "-out-line");
+    var outPoint = document.getElementById(host.id + "-out-point");
+    var outLength = document.getElementById(host.id + "-out-length");
+    var outDistance = document.getElementById(host.id + "-out-distance");
+    var caption = document.getElementById(host.id + "-caption");
+    var playBtn = document.getElementById(host.id + "-play");
+    var resetBtn = document.getElementById(host.id + "-reset");
+
+    var line = board.create(
+      "functiongraph",
+      [
+        function (x) {
+          return state.m * x + state.k;
+        },
+        bounds[0],
+        bounds[2]
+      ],
+      { strokeColor: palette.curve, strokeWidth: 2.6, highlight: false }
+    );
+
+    function lineLen() {
+      return Math.sqrt(1 + state.m * state.m);
+    }
+
+    /* t ضریبی است که پای عمود را می‌دهد: (a·x0 + b·y0 + c) / (a² + b²) */
+    function footT() {
+      var a = state.m;
+      var b = -1;
+      var c = state.k;
+      return (a * state.px + b * state.py + c) / (a * a + b * b);
+    }
+
+    function footX() {
+      return state.px - state.m * footT();
+    }
+
+    function footY() {
+      return state.py + footT();
+    }
+
+    function distance() {
+      var a = state.m;
+      var b = -1;
+      var c = state.k;
+      return Math.abs(a * state.px + b * state.py + c) / Math.sqrt(a * a + b * b);
+    }
+
+    function qX() {
+      return footX() + (state.q * 1) / lineLen();
+    }
+
+    function qY() {
+      return footY() + (state.q * state.m) / lineLen();
+    }
+
+    function pqLength() {
+      var dx = qX() - state.px;
+      var dy = qY() - state.py;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    function dynPoint(xFn, yFn, opts) {
+      return board.create(
+        "point",
+        [
+          function () {
+            return xFn();
+          },
+          function () {
+            return yFn();
+          }
+        ],
+        opts
+      );
+    }
+
+    var pointP = dynPoint(
+      function () {
+        return state.px;
+      },
+      function () {
+        return state.py;
+      },
+      {
+        name: "P",
+        size: 4.4,
+        fixed: true,
+        highlight: false,
+        strokeColor: palette.point,
+        fillColor: palette.point,
+        label: { strokeColor: palette.text, fontSize: 13, offset: [8, 8] }
+      }
+    );
+
+    var footPt = dynPoint(footX, footY, {
+      name: "F",
+      size: 3.6,
+      fixed: true,
+      highlight: false,
+      strokeColor: palette.secondary,
+      fillColor: palette.secondary,
+      label: { strokeColor: palette.text, fontSize: 12, offset: [6, -14] }
+    });
+
+    var slidingPt = dynPoint(qX, qY, {
+      name: "Q",
+      size: 3.6,
+      fixed: true,
+      highlight: false,
+      strokeColor: palette.guide,
+      fillColor: palette.guide,
+      label: { strokeColor: palette.text, fontSize: 12, offset: [6, 10] }
+    });
+
+    var perpSeg = board.create("segment", [pointP, footPt], {
+      strokeColor: palette.secondary,
+      strokeWidth: 2,
+      dash: 2,
+      fixed: true,
+      highlight: false,
+      withLabel: false
+    });
+
+    var slideSeg = board.create("segment", [pointP, slidingPt], {
+      strokeColor: palette.guide,
+      strokeWidth: 2.2,
+      fixed: true,
+      highlight: false,
+      withLabel: false
+    });
+
+    function signedTerm(coef, variable) {
+      if (coef === 0) return "";
+      var sign = coef > 0 ? " + " : " - ";
+      var abs = Math.abs(coef);
+      if (variable && abs === 1) return sign + variable;
+      return sign + formatNum(abs) + (variable || "");
+    }
+
+    function lineText() {
+      if (Math.abs(state.m) < 1e-9) return "y = " + formatNum(state.k);
+      var res = "";
+      if (state.m === -1) res += "-x";
+      else if (state.m === 1) res += "x";
+      else res += formatNum(state.m) + "x";
+      res += signedTerm(state.k, "");
+      return "y = " + res;
+    }
+
+    function describeCase() {
+      if (Math.abs(state.q) < 0.3) {
+        return "اینجا Q روی پای عمود است: PQ عمود بر خط شده و کوتاه‌ترین طول ممکن را دارد. همین عدد، فاصلهٔ نقطه از خط است.";
+      }
+      return "Q روی خط می‌لغزد. هرجا از پای عمود دورتر شود، پاره‌خط PQ بلندتر می‌شود؛ پس کوتاه‌ترین حالت همان عمود است.";
+    }
+
+    function updateAll() {
+      if (valPx) valPx.textContent = formatNum(state.px);
+      if (valPy) valPy.textContent = formatNum(state.py);
+      if (valM) valM.textContent = formatNum(state.m);
+      if (valK) valK.textContent = formatNum(state.k);
+
+      var a = state.m;
+      var b = -1;
+      var c = state.k;
+      var num = a * state.px + b * state.py + c;
+      var den = Math.sqrt(a * a + b * b);
+
+      if (outLine) outLine.textContent = lineText();
+      if (outPoint) outPoint.textContent = "(" + formatNum(state.px) + " , " + formatNum(state.py) + ")";
+      if (outLength) outLength.textContent = formatNum(pqLength());
+      if (outDistance) {
+        outDistance.textContent =
+          "|" + formatNum(num) + "| ÷ " + formatNum(den) + " ≈ " + formatNum(distance());
+      }
+      if (caption) caption.textContent = describeCase();
+
+      /* وقتی Q نزدیک پای عمود است، پاره‌خط لغزان پررنگ می‌شود */
+      var near = Math.abs(state.q) < 0.3;
+      slideSeg.setAttribute({ strokeColor: near ? palette.point : palette.guide });
+      board.update();
+    }
+
+    var rafId = null;
+    var lastTs = 0;
+
+    function syncPlayButton() {
+      if (!playBtn) return;
+      playBtn.textContent = state.playing ? "مکث" : "پخش انیمیشن";
+      playBtn.setAttribute("aria-pressed", state.playing ? "true" : "false");
+    }
+
+    function stopPlayback() {
+      state.playing = false;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      syncPlayButton();
+    }
+
+    function tick(ts) {
+      if (!state.playing) return;
+      if (!lastTs) lastTs = ts;
+      var dt = Math.min(0.06, Math.max(0, (ts - lastTs) / 1000));
+      lastTs = ts;
+      state.phase += dt * 1.15;
+      state.q = 3.4 * Math.sin(state.phase);
+      updateAll();
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function startPlayback() {
+      if (state.playing) return;
+      state.playing = true;
+      syncPlayButton();
+      if (prefersReducedMotion()) {
+        /* بدون حرکت پیوسته: فقط سه وضعیت (دور، روی پای عمود، دور در سمت دیگر) */
+        state.q = 3.4;
+        updateAll();
+        window.setTimeout(function () {
+          if (!state.playing) return;
+          state.q = 0;
+          updateAll();
+        }, 1200);
+        window.setTimeout(function () {
+          if (!state.playing) return;
+          state.q = -3.4;
+          updateAll();
+          stopPlayback();
+        }, 2400);
+        return;
+      }
+      lastTs = 0;
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    if (playBtn) {
+      playBtn.addEventListener("click", function () {
+        if (state.playing) stopPlayback();
+        else startPlayback();
+      });
+    }
+
+    function onSlide() {
+      stopPlayback();
+      if (ctrlPx) state.px = Number(ctrlPx.value);
+      if (ctrlPy) state.py = Number(ctrlPy.value);
+      if (ctrlM) state.m = Number(ctrlM.value);
+      if (ctrlK) state.k = Number(ctrlK.value);
+      state.q = 0;
+      updateAll();
+    }
+
+    if (ctrlPx) ctrlPx.addEventListener("input", onSlide);
+    if (ctrlPy) ctrlPy.addEventListener("input", onSlide);
+    if (ctrlM) ctrlM.addEventListener("input", onSlide);
+    if (ctrlK) ctrlK.addEventListener("input", onSlide);
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        stopPlayback();
+        state.px = initPx;
+        state.py = initPy;
+        state.m = initM;
+        state.k = initK;
+        state.q = 0;
+        if (ctrlPx) ctrlPx.value = String(initPx);
+        if (ctrlPy) ctrlPy.value = String(initPy);
+        if (ctrlM) ctrlM.value = String(initM);
+        if (ctrlK) ctrlK.value = String(initK);
+        updateAll();
+      });
+    }
+
+    if (typeof IntersectionObserver === "function") {
+      var io = new IntersectionObserver(
+        function (entries) {
+          for (var n = 0; n < entries.length; n++) {
+            if (!entries[n].isIntersecting) stopPlayback();
+          }
+        },
+        { threshold: 0.08 }
+      );
+      io.observe(host);
+      onPageCleanup(function () {
+        io.disconnect();
+      });
+    }
+
+    onPageCleanup(function () {
+      stopPlayback();
+    });
+
+    activeGraphRenderers.push(function () {
+      var p = ctx.applyTheme();
+      line.setAttribute({ strokeColor: p.curve });
+      pointP.setAttribute({
+        strokeColor: p.point,
+        fillColor: p.point,
+        label: { strokeColor: p.text }
+      });
+      footPt.setAttribute({
+        strokeColor: p.secondary,
+        fillColor: p.secondary,
+        label: { strokeColor: p.text }
+      });
+      slidingPt.setAttribute({
+        strokeColor: p.guide,
+        fillColor: p.guide,
+        label: { strokeColor: p.text }
+      });
+      perpSeg.setAttribute({ strokeColor: p.secondary });
+      slideSeg.setAttribute({ strokeColor: p.guide });
+      board.update();
+    });
+
+    updateAll();
+  }
+
   function initAbsoluteEquationsGraph(JXG, host) {
     var bounds = [
       Number(host.getAttribute("data-xmin") || -6),
@@ -2019,6 +2712,7 @@
 
     activeGraphRenderers.push(function () {
       var p = ctx.applyTheme();
+      palette = p;
       line.setAttribute({ strokeColor: p.curve });
       yInt.setAttribute({ strokeColor: p.point, fillColor: p.point });
       xInt.setAttribute({ strokeColor: p.secondary, fillColor: p.secondary });
@@ -2951,6 +3645,10 @@
             initLinearFunctionGraph(JXG, host);
           } else if (graphType === "absolute-value-equation") {
             initAbsoluteEquationsGraph(JXG, host);
+          } else if (graphType === "discriminant-cases") {
+            initDiscriminantGraph(JXG, host);
+          } else if (graphType === "point-line-distance") {
+            initPointLineDistanceGraph(JXG, host);
           } else if (typeof window.initCustomMathGraph === "function") {
             var customBounds = [
               Number(host.getAttribute("data-xmin") || -5),
