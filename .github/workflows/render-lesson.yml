@@ -25,6 +25,10 @@ on:
         description: "مرحله‌ی رندر (storyboard، check یا final)"
         default: "final"
         required: false
+      voice:
+        description: "صدای فارسی Piper برای ساخت دوباره‌ی گویندگی"
+        default: "fa_IR-gyro-medium"
+        required: false
       publish:
         description: "پس از رندر نهایی، فایل MP4 را در ریلیز YT منتشر کن"
         type: boolean
@@ -84,6 +88,23 @@ jobs:
           python "video/$TOPIC/build.py" --stage "${{ steps.stage.outputs.stage }}" --out out 2>&1 | tee /tmp/build.log
         env:
           PYTHONUNBUFFERED: "1"
+          PIPER_VOICE: ${{ inputs.voice || 'fa_IR-gyro-medium' }}
+
+      - name: آماده‌سازی نسخه‌ی سایت و گویندگی برای artifact
+        if: ${{ steps.stage.outputs.stage == 'final' }}
+        run: |
+          TOPIC="${{ github.event.inputs.topic || 'absolute-value-geometry' }}"
+          mkdir -p out/site
+          for f in "media/$TOPIC.mp4" "media/$TOPIC.fa.vtt" "media/$TOPIC-poster.webp" "out/report.json"; do
+            if [ -f "$f" ]; then cp "$f" out/site/; fi
+          done
+          if [ -f "out/$TOPIC.mp4" ]; then
+            ffmpeg -y -hide_banner -loglevel error -i "out/$TOPIC.mp4" \
+              -vf "scale=-2:720:flags=lanczos" -c:v libvpx-vp9 -b:v 0 -crf 32 \
+              -deadline good -cpu-used 4 -pix_fmt yuv420p -c:a libopus -b:a 96k \
+              "out/site/$TOPIC.webm"
+          fi
+          ls -la out/site || true
 
       - name: نگه‌داشتن خروجی به‌عنوان artifact
         if: always()

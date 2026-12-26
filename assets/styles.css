@@ -3459,6 +3459,11 @@ html[data-theme="dark"] .anim-caption {
 
 .topic-video__player .player__stage {
   aspect-ratio: 16 / 9;
+  /* کاور پشت ویدیو می‌ماند؛ اگر مرورگر کدک را نداشته باشد، جای کادر خالی نمی‌شود */
+  background-image: var(--player-poster, none);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 @media (max-width: 900px) {

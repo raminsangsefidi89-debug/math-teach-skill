@@ -6,12 +6,14 @@
       "webm": "./media/hero-loop.webm",
       "mp4": "./media/hero-loop.mp4"
     },
-    "webm": "./media/hero-loop.webm",
+    "webm": "./media/intro.webm",
     "mp4": "./media/intro.mp4",
     "vtt": "./media/intro.fa.vtt",
     "poster": "./media/poster.webp",
     "verticalPoster": "./media/poster-vertical.webp",
-    "note": "لوپ سبک و بی‌صدای هیرو در media/hero-loop.* و نسخه‌ی کامل با گویندگی در media/intro.mp4 (هر دو در ریپو)؛ نسخه‌های ۱۰۸۰p/عمودی سنگین‌تر از ریلیز YT می‌آیند."
+    "note": "لوپ سبک و بی‌صدای هیرو در media/hero-loop.* و نسخهٔ کامل با گویندگی فارسی در media/intro.* (هر دو در ریپو، هر دو کدک)؛ نسخه‌های ۱۰۸۰p/عمودی سنگین‌تر از ریلیز YT می‌آیند.",
+    "duration": "0:30",
+    "size": "1.8MB (mp4) + 1.6MB (webm)"
   },
   "absoluteValueGeometry": {
     "available": true,
@@ -21,9 +23,10 @@
     "poster": "./media/absolute-value-geometry-poster.webp",
     "archive": "https://github.com/raminsangsefidi89-debug/math-teach-skill/releases/download/YT/absolute-value-geometry.mp4",
     "siteFile": "./media/absolute-value-geometry.mp4",
-    "duration": "4:41",
-    "size": "5.4MB (mp4) + 9.1MB (webm)",
+    "duration": "3:32",
+    "size": "4.3MB (mp4) + 5.8MB (webm)",
     "language": "fa",
+    "voice": "fa_IR-gyro-medium (مدل محلی Piper؛ ساخته‌شده در GitHub Actions)",
     "note": "فایل ۷۲۰p (هم mp4 هم webm) در همین پوشه commit شده تا مرورگر مستقیم پخشش کند؛ نسخهٔ ۱۰۸۰p در دارایی‌های ریلیز YT بایگانی شده (کلید archive) و به‌دلیل Content-Disposition: attachment برای پخش در صفحه مناسب نیست. منبع webm اول می‌آید تا Chromium بدون کدک H.264 هم بتواند پخش کند."
   },
   "derivativeTangent": {
@@ -37,5 +40,19 @@
     "language": "fa",
     "voice": "fa_IR-gyro-medium (مدل محلی Piper؛ روی رانر خودمان اجرا می‌شود)",
     "note": "منبع webm (VP9) اول می‌آید تا مرورگرهای بدون کدک H.264 هم پخش کنند؛ صدا از مدل محلی Piper و زیرنویس از متن گویندگی ساخته شده است."
+  },
+  "quadraticVertex": {
+    "available": true,
+    "webm": "./media/quadratic-vertex.webm",
+    "mp4": "./media/quadratic-vertex.mp4",
+    "vtt": "./media/quadratic-vertex.fa.vtt",
+    "poster": "./media/quadratic-vertex-poster.webp",
+    "archive": "https://github.com/raminsangsefidi89-debug/math-teach-skill/releases/download/YT/quadratic-vertex.mp4",
+    "siteFile": "./media/quadratic-vertex.mp4",
+    "duration": "1:57",
+    "size": "4.3MB (mp4) + 2.8MB (webm)",
+    "language": "fa",
+    "voice": "fa-IR-DilaraNeural (edge-tts)",
+    "note": "ویدیو با Manim Community رندر شده (1080p) و نسخه‌ی کامل در ریلیز YT بایگانی است؛ فایل‌های mp4/webm در media/ commit شده‌اند تا مرورگر مستقیم پخش کند، چون لینک ریلیز با Content-Disposition: attachment در <video> پخش نمی‌شود. منبع webm اول می‌آید تا مرورگرهای بدون H.264 هم بتوانند پخش کنند."
   }
 }

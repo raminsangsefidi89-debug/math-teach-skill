@@ -29,7 +29,7 @@
   </script>
 
   <link rel="stylesheet" href="../vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="../assets/styles.css?v=4">
+  <link rel="stylesheet" href="../assets/styles.css?v=5">
 </head>
 
 <body
@@ -147,6 +147,45 @@
       <p class="lesson-toc__label">بخش‌های این درس</p>
       <ul id="lesson-toc-list" class="lesson-toc__list"></ul>
     </nav>
+
+    <!-- ویدیوی آموزشی: یک فایل، با گویندگی و زیرنویس فارسی -->
+    <section class="lesson-video" aria-labelledby="lesson-video-title">
+      <div class="lesson-video__head">
+        <span class="lesson-video__eyebrow">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="5.5" width="19" height="13" rx="3"></rect>
+            <path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"></path>
+          </svg>
+          ویدیوی آموزشی فارسی
+        </span>
+        <h2 id="lesson-video-title" class="lesson-video__title">کل مبحث در یک ویدیو</h2>
+        <p class="lesson-video__lead">
+          از اوج مسیر توپ تا رأس سهمی: قرینگی، پیدا کردن طول و عرض رأس با فرمول، ریشه‌ها و میانبر دلتا، و در پایان دهانه‌ی برعکس. زیرنویس فارسی همراه ویدیو پخش می‌شود؛ بعد از دیدن ویدیو، با نمودار تعاملی همین درس تمرین کن.
+        </p>
+      </div>
+
+      <div class="lesson-video__frame" data-video-player>
+        <video
+          class="lesson-video__media"
+          data-manifest="../media/manifest.json"
+          data-media-key="quadraticVertex"
+          data-note-unavailable="ویدیوی این درس هنوز منتشر نشده است؛ به‌زودی همین‌جا پخش می‌شود."
+          poster="../media/quadratic-vertex-poster.webp"
+          controlslist="nodownload"
+          playsinline
+          preload="none"
+          aria-label="ویدیوی آموزش معادله درجه دوم و رأس سهمی"
+        >
+          <source data-src="../media/quadratic-vertex.webm" type="video/webm">
+          <source data-src="../media/quadratic-vertex.mp4" type="video/mp4">
+          <track kind="subtitles" data-src="../media/quadratic-vertex.fa.vtt" srclang="fa" label="فارسی">
+        </video>
+      </div>
+
+      <p class="lesson-video__caption">
+        کیفیت ۱۹۲۰×۱۰۸۰ با کدک H.264 و AAC (و نسخه‌ی webm برای مرورگرهای بدون H.264). ویدیو به‌صورت خودکار پخش نمی‌شود و اگر آن را نیمه ببینید، از همان‌جا ادامه می‌دهد.
+      </p>
+    </section>
 
     <div class="lesson-body">
 
@@ -652,6 +691,6 @@
 
   <script src="../vendor/katex/katex.min.js" defer></script>
   <script src="../assets/lessons.js" defer></script>
-  <script src="../assets/app.js?v=4" defer></script>
+  <script src="../assets/app.js?v=5" defer></script>
 </body>
 </html>

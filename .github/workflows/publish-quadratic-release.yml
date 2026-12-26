@@ -1,0 +1,62 @@
+name: Publish quadratic video to YT release
+
+# فایل نهایی رندر Manim روی شاخه‌ی render-artifacts پوشه‌ی quadratic-final است؛
+# این جریان آن را در ریلیز YT با نام quadratic-vertex.mp4 (+ زیرنویس) منتشر می‌کند.
+# ویدیو در ریپو (سایت) commit نمی‌شود و مثل درس قدر مطلق از ریلیز پخش می‌شود.
+
+on:
+  push:
+    branches:
+      - "arena/**"
+      - main
+    paths:
+      - ".github/workflows/publish-quadratic-release.yml"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "برچسب ریلیز"
+        default: "YT"
+        required: false
+      source_folder:
+        description: "پوشه‌ی خروجی روی شاخه‌ی render-artifacts"
+        default: "quadratic-final"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-quadratic-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: دریافت ریپو
+        uses: actions/checkout@v4
+
+      - name: برداشتن فایل نهایی از render-artifacts
+        run: |
+          FOLDER="${{ github.event.inputs.source_folder || 'quadratic-final' }}"
+          git fetch --depth 1 origin render-artifacts
+          mkdir -p release-assets
+          git archive FETCH_HEAD \
+            "$FOLDER/quadratic-vertex.mp4" \
+            "$FOLDER/quadratic-vertex.fa.vtt" \
+            | tar -x -C release-assets
+          ls -lh release-assets/"$FOLDER"/
+
+      - name: انتشار در ریلیز
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          FOLDER="${{ github.event.inputs.source_folder || 'quadratic-final' }}"
+          TAG="${{ github.event.inputs.release_tag || 'YT' }}"
+          gh release upload "$TAG" \
+            "release-assets/$FOLDER/quadratic-vertex.mp4" \
+            "release-assets/$FOLDER/quadratic-vertex.fa.vtt" \
+            --clobber
+          echo "دارایی‌های ریلیز $TAG:"
+          gh release view "$TAG" --json assets --jq '.assets[] | "\(.name)  \(.size) bytes"'

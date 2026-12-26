@@ -4020,6 +4020,21 @@
     var captionEl = hero.querySelector("[data-hero-caption]");
     var trackEl = video.querySelector('track[kind="subtitles"]');
     var audioSrc = video.getAttribute("data-audio-src") || "";
+    var audioSrcWebm = video.getAttribute("data-audio-src-webm") || "";
+
+    /* کدام نسخهٔ گویندگی‌دار جای لوپ بنشیند؟ canPlayType برای mp4 صادق نیست
+       (بعضی ساخت‌های Chromium بدون کدک اختصاصی باز هم «maybe» می‌گویند)، ولی برای
+       webm/VP9+Opus بله: سافاری رشتهٔ خالی می‌دهد و بقیه «probably». پس:
+       اگر webm قطعی پشتیبانی شد همان را بردار، وگرنه mp4 (مسیر سافاری). */
+    function pickAudioSrc() {
+      if (audioSrcWebm && video.canPlayType) {
+        try {
+          if (video.canPlayType('video/webm; codecs="vp9,opus"') === "probably") return audioSrcWebm;
+        } catch (_) {}
+      }
+      return audioSrc || audioSrcWebm;
+    }
+
     var usingAudio = false;
 
     function showStatic() {
@@ -4101,11 +4116,12 @@
     if (soundBtn) {
       soundBtn.addEventListener("click", function () {
         /* بار اول: نسخه‌ی گویندگی‌دار جای لوپ بی‌صدا را می‌گیرد، از همان لحظه */
-        if (!usingAudio && audioSrc) {
+        var wantAudio = pickAudioSrc();
+        if (!usingAudio && wantAudio) {
           var at = video.currentTime || 0;
           usingAudio = true;
           video.muted = false;
-          video.setAttribute("src", audioSrc);
+          video.setAttribute("src", wantAudio);
           /* اگر این مرورگر کدک فایل گویندگی‌دار را ندارد (بعضی ساخت‌های Chromium
              و Firefox لینوکس H.264 ندارند)، `error` می‌آید و `loadedmetadata` هرگز؛
              بی‌این بازگشت هیرو روی کاور بی‌حرکت می‌ماند (showStatic کلاس را می‌گذارد

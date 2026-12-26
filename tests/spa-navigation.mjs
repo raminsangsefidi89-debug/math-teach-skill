@@ -230,7 +230,7 @@ async function runSuite(browser, name, contextOptions) {
              (یعنی کلیک چیزی را سواپ نکرده و آزمون بی‌مصرف است). */
           const audioPlaying =
             soundProbe.fallback === false &&
-            /intro\.mp4/.test(soundProbe.afterSrc) &&
+            /intro\.(mp4|webm)/.test(soundProbe.afterSrc) &&
             soundProbe.muted === false;
           const cleanFallback =
             soundProbe.fallback === true &&

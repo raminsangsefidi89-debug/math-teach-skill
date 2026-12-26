@@ -173,5 +173,106 @@ if (existsSync(wfDir)) {
   }
 }
 
+/* ---------- سازگاری media/manifest.json با فایل‌های واقعی ----------
+   ویدیوی این درس یک بار باز‌ساخته شد (گویندگی تازه: ۴:۴۱ → ۳:۳۲) و اعلام‌ها
+   جا ماندند. پس پیش از هر چیز: فایلی که manifest معرفی می‌کند باید وجود داشته
+   باشد، طول و اندازهٔ اعلامی با سرصفحهٔ همان فایل بخواند، و دو منبع یک ویدیو
+   (webm و mp4) یک فیلم باشند، نه یک نسخهٔ کهنه در کنار نسخهٔ تازه. */
+const manifestPath = resolve(ROOT, "media/manifest.json");
+if (existsSync(manifestPath)) {
+  const { probeMedia, parseClock, MB } = await import("./media-info.mjs");
+  let manifest;
+  try {
+    manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  } catch (err) {
+    fail("media/manifest.json JSON نیست: " + String(err.message).slice(0, 120));
+  }
+
+  const walkEntries = (node, pathName) => {
+    if (!node || typeof node !== "object") return;
+    const files = {};
+    for (const kind of ["webm", "mp4", "vtt", "poster", "siteFile", "verticalPoster", "hero"]) {
+      const value = node[kind];
+      if (kind === "hero") {
+        walkEntries(value, pathName + ".hero");
+        continue;
+      }
+      if (typeof value !== "string" || !value) continue;
+      if (/^https?:/i.test(value)) {
+        if (kind === "mp4" || kind === "webm") {
+          fail(pathName + "." + kind + " آدرس بیرونی دارد (" + value.slice(0, 70) + ") — پخش باید از فایل هم‌ریشهٔ media/ باشد، نه لینک ریلیز");
+        }
+        continue;
+      }
+      const rel = value.replace(/^\.?\//, "");
+      const abs = resolve(ROOT, rel);
+      if (!existsSync(abs)) {
+        fail(pathName + "." + kind + " فایلش روی دیسک نیست: " + rel);
+        continue;
+      }
+      files[kind] = abs;
+    }
+
+    const probed = {};
+    for (const kind of ["webm", "mp4"]) {
+      if (!files[kind]) continue;
+      const r = { ...(probeCache.get(files[kind]) || {}) };
+      probed[kind] = r;
+    }
+
+    const claim = node.duration ? parseClock(node.duration) : null;
+    for (const kind of ["webm", "mp4"]) {
+      const r = probed[kind];
+      if (!r || !r.bytes) continue;
+      if (r.seconds === null) {
+        warn(pathName + "." + kind + ": طول فایل از سرصفحهٔ " + r.kind + " خوانده نشد (کانتینر غیرمعمول؟)");
+        continue;
+      }
+      if (claim !== null && Math.abs(r.seconds - claim) > 3) {
+        fail(pathName + ": duration اعلامی «" + node.duration + "» (" + claim + "s) با " + kind + " واقعی (" + r.seconds.toFixed(1) + "s) نمی‌خواند — متن درس و README هم همین عدد را تکرار می‌کنند");
+      }
+    }
+    if (probed.webm && probed.mp4 && probed.webm.seconds !== null && probed.mp4.seconds !== null) {
+      const diff = Math.abs(probed.webm.seconds - probed.mp4.seconds);
+      if (diff > 1.5) {
+        fail(pathName + ": دو منبع یک ویدیو یکی نیستند (webm " + probed.webm.seconds.toFixed(1) + "s، mp4 " + probed.mp4.seconds.toFixed(1) + "s)");
+      }
+    }
+
+    if (typeof node.size === "string") {
+      for (const mm of node.size.matchAll(/([\d.]+)\s*MB[^)]*\((mp4|webm)\)/gi)) {
+        const claimed = Number(mm[1]);
+        const kind = mm[2].toLowerCase();
+        const r = probed[kind];
+        if (!r || !r.bytes) continue;
+        const actual = r.bytes / MB;
+        if (Math.abs(actual - claimed) > Math.max(0.4, actual * 0.2)) {
+          fail(pathName + ": size اعلامی برای " + kind + " «" + claimed + "MB» است ولی فایل " + actual.toFixed(1) + "MB است");
+        }
+      }
+    }
+  };
+
+  const probeCache = new Map();
+  for (const rel of ["media/absolute-value-geometry.mp4", "media/absolute-value-geometry.webm", "media/derivative-tangent.mp4", "media/derivative-tangent.webm", "media/hero-loop.mp4", "media/hero-loop.webm", "media/intro.mp4"]) {
+    const abs = resolve(ROOT, rel);
+    if (existsSync(abs)) probeCache.set(abs, await probeMedia(abs));
+  }
+  // هر فایل دیگری که manifest معرفی می‌کند هم سنجیده شود
+  for (const [key, entry] of Object.entries(manifest)) {
+    if (!entry || typeof entry !== "object") continue;
+    for (const kind of ["webm", "mp4", "siteFile", "hero"]) {
+      const v = entry[kind];
+      if (typeof v !== "string" || /^https?:/i.test(v)) continue;
+      const abs = resolve(ROOT, v.replace(/^\.?\//, ""));
+      if (existsSync(abs) && !probeCache.has(abs)) probeCache.set(abs, await probeMedia(abs));
+    }
+  }
+  for (const [key, entry] of Object.entries(manifest)) {
+    if (!entry || typeof entry !== "object") continue;
+    walkEntries(entry, "manifest." + key);
+  }
+}
+
 console.log(`\nبررسی پایان یافت: ${errors} خطا، ${warnings} هشدار`);
 process.exit(errors ? 1 : 0);
