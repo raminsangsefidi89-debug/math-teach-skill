@@ -23,5 +23,16 @@
     "size": "19.2MB",
     "language": "fa",
     "note": "نسخه‌ی ۱۹.۲ مگابایتی برای commit در ریپو سنگین است، پس از دارایی ریلیز YT پخش می‌شود. اگر فایل را در media/ گذاشتید، مقدار mp4 را با siteFile عوض کنید."
+  },
+  "quadraticVertex": {
+    "available": true,
+    "mp4": "https://github.com/raminsangsefidi89-debug/math-teach-skill/releases/download/YT/quadratic-vertex.mp4",
+    "vtt": "./media/quadratic-vertex.fa.vtt",
+    "poster": "./media/quadratic-vertex-poster.webp",
+    "siteFile": "./media/quadratic-vertex.mp4",
+    "duration": "1:57",
+    "size": "4.3MB",
+    "language": "fa",
+    "note": "ویدیو با Manim رندر و در ریلیز YT منتشر شده است؛ مثل درس قدر مطلق از همان دارایی ریلیز پخش می‌شود و فایل mp4 در ریپو commit نمی‌شود."
   }
 }
