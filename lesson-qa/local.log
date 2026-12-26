@@ -1,23 +1,11 @@
 باز کردن http://127.0.0.1:8124/math-teach-skill/lessons/absolute-value-geometry.html
-  ✓ تگ ویدیو در صفحه هست
-  ✓ پلیر ساخته شده (نوار زمان دارد) — true
-  ✓ پلیر پیام «در دسترس نیست» نشان نمی‌دهد — note hidden
-  ✓ آدرس ویدیو هم‌ریشه است (فایل سایت، نه لینک ریلیز) — http://127.0.0.1:8124/math-teach-skill/media/absolute-value-geometry.webm
-  ✓ بدون خطای MediaError — none
-  ✓ فایل بار می‌شود (readyState ≥ 2) — readyState=4 play=playing
-  ✓ زمان ویدیو جلو می‌رود — currentTime=2.43s
-  ✓ طول ویدیو خوانده شد — 213 ثانیه
-  ✓ زیرنویس فارسی بسته شده — http://127.0.0.1:8124/math-teach-skill/media/absolute-value-geometry.fa.vtt
-  ✓ میز نمودار در DOM هست — absolute-value-geometry
-  ✓ JSXGraph.svg ساخته شده — گره‌ها: 47، اندازه: 636×398
-  ✓ پیام «در حال آماده‌سازی» پنهان است — shown=false
-  ✓ فهرست مراحل ساخته شده — مرحله‌ها: 7
-  ✓ خوانش‌های ریاضی پر و درست‌اند — | x − 3 | = 5 | x = 3 | 5 | {−2, 8}
-  ✓ انیمیشن داخل دید خودش جلو می‌رود — ۱ / ۷ → ۲ / ۷ (playing=true)
-  ✓ دکمهٔ «بعدی» مرحله را عوض می‌کند — ۳ / ۷ — حالا خط افقی زیر محور رفته است. فاصله هیچ‌وقت منفی نمی‌شود، پس برخوردی
-  ✓ درخواست شبکه‌ی بی‌نتیجه نداریم (ERR_ABORTED هنگام pause حساب نمی‌شود) — []
-  ✓ پاسخ ۴۰۴+ نداریم — []
-  ✓ خطای کنسول نداریم
+::error title=آزمون ناتمام::page.evaluate: ReferenceError: clean is not defined
+    at eval (eval at evaluate (:234:30), <anonymous>:45:22)
+    at async <anonymous>:260:30
+page.evaluate: ReferenceError: clean is not defined
+    at eval (eval at evaluate (:234:30), <anonymous>:45:22)
+    at async <anonymous>:260:30
+    at /home/runner/work/math-teach-skill/math-teach-skill/tests/live-lesson-qa.mjs:85:29
 
 گزارش: /home/runner/work/math-teach-skill/math-teach-skill/tests/qa/local/report.json
-نتیجه: قبول ✓
+نتیجه: رد ✗ (0 بررسی رد شد)
