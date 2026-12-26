@@ -11,6 +11,7 @@ on:
       - "lessons/**"
       - "index.html"
       - "tests/**"
+      - "media/**"
       - ".github/workflows/spa-tests.yml"
   workflow_dispatch:
 
@@ -34,13 +35,18 @@ jobs:
         with:
           node-version: "20"
 
+      - name: پیش‌نیازهای node تست
+        run: |
+          npm install --no-audit --no-fund jsdom@31 playwright@1.49.1
+          node -e "require.resolve('jsdom'); console.log('jsdom آماده است')"
+
       - name: راه‌اندازی سرور محلی با پیشوند ریپو (مثل GitHub Pages)
         run: |
           mkdir -p /tmp/site
           rsync -a --exclude .git --exclude .venv --exclude .cache --exclude node_modules \
             "$GITHUB_WORKSPACE"/ /tmp/site/math-teach-skill/
           cd /tmp/site
-          nohup python3 -m http.server 8123 --bind 127.0.0.1 > /tmp/server.log 2>&1 &
+          nohup node "$GITHUB_WORKSPACE/tests/serve-site.mjs" 8123 /tmp/site > /tmp/server.log 2>&1 &
           for i in $(seq 1 30); do
             if curl -sf -o /dev/null http://127.0.0.1:8123/math-teach-skill/index.html; then
               echo "سرور آماده است"; break
@@ -48,11 +54,18 @@ jobs:
             sleep 1
           done
 
-      - name: نصب Playwright
+      - name: دودِ تخته‌ها و ویدیو (JSXGraph واقعی روی HTTP)
+        env:
+          SMOKE_BASE_URL: "http://127.0.0.1:8123/math-teach-skill/"
+        run: node tests/graph-smoke.mjs 2>&1 | tee /tmp/smoke.log
+
+      - name: متن خطای دود در annotation
+        if: failure()
         run: |
-          npm init -y > /dev/null
-          npm install --no-audit --no-fund playwright@1.49.1
-          npx playwright install --with-deps chromium
+          [ -f /tmp/smoke.log ] && tail -n 25 /tmp/smoke.log || echo "هیچ خروجی‌ای از دود نیست"
+
+      - name: نصب مرورگر Chromium
+        run: npx playwright install --with-deps chromium
 
       - name: اجرای آزمون‌ها
         env:

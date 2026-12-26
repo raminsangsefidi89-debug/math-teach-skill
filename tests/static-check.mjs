@@ -3,7 +3,7 @@
  * بررسی ایستای سایت: مسیرهای نسبی، نبود درخواست خارجی، و سلامت ارجاع‌ها.
  *
  * ۱) هر src/href که در صفحه‌ها هست باید روی دیسک پیدا شود (بدون ۴۰۴).
- * ۲) هیچ ارجاع بیرونی (http/https//协议‌_relative-protocol) مجاز نیست.
+ * ۲) هیچ ارجاع بیرونی مجاز نیست؛ نه http/https و نه پروتکل‌نسبی //
  * ۳) صفحه‌های بدون نمودار نباید JSXGraph بارگذاری کنند و صفحه‌های نموداردار
  *    نباید تگ دستی JSXGraph داشته باشند.
  * ۴) index.html نباید بخش [data-graph] داشته باشد (قالب درس استثنا است).
@@ -111,6 +111,67 @@ for (const m of lessonPage.matchAll(/class="([^"]+)"/g)) {
 const HOOKS = new Set(["lesson-page", "lesson-video__media"]);
 const missing = [...usedClasses].filter((c) => !HOOKS.has(c) && !css.includes("." + c));
 for (const c of missing) warn(`کلاس ${c} در CSS پیدا نشد`);
+
+// جریان‌های GitHub Actions: کلید تکراری در یک نگاشت یعنی فایل نامعتبر، و آن
+// جریان بی‌سروصدا «۰ شغل / شکست» می‌شود. (یک بار continue-on-error دوباره
+// نوشته شد و هیچ آزمون مرورگری اجرا نمی‌شد، بدون هیچ پیامی.)
+const wfDir = resolve(ROOT, ".github/workflows");
+if (existsSync(wfDir)) {
+  for (const wf of readdirSync(wfDir).filter((n) => n.endsWith(".yml") || n.endsWith(".yaml"))) {
+    const lines = readFileSync(resolve(wfDir, wf), "utf8").split("\n");
+    const frames = []; // پشتهٔ نگاشت‌ها: { indent, keys: Map<key, line> }
+    let skipIndent = -1; // کلیدِ block scalar (run: |) که بدنه‌اش متن خام است
+
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i];
+      if (!raw.trim() || raw.trim().startsWith("#")) continue;
+      const indent = raw.match(/^ */)[0].length;
+
+      if (skipIndent >= 0) {
+        if (indent > skipIndent) continue; // هنوز داخل بدنهٔ متن خام
+        skipIndent = -1; // خطِ کم‌فرورفت‌تر، block را بست
+      }
+
+      let body = raw.trim();
+      let effective = indent;
+
+      if (body.startsWith("-")) {
+        // عضو فهرست: نگاشتِ تازه است و عضو قبلیِ همان فهرست بسته می‌شود
+        const dashLen = /^[-\s]*/.exec(body)[0].length;
+        effective = indent + dashLen;
+        while (frames.length && frames[frames.length - 1].indent >= effective) frames.pop();
+        frames.push({ indent: effective, keys: new Map() });
+        body = body.slice(dashLen);
+        if (!body) continue;
+      }
+
+      const m = /^([^:\s][^:]*):(.*)$/.exec(body);
+      if (!m) continue;
+      const key = m[1].trim();
+      const value = m[2];
+
+      if (/^\s*[|>][-+\d]*\s*$/.test(value)) {
+        skipIndent = effective; // بدنهٔ این کلید کلیدِ YAML نیست
+        continue;
+      }
+      if (key === "on") continue; // در YAML واقعی true می‌شود؛ بی‌خیال
+
+      while (frames.length && frames[frames.length - 1].indent > effective) frames.pop();
+      if (!frames.length || frames[frames.length - 1].indent < effective) {
+        frames.push({ indent: effective, keys: new Map() });
+      }
+      const frame = frames[frames.length - 1];
+      if (frame.keys.has(key)) {
+        fail(
+          wf + ": کلید «" + key + "» در خط " + (i + 1) + " تکراری است (بار اول خط " +
+            frame.keys.get(key) + ") — فایل جریان نامعتبر است و هیچ شغلی اجرا نمی‌شود"
+        );
+        continue;
+      }
+      frame.keys.set(key, i + 1);
+    }
+  }
+}
 
 console.log(`\nبررسی پایان یافت: ${errors} خطا، ${warnings} هشدار`);
 process.exit(errors ? 1 : 0);

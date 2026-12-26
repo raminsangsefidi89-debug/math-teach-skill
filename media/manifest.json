@@ -15,24 +15,27 @@
   },
   "absoluteValueGeometry": {
     "available": true,
-    "mp4": "https://github.com/raminsangsefidi89-debug/math-teach-skill/releases/download/YT/absolute-value-geometry.mp4",
+    "webm": "./media/absolute-value-geometry.webm",
+    "mp4": "./media/absolute-value-geometry.mp4",
     "vtt": "./media/absolute-value-geometry.fa.vtt",
     "poster": "./media/absolute-value-geometry-poster.webp",
+    "archive": "https://github.com/raminsangsefidi89-debug/math-teach-skill/releases/download/YT/absolute-value-geometry.mp4",
     "siteFile": "./media/absolute-value-geometry.mp4",
     "duration": "4:41",
-    "size": "19.2MB",
+    "size": "5.4MB (mp4) + 9.1MB (webm)",
     "language": "fa",
-    "note": "نسخه‌ی ۱۹.۲ مگابایتی برای commit در ریپو سنگین است، پس از دارایی ریلیز YT پخش می‌شود. اگر فایل را در media/ گذاشتید، مقدار mp4 را با siteFile عوض کنید."
+    "note": "فایل ۷۲۰p (هم mp4 هم webm) در همین پوشه commit شده تا مرورگر مستقیم پخشش کند؛ نسخهٔ ۱۰۸۰p در دارایی‌های ریلیز YT بایگانی شده (کلید archive) و به‌دلیل Content-Disposition: attachment برای پخش در صفحه مناسب نیست. منبع webm اول می‌آید تا Chromium بدون کدک H.264 هم بتواند پخش کند."
   },
-  "quadraticVertex": {
+  "derivativeTangent": {
     "available": true,
-    "mp4": "https://github.com/raminsangsefidi89-debug/math-teach-skill/releases/download/YT/quadratic-vertex.mp4",
-    "vtt": "./media/quadratic-vertex.fa.vtt",
-    "poster": "./media/quadratic-vertex-poster.webp",
-    "siteFile": "./media/quadratic-vertex.mp4",
-    "duration": "1:57",
-    "size": "4.3MB",
+    "webm": "./media/derivative-tangent.webm",
+    "mp4": "./media/derivative-tangent.mp4",
+    "vtt": "./media/derivative-tangent.fa.vtt",
+    "poster": "./media/derivative-tangent-poster.webp",
+    "duration": "0:58",
+    "size": "2.3MB (mp4) + 5.8MB (webm)",
     "language": "fa",
-    "note": "ویدیو با Manim رندر و در ریلیز YT منتشر شده است؛ مثل درس قدر مطلق از همان دارایی ریلیز پخش می‌شود و فایل mp4 در ریپو commit نمی‌شود."
+    "voice": "fa_IR-gyro-medium (مدل محلی Piper؛ روی رانر خودمان اجرا می‌شود)",
+    "note": "منبع webm (VP9) اول می‌آید تا مرورگرهای بدون کدک H.264 هم پخش کنند؛ صدا از مدل محلی Piper و زیرنویس از متن گویندگی ساخته شده است."
   }
 }

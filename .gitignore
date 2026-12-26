@@ -15,6 +15,12 @@ media/*.gif
 !media/hero-loop.webm
 !media/intro.mp4
 
+# ویدیوی ۷۲۰p هر درس عمداً commit می‌شود: لینک ریلیز با Content-Disposition:
+# attachment تمام می‌شود و در <video> پخش نمی‌شود (پلیر آن را «ناموجود» می‌زند).
+# نسخه‌ی ۱۰۸۰p در out/ می‌ماند و فقط روی ریلیز YT بایگانی می‌شود.
+!media/absolute-value-geometry.mp4
+!media/absolute-value-geometry.webm
+
 # خروجی‌های میانی Manim
 .media/
 
@@ -26,10 +32,13 @@ tests/spa-tests/
 
 # فونت‌های تولیدی خط ویدیوی درس
 video/absolute-value-geometry/fonts/
-video/quadratic-vertex/fonts/
 
 # وابستگی‌های آزمون (سایت استاتیک است؛ چیزی برای build نیست)
 package-lock.json
 
 # خروجی ساخت سایت برای Cloudflare Pages
 dist/
+!media/derivative-tangent.mp4
+!media/derivative-tangent.webm
+!media/derivative-tangent-poster.webp
+!media/derivative-tangent.fa.vtt

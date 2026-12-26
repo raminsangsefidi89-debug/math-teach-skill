@@ -133,19 +133,69 @@ async function runSuite(browser, name, contextOptions) {
         const heroState = await page.evaluate(() => {
           const videos = Array.from(document.querySelectorAll("main video"));
           const hero = document.querySelector("[data-hero-video]");
+          const lessonVideos = videos.filter((v) => v !== hero);
+          const lesson = lessonVideos[0] || null;
           return {
             count: videos.length,
             players: document.querySelectorAll("main .player").length,
-            heroIsTheOnlyVideo: !!hero && videos.length === 1 && videos[0] === hero,
+            heroIsFirstVideo: !!hero && videos[0] === hero,
+            lessonVideo: !!lesson,
+            lessonSources: lesson ? lesson.querySelectorAll("source[src]").length : 0,
+            lessonTrack: lesson ? !!lesson.querySelector('track[kind="subtitles"][src]') : false,
+            lessonPaused: lesson ? lesson.paused : null,
             muted: hero ? hero.muted : null,
             paused: hero ? hero.paused : null,
           };
         });
         check(
-          "هیروی صفحه‌ی اصلی بازسازی شد و پخش‌کننده‌ی قدیمی ساخته نشد",
-          heroState.heroIsTheOnlyVideo && heroState.players === 0,
+          "هیرو تنها ویدیوی خودکار است و ویدیوی درس جدا با زیرنویس ساخته شد",
+          heroState.heroIsFirstVideo &&
+            heroState.lessonVideo &&
+            heroState.lessonSources > 0 &&
+            heroState.lessonTrack &&
+            heroState.lessonPaused === true &&
+            heroState.players === 1,
           JSON.stringify(heroState),
         );
+        const topicState = await page.evaluate(() => {
+          const section = document.querySelector(".topic-videos");
+          if (!section) return null;
+          /* اسکرول نرم صفحه باعث می‌شود عکس وسط حرکت گرفته شود */
+          document.documentElement.style.scrollBehavior = "auto";
+          section.scrollIntoView({ block: "center", behavior: "instant" });
+          const stage = section.querySelector(".player__stage");
+          const rect = stage ? stage.getBoundingClientRect() : null;
+          const root = document.documentElement;
+          return {
+            stageWidth: rect ? Math.round(rect.width) : 0,
+            stageRatio: rect ? Number((rect.width / rect.height).toFixed(2)) : 0,
+            inViewport: rect ? rect.right <= root.clientWidth + 1 && rect.left >= -1 : false,
+            overflow: root.scrollWidth > root.clientWidth + 1,
+          };
+        });
+        check(
+          "بخش ویدیوی درس چیده شد و سرریز افقی ندارد",
+          !!topicState && topicState.stageWidth > 180 && topicState.stageRatio > 1.6 &&
+            topicState.inViewport && topicState.overflow === false,
+          JSON.stringify(topicState),
+        );
+        /* تصویر بخش ویدیو: خود عنصر video در هدلس گاهی فریم نمی‌دهد، پس فقط
+           برای عکس موقتاً پنهان می‌شود تا چیدمان ثبت شود. */
+        await page.evaluate(() => {
+          document.querySelectorAll("video").forEach((v) => {
+            v.style.visibility = "hidden";
+          });
+        });
+        await page.screenshot({
+          path: path.join(OUT, `${name}-topic-video.png`),
+          timeout: 10000,
+        });
+        await page.evaluate(() => {
+          document.querySelectorAll("video").forEach((v) => {
+            v.style.visibility = "";
+          });
+        });
+
         if (name === "reduced-motion") {
           check(
             "در حالت کاهش حرکت هیرو خودکار پخش نمی‌شود",
@@ -298,6 +348,7 @@ async function main() {
       reducedMotion: "reduce",
     });
     await runResponsiveProbe(browser);
+    await runMediaProbe(browser);
   } finally {
     await browser.close();
   }
@@ -307,6 +358,211 @@ async function main() {
   await fs.writeFile(path.join(OUT, "report.json"), JSON.stringify(results, null, 2), "utf-8");
   console.log(JSON.stringify({ ok: results.ok, errors: results.errors.length }, null, 2));
   if (!results.ok) process.exitCode = 1;
+}
+
+/* شرط پایانی رسانه: روی هر صفحه‌ی درسی که تخته‌ی JSXGraph یا ویدیو دارد،
+   تخته باید رسم شده باشد و فایل ویدیو باید واقعاً بار و پخش شود.
+   فهرست صفحه‌ها از روی فایل‌ها ساخته می‌شود، پس درس تازه خودکار پوشش می‌گیرد. */
+async function runMediaProbe(browser) {
+  const fs = await import("node:fs/promises");
+  const dir = path.resolve("lessons");
+  let files = [];
+  try {
+    files = (await fs.readdir(dir)).filter((f) => f.endsWith(".html"));
+  } catch (error) {
+    recordError("media", "exception", String(error));
+    return;
+  }
+
+  let manifest = {};
+  try {
+    manifest = JSON.parse(await fs.readFile(path.resolve("media/manifest.json"), "utf-8"));
+  } catch (error) {
+    recordError("media", "check", `manifest.json خوانده نشد: ${error}`);
+  }
+
+  const targets = [];
+  for (const file of files) {
+    if (file.startsWith("_")) continue; // قالب، صفحهٔ منتشرشده نیست
+    const text = await fs.readFile(path.join(dir, file), "utf-8");
+    if (text.includes("data-graph") || text.includes("data-video-player")) {
+      targets.push({
+        file,
+        key: (text.match(/data-media-key="([^"]+)"/) || [])[1] || null,
+      });
+    }
+  }
+
+  const run = { name: "media", viewport: { width: 1360, height: 900 }, checks: [], roundTrips: 0 };
+  const context = await browser.newContext({ viewport: run.viewport, locale: "fa-IR" });
+  const page = await context.newPage();
+  const bucket = [];
+  await collectErrors(page, bucket);
+  const check = (label, pass, detail = "") => {
+    run.checks.push({ label, pass, detail });
+    if (!pass) recordError("media", "check", `${label} ${detail}`);
+  };
+
+  try {
+    check("صفحه‌های دارای رسانه پیدا شد", targets.length >= 2, targets.join(", "));
+
+    for (const target of targets) {
+      const file = target.file;
+      const label = file.replace(".html", "");
+      const entry = target.key ? manifest[target.key] : null;
+      const shouldPlay = !!(entry && entry.available);
+      await page.goto(`${BASE}lessons/${file}`, { waitUntil: "load" });
+      await page.waitForFunction(
+        () => document.body && document.body.dataset.page === "lesson",
+        null,
+        { timeout: 20000 },
+      );
+      // کمی فرصت برای ساخت تخته و بارگذاری metadata ویدیو
+      await page.waitForTimeout(2200);
+
+      const graph = await page.evaluate(() => {
+        const host = document.querySelector("[data-graph]");
+        if (!host) return { none: true };
+        const svg = host.querySelector("svg");
+        const loader = document.querySelector(".graph-loading");
+        return {
+          type: host.getAttribute("data-graph-type"),
+          svg: !!svg,
+          nodes: svg ? svg.querySelectorAll("line,path,circle,polygon,text").length : 0,
+          box: svg ? (() => { const b = svg.getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)]; })() : null,
+          loaderShown: loader ? getComputedStyle(loader).display !== "none" : null,
+        };
+      });
+      if (graph.none) {
+        check(`${label}: تخته‌ی تعاملی رسم شد`, false, "میز نمودار پیدا نشد");
+      } else {
+        check(
+          `${label}: تخته‌ی ${graph.type} رسم شد`,
+          graph.svg && graph.nodes > 8 && graph.box[0] > 120 && graph.box[1] > 80,
+          `گره‌ها ${graph.nodes}، اندازه ${graph.box.join("×")}`,
+        );
+        check(
+          `${label}: پیام «در حال آماده‌سازی» پنهان است`,
+          graph.loaderShown === false,
+          `shown=${graph.loaderShown}`,
+        );
+      }
+
+      const video = await page.evaluate(async () => {
+        const v = document.querySelector("main video:not([data-hero-video])") || document.querySelector("main video");
+        if (!v || !v.querySelector("source")) return { none: true };
+        const before = { src: v.currentSrc, ready: v.readyState, error: v.error ? v.error.code : null };
+        /* توالی رویدادها می‌گوید گیر کجاست: loadstart بدون progress یعنی درخواست
+           رسانه بالا نیامده، progress بدون loadedmetadata یعنی فایل خوانده نمی‌شود. */
+        const events = [];
+        for (const t of ["loadstart", "progress", "loadedmetadata", "loadeddata", "canplay", "stalled", "waiting", "suspend", "error"]) {
+          v.addEventListener(t, () => events.push(t + "@" + Math.round(performance.now())));
+        }
+        try {
+          v.muted = true;
+          /* page.evaluate هیچ timeoutی ندارد؛ اگر play() معلق بماند کل آزمون
+             تا سقف دقیقه‌های رانر گیر می‌کند. پس خودمان سقف می‌گذاریم. */
+          before.playResult = await Promise.race([
+            v.play().then(() => "playing").catch((err) => "rejected:" + (err && err.name)),
+            new Promise((r) => setTimeout(() => r("timeout-3s"), 3000)),
+          ]);
+          await new Promise((r) => setTimeout(r, 1600));
+          v.pause();
+        } catch (err) {
+          before.playException = String(err && err.message ? err.message : err).slice(0, 160);
+        }
+        const noteEl = v.closest(".player")?.querySelector(".player__note");
+        return {
+          none: false,
+          noteVisible: noteEl ? !noteEl.hidden : null,
+          src: v.currentSrc,
+          events: events.slice(0, 14),
+          networkState: v.networkState,
+          bufferedRanges: v.buffered.length,
+          preload: v.preload,
+          readyBefore: before.ready,
+          readyAfter: v.readyState,
+          time: v.currentTime,
+          duration: v.duration,
+          errorCode: v.error ? v.error.code : null,
+          playException: before.playException || null,
+          playResult: before.playResult || null,
+        };
+      });
+      if (video.none && target.key) {
+        check(`${label}: پلیر ویدیو ساخته شد`, false, "میز ویدیو هست اما source ندارد");
+      } else if (!video.none) {
+        const names = { 1: "ABORTED", 2: "NETWORK", 3: "DECODE", 4: "SRC_NOT_SUPPORTED" };
+        const detail =
+          `error=${video.errorCode ? names[video.errorCode] || video.errorCode : "none"} ` +
+          `ready=${video.readyBefore}→${video.readyAfter} t=${(video.time || 0).toFixed(2)} ` +
+          `dur=${video.duration ? Math.round(video.duration) + "s" : "?"} play=${video.playResult || video.playException || "-"}`;
+        if (shouldPlay) {
+          check(
+            `${label}: فایل ویدیو بار می‌شود و پخش می‌شود`,
+            video.errorCode === null && (video.readyAfter || 0) >= 2 && (video.time || 0) > 0.2,
+            `${detail} | net=${video.networkState} buf=${video.bufferedRanges} preload=${video.preload} src=${video.src || "خالی"} | events=${(video.events || []).join(",")}`,
+          );
+          check(
+            `${label}: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)`,
+            /\/media\//.test(video.src || ""),
+            video.src || "خالی",
+          );
+        } else {
+          // manifest می‌گوید فایل نیست: باید پیام صادقانه بیاید و درخواستی زده نشود
+          check(
+            `${label}: بدون ویدیوی موجود، پیام «در دسترس نیست» نشان می‌دهد`,
+            video.noteVisible === true || !target.key,
+            `note=${video.noteVisible} key=${target.key || "-"}`,
+          );
+        }
+      }
+
+      /* فایل کنترل: یک webm از همان media/ بار می‌کنیم. اگر آن کار کرد و فایل این
+         درس نه، مشکل از خودِ فایل یا مسیر است؛ اگر کنترل هم خطای کدک داد، آن
+         مرورگر اصلاً آن کدک را ندارد و شکست، تقصیر سایت نیست.
+         (Chromium بسته‌ی Playwright پشتیبانی اختصاصی H.264/AAC ندارد: فایل‌های
+         .mp4 این ریپو با error:4 رد می‌شوند، پس کنترل باید VP8/VP9 باشد.) */
+      if (shouldPlay) {
+        const control = await page.evaluate(async () => {
+          const rootAttr = document.documentElement.getAttribute("data-root") || "../";
+          const t = document.createElement("video");
+          t.muted = true;
+          t.preload = "auto";
+          t.src = rootAttr + "media/hero-loop.webm";
+          document.body.appendChild(t);
+          const got = await new Promise((r) => {
+            const timer = setTimeout(() => r("timeout"), 4000);
+            t.addEventListener("loadedmetadata", () => {
+              clearTimeout(timer);
+              r("ok:" + Math.round(t.duration) + "s ready=" + t.readyState);
+            });
+            t.addEventListener("error", () => {
+              clearTimeout(timer);
+              r("error:" + (t.error ? t.error.code : "?"));
+            });
+            t.play().catch(() => {});
+          });
+          t.pause();
+          t.remove();
+          return got;
+        });
+        check(`${label}: فایل کنترل media/hero-loop.webm بار می‌شود`, /^ok:/.test(String(control)), String(control));
+      }
+
+      await page.screenshot({ path: path.join(OUT, `media-${label}.png`), fullPage: false });
+    }
+  } catch (error) {
+    recordError("media", "exception", error && error.stack ? error.stack : String(error));
+  } finally {
+    for (const item of bucket) {
+      if (item.kind === "requestfailed" && /ERR_ABORTED/.test(item.text)) continue;
+      recordError("media", item.kind, item.text);
+    }
+    run.consoleErrors = bucket.length;
+    results.runs.push(run);
+    await context.close();
+  }
 }
 
 main();
