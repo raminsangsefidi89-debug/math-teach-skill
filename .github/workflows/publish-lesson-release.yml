@@ -15,6 +15,12 @@ on:
         description: "پوشهٔ خروجی روی شاخهٔ render-artifacts"
         default: "lesson-derivative-tangent-final"
         required: false
+      prefer:
+        description: "منبع بایگانی: artifacts (فایل خام رندر) یا repo (همان فایل media/)"
+        type: choice
+        options: [artifacts, repo]
+        default: artifacts
+        required: false
       release_tag:
         description: "برچسب ریلیز"
         default: "YT"
@@ -35,6 +41,7 @@ jobs:
       SLUG: ${{ github.event.inputs.slug || 'derivative-tangent' }}
       FOLDER: ${{ github.event.inputs.source_folder || 'lesson-derivative-tangent-final' }}
       TAG: ${{ github.event.inputs.release_tag || 'YT' }}
+      PREFER: ${{ github.event.inputs.prefer || 'artifacts' }}
     steps:
       - name: دریافت ریپو
         uses: actions/checkout@v4
@@ -42,13 +49,15 @@ jobs:
       - name: برداشتن فایل نهایی (render-artifacts، وگرنه نسخهٔ ریپو)
         run: |
           mkdir -p "release-assets/$FOLDER"
-          git fetch --depth 1 origin render-artifacts || true
-          git archive FETCH_HEAD \
-            "$FOLDER/$SLUG.mp4" \
-            "$FOLDER/$SLUG.fa.vtt" \
-            | tar -x -C release-assets 2>/dev/null || true
+          if [ "$PREFER" = "artifacts" ]; then
+            git fetch --depth 1 origin render-artifacts || true
+            git archive FETCH_HEAD \
+              "$FOLDER/$SLUG.mp4" \
+              "$FOLDER/$SLUG.fa.vtt" \
+              | tar -x -C release-assets 2>/dev/null || true
+          fi
           if [ ! -s "release-assets/$FOLDER/$SLUG.mp4" ]; then
-            echo "::warning title=source::در render-artifacts فایلی نبود؛ نسخهٔ commit‌شدهٔ media/ بایگانی می‌شود"
+            echo "::warning title=source::نسخهٔ render-artifacts استفاده نشد ($PREFER)؛ همان فایل commit‌شدهٔ media/ بایگانی می‌شود"
             cp "media/$SLUG.mp4" "release-assets/$FOLDER/$SLUG.mp4"
             cp "media/$SLUG.fa.vtt" "release-assets/$FOLDER/$SLUG.fa.vtt"
           fi
