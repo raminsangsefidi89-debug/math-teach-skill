@@ -1,0 +1,10 @@
+{
+  "model": "ArminRahimi/Audio8-TTS-Persian",
+  "language": "fa",
+  "temperature": 0.8,
+  "seed": 1234,
+  "reference_audio": "",
+  "reference_text": "",
+  "chunk_chars": 1200,
+  "note": "تنظیمات گویندگی Audio8 از RenderingReal (config/settings.json بخش vocal.settings). مدل روی همان ماشین اجرا می‌شود؛ فقط دانلود وزن‌ها از Hugging Face انجام می‌شود و هیچ API ابری برای ساخت صدا نیست."
+}

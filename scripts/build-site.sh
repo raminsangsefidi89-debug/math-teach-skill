@@ -20,6 +20,9 @@ for item in index.html 404.html robots.txt sitemap.xml site.webmanifest favicon.
   fi
 done
 
+# کد TTS وندورشده (Audio8) برای سایت لازم نیست؛ داخل dist/ منتشر نمی‌شود.
+rm -rf "$OUT/vendor/Audio8-Persian-TTS"
+
 # سرآیندها و تغییرمسیرهای Cloudflare Pages
 cp scripts/cloudflare/_headers "$OUT/_headers"
 cp scripts/cloudflare/_redirects "$OUT/_redirects"
