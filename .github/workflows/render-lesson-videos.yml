@@ -117,6 +117,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          need="out/report.json"
+          if [ "$STAGE" = "storyboard" ]; then need="out/storyboard.md"; fi
+          if [ ! -f "$need" ]; then
+            echo "::notice title=publish::خروجی کامل نشد ($need ساخته نشد)؛ آرتیفکت‌های قبلی دست‌نخورده می‌مانند"
+            exit 0
+          fi
           mkdir -p out/logs
           cp /tmp/build.log out/logs/build.log 2>/dev/null || true
           cp /tmp/pip.log out/logs/pip.log 2>/dev/null || true

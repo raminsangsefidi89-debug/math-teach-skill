@@ -37,6 +37,7 @@
 
 | کلید | فایل پخش | بایگانی | وضعیت |
 | --- | --- | --- | --- |
+| `derivativeTangent` | `derivative-tangent.webm` (VP9+Opus، ۳٫۶ مگابایت) + `derivative-tangent.mp4` (H.264+AAC، ۱٫۶ مگابایت)، ۰:۳۷ ۱۰۸۰p | ریلیز `YT` (۱۰۸۰p) | گویندگی Chatterbox فارسی (`voice1`) روی رانر خودمان؛ پخش از `media/` |
 | `absoluteValueGeometry` | `absolute-value-geometry.webm` (VP9+Opus، ۵٫۸ مگابایت) + `absolute-value-geometry.mp4` (H.264+AAC، ۴٫۳ مگابایت)، ۳:۳۲ ۷۲۰p | ریلیز `YT` (۱۰۸۰p، ۱۴٫۲ مگابایت) | منتشر شده، پخش از `media/` (webm اول، mp4 برای Safari) |
 | `intro` | `intro.webm` (۱٫۶ مگابایت) + `intro.mp4` (۱٫۸ مگابایت)، ۰:۳۰ + لوپ `hero-loop.*` (۰:۲۵) | — | در ریپو commit شده، بدون ریلیز |
 
