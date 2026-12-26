@@ -17,6 +17,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "نموداری و جبری",
       hasGraph: true,
+      hasVideo: true,
       sections: ["explain", "steps", "graph", "practice", "tip"],
       tags: [
         "معادله درجه دوم",
