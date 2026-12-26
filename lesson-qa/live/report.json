@@ -1,6 +1,6 @@
 {
   "url": "https://raminsangsefidi89-debug.github.io/math-teach-skill/lessons/absolute-value-geometry.html",
-  "at": "2026-12-26T04:36:36.826Z",
+  "at": "2026-12-26T04:37:35.361Z",
   "consoleErrors": [],
   "pageErrors": [],
   "failedRequests": [
@@ -25,8 +25,8 @@
     "trackSrc": "https://raminsangsefidi89-debug.github.io/math-teach-skill/media/absolute-value-geometry.fa.vtt",
     "playResult": "playing",
     "readyState": 4,
-    "currentTime": 2.414142,
-    "duration": 281.033,
+    "currentTime": 2.422121,
+    "duration": 212.5,
     "paused": false,
     "errorCode": null
   },
@@ -85,12 +85,12 @@
     {
       "name": "زمان ویدیو جلو می‌رود",
       "pass": true,
-      "detail": "currentTime=2.41s"
+      "detail": "currentTime=2.42s"
     },
     {
       "name": "طول ویدیو خوانده شد",
       "pass": true,
-      "detail": "281 ثانیه"
+      "detail": "213 ثانیه"
     },
     {
       "name": "زیرنویس فارسی بسته شده",
