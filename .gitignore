@@ -39,5 +39,6 @@ package-lock.json
 # خروجی ساخت سایت برای Cloudflare Pages
 dist/
 !media/derivative-tangent.mp4
+!media/derivative-tangent.webm
 !media/derivative-tangent-poster.webp
 !media/derivative-tangent.fa.vtt
