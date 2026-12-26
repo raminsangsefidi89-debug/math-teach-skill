@@ -1,0 +1,11 @@
+{
+  "engine": "mms",
+  "results": [
+    {
+      "voice": "mms_fas",
+      "label": "facebook/mms-tts-fas (VITS)",
+      "seconds": 23.02,
+      "file": "mms_fas.mp3"
+    }
+  ]
+}
