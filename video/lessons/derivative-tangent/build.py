@@ -373,8 +373,8 @@ def _concat_wavs(parts: list[Path], target: Path) -> Path:
     return target
 
 
-def synth_robust(text: str, wav: Path, engine: str, voice: str, attempts: int = 3) -> float:
-    """گویندگی یک خط با چند تلاش؛ اگر مدل خطا داد، جمله به تکه‌های کوتاه شکسته می‌شود."""
+def _synth_once(text: str, wav: Path, engine: str, voice: str, attempts: int) -> float:
+    """چند تلاش برای یک تکهٔ متن؛ خطای چترباکس تصادفی است، پس تکرار جواب می‌دهد."""
     from video.tts import speak  # noqa: PLC0415
 
     last: object = "نامشخص"
@@ -383,27 +383,87 @@ def synth_robust(text: str, wav: Path, engine: str, voice: str, attempts: int = 
             speak.synth_line(text, wav, voice=voice or None, engine=engine)
             trim_silence(wav)
             duration = speak.wav_seconds(wav)
-            if duration > 0.6:
+            if duration > 0.4:
                 return duration
             last = "خروجی خالی"
         except Exception as exc:  # noqa: BLE001 - خطای مدل/توکنایزر
             last = exc
-            log(f"[warn] تلاش {attempt} برای گویندگی شکست خورد ({exc})")
-    parts = [piece.strip() for piece in re.split(r"[،؛:]", text) if piece.strip()]
-    if len(parts) > 1:
-        log(f"[info] جمله به {len(parts)} تکهٔ کوتاه شکسته شد تا صدا ساخته شود")
-        pieces: list[Path] = []
-        for index, part in enumerate(parts):
-            piece = wav.with_name(f"{wav.stem}-part{index + 1}.wav")
-            speak.synth_line(part, piece, voice=voice or None, engine=engine)
-            trim_silence(piece)
-            pieces.append(piece)
-        _concat_wavs(pieces, wav)
-        for piece in pieces:
-            piece.unlink(missing_ok=True)
-        duration = speak.wav_seconds(wav)
-        if duration > 0.6:
-            return duration
+            log(f"[warn] تلاش {attempt} شکست خورد ({exc})")
+    raise RuntimeError(str(last))
+
+
+def _split(parts: list[str], limit: int = 3) -> list[list[str]]:
+    """شکستن یک جمله به گروه‌های حداکثر ``limit`` کلمه‌ای."""
+    words = " ".join(parts).split()
+    groups = [" ".join(words[i:i + limit]) for i in range(0, len(words), limit)]
+    return [[group] for group in groups if group]
+
+
+def _synth_chunks(chunks: list[list[str]], wav: Path, engine: str, voice: str) -> float:
+    """هر تکه را جدا می‌خواند و صداها را به هم می‌چسباند."""
+    pieces: list[Path] = []
+    for index, chunk in enumerate(chunks):
+        piece = wav.with_name(f"{wav.stem}-part{index + 1}.wav")
+        _synth_once(" ".join(chunk), piece, engine, voice, attempts=3)
+        pieces.append(piece)
+    _concat_wavs(pieces, wav)
+    for piece in pieces:
+        piece.unlink(missing_ok=True)
+    return speak_seconds(wav)
+
+
+def speak_seconds(wav: Path) -> float:
+    from video.tts import speak  # noqa: PLC0415
+
+    return speak.wav_seconds(wav)
+
+
+def text_variants(text: str) -> list[str]:
+    """گونه‌های جزئیِ همان جمله (فقط نشانه‌گذاری) برای وقتی مدل روی یک رشته گیر می‌کند."""
+    variants = [text]
+    for old, new in (("،", "."), ("؛", "."), ("؟", "."), ("هٔ", "هی"), ("ٔ", "")):
+        if old in text:
+            variants.append(text.replace(old, new))
+    if "،" in text:
+        variants.append(text.replace("،", ".").replace("هٔ", "هی"))
+    unique: list[str] = []
+    for variant in variants:
+        if variant not in unique:
+            unique.append(variant)
+    return unique
+
+
+def synth_robust(text: str, wav: Path, engine: str, voice: str, attempts: int = 3) -> float:
+    """گویندگی یک خط با چند لایه پشتیبان.
+
+    ۱) کل جمله با چند گونهٔ نشانه‌گذاری، ۲) شکستن از «،» و خواندن هر تکه،
+    ۳) گروه‌های سه‌کلمه‌ای.
+    خطای «index out of range in self» در چترباکس تصادفی است و تکرار/تکه‌تکه کردن
+    عملاً همیشه صدای سالم می‌دهد.
+    """
+    last: object = "نامشخص"
+    for index, variant in enumerate(text_variants(text)):
+        try:
+            return _synth_once(variant, wav, engine, voice, attempts if index == 0 else 2)
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            if index == 0:
+                log(f"[warn] این خط با متن اصلی خوانده نشد ({exc})؛ گونه‌های دیگر امتحان می‌شود")
+
+    clauses = [piece.strip() for piece in re.split(r"[،؛:]", text) if piece.strip()]
+    plans = [
+        ("جمله به تکه‌های کوتاه", [[clause] for clause in clauses]),
+        ("جمله به گروه‌های سه‌کلمه‌ای", _split(clauses)),
+    ]
+    for label, chunks in plans:
+        if len(chunks) < 2:
+            continue
+        log(f"[info] {label} شکسته شد ({len(chunks)} تکه) تا صدا ساخته شود")
+        try:
+            return _synth_chunks(chunks, wav, engine, voice)
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            log(f"[warn] {label} هم شکست خورد ({exc})")
     raise RuntimeError(str(last))
 
 
@@ -441,6 +501,20 @@ def synthesize(out_dir: Path) -> list[dict]:
             }
         )
         log(f"گویندگی {key}: {duration:.2f}s (برآورد {expected:.2f}s)")
+
+    # گذر دوم: خطی که در دور اول بی‌صدا ماند، دوباره (با تلاش بیشتر) خوانده می‌شود
+    silent = [clip for clip in clips if clip["duration"] <= 0]
+    if silent:
+        log(f"[info] گذر دوم گویندگی برای {len(silent)} خط بی‌صدا")
+        for clip in silent:
+            wav = tts_dir / f"{clip['key']}.wav"
+            try:
+                duration = synth_robust(clip["text"], wav, engine, voice, attempts=4)
+                clip["duration"] = round(duration, 3)
+                clip["file"] = str(wav)
+                log(f"گویندگی {clip['key']} (گذر دوم): {duration:.2f}s")
+            except Exception as exc:  # noqa: BLE001
+                log(f"[warn] {clip['key']} در گذر دوم هم بی‌صدا ماند ({exc})")
 
     # سقف طول: اگر مجموع گویندگی از بودجهٔ MAX_TOTAL بیشتر شد، همهٔ خط‌ها کمی جمع می‌شوند
     speech = sum(clip["duration"] for clip in clips)
