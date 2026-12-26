@@ -1,69 +1,69 @@
 {
   "slug": "absolute-value-geometry",
   "siteCopyMB": 4.3,
-  "seconds": 212.41,
+  "seconds": 211.9,
   "fps": 30,
   "size": 1920,
   "scenes": [
     {
       "sid": "scene-01",
       "start": 1.0,
-      "dur": 23.84,
-      "speech": 22.39
+      "dur": 23.93,
+      "speech": 22.48
     },
     {
       "sid": "scene-02",
-      "start": 24.84,
-      "dur": 15.9,
-      "speech": 14.45
+      "start": 24.93,
+      "dur": 15.91,
+      "speech": 14.46
     },
     {
       "sid": "scene-03",
-      "start": 40.74,
-      "dur": 17.76,
-      "speech": 16.31
+      "start": 40.84,
+      "dur": 18.24,
+      "speech": 16.79
     },
     {
       "sid": "scene-04",
-      "start": 58.5,
-      "dur": 19.29,
-      "speech": 17.84
+      "start": 59.08,
+      "dur": 19.31,
+      "speech": 17.86
     },
     {
       "sid": "scene-05",
-      "start": 77.79,
+      "start": 78.39,
       "dur": 22.92,
       "speech": 21.47
     },
     {
       "sid": "scene-06",
-      "start": 100.71,
-      "dur": 21.33,
-      "speech": 19.88
+      "start": 101.31,
+      "dur": 21.32,
+      "speech": 19.87
     },
     {
       "sid": "scene-07",
-      "start": 122.04,
-      "dur": 20.17,
-      "speech": 18.72
+      "start": 122.63,
+      "dur": 19.81,
+      "speech": 18.36
     },
     {
       "sid": "scene-08",
-      "start": 142.21,
-      "dur": 18.89,
-      "speech": 17.44
+      "start": 142.44,
+      "dur": 18.58,
+      "speech": 17.13
     },
     {
       "sid": "scene-09",
-      "start": 161.1,
-      "dur": 23.89,
-      "speech": 22.44
+      "start": 161.02,
+      "dur": 23.52,
+      "speech": 22.07
     },
     {
       "sid": "scene-10",
-      "start": 185.0,
-      "dur": 27.81,
-      "speech": 26.36
+      "start": 184.54,
+      "dur": 27.75,
+      "speech": 26.3
     }
   ],
   "subtitle_cues": 53,
