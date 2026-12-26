@@ -38,12 +38,13 @@ python video/absolute-value-geometry/build.py --stage final --out out        # �
 
 ## گویندگی
 
-گویندگی امروز با مدل محلی Piper ساخته می‌شود (صدای فارسی `fa_IR-gyro-medium`
-با `video/tts/piper_engine.py`)؛ اجرای دوباره‌ی رندر در GitHub Actions با
-`--piper-voice` یا متغیر محیطی `PIPER_VOICE` قطعه‌های `narration/` را از نو
-می‌سازد و مدل صدا روی رانر دانلود و در `.cache/piper-voices/` کش می‌شود. هیچ
-سرویس ابری برای صدا لازم نیست. (نسخه‌ی اول ویدیو با موتور تبدیل متن به گفتار
-محیط آریانا ساخته شده بود و با Piper جایگزین شد.)
+گویندگی امروز با بهترین صدای فارسی `fa-IR-DilaraNeural` (Microsoft Edge TTS)
+ساخته می‌شود (با `video/tts/edge_engine.py`)؛ ساخت صدا در GitHub Actions با
+`--edge-voice` انجام می‌شود و MP3ها در `narration/` ذخیره می‌شوند تا رندرهای
+بعدی آفلاین باشند. جایگزین کاملاً آفلاین، مدل محلی Piper است
+(`video/tts/piper_engine.py` با `--piper-voice`؛ مدل‌ها در
+`.cache/piper-voices/` کش می‌شوند). (نسخه‌های قبلی با موتور محیط آریانا و بعد
+با Piper ساخته شده بودند و با DilaraNeural جایگزین شدند.)
 
 ## انتشار: دو خروجی، دو کارکرد
 
@@ -90,7 +91,7 @@ git add media/absolute-value-geometry.mp4 && git commit
 | ریاضی مراحل | جدول `SCRIPT.md` + بازخوانی `tests/dom-qa.mjs` روی مقادیر پیش‌فرض | هر هفت مرحله درست |
 | فریم‌ها و صدا | `--stage check --frames 12` (۲۴ بررسی)؛ مقایسهٔ `duration` هر MP3 با `SCENES[n].dur` | ۲۴/۲۴ درست، بیشترین اختلاف زمان ۰٫۱۶ ثانیه |
 | جهت و اتصال حروف در ویدیوی واقعی | استخراج فریم از `t=41s` و `t=262s` و نگاه‌کردن به تصویر | فارسی راست‌به‌چپ و لاتین چپ‌به‌راست، اعداد فرمول لاتین |
-| کانتینر ویدیو | `ffprobe` | `h264` + `aac`، `1920×1080@30`، `+faststart`؛ پس از گویندگی Piper (commit ‏ec2eb2e) طول فیلم ۳:۳۲.۵ شد و نسخهٔ `media/` ۷۲۰p است |
+| کانتینر ویدیو | `ffprobe` | `h264` + `aac`، `1920×1080@30`، `+faststart`؛ با گویندگی DilaraNeural طول فیلم ۴:۰۹.۲ شد و نسخهٔ `media/` ۷۲۰p است |
 | صفحه در مرورگر | `node tests/live-lesson-qa.mjs` (Chromium) | نمودار ساخته می‌شود، انیمیشن جلو می‌رود، ویدیو پخش می‌شود |
 | دسترس‌پذیری صفحه | `node tests/dom-qa.mjs` | بدون خطا: برچسب‌ها، نقش‌ها، `aria-value*`، `sr-only` |
 | لینک‌های داخلی | `node tests/static-check.mjs` | بدون خطا و بدون هشدار |
