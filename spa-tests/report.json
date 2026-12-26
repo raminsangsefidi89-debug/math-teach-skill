@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-26T04:34:38.559Z",
+  "startedAt": "2026-12-26T04:35:28.952Z",
   "runs": [
     {
       "name": "desktop",
@@ -52,7 +52,7 @@
         {
           "label": "هیرو تنها ویدیوی خودکار است و ویدیوی درس جدا با زیرنویس ساخته شد",
           "pass": true,
-          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":2,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
         },
         {
           "label": "بخش ویدیوی درس چیده شد و سرریز افقی ندارد",
@@ -60,14 +60,9 @@
           "detail": "{\"stageWidth\":491,\"stageRatio\":1.78,\"inViewport\":true,\"overflow\":false}"
         },
         {
-          "label": "desktop: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
-          "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"hero-loop.webm\",\"fallback\":true,\"srcAttrCleared\":true,\"staticClass\":false,\"muted\":true,\"paused\":false,\"time\":\"2.40\"}"
-        },
-        {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
           "pass": true,
-          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":2,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
         },
         {
           "label": "بازکردن مستقیم آدرس درس کار کرد",
@@ -91,7 +86,7 @@
         }
       ],
       "roundTrips": 10,
-      "consoleErrors": 2
+      "consoleErrors": 1
     },
     {
       "name": "mobile",
@@ -143,7 +138,7 @@
         {
           "label": "هیرو تنها ویدیوی خودکار است و ویدیوی درس جدا با زیرنویس ساخته شد",
           "pass": true,
-          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":2,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
         },
         {
           "label": "بخش ویدیوی درس چیده شد و سرریز افقی ندارد",
@@ -151,14 +146,9 @@
           "detail": "{\"stageWidth\":324,\"stageRatio\":1.78,\"inViewport\":true,\"overflow\":false}"
         },
         {
-          "label": "mobile: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
-          "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"hero-loop.webm\",\"fallback\":true,\"srcAttrCleared\":true,\"staticClass\":false,\"muted\":true,\"paused\":false,\"time\":\"2.32\"}"
-        },
-        {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
           "pass": true,
-          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":2,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":false}"
         },
         {
           "label": "بازکردن مستقیم آدرس درس کار کرد",
@@ -172,7 +162,7 @@
         }
       ],
       "roundTrips": 10,
-      "consoleErrors": 2
+      "consoleErrors": 1
     },
     {
       "name": "reduced-motion",
@@ -224,7 +214,7 @@
         {
           "label": "هیرو تنها ویدیوی خودکار است و ویدیوی درس جدا با زیرنویس ساخته شد",
           "pass": true,
-          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":2,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":true}"
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":true}"
         },
         {
           "label": "بخش ویدیوی درس چیده شد و سرریز افقی ندارد",
@@ -234,7 +224,7 @@
         {
           "label": "در حالت کاهش حرکت هیرو خودکار پخش نمی‌شود",
           "pass": true,
-          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":2,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":true}"
+          "detail": "{\"count\":2,\"players\":1,\"heroIsFirstVideo\":true,\"lessonVideo\":true,\"lessonSources\":1,\"lessonTrack\":true,\"lessonPaused\":true,\"muted\":true,\"paused\":true}"
         },
         {
           "label": "بازکردن مستقیم آدرس درس کار کرد",
@@ -333,7 +323,7 @@
         {
           "label": "absolute-value-geometry: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.53 dur=281s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2467,suspend@2467"
+          "detail": "error=none ready=4→4 t=1.53 dur=213s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2468,suspend@2468"
         },
         {
           "label": "absolute-value-geometry: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -362,5 +352,5 @@
   ],
   "errors": [],
   "ok": true,
-  "finishedAt": "2026-12-26T04:35:11.390Z"
+  "finishedAt": "2026-12-26T04:35:58.111Z"
 }
