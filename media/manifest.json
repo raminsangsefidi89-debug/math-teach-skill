@@ -37,5 +37,19 @@
     "language": "fa",
     "voice": "fa_IR-gyro-medium (مدل محلی Piper؛ روی رانر خودمان اجرا می‌شود)",
     "note": "منبع webm (VP9) اول می‌آید تا مرورگرهای بدون کدک H.264 هم پخش کنند؛ صدا از مدل محلی Piper و زیرنویس از متن گویندگی ساخته شده است."
+  },
+  "quadraticVertex": {
+    "available": true,
+    "webm": "./media/quadratic-vertex.webm",
+    "mp4": "./media/quadratic-vertex.mp4",
+    "vtt": "./media/quadratic-vertex.fa.vtt",
+    "poster": "./media/quadratic-vertex-poster.webp",
+    "archive": "https://github.com/raminsangsefidi89-debug/math-teach-skill/releases/download/YT/quadratic-vertex.mp4",
+    "siteFile": "./media/quadratic-vertex.mp4",
+    "duration": "1:57",
+    "size": "4.3MB (mp4) + 2.8MB (webm)",
+    "language": "fa",
+    "voice": "fa-IR-DilaraNeural (edge-tts)",
+    "note": "ویدیو با Manim Community رندر شده (1080p) و نسخه‌ی کامل در ریلیز YT بایگانی است؛ فایل‌های mp4/webm در media/ commit شده‌اند تا مرورگر مستقیم پخش کند، چون لینک ریلیز با Content-Disposition: attachment در <video> پخش نمی‌شود. منبع webm اول می‌آید تا مرورگرهای بدون H.264 هم بتوانند پخش کنند."
   }
 }
