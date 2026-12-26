@@ -15,6 +15,11 @@ SOURCE="$(cd "$SOURCE" && pwd)"
 REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 BRANCH="render-artifacts"
 
+if [ -z "$(find "$SOURCE" -type f -print -quit)" ]; then
+  echo "پوشه‌ی منبع خالی است؛ چیزی منتشر نشد و آرتیفکت‌های قبلی دست‌نخورده ماندند" >&2
+  exit 0
+fi
+
 work="$(mktemp -d)"
 stage="$(mktemp -d)"
 cp -R "$SOURCE"/. "$stage"/

@@ -1,0 +1,84 @@
+name: Publish lesson video to YT release
+
+# نسخهٔ ۱۰۸۰p هر ویدیوی درس روی شاخهٔ render-artifacts (پوشهٔ lesson-<slug>-final)
+# ساخته می‌شود و این جریان همان فایل را در ریلیز YT با نام <slug>.mp4 بایگانی می‌کند.
+# سایت از فایل هم‌ریشهٔ media/ پخش می‌کند؛ ریلیز فقط بایگانی و دانلود است.
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "اسلاگ ویدیو (نام فایل نهایی)"
+        default: "derivative-tangent"
+        required: false
+      source_folder:
+        description: "پوشهٔ خروجی روی شاخهٔ render-artifacts"
+        default: "lesson-derivative-tangent-final"
+        required: false
+      release_tag:
+        description: "برچسب ریلیز"
+        default: "YT"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-lesson-release-${{ github.event.inputs.slug || 'derivative-tangent' }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SLUG: ${{ github.event.inputs.slug || 'derivative-tangent' }}
+      FOLDER: ${{ github.event.inputs.source_folder || 'lesson-derivative-tangent-final' }}
+      TAG: ${{ github.event.inputs.release_tag || 'YT' }}
+    steps:
+      - name: دریافت ریپو
+        uses: actions/checkout@v4
+
+      - name: برداشتن فایل نهایی (render-artifacts، وگرنه نسخهٔ ریپو)
+        run: |
+          mkdir -p "release-assets/$FOLDER"
+          git fetch --depth 1 origin render-artifacts || true
+          git archive FETCH_HEAD \
+            "$FOLDER/$SLUG.mp4" \
+            "$FOLDER/$SLUG.fa.vtt" \
+            | tar -x -C release-assets 2>/dev/null || true
+          if [ ! -s "release-assets/$FOLDER/$SLUG.mp4" ]; then
+            echo "::warning title=source::در render-artifacts فایلی نبود؛ نسخهٔ commit‌شدهٔ media/ بایگانی می‌شود"
+            cp "media/$SLUG.mp4" "release-assets/$FOLDER/$SLUG.mp4"
+            cp "media/$SLUG.fa.vtt" "release-assets/$FOLDER/$SLUG.fa.vtt"
+          fi
+          ls -lh "release-assets/$FOLDER/"
+          test -s "release-assets/$FOLDER/$SLUG.mp4"
+
+      - name: انتشار در ریلیز
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "ویدیوهای آموزشی (YT)" \
+              --notes "بایگانی نسخهٔ ۱۰۸۰p ویدیوهای درس (سایت از فایل‌های هم‌ریشهٔ media/ پخش می‌کند)."
+          fi
+          gh release upload "$TAG" \
+            "release-assets/$FOLDER/$SLUG.mp4" \
+            "release-assets/$FOLDER/$SLUG.fa.vtt" \
+            --clobber
+          echo "دارایی‌های ریلیز $TAG:"
+          gh release view "$TAG" --json assets --jq '.assets[] | "\(.name)  \(.size) bytes"'
+
+      - name: خلاصه
+        if: always()
+        run: |
+          {
+            echo "### بایگانی ریلیز: \`$SLUG\`"
+            echo ""
+            echo "منبع: \`render-artifacts/$FOLDER\` (وگرنه \`media/$SLUG.mp4\`) — برچسب: \`$TAG\`"
+            echo ""
+            echo "اندازهٔ فایل بایگانی: \`$(du -h "release-assets/$FOLDER/$SLUG.mp4" | cut -f1)\`"
+            echo ""
+            echo "دانلود: https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/$SLUG.mp4"
+          } >> "$GITHUB_STEP_SUMMARY"
