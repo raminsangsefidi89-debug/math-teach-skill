@@ -1,0 +1,128 @@
+name: Render quadratic vertex video
+
+# ساخت ویدیو با Manim Community اجباری است (AGENTS.md بخش ۳).
+# ویدیو در ریپو commit نمی‌شود؛ خروجی روی artifact و شاخه‌ی render-artifacts می‌رود.
+
+on:
+  push:
+    branches:
+      - "arena/**"
+      - main
+    paths:
+      - "video/quadratic-vertex/**"
+      - ".github/workflows/render-quadratic.yml"
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "مرحله‌ی رندر (storyboard یا final)"
+        default: "storyboard"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-quadratic-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: دریافت ریپو
+        uses: actions/checkout@v4
+
+      - name: پایتون
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: وابستگی‌های سیستمی (ffmpeg + cairo/pango/LaTeX برای Manim)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg libcairo2-dev libpango1.0-dev pkg-config build-essential fonts-dejavu-core \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-extra-utils
+          sudo apt-get install -y --no-install-recommends dvisvgm || true
+          which latex dvisvgm ffmpeg || true
+
+      - name: وابستگی‌های پایتون
+        run: |
+          python -m pip install --upgrade pip wheel setuptools
+          pip install -r video/quadratic-vertex/requirements.txt 2>&1 | tee /tmp/pip.log
+          python -c "import manim, edge_tts; print('manim', manim.__version__)"
+
+      - name: تعیین مرحله
+        id: stage
+        run: |
+          if [ -n "${{ github.event.inputs.stage }}" ]; then
+            STAGE="${{ github.event.inputs.stage }}"
+          else
+            STAGE="$(cat video/quadratic-vertex/STAGE | tr -d '[:space:]')"
+          fi
+          echo "stage=$STAGE" >> "$GITHUB_OUTPUT"
+          echo "مرحله: $STAGE"
+
+      - name: ساخت ویدیو با Manim
+        run: |
+          set -o pipefail
+          python video/quadratic-vertex/build.py --stage "${{ steps.stage.outputs.stage }}" --out out 2>&1 | tee /tmp/build.log
+        env:
+          PYTHONUNBUFFERED: "1"
+
+      - name: نگه‌داشتن خروجی به‌عنوان artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quadratic-vertex-${{ steps.stage.outputs.stage }}
+          path: out
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: گزارش خطا برای بازبینی
+        if: failure()
+        run: |
+          emit() { echo "::error title=$1::$2"; }
+          if [ -f /tmp/build.log ]; then
+            emit "build-head" "$(head -c 850 /tmp/build.log | tr '\n' '|' | sed 's/%/%25/g')"
+            emit "build-errors" "$(grep -n -i -E 'error|exception|traceback|not found|cannot|invalid|fatal' /tmp/build.log | tail -n 10 | cut -c1-300 | tr '\n' '|' | sed 's/%/%25/g')"
+            emit "build-tail" "$(tail -c 1200 /tmp/build.log | tr '\n' '|' | sed 's/%/%25/g')"
+          fi
+          if [ -f /tmp/pip.log ]; then
+            emit "pip-tail" "$(tail -c 500 /tmp/pip.log | tr '\n' '|' | sed 's/%/%25/g')"
+          fi
+
+      - name: انتشار روی شاخه‌ی render-artifacts (همراه گزارش، حتی در خطا)
+        id: publish
+        continue-on-error: true
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p out/logs
+          cp /tmp/build.log out/logs/build.log 2>/dev/null || true
+          cp /tmp/pip.log out/logs/pip.log 2>/dev/null || true
+          bash .github/scripts/publish-artifacts.sh "quadratic-${{ steps.stage.outputs.stage }}" out 2>&1 | tee /tmp/publish.log
+          if [ "${PIPESTATUS[0]}" != "0" ]; then
+            echo "::error title=publish::$(tail -c 700 /tmp/publish.log | tr '\n' '|' | sed 's/%/%25/g')"
+            exit 1
+          fi
+
+      - name: خلاصه
+        if: always()
+        run: |
+          {
+            echo "### خروجی رندر ویدیوی رأس سهمی (Manim)"
+            echo ""
+            echo "مرحله: \`${{ steps.stage.outputs.stage }}\`"
+            echo ""
+            if [ -f out/report.json ]; then
+              echo '```json'
+              cat out/report.json
+              echo '```'
+            fi
+            ls -la out || true
+          } >> "$GITHUB_STEP_SUMMARY"
