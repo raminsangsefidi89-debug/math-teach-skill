@@ -4,13 +4,13 @@
     {
       "voice": "chatterbox_voice1",
       "label": "amirzandi/Chatterbox-Persian-TTS · voice1",
-      "seconds": 16.88,
+      "seconds": 16.44,
       "file": "chatterbox_voice1.mp3"
     },
     {
       "voice": "chatterbox_voice2",
       "label": "amirzandi/Chatterbox-Persian-TTS · voice2",
-      "seconds": 16.12,
+      "seconds": 23.12,
       "file": "chatterbox_voice2.mp3"
     }
   ]
