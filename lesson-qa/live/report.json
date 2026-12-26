@@ -1,6 +1,6 @@
 {
   "url": "https://raminsangsefidi89-debug.github.io/math-teach-skill/lessons/absolute-value-geometry.html",
-  "at": "2026-12-26T05:50:09.579Z",
+  "at": "2026-12-26T06:14:42.773Z",
   "consoleErrors": [],
   "pageErrors": [],
   "failedRequests": [
@@ -26,12 +26,12 @@
     "durChanges": 0,
     "playResult": "playing",
     "readyState": 4,
-    "currentTime": 2.418035,
-    "duration": 212.5,
+    "currentTime": 2.418641,
+    "duration": 249.202,
     "paused": false,
     "errorCode": null,
-    "totalLabel": "۳:۳۲",
-    "settledDuration": 212.5
+    "totalLabel": "۴:۰۹",
+    "settledDuration": 249.202
   },
   "graph": {
     "hasHost": true,
@@ -93,17 +93,17 @@
     {
       "name": "طول ویدیو خوانده شد",
       "pass": true,
-      "detail": "213 ثانیه"
+      "detail": "249 ثانیه"
     },
     {
       "name": "طول ویدیو با manifest می‌خواند",
       "pass": true,
-      "detail": "manifest=212s خوانده‌شده=213s تغییراتِ طول=0"
+      "detail": "manifest=249s خوانده‌شده=249s تغییراتِ طول=0"
     },
     {
       "name": "برچسب طولِ پلیر همان عدد درست را نشان می‌دهد",
       "pass": true,
-      "detail": "برچسب=۳:۳۲ (باید ≈212s، durationchange=0)"
+      "detail": "برچسب=۴:۰۹ (باید ≈249s، durationchange=0)"
     },
     {
       "name": "زیرنویس فارسی بسته شده",
