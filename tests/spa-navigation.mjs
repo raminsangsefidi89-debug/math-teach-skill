@@ -196,6 +196,59 @@ async function runSuite(browser, name, contextOptions) {
           });
         });
 
+        /* دکمهٔ صدا فایل گویندگی‌دار را جای لوپ می‌گذارد. اگر مرورگر کدک آن فایل را
+           نداشته باشد (Chromium بستهٔ Playwright H.264 ندارد) باید خودکار به لوپ
+           بی‌صدای خودش برگردد و هیرو روی کاور نماند. آزمون هر دو حالت را قبول می‌کند:
+           یا فایل صدا پخش می‌شود، یا بازگشت به لوپ تمیز انجام شده باشد. */
+        if (name !== "reduced-motion") {
+          const soundProbe = await page.evaluate(async () => {
+            const host = document.querySelector("[data-hero]");
+            const video = document.querySelector("[data-hero-video]");
+            const btn = document.querySelector("[data-hero-sound]");
+            if (!host || !video || !btn) return { missing: true };
+            const beforeSrc = video.currentSrc;
+            btn.click();
+            await new Promise((r) => setTimeout(r, 2200));
+            const fallback = host.getAttribute("data-hero-audio-fallback") === "true";
+            return {
+              missing: false,
+              beforeSrc: beforeSrc.split("/").pop(),
+              afterSrc: (video.currentSrc || "").split("/").pop(),
+              fallback: fallback,
+              srcAttrCleared: video.getAttribute("src") === null,
+              staticClass: host.classList.contains("hero--static"),
+              muted: video.muted,
+              paused: video.paused,
+              time: Number(video.currentTime || 0).toFixed(2),
+            };
+          });
+          /* سه حالت پذیرفتنی، دو حالت ردشدنی:
+             پذیرفتنی: (الف) فایل صدا پخش شد (b) مرورگر کدک نداشت و بازگشت به لوپ
+             انجام شد (پخش، بی‌صدا، src پاک) — یا (ج) زمانه‌ای که خطا هنوز نیامده
+             ولی هیرو سالم و در حال پخش است.
+             رد: هیرو روی کاور (hero--static)، pause شدن، یا هیچ‌کدام از اینها
+             (یعنی کلیک چیزی را سواپ نکرده و آزمون بی‌مصرف است). */
+          const audioPlaying =
+            soundProbe.fallback === false &&
+            /intro\.mp4/.test(soundProbe.afterSrc) &&
+            soundProbe.muted === false;
+          const cleanFallback =
+            soundProbe.fallback === true &&
+            soundProbe.muted === true &&
+            soundProbe.srcAttrCleared === true &&
+            /hero-loop/.test(soundProbe.afterSrc);
+          const okPlaying =
+            !soundProbe.missing &&
+            soundProbe.staticClass === false &&
+            soundProbe.paused === false &&
+            (audioPlaying || cleanFallback);
+          check(
+            `${name}: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)`,
+            okPlaying,
+            JSON.stringify(soundProbe),
+          );
+        }
+
         if (name === "reduced-motion") {
           check(
             "در حالت کاهش حرکت هیرو خودکار پخش نمی‌شود",

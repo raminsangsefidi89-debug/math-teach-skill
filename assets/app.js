@@ -4091,21 +4091,45 @@
           usingAudio = true;
           video.muted = false;
           video.setAttribute("src", audioSrc);
+          /* اگر این مرورگر کدک فایل گویندگی‌دار را ندارد (بعضی ساخت‌های Chromium
+             و Firefox لینوکس H.264 ندارند)، `error` می‌آید و `loadedmetadata` هرگز؛
+             بی‌این بازگشت هیرو روی کاور بی‌حرکت می‌ماند (showStatic کلاس را می‌گذارد
+             و preload را none). پس لوپ بی‌صدای خودش را پس می‌گیریم. */
+          function onMeta() {
+            video.removeEventListener("loadedmetadata", onMeta);
+            try {
+              video.currentTime = at;
+            } catch (_) {}
+            /* این handler فقط برای بار موفق فایل صدا می‌ماند (مسیر خطا خلعش می‌کند)،
+               پس پاک‌کردن پرچم بازگشت اینجا درست است */
+            hero.removeAttribute("data-hero-audio-fallback");
+            bindCues();
+            playHero();
+          }
+          function onAudioFail() {
+            video.removeEventListener("error", onAudioFail);
+            /* مهم: onMeta را هم خلع‌سلاح کن، وگرنه loadedmetadata لوپِ برگشتی
+               همین پرچم را پاک می‌کند و از بیرون قابل تشخیص نمی‌ماند */
+            video.removeEventListener("loadedmetadata", onMeta);
+            if (!usingAudio) return;
+            usingAudio = false;
+            video.removeAttribute("src");
+            video.muted = true;
+            video.preload = "auto";
+            try {
+              video.load();
+              video.currentTime = at;
+            } catch (_) {}
+            hero.classList.remove("hero--static");
+            hero.setAttribute("data-hero-audio-fallback", "true");
+            playHero();
+            syncSound();
+          }
+          video.addEventListener("error", onAudioFail, { once: true });
           try {
             video.load();
           } catch (_) {}
-          video.addEventListener(
-            "loadedmetadata",
-            function onMeta() {
-              video.removeEventListener("loadedmetadata", onMeta);
-              try {
-                video.currentTime = at;
-              } catch (_) {}
-              bindCues();
-              playHero();
-            },
-            { once: true }
-          );
+          video.addEventListener("loadedmetadata", onMeta, { once: true });
           if (!video.paused) playHero();
         } else {
           video.muted = !video.muted;

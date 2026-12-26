@@ -37,7 +37,7 @@
 
 | کلید | فایل پخش | بایگانی | وضعیت |
 | --- | --- | --- | --- |
-| `absoluteValueGeometry` | `absolute-value-geometry.mp4` (۴:۴۱، ۷۲۰p، ۵٫۴ مگابایت) | ریلیز `YT` (۱۰۸۰p، ۱۸٫۳ مگابایت) | منتشر شده، پخش از `media/` |
+| `absoluteValueGeometry` | `absolute-value-geometry.webm` (VP9، ۹٫۱ مگابایت) + `absolute-value-geometry.mp4` (H.264، ۵٫۴ مگابایت)، ۴:۴۱ ۷۲۰p | ریلیز `YT` (۱۰۸۰p، ۱۸٫۳ مگابایت) | منتشر شده، پخش از `media/` (webm اول، mp4 برای Safari) |
 | `intro` | `intro.mp4` + لوپ `hero-loop.*` | — | در ریپو commit شده، بدون ریلیز |
 
 ## تازه‌سازی ویدیوی یک درس
@@ -46,7 +46,16 @@
 python3 video/absolute-value-geometry/build.py --stage check    # فریم‌های بازبینی
 python3 video/absolute-value-geometry/build.py --stage final    # ۱۰۸۰p در out/av + ۷۲۰p در media/
 gh release upload YT out/av/absolute-value-geometry.mp4 --clobber   # بایگانی (اختیاری)
-git add media/absolute-value-geometry.mp4 media/manifest.json
+git add media/absolute-value-geometry.mp4 media/absolute-value-geometry.webm media/manifest.json
+```
+
+`--stage final` فقط `mp4` را می‌سازد؛ نسخهٔ `webm` را همان‌جا بساز و در صفحه **پیش از**
+`mp4` بگذار (Chromiumِ بدون کدک اختصاصی با `mp4` روی `error.code=4` می‌ماند):
+
+```bash
+ffmpeg -i out/av/absolute-value-geometry.mp4 -c:v libvpx-vp9 -crf 34 -b:v 0 \
+  -deadline good -cpu-used 3 -row-mt 1 -c:a libopus -b:a 96k \
+  media/absolute-value-geometry.webm
 ```
 
 اگر از این محیط به `uploads.github.com` دسترسی نباشد، به‌جای `gh release upload`
@@ -66,6 +75,7 @@ ffmpeg -i out/av/absolute-value-geometry.mp4 -vf scale=-2:720 \
 `AGENTS.md`):
 
 ```bash
+node tests/serve-site.mjs 8123 . &   # سرور با پشتیبانی Range (python3 -m http.server خطای جعلی می‌دهد)
 node tests/graph-smoke.mjs      # تختهٔ JSXGraph + آدرس ویدیو، روی سرور محلی
 node tests/live-lesson-qa.mjs   # همان بررسی در Chromium
 ```
