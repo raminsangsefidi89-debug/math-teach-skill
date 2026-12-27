@@ -343,67 +343,59 @@ class Mult6Sums(Scene):
         bars, bar_list, numbers, extras = previous
         self.anim(FadeOut(extras, shift=UP * 0.2), run_time=0.6)
 
-        arcs = VGroup()
-        sums = VGroup()
+        # ردیف‌های جفت‌کردن: هر جفت یک خط افقی در ارتفاع خودش، از بیرون به درون
+        rows = VGroup()
+        labels = VGroup()
         for pair in range(1, 8):
             left = bar_list[pair - 1]
             right = bar_list[COUNT - pair]
-            arc = ArcBetweenPoints(
-                left.get_top() + UP * 0.05,
-                right.get_top() + UP * 0.05,
-                angle=-PI / 2.2,
+            height = 1.12 + 0.34 * (7 - pair)
+            row = Line(
+                np.array([left.get_x(), height, 0.0]),
+                np.array([right.get_x(), height, 0.0]),
                 color=PAIR_COLORS[pair - 1],
                 stroke_width=4,
             )
-            arcs.add(arc)
-        caption = self.show_caption("دو سر را جفت می‌کنیم: ۱۲ + ۹۶ = ۱۰۸")
-        self.anim(Create(arcs[0]), run_time=1.1)
+            rows.add(row)
+            label = fa_text("۱۰۸", size=22, color=PAIR_COLORS[pair - 1], weight="BOLD")
+            label.move_to(np.array([(left.get_x() + right.get_x()) / 2.0, height + 0.24, 0.0]))
+            labels.add(label)
 
-        first_pair = VGroup(
-            fa_text("۱۲ + ۹۶ = ۱۰۸", size=30, color=PAIR_COLORS[0], weight="BOLD"),
-            fa_text("۱۸ + ۹۰ = ۱۰۸", size=30, color=PAIR_COLORS[1], weight="BOLD"),
-        ).arrange(DOWN, buff=0.22, aligned_edge=RIGHT)
-        first_pair.move_to(np.array([0.0, 2.6, 0.0]))
-        self.anim(FadeIn(first_pair, shift=DOWN * 0.2), run_time=0.9)
+        caption = self.show_caption("دو سر را جفت می‌کنیم: ۱۲ + ۹۶ = ۱۰۸")
+        self.anim(Create(rows[0]), run_time=0.8)
+        self.anim(FadeIn(labels[0], shift=UP * 0.15), run_time=0.6)
         self.wait_to(SEG[3][1])
 
-        self.anim(
-            LaggedStart(*[Create(arc) for arc in arcs[1:]], lag_ratio=0.16),
-            run_time=2.4,
-        )
-        for pair in range(1, 8):
-            label = fa_text("۱۰۸", size=24, color=PAIR_COLORS[pair - 1], weight="BOLD")
-            label.move_to(arcs[pair - 1].point_from_proportion(0.5) + UP * 0.22)
-            sums.add(label)
-        self.anim(LaggedStart(*[FadeIn(sum_) for sum_ in sums], lag_ratio=0.1), run_time=1.4)
+        self.anim(LaggedStart(*[Create(row) for row in rows[1:]], lag_ratio=0.14), run_time=2.2)
+        self.anim(LaggedStart(*[FadeIn(label) for label in labels[1:]], lag_ratio=0.1), run_time=1.2)
 
-        center = fa_text("۵۴", size=26, color=CENTER_COLOR, weight="BOLD")
-        center.move_to(bar_list[7].get_top() + UP * 0.55)
-        center_note = fa_text("جملهٔ وسط، جفت ندارد", size=24, color=SIENNA, weight="BOLD")
-        center_note.move_to(np.array([0.0, -2.75, 0.0]))
-        self.anim(FadeIn(center), FadeIn(center_note), run_time=0.8)
-        caption2 = self.show_caption("هفت جفت ۱۰۸ و یک جملهٔ وسط ۵۴.", caption)
-        return VGroup(arcs, sums, center, center_note, caption2), bars
+        center = fa_text("۵۴", size=24, color=SIENNA, weight="BOLD")
+        center.move_to(np.array([bar_list[7].get_x(), 0.98, 0.0]))
+        self.anim(FadeIn(center), run_time=0.6)
+        caption2 = self.show_caption("هفت جفت ۱۰۸ و یک جملهٔ وسط که جفت ندارد: ۵۴", caption)
+        return VGroup(rows, labels, center, caption2), bars
 
     # ---------------------------------------------------------------- صحنه ۵
 
     def part_five(self, previous: tuple[VGroup, VGroup]) -> VGroup:
         extras, bars = previous
-        self.anim(FadeOut(extras, shift=UP * 0.2), run_time=0.6)
+        self.anim(FadeOut(extras, shift=UP * 0.2), FadeOut(bars, shift=DOWN * 0.2), run_time=0.8)
 
-        total = fa_text("۷ × ۱۰۸ + ۵۴ = ۷۵۶ + ۵۴", size=44, color=INK, weight="BOLD")
-        total.move_to(np.array([0.0, 2.35, 0.0]))
-        answer_box = RoundedRectangle(corner_radius=0.18, width=6.4, height=1.35,
-                                     stroke_width=0, fill_color=TEAL_SOFT, fill_opacity=0.95)
-        answer_box.move_to(np.array([0.0, -1.95, 0.0]))
-        answer = fa_text("مجموع = ۸۱۰", size=52, color=TEAL, weight="BOLD")
+        total = fit(fa_text("۷ × ۱۰۸ + ۵۴ = ۷۵۶ + ۵۴", size=46, color=INK, weight="BOLD"), 10.6)
+        total.move_to(np.array([0.0, 1.95, 0.0]))
+        answer_box = RoundedRectangle(
+            corner_radius=0.18, width=6.6, height=1.4,
+            stroke_width=0, fill_color=TEAL_SOFT, fill_opacity=0.95,
+        )
+        answer_box.move_to(np.array([0.0, 0.15, 0.0]))
+        answer = fa_text("مجموع = ۸۱۰", size=56, color=TEAL, weight="BOLD")
         answer.move_to(answer_box.get_center())
         self.anim(Write(total), run_time=1.5)
         caption = self.show_caption("هفت‌صد و پنجاه‌وشش به‌علاوهٔ پنجاه‌وچهار…")
         self.anim(FadeIn(answer_box), FadeIn(answer, scale=1.2), run_time=1.0)
         pulse = VGroup(answer_box, answer)
-        self.anim(pulse.animate.scale(1.06), run_time=0.4)
-        self.anim(pulse.animate.scale(1 / 1.06), run_time=0.4)
+        self.anim(pulse.animate.scale(1.05), run_time=0.35)
+        self.anim(pulse.animate.scale(1 / 1.05), run_time=0.35)
         caption2 = self.show_caption("مجموع ۱۵ جمله شد ۸۱۰.", caption)
         self.wait_to(SEG[4][1])
         return VGroup(total, answer_box, answer, caption2)
@@ -411,22 +403,22 @@ class Mult6Sums(Scene):
     # ---------------------------------------------------------------- صحنه ۶
 
     def part_six(self, previous: VGroup) -> None:
-        self.anim(FadeOut(previous, shift=UP * 0.25), run_time=0.6)
+        self.anim(FadeOut(previous, shift=UP * 0.25), run_time=0.7)
 
         formula = MathTex(r"S_n = \frac{n\,(a_1 + a_n)}{2}", color=INK).scale(1.15)
-        formula.move_to(np.array([0.0, 1.9, 0.0]))
+        formula.move_to(np.array([0.0, 2.05, 0.0]))
         values = MathTex(r"S_{15} = \frac{15\,(12 + 96)}{2} = \frac{15 \times 108}{2} = 810",
                          color=TEAL).scale(0.8)
-        values.move_to(np.array([0.0, 0.55, 0.0]))
+        values.move_to(np.array([0.0, 0.75, 0.0]))
         self.anim(Write(formula), run_time=1.3)
         self.anim(Write(values), run_time=1.8)
 
         tip = fit(fa_text("همان جواب، این‌بار با فرمول مجموع دنبالهٔ حسابی.", size=30,
                           color=SIENNA, weight="BOLD"), 10.6)
-        tip.move_to(np.array([0.0, -0.95, 0.0]))
+        tip.move_to(np.array([0.0, -0.55, 0.0]))
         warn = fit(fa_text("اگر ۶ را هم بشماریم، ۱۶ جمله و ۸۱۶ می‌شود — اشتباه است.", size=28,
                            color=RED), 10.6)
-        warn.move_to(np.array([0.0, -2.0, 0.0]))
+        warn.move_to(np.array([0.0, -1.55, 0.0]))
         self.anim(FadeIn(tip, shift=UP * 0.2), run_time=0.8)
         self.anim(FadeIn(warn, shift=UP * 0.2), run_time=0.9)
         self.show_caption("جواب نهایی: ۸۱۰")
