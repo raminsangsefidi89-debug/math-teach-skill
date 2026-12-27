@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "intro": {
     "available": true,
     "hero": {
@@ -56,5 +56,18 @@
     "language": "fa",
     "voice": "fa-IR-DilaraNeural (edge-tts)",
     "note": "ویدیو با Manim Community رندر شده (1080p) و نسخه‌ی کامل در ریلیز YT بایگانی است؛ فایل‌های mp4/webm در media/ commit شده‌اند تا مرورگر مستقیم پخش کند، چون لینک ریلیز با Content-Disposition: attachment در <video> پخش نمی‌شود. منبع webm اول می‌آید تا مرورگرهای بدون H.264 هم بتوانند پخش کنند."
+  },
+  "hesaban1Mult6Sums": {
+    "available": true,
+    "webm": "./media/hesaban1-final-mult6-sums.webm",
+    "mp4": "./media/hesaban1-final-mult6-sums.mp4",
+    "vtt": "./media/hesaban1-final-mult6-sums.fa.vtt",
+    "poster": "./media/hesaban1-final-mult6-sums-poster.webp",
+    "siteFile": "./media/hesaban1-final-mult6-sums.mp4",
+    "duration": "0:43",
+    "size": "2.1MB (mp4) + 4.4MB (webm)",
+    "language": "fa",
+    "voice": "chatterbox:voice1 (Chatterbox فارسی — amirzandi/Chatterbox-Persian-TTS، ساخته‌شده با Manim در GitHub Actions)",
+    "note": "سؤال امتحان نهایی حسابان ۱ (فصل ۱) — مجموع اعداد دو رقمی مضرب ۶. mp4 و webm هر دو در media/ هستند؛ webm اول بارگذاری می‌شود."
   }
 }
