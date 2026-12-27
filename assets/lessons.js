@@ -7,6 +7,22 @@
 
   window.MATH_LESSONS = [
     {
+      slug: "hesaban1-final-mult6-sums",
+      file: "lessons/hesaban1-final-mult6-sums.html",
+      title: "مجموع اعداد دو رقمی مضرب ۶ چند است؟",
+      summary:
+        "سؤال امتحان نهایی حسابان ۱: مجموع اعداد طبیعی دو رقمی مضرب ۶ با دنبالهٔ حسابی، فرمول مجموع و روش جفت‌کردن جمله‌ها — با انیمیشن مرحله‌به‌مرحله.",
+      topic: "حسابان ۱",
+      grade: "پایه یازدهم ریاضی و فیزیک",
+      lessonType: "graphing",
+      lessonTypeLabel: "نموداری و جبری",
+      hasGraph: true,
+      hasVideo: false,
+      sections: ["explain", "graph", "steps", "tip", "practice"],
+      tags: ["امتحان نهایی", "دنباله حسابی", "مجموع جملات", "مضرب ۶", "حسابان ۱", "یازدهم ریاضی"],
+      updatedAt: "۱۴۰۵/۱۰/۰۶"
+    },
+    {
       slug: "arithmetic-sum-inequality",
       file: "lessons/arithmetic-sum-inequality.html",
       title: "حداقل چند جمله تا مجموع بیشتر از ۴۹۳ شود؟",
