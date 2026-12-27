@@ -49,6 +49,20 @@ jobs:
     steps:
       - name: دریافت ریپو
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: تعیین اسلاگ ویدیو
+        # با dispatch، اسلاگ از ورودی می‌آید؛ با push، از پوشه‌ای که در همین کامیت عوض شده
+        run: |
+          slug="${{ github.event.inputs.slug }}"
+          if [ -z "$slug" ]; then
+            slug=$(git diff --name-only HEAD^ HEAD -- video/lessons \
+              | sed -E 's#^video/lessons/([^/]+)/.*#\1#' | grep -v '^$' | sort -u | head -1)
+          fi
+          if [ -z "$slug" ]; then slug="derivative-tangent"; fi
+          echo "SLUG=$slug" >> "$GITHUB_ENV"
+          echo "اسلاگ این رندر: $slug"
 
       - name: پایتون
         uses: actions/setup-python@v5
