@@ -37,7 +37,7 @@ python -m video.tts.audio8_engine --text "سلام، این یک آزمایش ا
 TTS_ENGINE=audio8 python video/lessons/derivative-tangent/build.py --stage final --out out
 ```
 
-پیش‌فرض ریپو همچنان `chatterbox` با `voice1` است؛ Audio8 فقط وقتی فعال می‌شود
+پیش‌فرض ریپو از این پس **فقط Audio8** است (`TTS_ENGINE=audio8`، `TTS_VOICE=voice1`)؛ chatterbox از پروژه حذف شد. Audio8 فعال می‌شود
 که `TTS_ENGINE=audio8` بگذاری.
 
 ## نکته‌ها

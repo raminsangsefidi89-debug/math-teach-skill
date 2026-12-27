@@ -37,10 +37,11 @@ FONT_OUT = HERE / "fonts"
 
 FPS = 30
 TOTAL = 34.0
-# گویندگی: پیش‌فرض چترباکس فارسی (صدای natural)؛ همه موتورها محلی اجرا می‌شوند
-ENGINE = os.environ.get("TTS_ENGINE", "chatterbox").strip().lower()
+# گویندگی: فقط Audio8 فارسی (Chatterbox از پروژه حذف شد)؛ Piper تنها پشتیبان اضطراری است
+# قانون: متن گویندگی با اعراب نوشته می‌شود و مکث‌های طبیعی با «،» و PAUSES ساخته می‌شوند.
+ENGINE = os.environ.get("TTS_ENGINE", "audio8").strip().lower()
 DEFAULT_VOICES = {
-    "chatterbox": "voice1",
+    "audio8": "voice1",
     "piper": "fa_IR-gyro-medium",
     "hf": "alifthi_s0",
     "mms": "mms_fas",
@@ -61,6 +62,9 @@ NARRATION: list[tuple[str, str, float | None]] = [
     ("s4", "ریشهٔ صد و بیست و یک یازده است؛ پس ایکس می‌شود منهای بی به‌علاوه یا منهای رادیکال دلتا، تقسیم بر دو ای، یعنی سه به‌علاوه یا منهای یازده تقسیم بر هشت.", None),
     ("s5", "پس دو ریشه داریم: هفت چهارم و منهای یک.", None),
     ("s6", "با فرمول ویتا هم چک می‌کنیم: جمعشان سه چهارم است و ضربشان منهای هفت چهارم؛ دقیقاً همان چیزی که ضرایب می‌گفتند.", None),]
+
+# مکث‌های اختیاری بعد از هر خط (ثانیه) — برای نفس‌گرفتن‌های طبیعی و تأکید
+PAUSES: dict[str, float] = {}
 
 LEAD_IN = 0.5      # پیش از اولین جمله
 GAP = 0.5          # بین دو جمله (کوتاه: مکثِ اضافه نماند)
@@ -231,7 +235,8 @@ def plan_timing(clips: list[dict] | None = None, out_dir: Path | None = None) ->
     cursor = LEAD_IN
     for index in range(line_count):
         starts.append(round(cursor, 3))
-        cursor += need[index] + gap
+        key = NARRATION[index][0]
+        cursor += need[index] + gap + max(0.0, float(PAUSES.get(key, 0.0)))
     total = round(cursor - gap + tail, 3)
 
     boundaries = [0.0]
@@ -347,11 +352,11 @@ def speaker() -> tuple[str, str]:
     """موتور و صدای گویندگی؛ اگر موتور پیش‌فرض نصب نبود، به Piper برمی‌گردیم."""
     global ENGINE, VOICE
 
-    if ENGINE == "chatterbox":
+    if ENGINE == "audio8":
         try:
-            import chatterbox  # noqa: F401,PLC0415
+            import video.tts.audio8_engine  # noqa: F401,PLC0415
         except Exception as exc:
-            log(f"[warn] chatterbox در دسترس نیست ({exc})؛ گویندگی با piper انجام می‌شود")
+            log(f"[warn] Audio8 در دسترس نیست ({exc})؛ گویندگی با piper انجام می‌شود")
             ENGINE = "piper"
             VOICE = os.environ.get("PIPER_VOICE", DEFAULT_VOICES["piper"])
     return ENGINE, VOICE

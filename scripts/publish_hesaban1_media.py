@@ -94,7 +94,7 @@ def publish(slug: str) -> None:
 
     timing = json.loads(git_show(f"{folder}/timing.json").decode("utf-8"))
     total = float(timing.get("total") or 0)
-    voice = git_show(f"{folder}/voice.txt").decode("utf-8").strip() or "chatterbox:voice1"
+    voice = git_show(f"{folder}/voice.txt").decode("utf-8").strip() or "audio8:voice1"
     engine, _, voice_name = voice.partition(":")
     engine_label = {
         "chatterbox": "Chatterbox فارسی",

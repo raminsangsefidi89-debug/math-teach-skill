@@ -38,9 +38,9 @@ FONT_OUT = HERE / "fonts"
 FPS = 30
 TOTAL = 34.0
 # گویندگی: پیش‌فرض چترباکس فارسی (صدای natural)؛ همه موتورها محلی اجرا می‌شوند
-ENGINE = os.environ.get("TTS_ENGINE", "chatterbox").strip().lower()
+ENGINE = os.environ.get("TTS_ENGINE", "audio8").strip().lower()
 DEFAULT_VOICES = {
-    "chatterbox": "voice1",
+    "audio8": "voice1",
     "piper": "fa_IR-gyro-medium",
     "hf": "alifthi_s0",
     "mms": "mms_fas",
@@ -348,11 +348,11 @@ def speaker() -> tuple[str, str]:
     """موتور و صدای گویندگی؛ اگر موتور پیش‌فرض نصب نبود، به Piper برمی‌گردیم."""
     global ENGINE, VOICE
 
-    if ENGINE == "chatterbox":
+    if ENGINE == "audio8":
         try:
-            import chatterbox  # noqa: F401,PLC0415
+            import video.tts.audio8_engine  # noqa: F401,PLC0415
         except Exception as exc:
-            log(f"[warn] chatterbox در دسترس نیست ({exc})؛ گویندگی با piper انجام می‌شود")
+            log(f"[warn] Audio8 در دسترس نیست ({exc})؛ گویندگی با piper انجام می‌شود")
             ENGINE = "piper"
             VOICE = os.environ.get("PIPER_VOICE", DEFAULT_VOICES["piper"])
     return ENGINE, VOICE

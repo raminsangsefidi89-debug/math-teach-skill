@@ -143,6 +143,39 @@ class QuadraticDelta(Scene):
             self.wait(remaining)
         self.clock = max(self.clock, moment)
 
+    def add_grid(self) -> None:
+        """شبکهٔ نقطه‌ای کم‌رنگ؛ عمق می‌دهد و کارت‌ها روی آن می‌نشینند."""
+        step = 0.62
+        dots = VGroup()
+        y = -FRAME_H / 2 + step / 2
+        while y < FRAME_H / 2:
+            x = -FRAME_W / 2 + step / 2
+            while x < FRAME_W / 2:
+                dots.add(Dot(np.array([x, y, 0.0]), radius=0.012, color=INK, fill_opacity=0.10))
+                x += step
+            y += step
+        dots.set_z_index(-5)
+        self.add(dots)
+
+    def progress(self, index: int) -> None:
+        """نوار باریک پیشرفت در پایین صفحه: از کدام صحنه تا کدام."""
+        if getattr(self, "_progress", None) is None:
+            track = RoundedRectangle(corner_radius=0.03, width=7.4, height=0.055,
+                                     stroke_width=0, fill_color=INK, fill_opacity=0.10)
+            track.move_to(np.array([0.0, -FRAME_H / 2 + 0.16, 0.0]))
+            track.set_z_index(12)
+            self.add(track)
+            self._progress = track
+            self._progress_bar = RoundedRectangle(corner_radius=0.03, width=0.001, height=0.055,
+                                                  stroke_width=0, fill_color=GOLD)
+            self._progress_bar.move_to(np.array([-3.7, -FRAME_H / 2 + 0.16, 0.0]))
+            self._progress_bar.set_z_index(13)
+            self.add(self._progress_bar)
+        target = 7.4 * max(1, index) / 6
+        bar = self._progress_bar
+        bar.set_width(max(0.06, target))
+        bar.move_to(np.array([-3.7 + target / 2, -FRAME_H / 2 + 0.16, 0.0]))
+
     def add_watermark(self) -> None:
         if self.watermark_ready:
             return
@@ -204,16 +237,24 @@ class QuadraticDelta(Scene):
         return mob
 
     def carded(self, mob, stroke: str = TEAL, pad_w: float = 1.1, pad_h: float = 0.62):
-        box = card(mob.width + pad_w, mob.height + pad_h, CREAM, 0.95, stroke)
+        shadow = card(mob.width + pad_w, mob.height + pad_h, DARK, 0.07, None)
+        shadow.move_to(mob.get_center() + np.array([0.07, -0.09, 0.0]))
+        shadow.set_z_index(-2)
+        box = card(mob.width + pad_w, mob.height + pad_h, CREAM, 0.96, stroke)
         box.move_to(mob.get_center())
-        self.anim(Create(box), run_time=0.45)
-        self.anim(Write(mob), run_time=0.8)
+        self.anim(FadeIn(shadow), Create(box), run_time=0.5)
+        self.anim(Write(mob), run_time=0.85)
+        self.anim(GrowFromCenter(Line(
+            box.get_left() + RIGHT * 0.28, box.get_right() + LEFT * 0.28, color=GOLD, stroke_width=2.5
+        )).move_to(np.array([box.get_center()[0], box.get_bottom()[1] + 0.10, 0.0])), run_time=0.45)
         return VGroup(box, mob)
 
     # ---------------------------------------------------------------- صحنه ۱
 
     def part_one(self) -> Group:
+        self.add_grid()
         self.add_watermark()
+        self.progress(1)
         badge = fit(fa_text("امتحان نهایی حسابان ۱ — خرداد ۱۴۰۳، سؤال ۱-الف", size=29, color=SIENNA, weight="BOLD"), 10.6)
         badge.move_to(np.array([0.0, 2.2, 0.0]))
         title = fit(fa_text("حل معادلهٔ درجه دوم با دلتا", size=60, color=INK, weight="BOLD"), 11.0)
@@ -237,6 +278,7 @@ class QuadraticDelta(Scene):
 
     def part_two(self, previous: Group) -> VGroup:
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
+        self.progress(2)
         head = self.heading("دلتا، کلید معادلهٔ درجه دوم")
 
         lines = VGroup()
@@ -261,6 +303,7 @@ class QuadraticDelta(Scene):
 
     def part_three(self, previous: VGroup) -> VGroup:
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
+        self.progress(3)
         head = self.heading("دلتا را حساب کنیم")
 
         label = fit(fa_text("جای‌گذاری در فرمول دلتا", size=30, color=SIENNA, weight="BOLD"), 10.2)
@@ -283,6 +326,7 @@ class QuadraticDelta(Scene):
 
     def part_four(self, previous: VGroup) -> VGroup:
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
+        self.progress(4)
         head = self.heading("ریشه‌ها با فرمول حل")
 
         label = fit(fa_text("ریشهٔ دلتا ۱۱ است", size=30, color=SIENNA, weight="BOLD"), 10.2)
@@ -305,6 +349,7 @@ class QuadraticDelta(Scene):
 
     def part_five(self, previous: VGroup) -> VGroup:
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
+        self.progress(5)
         head = self.heading("جواب سؤال", y=3.15)
 
         answer = fit(fa_text("ریشه‌ها: ۷/۴ و −۱", size=44, color=CREAM, weight="BOLD"), 9.4)
@@ -315,6 +360,9 @@ class QuadraticDelta(Scene):
         self.anim(FadeIn(answer, shift=UP * 0.15), run_time=0.6)
         self.anim(answer_box.animate.scale(1.04), run_time=0.3)
         self.anim(answer_box.animate.scale(1 / 1.04), run_time=0.3)
+        ring = answer_box.copy().set_fill_opacity(0).set_stroke(GOLD, 3)
+        self.anim(Create(ring), run_time=0.4)
+        self.anim(ring.animate.scale(1.12).set_stroke_opacity(0), run_time=0.7)
 
         check = self.tex(r"\frac{7}{4} - 1 = \frac{3}{4} \;,\; \frac{7}{4} \times (-1) = -\frac{7}{4}", size=46, color=SIENNA, width=9.6)
         check.move_to(np.array([0.0, -1.2, 0.0]))
@@ -328,6 +376,7 @@ class QuadraticDelta(Scene):
 
     def part_six(self, previous: VGroup) -> None:
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
+        self.progress(6)
         head = self.heading("فرمول کامل و دو اشتباه رایج", y=3.3)
 
         formula = self.tex(r"x = \frac{-b \pm \sqrt{b^{2}-4ac}}{2a}", size=54, color=INK, width=7.6)
@@ -341,7 +390,8 @@ class QuadraticDelta(Scene):
             warnings.add(fa_text(text, size=27, color=color))
         warnings.arrange(DOWN, buff=0.3, aligned_edge=RIGHT)
         warnings.move_to(np.array([0.0, -1.25, 0.0]))
-        self.anim(FadeIn(warnings, shift=UP * 0.1), run_time=0.7)
+        self.anim(LaggedStart(*[FadeIn(w, shift=UP * 0.12) for w in warnings], lag_ratio=0.28),
+                  run_time=0.9)
 
         caption = self.show_caption("جواب نهایی: ۷/۴ و −۱")
         self.wait_to(SEG[5][1])
