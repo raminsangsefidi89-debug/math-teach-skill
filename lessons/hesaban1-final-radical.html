@@ -145,6 +145,42 @@
     </nav>
 
 
+    <!-- ویدیوی آموزشی: یک فایل، با گویندگی و زیرنویس فارسی -->
+    <section class="lesson-video" aria-labelledby="lesson-video-title">
+      <div class="lesson-video__head">
+        <span class="lesson-video__eyebrow">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="5.5" width="19" height="13" rx="3"></rect>
+            <path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"></path>
+          </svg>
+          ویدیوی آموزشی فارسی
+        </span>
+        <h2 id="lesson-video-title" class="lesson-video__title">کل سؤال در یک ویدیو</h2>
+        <p class="lesson-video__lead">
+          چرا این معادله دو جواب ظاهری دارد ولی یک جواب واقعی: نقش شرط x−5 ≥ ۰ و بررسی در معادلهٔ اصلی.
+        </p>
+      </div>
+
+      <div class="lesson-video__frame" data-video-player>
+        <video
+          class="lesson-video__media"
+          data-manifest="../media/manifest.json"
+          data-media-key="hesaban1Radical"
+          data-note-unavailable="ویدیوی این درس هنوز منتشر نشده است؛ به‌زودی همین‌جا پخش می‌شود."
+          poster="../media/hesaban1-final-radical-poster.webp"
+          controlslist="nodownload"
+          playsinline
+          preload="none"
+          aria-label="ویدیوی آموزش حل معادلهٔ گنگ و حذف جواب خارجی"
+        >
+          <source data-src="../media/hesaban1-final-radical.webm" type="video/webm">
+          <source data-src="../media/hesaban1-final-radical.mp4" type="video/mp4">
+          <track kind="subtitles" data-src="../media/hesaban1-final-radical.fa.vtt" srclang="fa" label="فارسی">
+        </video>
+      </div>
+
+    </section>
+
 <div class="lesson-body">
 <section id="explain" class="lesson-section" data-module="explain" data-title="ایده"><div class="lesson-section__head"><h2 class="lesson-section__title">ایده</h2></div><div class="lesson-section__content"><p>در معادلهٔ گنگ، رادیکال را تنها می‌کنیم و دو طرف را به توان دو می‌رسانیم. این کار معادله را عوض می‌کند، بنابراین هر جواب باید در <b>معادلهٔ اصلی</b> امتحان شود. شرط پنهان هم این است که سمت راست رادیکال نامنفی باشد: <bdi dir="ltr" class="math-inline" data-math="x-5\ge 0">x-5\ge 0</bdi>.</p></div></section>
 <section id="graph" class="lesson-section" data-module="graph" data-title="انیمیشن"><div class="lesson-section__head"><h2 class="lesson-section__title">انیمیشن</h2></div><div class="lesson-section__content"><figure class="graph-figure"><div class="graph-stage-wrap"><div id="lesson-graph-board" class="graph-stage" data-graph data-graph-type="radical" data-xmin="-2" data-xmax="12" data-ymin="-8" data-ymax="10"></div><div class="graph-loading">در حال آماده‌سازی نمودار...</div></div><div class="graph-controls"><div class="graph-controls__actions"><button type="button" class="btn btn--sm" data-radical="prev">قبلی</button> <button type="button" class="btn btn--sm" data-radical="play">پخش</button> <button type="button" class="btn btn--sm" data-radical="next">بعدی</button> <button type="button" class="btn btn--sm" data-radical="speed">سرعت ۱×</button> <button type="button" class="btn btn--sm btn--subtle" data-radical="reset">از ابتدا</button></div><div class="slider-field"><div class="slider-field__head"><label for="radical-x">مقدار x</label><span class="slider-field__val" id="radical-xval">x = ۳</span></div><input id="radical-x" type="range" min="0" max="12" value="3"></div></div><p class="graph-caption">مرحلهٔ <span id="radical-stepnum">۱ / ۶</span></p><figcaption class="graph-caption" id="radical-caption" aria-live="polite"></figcaption></figure></div></section>

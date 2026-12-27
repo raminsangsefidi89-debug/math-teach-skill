@@ -65,7 +65,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "نموداری و جبری",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "graph", "steps", "tip", "practice"],
       tags: ["امتحان نهایی", "دلتا", "فرمول حل", "سهمی", "حسابان ۱", "خرداد ۱۴۰۳"],
       updatedAt: "۱۴۰۵/۱۰/۰۶"
@@ -81,7 +81,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "نموداری و جبری",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "graph", "steps", "tip", "practice"],
       tags: ["امتحان نهایی", "معادلهٔ گنگ", "رادیکال", "جواب خارجی", "حسابان ۱", "خرداد ۱۴۰۳"],
       updatedAt: "۱۴۰۵/۱۰/۰۶"
