@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MEDIA = ROOT / "media"
 ARTIFACTS_REF = "origin/render-artifacts"
 GEN = ROOT / "scripts" / "make_hesaban1_lesson.py"
+GEN_CH2 = ROOT / "scripts" / "make_hesaban1_ch2.py"
 
 MANIFEST_KEYS = {
     "hesaban1-final-roots-sum": "hesaban1RootsSum",
@@ -34,6 +35,17 @@ MANIFEST_KEYS = {
     "hesaban1-final-abs-distance": "hesaban1AbsDistance",
     "hesaban1-final-abs-inequality": "hesaban1AbsInequality",
     "hesaban1-final-roots-equation": "hesaban1RootsEquation",
+    "hesaban1-ch2-function": "hesaban1Ch2Function",
+    "hesaban1-ch2-piecewise": "hesaban1Ch2Piecewise",
+    "hesaban1-ch2-floor": "hesaban1Ch2Floor",
+    "hesaban1-ch2-one-to-one": "hesaban1Ch2OneToOne",
+    "hesaban1-ch2-inverse": "hesaban1Ch2Inverse",
+    "hesaban1-ch2-inverse-graph": "hesaban1Ch2InverseGraph",
+    "hesaban1-ch2-composition": "hesaban1Ch2Composition",
+    "hesaban1-ch2-composition-domain": "hesaban1Ch2CompositionDomain",
+    "hesaban1-ch2-even-odd": "hesaban1Ch2EvenOdd",
+    "hesaban1-ch2-transformations": "hesaban1Ch2Transformations",
+    "hesaban1-ch2-graph-reading": "hesaban1Ch2GraphReading",
 }
 
 NOTES = {
@@ -45,6 +57,17 @@ NOTES = {
     "hesaban1-final-abs-distance": "سؤال ۲-الف امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — قدرمطلق به‌معنای فاصله.",
     "hesaban1-final-abs-inequality": "تمرین هم‌خانوادهٔ سؤال ۲-الف (خرداد ۱۴۰۳) — نامعادلهٔ قدرمطلق.",
     "hesaban1-final-roots-equation": "تمرین وارونِ سؤال ۱-الف (خرداد ۱۴۰۳) — تشکیل معادله از ریشه‌ها.",
+    "hesaban1-ch2-function": "فصل ۲ (تابع) — برابری دو تابع؛ سؤال جای خالی ۲-ب خرداد ۱۴۰۳.",
+    "hesaban1-ch2-piecewise": "فصل ۲ (تابع) — تابع چندضابطه‌ای؛ سؤال ۶ خرداد ۱۴۰۳.",
+    "hesaban1-ch2-floor": "فصل ۲ (تابع) — تابع جزء صحیح و نمودار پلکانی.",
+    "hesaban1-ch2-one-to-one": "فصل ۲ (تابع) — تابع یک‌به‌یک؛ سؤال ۷-الف خرداد ۱۴۰۳.",
+    "hesaban1-ch2-inverse": "فصل ۲ (تابع) — وارون تابع؛ سؤال ۷-ب خرداد ۱۴۰۳.",
+    "hesaban1-ch2-inverse-graph": "فصل ۲ (تابع) — نمودار وارون و تقارن نسبت به y = x.",
+    "hesaban1-ch2-composition": "فصل ۲ (تابع) — ترکیب توابع؛ سؤال ۸-ب خرداد ۱۴۰۳.",
+    "hesaban1-ch2-composition-domain": "فصل ۲ (تابع) — دامنهٔ تابع مرکب؛ سؤال ۸-الف خرداد ۱۴۰۳.",
+    "hesaban1-ch2-even-odd": "فصل ۲ (تابع) — توابع زوج و فرد.",
+    "hesaban1-ch2-transformations": "فصل ۲ (تابع) — تبدیل نمودارها.",
+    "hesaban1-ch2-graph-reading": "فصل ۲ (تابع) — نمودارخوانی و جمع‌بندی فصل.",
 }
 
 ASSET_NAMES = [
@@ -165,7 +188,12 @@ def main(argv: list[str]) -> int:
     for slug in slugs:
         print(f"== {slug}")
         publish(slug)
-    subprocess.run([sys.executable, str(GEN)] + slugs, cwd=ROOT, check=True)
+    ch1 = [slug for slug in slugs if slug in MANIFEST_KEYS and not slug.startswith("hesaban1-ch2-")]
+    ch2 = [slug for slug in slugs if slug.startswith("hesaban1-ch2-")]
+    if ch1:
+        subprocess.run([sys.executable, str(GEN)] + ch1, cwd=ROOT, check=True)
+    if ch2:
+        subprocess.run([sys.executable, str(GEN_CH2)] + ch2, cwd=ROOT, check=True)
     subprocess.run(["node", "--check", "assets/lessons.js"], cwd=ROOT, check=True)
     return 0
 
