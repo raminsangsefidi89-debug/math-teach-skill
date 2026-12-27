@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-27T08:20:48.979Z",
+  "startedAt": "2026-12-27T09:20:55.028Z",
   "runs": [
     {
       "name": "desktop",
@@ -62,7 +62,7 @@
         {
           "label": "desktop: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
           "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.33\"}"
+          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.29\"}"
         },
         {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
@@ -153,7 +153,7 @@
         {
           "label": "mobile: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
           "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.23\"}"
+          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.20\"}"
         },
         {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
@@ -172,7 +172,7 @@
         }
       ],
       "roundTrips": 10,
-      "consoleErrors": 4
+      "consoleErrors": 2
     },
     {
       "name": "reduced-motion",
@@ -333,7 +333,7 @@
         {
           "label": "absolute-value-geometry: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.55 dur=249s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2463,suspend@2463"
+          "detail": "error=none ready=4→4 t=1.55 dur=249s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2531,suspend@2531"
         },
         {
           "label": "absolute-value-geometry: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -376,6 +376,21 @@
           "detail": "shown=false"
         },
         {
+          "label": "hesaban1-final-mult6-sums: فایل ویدیو بار می‌شود و پخش می‌شود",
+          "pass": false,
+          "detail": "error=none ready=0→0 t=0.00 dur=? play=timeout-3s | net=3 buf=0 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.mp4 | events=waiting@2396"
+        },
+        {
+          "label": "hesaban1-final-mult6-sums: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
+          "pass": true,
+          "detail": "http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.mp4"
+        },
+        {
+          "label": "hesaban1-final-mult6-sums: فایل کنترل media/hero-loop.webm بار می‌شود",
+          "pass": true,
+          "detail": "ok:25s ready=1"
+        },
+        {
           "label": "quadratic-vertex: تخته‌ی quadratic-vertex رسم شد",
           "pass": true,
           "detail": "گره‌ها 27، اندازه 636×398"
@@ -388,7 +403,7 @@
         {
           "label": "quadratic-vertex: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.55 dur=117s play=playing | net=1 buf=2 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/quadratic-vertex.webm | events=progress@2384,suspend@2384"
+          "detail": "error=none ready=4→4 t=1.54 dur=117s play=playing | net=1 buf=2 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/quadratic-vertex.webm | events=progress@2429,suspend@2429"
         },
         {
           "label": "quadratic-vertex: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -402,10 +417,26 @@
         }
       ],
       "roundTrips": 0,
-      "consoleErrors": 2
+      "consoleErrors": 4
     }
   ],
-  "errors": [],
-  "ok": true,
-  "finishedAt": "2026-12-27T08:21:32.106Z"
+  "errors": [
+    {
+      "run": "media",
+      "kind": "check",
+      "detail": "hesaban1-final-mult6-sums: فایل ویدیو بار می‌شود و پخش می‌شود error=none ready=0→0 t=0.00 dur=? play=timeout-3s | net=3 buf=0 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.mp4 | events=waiting@2396"
+    },
+    {
+      "run": "media",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.webm"
+    },
+    {
+      "run": "media",
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.mp4"
+    }
+  ],
+  "ok": false,
+  "finishedAt": "2026-12-27T09:21:44.354Z"
 }
