@@ -1495,6 +1495,7 @@ html[data-theme="dark"] .hero-stage__logo {
 }
 
 .math-block {
+  display: block;
   direction: ltr;
   unicode-bidi: isolate;
   max-width: 100%;
@@ -3538,4 +3539,42 @@ html[data-theme="dark"] .anim-caption {
   .topic-video {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* درسنامه‌های فصل ۲: گام‌های مثال حل‌شده */
+.lesson-guide__steps {
+  counter-reset: guide-step;
+  list-style: none;
+  padding-inline-start: 0;
+  margin: var(--space-3) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.lesson-guide__steps > li {
+  counter-increment: guide-step;
+  position: relative;
+  padding-inline-start: var(--space-5);
+  border-inline-start: 2px solid var(--border-subtle);
+}
+
+.lesson-guide__steps > li::before {
+  content: counter(guide-step);
+  position: absolute;
+  inset-inline-start: calc(-1 * var(--space-3));
+  top: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background-color: var(--accent-primary);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.lesson-guide__steps > li > p:first-child {
+  margin-top: 0;
 }

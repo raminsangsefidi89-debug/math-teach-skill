@@ -81,6 +81,12 @@ def section_body(spec: dict) -> str:
             '<section id="explain" class="lesson-section" data-module="explain" data-title="ایده">',
             '<div class="lesson-section__head"><h2 class="lesson-section__title">ایده</h2></div>',
             f'<div class="lesson-section__content">{spec["explain"]}</div></section>\n',
+            *[
+                f'<section id="{extra["id"]}" class="lesson-section" data-module="guide" data-title="{extra["title"]}">'
+                f'<div class="lesson-section__head"><h2 class="lesson-section__title">{extra["title"]}</h2></div>'
+                f'<div class="lesson-section__content">{extra["html"]}</div></section>\n'
+                for extra in spec.get("extra_sections", [])
+            ],
             '<section id="graph" class="lesson-section" data-module="graph" data-title="انیمیشن">',
             '<div class="lesson-section__head"><h2 class="lesson-section__title">انیمیشن</h2></div>',
             '<div class="lesson-section__content"><figure class="graph-figure"><div class="graph-stage-wrap">',

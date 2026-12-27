@@ -48,6 +48,39 @@
           visible: false
         }));
       },
+      /* ابزارهای فصل ۲: خط‌چین، شکستهٔ خطی، فلش و نوار بازه */
+      dashed: function (a, b, color) {
+        return board.create("segment", [a, b], Object.assign({}, still, {
+          strokeColor: color || "#b7791f", strokeWidth: 1.6, dash: 2,
+          visible: false, point1: { visible: false }, point2: { visible: false }
+        }));
+      },
+      polyline: function (points, color, width) {
+        return board.create("curve", [points.map(function (p) { return p[0]; }),
+                                      points.map(function (p) { return p[1]; })],
+          Object.assign({}, still, {
+            strokeColor: color || "#2b5c59", strokeWidth: width || 3, visible: false
+          }));
+      },
+      arrow: function (a, b, color) {
+        return board.create("arrow", [a, b], Object.assign({}, still, {
+          strokeColor: color || "#8a4f20", strokeWidth: 2, visible: false,
+          lastArrow: { type: 2, size: 5 }
+        }));
+      },
+      band: function (x1, x2, y, color) {
+        return board.create("segment", [[x1, y], [x2, y]], Object.assign({}, still, {
+          strokeColor: color || "#b7791f", strokeWidth: 8, lineCap: "butt",
+          visible: false, point1: { visible: false }, point2: { visible: false }
+        }));
+      },
+      hollow: function (x, y, color) {
+        var pt = board.create("point", [x, y], Object.assign({}, still, {
+          size: 4, strokeWidth: 2, strokeColor: color || "#8a4f20",
+          fillColor: "#fcf9f3", name: "", withLabel: false, visible: false
+        }));
+        return pt;
+      },
       show: function (list, flag) {
         for (var i = 0; i < list.length; i++) list[i].setAttribute({ visible: !!flag });
       },
