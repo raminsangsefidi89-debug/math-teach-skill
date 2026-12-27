@@ -1,0 +1,24 @@
+{
+  "engine": "chatterbox",
+  "voice": "voice1",
+  "voice_label": "chatterbox:voice1",
+  "total_seconds": 48.225846,
+  "planned_seconds": 47.537,
+  "rendered_seconds": 48.225846,
+  "poster_at": 40.3,
+  "files": {
+    "hesaban1-final-quadratic-delta.mp4": 2198.6,
+    "hesaban1-final-quadratic-delta.webm": 4257.1,
+    "hesaban1-final-quadratic-delta-vertical.mp4": 1743.0,
+    "poster.webp": 17.9
+  },
+  "narration_seconds": {
+    "s1": 10.236,
+    "s2": 7.408,
+    "s3": 7.736,
+    "s4": 8.039,
+    "s5": 2.648,
+    "s6": 6.87
+  },
+  "missing_narration": []
+}
