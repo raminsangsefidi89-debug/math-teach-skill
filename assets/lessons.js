@@ -7,6 +7,20 @@
 
   window.MATH_LESSONS = [
     {
+      slug: "arithmetic-sum-inequality",
+      file: "lessons/arithmetic-sum-inequality.html",
+      title: "حداقل چند جمله تا مجموع بیشتر از ۴۹۳ شود؟",
+      summary: "نامعادلهٔ مجموع دنبالهٔ حسابی و دلیل تعیین علامت.",
+      topic: "حسابان ۱",
+      grade: "پایه یازدهم",
+      lessonType: "graphing",
+      lessonTypeLabel: "نموداری و جبری",
+      hasGraph: true,
+      hasVideo: false,
+      sections: ["explain", "graph", "steps", "tip", "practice"],
+      tags: ["دنباله حسابی", "مجموع جملات", "تعیین علامت", "نامعادله"]
+    },
+    {
       slug: "hesaban1-chapter1",
       file: "lessons/hesaban1-chapter1.html",
       title: "حسابان ۱ — فصل ۱: جبر و معادله (درسنامهٔ کامل)",
