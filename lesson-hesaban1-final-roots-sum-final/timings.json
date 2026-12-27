@@ -3,42 +3,42 @@
     "key": "s1",
     "text": "این سؤال از امتحان نهایی حسابان یک است، خرداد هزار و چهارصد و سه، سؤال یک الف؛ می‌پرسد آیا مجموع ریشه‌های معادلهٔ چهار ایکس مربع منهای سه ایکس منهای هفت، برابر منهای چهار سوم است.",
     "start": 0.5,
-    "duration": 11.601,
+    "duration": 10.847,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s1.wav"
   },
   {
     "key": "s2",
     "text": "برای این سؤال لازم نیست معادله را حل کنیم؛ در معادلهٔ درجه دوم، مجموع ریشه‌ها از منهای بی روی ای می‌آید و حاصل‌ضربشان از سی روی ای.",
-    "start": 12.601,
-    "duration": 7.911,
+    "start": 11.847,
+    "duration": 7.718,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s2.wav"
   },
   {
     "key": "s3",
     "text": "اول ضرایب را با علامت می‌نویسیم: ای چهار، بی منهای سه، سی منهای هفت.",
-    "start": 21.012,
-    "duration": 4.383,
+    "start": 20.065,
+    "duration": 4.714,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s3.wav"
   },
   {
     "key": "s4",
     "text": "پس مجموع ریشه‌ها می‌شود منهای منهای سه تقسیم بر چهار، یعنی سه چهارم؛ و حاصل‌ضرب می‌شود منهای هفت چهارم.",
-    "start": 25.895,
-    "duration": 7.412,
+    "start": 25.279,
+    "duration": 6.39,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s4.wav"
   },
   {
     "key": "s5",
     "text": "پس گزارهٔ آزمون نادرست است؛ جواب درست سه چهارم است، نه منهای چهار سوم.",
-    "start": 33.807,
-    "duration": 5.345,
+    "start": 32.169,
+    "duration": 5.103,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s5.wav"
   },
   {
     "key": "s6",
     "text": "با حل کامل هم چک می‌کنیم: دلتا صد و بیست و یک است، ریشه‌ها هفت چهارم و منهای یک، و جمعشان همان سه چهارم می‌شود.",
-    "start": 39.652,
-    "duration": 6.334,
+    "start": 37.772,
+    "duration": 5.991,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s6.wav"
   }
 ]
