@@ -6938,187 +6938,187 @@ Manim Community v0.22.1
 
 
 Animation 0: FadeIn(Text('تمرین وارونِ سؤال نهایی — خرداد ۱۴۰۳، سؤال ۱-الف')):   0%|          | 0/14 [00:00<?, ?it/s]
-Animation 0: FadeIn(Text('تمرین وارونِ سؤال نهایی — خرداد ۱۴۰۳، سؤال ۱-الف')):  21%|██▏       | 3/14 [00:00<00:00, 21.56it/s]
-Animation 0: FadeIn(Text('تمرین وارونِ سؤال نهایی — خرداد ۱۴۰۳، سؤال ۱-الف')):  43%|████▎     | 6/14 [00:00<00:00, 23.73it/s]
-Animation 0: FadeIn(Text('تمرین وارونِ سؤال نهایی — خرداد ۱۴۰۳، سؤال ۱-الف')):  64%|██████▍   | 9/14 [00:00<00:00, 24.56it/s]
-Animation 0: FadeIn(Text('تمرین وارونِ سؤال نهایی — خرداد ۱۴۰۳، سؤال ۱-الف')):  86%|████████▌ | 12/14 [00:00<00:00, 24.98it/s]
+Animation 0: FadeIn(Text('تمرین وارونِ سؤال نهایی — خرداد ۱۴۰۳، سؤال ۱-الف')):  21%|██▏       | 3/14 [00:00<00:00, 22.10it/s]
+Animation 0: FadeIn(Text('تمرین وارونِ سؤال نهایی — خرداد ۱۴۰۳، سؤال ۱-الف')):  43%|████▎     | 6/14 [00:00<00:00, 23.71it/s]
+Animation 0: FadeIn(Text('تمرین وارونِ سؤال نهایی — خرداد ۱۴۰۳، سؤال ۱-الف')):  64%|██████▍   | 9/14 [00:00<00:00, 24.24it/s]
+Animation 0: FadeIn(Text('تمرین وارونِ سؤال نهایی — خرداد ۱۴۰۳، سؤال ۱-الف')):  86%|████████▌ | 12/14 [00:00<00:00, 24.78it/s]
                                                                                                                               
 
 Animation 1: FadeIn(Text('تشکیل معادله از ریشه\u200cها')):   0%|          | 0/17 [00:00<?, ?it/s]
-Animation 1: FadeIn(Text('تشکیل معادله از ریشه\u200cها')):  18%|█▊        | 3/17 [00:00<00:00, 25.35it/s]
-Animation 1: FadeIn(Text('تشکیل معادله از ریشه\u200cها')):  41%|████      | 7/17 [00:00<00:00, 30.57it/s]
-Animation 1: FadeIn(Text('تشکیل معادله از ریشه\u200cها')):  71%|███████   | 12/17 [00:00<00:00, 36.22it/s]
-Animation 1: FadeIn(Text('تشکیل معادله از ریشه\u200cها')): 100%|██████████| 17/17 [00:00<00:00, 39.01it/s]
+Animation 1: FadeIn(Text('تشکیل معادله از ریشه\u200cها')):  18%|█▊        | 3/17 [00:00<00:00, 26.57it/s]
+Animation 1: FadeIn(Text('تشکیل معادله از ریشه\u200cها')):  41%|████      | 7/17 [00:00<00:00, 31.11it/s]
+Animation 1: FadeIn(Text('تشکیل معادله از ریشه\u200cها')):  65%|██████▍   | 11/17 [00:00<00:00, 29.71it/s]
+Animation 1: FadeIn(Text('تشکیل معادله از ریشه\u200cها')):  88%|████████▊ | 15/17 [00:00<00:00, 29.96it/s]
                                                                                                           
 
 Animation 2: FadeIn(Text('معادلهٔ درجه دومی بساز که ریشه\u200cهایش ۲ و −۳ باشند.')):   0%|          | 0/16 [00:00<?, ?it/s]
-Animation 2: FadeIn(Text('معادلهٔ درجه دومی بساز که ریشه\u200cهایش ۲ و −۳ باشند.')):  19%|█▉        | 3/16 [00:00<00:00, 25.76it/s]
-Animation 2: FadeIn(Text('معادلهٔ درجه دومی بساز که ریشه\u200cهایش ۲ و −۳ باشند.')):  44%|████▍     | 7/16 [00:00<00:00, 31.59it/s]
-Animation 2: FadeIn(Text('معادلهٔ درجه دومی بساز که ریشه\u200cهایش ۲ و −۳ باشند.')):  69%|██████▉   | 11/16 [00:00<00:00, 34.25it/s]
-Animation 2: FadeIn(Text('معادلهٔ درجه دومی بساز که ریشه\u200cهایش ۲ و −۳ باشند.')):  94%|█████████▍| 15/16 [00:00<00:00, 35.97it/s]
+Animation 2: FadeIn(Text('معادلهٔ درجه دومی بساز که ریشه\u200cهایش ۲ و −۳ باشند.')):  19%|█▉        | 3/16 [00:00<00:00, 25.15it/s]
+Animation 2: FadeIn(Text('معادلهٔ درجه دومی بساز که ریشه\u200cهایش ۲ و −۳ باشند.')):  38%|███▊      | 6/16 [00:00<00:00, 26.17it/s]
+Animation 2: FadeIn(Text('معادلهٔ درجه دومی بساز که ریشه\u200cهایش ۲ و −۳ باشند.')):  62%|██████▎   | 10/16 [00:00<00:00, 31.78it/s]
+Animation 2: FadeIn(Text('معادلهٔ درجه دومی بساز که ریشه\u200cهایش ۲ و −۳ باشند.')):  88%|████████▊ | 14/16 [00:00<00:00, 34.59it/s]
                                                                                                                                     
 
 Animation 3: Create(Line):   0%|          | 0/12 [00:00<?, ?it/s]
-Animation 3: Create(Line):  33%|███▎      | 4/12 [00:00<00:00, 30.62it/s]
-Animation 3: Create(Line):  75%|███████▌  | 9/12 [00:00<00:00, 39.95it/s]
+Animation 3: Create(Line):  33%|███▎      | 4/12 [00:00<00:00, 30.36it/s]
+Animation 3: Create(Line):  75%|███████▌  | 9/12 [00:00<00:00, 37.85it/s]
                                                                          
 
 Animation 4: _MethodAnimation(VGroup of 1 submobject):   0%|          | 0/10 [00:00<?, ?it/s]
-Animation 4: _MethodAnimation(VGroup of 1 submobject):  30%|███       | 3/10 [00:00<00:00, 28.09it/s]
-Animation 4: _MethodAnimation(VGroup of 1 submobject):  70%|███████   | 7/10 [00:00<00:00, 31.31it/s]
+Animation 4: _MethodAnimation(VGroup of 1 submobject):  30%|███       | 3/10 [00:00<00:00, 26.32it/s]
+Animation 4: _MethodAnimation(VGroup of 1 submobject):  60%|██████    | 6/10 [00:00<00:00, 26.60it/s]
                                                                                                      
 
 Animation 6: FadeOut(VGroup of 5 submobjects):   0%|          | 0/11 [00:00<?, ?it/s]
-Animation 6: FadeOut(VGroup of 5 submobjects):  27%|██▋       | 3/11 [00:00<00:00, 22.52it/s]
-Animation 6: FadeOut(VGroup of 5 submobjects):  55%|█████▍    | 6/11 [00:00<00:00, 24.82it/s]
-Animation 6: FadeOut(VGroup of 5 submobjects):  82%|████████▏ | 9/11 [00:00<00:00, 25.56it/s]
+Animation 6: FadeOut(VGroup of 5 submobjects):  27%|██▋       | 3/11 [00:00<00:00, 21.10it/s]
+Animation 6: FadeOut(VGroup of 5 submobjects):  55%|█████▍    | 6/11 [00:00<00:00, 23.16it/s]
+Animation 6: FadeOut(VGroup of 5 submobjects):  82%|████████▏ | 9/11 [00:00<00:00, 24.79it/s]
                                                                                              
 
 Animation 7: FadeIn(Text('از ریشه به ضریب')):   0%|          | 0/11 [00:00<?, ?it/s]
-Animation 7: FadeIn(Text('از ریشه به ضریب')):  36%|███▋      | 4/11 [00:00<00:00, 35.89it/s]
-Animation 7: FadeIn(Text('از ریشه به ضریب')):  82%|████████▏ | 9/11 [00:00<00:00, 40.57it/s]
-                                                                                            
+Animation 7: FadeIn(Text('از ریشه به ضریب')):  45%|████▌     | 5/11 [00:00<00:00, 44.92it/s]
+Animation 7: FadeIn(Text('از ریشه به ضریب')):  91%|█████████ | 10/11 [00:00<00:00, 45.93it/s]
+                                                                                             
 
 Animation 8: FadeIn(Text('اول مجموع و حاصل\u200cضرب ریشه\u200cها را حساب کن.')):   0%|          | 0/8 [00:00<?, ?it/s]
-Animation 8: FadeIn(Text('اول مجموع و حاصل\u200cضرب ریشه\u200cها را حساب کن.')):  50%|█████     | 4/8 [00:00<00:00, 34.53it/s]
+Animation 8: FadeIn(Text('اول مجموع و حاصل\u200cضرب ریشه\u200cها را حساب کن.')):  62%|██████▎   | 5/8 [00:00<00:00, 40.50it/s]
                                                                                                                               
 
 Animation 9: FadeIn(Text('بعد در x² − Sx + P = 0 بگذار.')):   0%|          | 0/8 [00:00<?, ?it/s]
-Animation 9: FadeIn(Text('بعد در x² − Sx + P = 0 بگذار.')):  50%|█████     | 4/8 [00:00<00:00, 32.91it/s]
+Animation 9: FadeIn(Text('بعد در x² − Sx + P = 0 بگذار.')):  62%|██████▎   | 5/8 [00:00<00:00, 44.05it/s]
                                                                                                          
 
 Animation 10: Create(RoundedRectangle):   0%|          | 0/8 [00:00<?, ?it/s]
-Animation 10: Create(RoundedRectangle):  50%|█████     | 4/8 [00:00<00:00, 37.68it/s]
+Animation 10: Create(RoundedRectangle):  62%|██████▎   | 5/8 [00:00<00:00, 49.88it/s]
                                                                                      
 
 Animation 11: Write(MathTex('x^{2} - Sx + P = 0')):   0%|          | 0/14 [00:00<?, ?it/s]
-Animation 11: Write(MathTex('x^{2} - Sx + P = 0')):  29%|██▊       | 4/14 [00:00<00:00, 33.62it/s]
-Animation 11: Write(MathTex('x^{2} - Sx + P = 0')):  64%|██████▍   | 9/14 [00:00<00:00, 41.13it/s]
-Animation 11: Write(MathTex('x^{2} - Sx + P = 0')): 100%|██████████| 14/14 [00:00<00:00, 43.60it/s]
+Animation 11: Write(MathTex('x^{2} - Sx + P = 0')):  36%|███▌      | 5/14 [00:00<00:00, 45.48it/s]
+Animation 11: Write(MathTex('x^{2} - Sx + P = 0')):  71%|███████▏  | 10/14 [00:00<00:00, 44.63it/s]
                                                                                                    
 
 Animation 12: _MethodAnimation(VGroup of 1 submobject):   0%|          | 0/9 [00:00<?, ?it/s]
-Animation 12: _MethodAnimation(VGroup of 1 submobject):  44%|████▍     | 4/9 [00:00<00:00, 35.97it/s]
-Animation 12: _MethodAnimation(VGroup of 1 submobject): 100%|██████████| 9/9 [00:00<00:00, 38.46it/s]
+Animation 12: _MethodAnimation(VGroup of 1 submobject):  56%|█████▌    | 5/9 [00:00<00:00, 42.21it/s]
                                                                                                      
 
 Animation 14: FadeOut(VGroup of 4 submobjects):   0%|          | 0/10 [00:00<?, ?it/s]
-Animation 14: FadeOut(VGroup of 4 submobjects):  40%|████      | 4/10 [00:00<00:00, 29.80it/s]
-Animation 14: FadeOut(VGroup of 4 submobjects):  80%|████████  | 8/10 [00:00<00:00, 30.91it/s]
+Animation 14: FadeOut(VGroup of 4 submobjects):  40%|████      | 4/10 [00:00<00:00, 30.83it/s]
+Animation 14: FadeOut(VGroup of 4 submobjects):  80%|████████  | 8/10 [00:00<00:00, 30.62it/s]
                                                                                               
 
 Animation 15: FadeIn(Text('مجموع و حاصل\u200cضرب')):   0%|          | 0/10 [00:00<?, ?it/s]
-Animation 15: FadeIn(Text('مجموع و حاصل\u200cضرب')):  50%|█████     | 5/10 [00:00<00:00, 42.06it/s]
-Animation 15: FadeIn(Text('مجموع و حاصل\u200cضرب')): 100%|██████████| 10/10 [00:00<00:00, 43.10it/s]
+Animation 15: FadeIn(Text('مجموع و حاصل\u200cضرب')):  50%|█████     | 5/10 [00:00<00:00, 49.20it/s]
+Animation 15: FadeIn(Text('مجموع و حاصل\u200cضرب')): 100%|██████████| 10/10 [00:00<00:00, 46.77it/s]
                                                                                                     
 
 Animation 16: FadeIn(Text('ریشه\u200cها: ۲ و −۳')):   0%|          | 0/8 [00:00<?, ?it/s]
-Animation 16: FadeIn(Text('ریشه\u200cها: ۲ و −۳')):  62%|██████▎   | 5/8 [00:00<00:00, 47.28it/s]
+Animation 16: FadeIn(Text('ریشه\u200cها: ۲ و −۳')):  62%|██████▎   | 5/8 [00:00<00:00, 44.04it/s]
                                                                                                  
 
 Animation 17: Create(RoundedRectangle):   0%|          | 0/8 [00:00<?, ?it/s]
-Animation 17: Create(RoundedRectangle):  75%|███████▌  | 6/8 [00:00<00:00, 50.63it/s]
+Animation 17: Create(RoundedRectangle):  62%|██████▎   | 5/8 [00:00<00:00, 47.70it/s]
                                                                                      
 
 Animation 18: Write(MathTex('S = 2 + (-3) = -1 \\;,\\; P = 2(-3) = -6')):   0%|          | 0/13 [00:00<?, ?it/s]
-Animation 18: Write(MathTex('S = 2 + (-3) = -1 \\;,\\; P = 2(-3) = -6')):  38%|███▊      | 5/13 [00:00<00:00, 43.16it/s]
-Animation 18: Write(MathTex('S = 2 + (-3) = -1 \\;,\\; P = 2(-3) = -6')):  77%|███████▋  | 10/13 [00:00<00:00, 42.54it/s]
+Animation 18: Write(MathTex('S = 2 + (-3) = -1 \\;,\\; P = 2(-3) = -6')):  38%|███▊      | 5/13 [00:00<00:00, 43.39it/s]
+Animation 18: Write(MathTex('S = 2 + (-3) = -1 \\;,\\; P = 2(-3) = -6')):  77%|███████▋  | 10/13 [00:00<00:00, 44.39it/s]
                                                                                                                          
 
 Animation 19: FadeIn(Text('جمع دو عدد با علامت مخالف، منفی می\u200cشود.')):   0%|          | 0/8 [00:00<?, ?it/s]
-Animation 19: FadeIn(Text('جمع دو عدد با علامت مخالف، منفی می\u200cشود.')):  62%|██████▎   | 5/8 [00:00<00:00, 41.50it/s]
+Animation 19: FadeIn(Text('جمع دو عدد با علامت مخالف، منفی می\u200cشود.')):  62%|██████▎   | 5/8 [00:00<00:00, 44.25it/s]
                                                                                                                          
 
 Animation 20: _MethodAnimation(VGroup of 1 submobject):   0%|          | 0/8 [00:00<?, ?it/s]
-Animation 20: _MethodAnimation(VGroup of 1 submobject):  62%|██████▎   | 5/8 [00:00<00:00, 46.94it/s]
+Animation 20: _MethodAnimation(VGroup of 1 submobject):  62%|██████▎   | 5/8 [00:00<00:00, 45.89it/s]
                                                                                                      
 
 Animation 22: FadeOut(VGroup of 5 submobjects):   0%|          | 0/10 [00:00<?, ?it/s]
-Animation 22: FadeOut(VGroup of 5 submobjects):  40%|████      | 4/10 [00:00<00:00, 33.07it/s]
-Animation 22: FadeOut(VGroup of 5 submobjects):  80%|████████  | 8/10 [00:00<00:00, 31.38it/s]
+Animation 22: FadeOut(VGroup of 5 submobjects):  40%|████      | 4/10 [00:00<00:00, 34.78it/s]
+Animation 22: FadeOut(VGroup of 5 submobjects):  80%|████████  | 8/10 [00:00<00:00, 33.43it/s]
                                                                                               
 
 Animation 23: FadeIn(Text('جای\u200cگذاری در الگو')):   0%|          | 0/10 [00:00<?, ?it/s]
-Animation 23: FadeIn(Text('جای\u200cگذاری در الگو')):  50%|█████     | 5/10 [00:00<00:00, 49.33it/s]
-Animation 23: FadeIn(Text('جای\u200cگذاری در الگو')): 100%|██████████| 10/10 [00:00<00:00, 47.37it/s]
+Animation 23: FadeIn(Text('جای\u200cگذاری در الگو')):  50%|█████     | 5/10 [00:00<00:00, 47.02it/s]
+Animation 23: FadeIn(Text('جای\u200cگذاری در الگو')): 100%|██████████| 10/10 [00:00<00:00, 46.81it/s]
                                                                                                      
 
 Animation 24: FadeIn(Text('منفی در منفی مثبت می\u200cشود')):   0%|          | 0/7 [00:00<?, ?it/s]
-Animation 24: FadeIn(Text('منفی در منفی مثبت می\u200cشود')):  71%|███████▏  | 5/7 [00:00<00:00, 46.93it/s]
+Animation 24: FadeIn(Text('منفی در منفی مثبت می\u200cشود')):  71%|███████▏  | 5/7 [00:00<00:00, 44.81it/s]
                                                                                                           
 
 Animation 25: Write(MathTex('x^{2} - (-1)x + (-6) = 0')):   0%|          | 0/16 [00:00<?, ?it/s]
-Animation 25: Write(MathTex('x^{2} - (-1)x + (-6) = 0')):  31%|███▏      | 5/16 [00:00<00:00, 47.39it/s]
-Animation 25: Write(MathTex('x^{2} - (-1)x + (-6) = 0')):  62%|██████▎   | 10/16 [00:00<00:00, 47.67it/s]
-Animation 25: Write(MathTex('x^{2} - (-1)x + (-6) = 0')):  94%|█████████▍| 15/16 [00:00<00:00, 47.06it/s]
+Animation 25: Write(MathTex('x^{2} - (-1)x + (-6) = 0')):  31%|███▏      | 5/16 [00:00<00:00, 46.83it/s]
+Animation 25: Write(MathTex('x^{2} - (-1)x + (-6) = 0')):  62%|██████▎   | 10/16 [00:00<00:00, 47.91it/s]
+Animation 25: Write(MathTex('x^{2} - (-1)x + (-6) = 0')):  94%|█████████▍| 15/16 [00:00<00:00, 48.21it/s]
                                                                                                          
 
 Animation 26: FadeIn(Text('پس معادله می\u200cشود x² + x − 6 = 0')):   0%|          | 0/7 [00:00<?, ?it/s]
-Animation 26: FadeIn(Text('پس معادله می\u200cشود x² + x − 6 = 0')):  71%|███████▏  | 5/7 [00:00<00:00, 48.07it/s]
+Animation 26: FadeIn(Text('پس معادله می\u200cشود x² + x − 6 = 0')):  71%|███████▏  | 5/7 [00:00<00:00, 45.71it/s]
                                                                                                                  
 
 Animation 27: _MethodAnimation(VGroup of 1 submobject):   0%|          | 0/8 [00:00<?, ?it/s]
-Animation 27: _MethodAnimation(VGroup of 1 submobject):  62%|██████▎   | 5/8 [00:00<00:00, 48.95it/s]
+Animation 27: _MethodAnimation(VGroup of 1 submobject):  62%|██████▎   | 5/8 [00:00<00:00, 48.61it/s]
                                                                                                      
 
 Animation 29: FadeOut(VGroup of 5 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]
-Animation 29: FadeOut(VGroup of 5 submobjects):  44%|████▍     | 4/9 [00:00<00:00, 36.03it/s]
-Animation 29: FadeOut(VGroup of 5 submobjects):  89%|████████▉ | 8/9 [00:00<00:00, 32.98it/s]
+Animation 29: FadeOut(VGroup of 5 submobjects):  44%|████▍     | 4/9 [00:00<00:00, 33.05it/s]
+Animation 29: FadeOut(VGroup of 5 submobjects):  89%|████████▉ | 8/9 [00:00<00:00, 32.30it/s]
                                                                                              
 
 Animation 30: FadeIn(Text('معادلهٔ نهایی')):   0%|          | 0/9 [00:00<?, ?it/s]
-Animation 30: FadeIn(Text('معادلهٔ نهایی')):  56%|█████▌    | 5/9 [00:00<00:00, 49.75it/s]
+Animation 30: FadeIn(Text('معادلهٔ نهایی')):  56%|█████▌    | 5/9 [00:00<00:00, 46.55it/s]
                                                                                           
 
 Animation 31: GrowFromCenter(RoundedRectangle):   0%|          | 0/9 [00:00<?, ?it/s]
-Animation 31: GrowFromCenter(RoundedRectangle):  67%|██████▋   | 6/9 [00:00<00:00, 55.32it/s]
+Animation 31: GrowFromCenter(RoundedRectangle):  67%|██████▋   | 6/9 [00:00<00:00, 50.03it/s]
                                                                                              
 
 Animation 32: FadeIn(Text('x² + x − 6 = 0')):   0%|          | 0/9 [00:00<?, ?it/s]
-Animation 32: FadeIn(Text('x² + x − 6 = 0')):  67%|██████▋   | 6/9 [00:00<00:00, 53.51it/s]
+Animation 32: FadeIn(Text('x² + x − 6 = 0')):  56%|█████▌    | 5/9 [00:00<00:00, 49.46it/s]
                                                                                            
 
 Animation 33: _MethodAnimation(RoundedRectangle):   0%|          | 0/5 [00:00<?, ?it/s]
-Animation 33: _MethodAnimation(RoundedRectangle): 100%|██████████| 5/5 [00:00<00:00, 49.01it/s]
+Animation 33: _MethodAnimation(RoundedRectangle): 100%|██████████| 5/5 [00:00<00:00, 47.71it/s]
                                                                                                
 
 Animation 34: _MethodAnimation(RoundedRectangle):   0%|          | 0/5 [00:00<?, ?it/s]
-Animation 34: _MethodAnimation(RoundedRectangle): 100%|██████████| 5/5 [00:00<00:00, 46.87it/s]
+Animation 34: _MethodAnimation(RoundedRectangle):  80%|████████  | 4/5 [00:00<00:00, 37.60it/s]
                                                                                                
 
 Animation 35: Write(MathTex('(x-2)(x+3) = x^{2} + x - 6')):   0%|          | 0/13 [00:00<?, ?it/s]
-Animation 35: Write(MathTex('(x-2)(x+3) = x^{2} + x - 6')):  38%|███▊      | 5/13 [00:00<00:00, 48.42it/s]
-Animation 35: Write(MathTex('(x-2)(x+3) = x^{2} + x - 6')):  77%|███████▋  | 10/13 [00:00<00:00, 47.28it/s]
-                                                                                                           
+Animation 35: Write(MathTex('(x-2)(x+3) = x^{2} + x - 6')):  31%|███       | 4/13 [00:00<00:00, 39.15it/s]
+Animation 35: Write(MathTex('(x-2)(x+3) = x^{2} + x - 6')):  69%|██████▉   | 9/13 [00:00<00:00, 42.27it/s]
+                                                                                                          
 
 Animation 36: _MethodAnimation(VGroup of 1 submobject):   0%|          | 0/7 [00:00<?, ?it/s]
-Animation 36: _MethodAnimation(VGroup of 1 submobject):  71%|███████▏  | 5/7 [00:00<00:00, 47.85it/s]
+Animation 36: _MethodAnimation(VGroup of 1 submobject):  57%|█████▋    | 4/7 [00:00<00:00, 35.04it/s]
                                                                                                      
 
 Animation 38: FadeOut(VGroup of 5 submobjects):   0%|          | 0/8 [00:00<?, ?it/s]
-Animation 38: FadeOut(VGroup of 5 submobjects):  50%|█████     | 4/8 [00:00<00:00, 37.61it/s]
-Animation 38: FadeOut(VGroup of 5 submobjects): 100%|██████████| 8/8 [00:00<00:00, 33.95it/s]
+Animation 38: FadeOut(VGroup of 5 submobjects):  50%|█████     | 4/8 [00:00<00:00, 32.11it/s]
+Animation 38: FadeOut(VGroup of 5 submobjects): 100%|██████████| 8/8 [00:00<00:00, 33.49it/s]
                                                                                              
 
 Animation 39: FadeIn(Text('الگوی کلی')):   0%|          | 0/8 [00:00<?, ?it/s]
-Animation 39: FadeIn(Text('الگوی کلی')):  75%|███████▌  | 6/8 [00:00<00:00, 49.44it/s]
+Animation 39: FadeIn(Text('الگوی کلی')):  62%|██████▎   | 5/8 [00:00<00:00, 49.96it/s]
                                                                                       
 
 Animation 40: Create(RoundedRectangle):   0%|          | 0/6 [00:00<?, ?it/s]
-Animation 40: Create(RoundedRectangle): 100%|██████████| 6/6 [00:00<00:00, 55.66it/s]
+Animation 40: Create(RoundedRectangle): 100%|██████████| 6/6 [00:00<00:00, 56.17it/s]
                                                                                      
 
 Animation 41: Write(MathTex('(x - x_1)(x - x_2) = 0')):   0%|          | 0/11 [00:00<?, ?it/s]
-Animation 41: Write(MathTex('(x - x_1)(x - x_2) = 0')):  55%|█████▍    | 6/11 [00:00<00:00, 51.10it/s]
-                                                                                                      
+Animation 41: Write(MathTex('(x - x_1)(x - x_2) = 0')):  45%|████▌     | 5/11 [00:00<00:00, 48.90it/s]
+Animation 41: Write(MathTex('(x - x_1)(x - x_2) = 0')):  91%|█████████ | 10/11 [00:00<00:00, 47.47it/s]
+                                                                                                       
 
 Animation 42: FadeIn(VGroup of 3 submobjects):   0%|          | 0/10 [00:00<?, ?it/s]
-Animation 42: FadeIn(VGroup of 3 submobjects):  40%|████      | 4/10 [00:00<00:00, 32.70it/s]
-Animation 42: FadeIn(VGroup of 3 submobjects):  80%|████████  | 8/10 [00:00<00:00, 31.69it/s]
+Animation 42: FadeIn(VGroup of 3 submobjects):  30%|███       | 3/10 [00:00<00:00, 29.92it/s]
+Animation 42: FadeIn(VGroup of 3 submobjects):  60%|██████    | 6/10 [00:00<00:00, 29.78it/s]
+Animation 42: FadeIn(VGroup of 3 submobjects):  90%|█████████ | 9/10 [00:00<00:00, 29.68it/s]
                                                                                              
 
 Animation 43: _MethodAnimation(VGroup of 1 submobject):   0%|          | 0/7 [00:00<?, ?it/s]
-Animation 43: _MethodAnimation(VGroup of 1 submobject):  71%|███████▏  | 5/7 [00:00<00:00, 49.24it/s]
+Animation 43: _MethodAnimation(VGroup of 1 submobject):  57%|█████▋    | 4/7 [00:00<00:00, 39.95it/s]
                                                                                                      
 
 [intro] ویدیوی خام Manim: /home/runner/work/math-teach-skill/math-teach-skill/.media/videos/scenes/1080p30/hesaban1-final-roots-equation.mp4
@@ -7147,7 +7147,7 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math
     Metadata:
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[aist#1:0/pcm_s16le @ 0x5578527ca680] Guessed Channel Layout: stereo
+[aist#1:0/pcm_s16le @ 0x5628d7018680] Guessed Channel Layout: stereo
 Input #1, wav, from '/home/runner/work/math-teach-skill/math-teach-skill/out/music.wav':
   Duration: 00:00:39.49, bitrate: 1411 kb/s
   Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 44100 Hz, stereo, s16, 1411 kb/s
@@ -7170,9 +7170,9 @@ Output #0, mp4, to '/home/runner/work/math-teach-skill/math-teach-skill/out/hesa
   Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 160 kb/s
     Metadata:
       encoder         : Lavc62.11.100 aac
-frame=  635 fps=0.0 q=-1.0 size=    1024KiB time=00:00:21.20 bitrate= 395.6kbits/s speed=42.4x elapsed=0:00:00.50    [out#0/mp4 @ 0x55785276fa80] video:1281KiB audio:792KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 2.063780%
-frame= 1155 fps=0.0 q=-1.0 Lsize=    2115KiB time=00:00:38.42 bitrate= 450.9kbits/s speed=44.8x elapsed=0:00:00.85    
-[aac @ 0x557852870dc0] Qavg: 633.442
+frame=  649 fps=0.0 q=-1.0 size=    1024KiB time=00:00:21.67 bitrate= 387.0kbits/s speed=43.3x elapsed=0:00:00.50    [out#0/mp4 @ 0x5628d6fbda80] video:1281KiB audio:792KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 2.063780%
+frame= 1155 fps=0.0 q=-1.0 Lsize=    2115KiB time=00:00:38.42 bitrate= 450.9kbits/s speed=  45x elapsed=0:00:00.85    
+[aac @ 0x5628d70bedc0] Qavg: 633.442
 [intro] $ /usr/bin/ffmpeg -y -i /home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation-with-audio.mp4 -c:v libx264 -profile:v high -level 4.1 -preset medium -crf 21 -pix_fmt yuv420p -c:a aac -b:a 160k -ar 48000 -movflags +faststart -r 30 /home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation.mp4
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
@@ -7204,9 +7204,9 @@ Stream mapping:
   Stream #0:0 -> #0:0 (h264 (native) -> h264 (libx264))
   Stream #0:1 -> #0:1 (aac (native) -> aac (native))
 Press [q] to stop, [?] for help
-[libx264 @ 0x55cab379c2c0] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2 AVX512
-[libx264 @ 0x55cab379c2c0] profile High, level 4.1, 4:2:0, 8-bit
-[libx264 @ 0x55cab379c2c0] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=21.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+[libx264 @ 0x564c35ed62c0] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2 AVX512
+[libx264 @ 0x564c35ed62c0] profile High, level 4.1, 4:2:0, 8-bit
+[libx264 @ 0x564c35ed62c0] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=21.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
 Output #0, mp4, to '/home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation.mp4':
   Metadata:
     major_brand     : isom
@@ -7226,28 +7226,28 @@ Output #0, mp4, to '/home/runner/work/math-teach-skill/math-teach-skill/out/hesa
       encoder         : Lavc62.11.100 aac
       handler_name    : SoundHandler
       vendor_id       : [0][0][0][0]
-frame=   31 fps=0.0 q=27.0 size=       0KiB time=00:00:00.96 bitrate=   0.4kbits/s speed=1.92x elapsed=0:00:00.50    frame=  112 fps=112 q=27.0 size=       0KiB time=00:00:03.70 bitrate=   0.1kbits/s speed=3.68x elapsed=0:00:01.00    frame=  199 fps=132 q=27.0 size=     256KiB time=00:00:06.56 bitrate= 319.4kbits/s speed=4.37x elapsed=0:00:01.50    frame=  273 fps=136 q=27.0 size=     256KiB time=00:00:09.03 bitrate= 232.2kbits/s speed=4.51x elapsed=0:00:02.00    frame=  351 fps=140 q=27.0 size=     512KiB time=00:00:11.63 bitrate= 360.6kbits/s speed=4.64x elapsed=0:00:02.50    frame=  435 fps=145 q=27.0 size=     512KiB time=00:00:14.43 bitrate= 290.6kbits/s speed= 4.8x elapsed=0:00:03.00    frame=  500 fps=143 q=27.0 size=     768KiB time=00:00:16.60 bitrate= 379.0kbits/s speed=4.74x elapsed=0:00:03.50    frame=  585 fps=146 q=27.0 size=     768KiB time=00:00:19.43 bitrate= 323.8kbits/s speed=4.85x elapsed=0:00:04.00    frame=  662 fps=147 q=27.0 size=     768KiB time=00:00:22.00 bitrate= 286.0kbits/s speed=4.88x elapsed=0:00:04.50    frame=  746 fps=149 q=24.0 size=    1024KiB time=00:00:24.80 bitrate= 338.3kbits/s speed=4.95x elapsed=0:00:05.00    frame=  825 fps=150 q=27.0 size=    1024KiB time=00:00:27.43 bitrate= 305.8kbits/s speed=4.98x elapsed=0:00:05.50    frame=  916 fps=152 q=27.0 size=    1280KiB time=00:00:30.46 bitrate= 344.2kbits/s speed=5.07x elapsed=0:00:06.00    frame=  992 fps=152 q=27.0 size=    1280KiB time=00:00:33.00 bitrate= 317.8kbits/s speed=5.07x elapsed=0:00:06.51    frame= 1073 fps=153 q=27.0 size=    1536KiB time=00:00:35.70 bitrate= 352.5kbits/s speed=5.09x elapsed=0:00:07.01    [mp4 @ 0x55cab373e4c0] Starting second pass: moving the moov atom to the beginning of the file
-[out#0/mp4 @ 0x55cab379bc80] video:953KiB audio:760KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 2.485872%
-frame= 1155 fps=158 q=-1.0 Lsize=    1755KiB time=00:00:38.43 bitrate= 374.2kbits/s speed=5.25x elapsed=0:00:07.32    
-[libx264 @ 0x55cab379c2c0] frame I:5     Avg QP: 6.05  size: 26467
-[libx264 @ 0x55cab379c2c0] frame P:344   Avg QP:14.06  size:  1843
-[libx264 @ 0x55cab379c2c0] frame B:806   Avg QP:14.13  size:   260
-[libx264 @ 0x55cab379c2c0] consecutive B-frames:  4.2%  6.1%  6.2% 83.5%
-[libx264 @ 0x55cab379c2c0] mb I  I16..4: 69.2% 25.0%  5.7%
-[libx264 @ 0x55cab379c2c0] mb P  I16..4:  0.4%  1.0%  0.3%  P16..4:  1.1%  0.1%  0.1%  0.0%  0.0%    skip:97.1%
-[libx264 @ 0x55cab379c2c0] mb B  I16..4:  0.1%  0.0%  0.0%  B16..8:  1.5%  0.0%  0.0%  direct: 0.1%  skip:98.3%  L0:60.6% L1:36.0% BI: 3.4%
-[libx264 @ 0x55cab379c2c0] 8x8 transform intra:42.0% inter:39.2%
-[libx264 @ 0x55cab379c2c0] coded y,uvDC,uvAC intra: 9.8% 5.3% 3.5% inter: 0.2% 0.1% 0.1%
-[libx264 @ 0x55cab379c2c0] i16 v,h,dc,p: 79% 19%  2%  0%
-[libx264 @ 0x55cab379c2c0] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 32% 19% 44%  1%  1%  1%  1%  1%  1%
-[libx264 @ 0x55cab379c2c0] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 34% 19% 23%  4%  4%  4%  4%  4%  4%
-[libx264 @ 0x55cab379c2c0] i8c dc,h,v,p: 87% 10%  3%  0%
-[libx264 @ 0x55cab379c2c0] Weighted P-Frames: Y:5.5% UV:3.2%
-[libx264 @ 0x55cab379c2c0] ref P L0: 70.3% 12.3% 13.0%  3.9%  0.5%
-[libx264 @ 0x55cab379c2c0] ref B L0: 58.4% 39.9%  1.8%
-[libx264 @ 0x55cab379c2c0] ref B L1: 98.7%  1.3%
-[libx264 @ 0x55cab379c2c0] kb/s:202.68
-[aac @ 0x55cab3c583c0] Qavg: 359.236
+frame=   30 fps=0.0 q=27.0 size=       0KiB time=00:00:00.93 bitrate=   0.4kbits/s speed=1.87x elapsed=0:00:00.50    frame=  116 fps=116 q=27.0 size=       0KiB time=00:00:03.80 bitrate=   0.1kbits/s speed=3.79x elapsed=0:00:01.00    frame=  198 fps=131 q=27.0 size=     256KiB time=00:00:06.53 bitrate= 321.1kbits/s speed=4.34x elapsed=0:00:01.50    frame=  273 fps=136 q=27.0 size=     256KiB time=00:00:09.03 bitrate= 232.2kbits/s speed= 4.5x elapsed=0:00:02.00    frame=  351 fps=140 q=27.0 size=     512KiB time=00:00:11.63 bitrate= 360.6kbits/s speed=4.64x elapsed=0:00:02.50    frame=  432 fps=144 q=27.0 size=     512KiB time=00:00:14.33 bitrate= 292.7kbits/s speed=4.77x elapsed=0:00:03.00    frame=  495 fps=141 q=27.0 size=     512KiB time=00:00:16.43 bitrate= 255.3kbits/s speed=4.69x elapsed=0:00:03.50    frame=  581 fps=145 q=27.0 size=     768KiB time=00:00:19.30 bitrate= 326.0kbits/s speed=4.82x elapsed=0:00:04.00    frame=  658 fps=146 q=27.0 size=     768KiB time=00:00:21.86 bitrate= 287.7kbits/s speed=4.85x elapsed=0:00:04.50    frame=  746 fps=149 q=24.0 size=    1024KiB time=00:00:24.80 bitrate= 338.3kbits/s speed=4.95x elapsed=0:00:05.00    frame=  821 fps=149 q=27.0 size=    1024KiB time=00:00:27.30 bitrate= 307.3kbits/s speed=4.96x elapsed=0:00:05.50    frame=  909 fps=151 q=27.0 size=    1280KiB time=00:00:30.23 bitrate= 346.8kbits/s speed=5.03x elapsed=0:00:06.00    frame=  988 fps=152 q=27.0 size=    1280KiB time=00:00:32.86 bitrate= 319.1kbits/s speed=5.05x elapsed=0:00:06.50    frame= 1067 fps=152 q=27.0 size=    1536KiB time=00:00:35.50 bitrate= 354.5kbits/s speed=5.06x elapsed=0:00:07.00    [mp4 @ 0x564c35e784c0] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 0x564c35ed5c80] video:953KiB audio:760KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 2.485872%
+frame= 1155 fps=157 q=-1.0 Lsize=    1755KiB time=00:00:38.43 bitrate= 374.2kbits/s speed=5.23x elapsed=0:00:07.34    
+[libx264 @ 0x564c35ed62c0] frame I:5     Avg QP: 6.05  size: 26467
+[libx264 @ 0x564c35ed62c0] frame P:344   Avg QP:14.06  size:  1843
+[libx264 @ 0x564c35ed62c0] frame B:806   Avg QP:14.13  size:   260
+[libx264 @ 0x564c35ed62c0] consecutive B-frames:  4.2%  6.1%  6.2% 83.5%
+[libx264 @ 0x564c35ed62c0] mb I  I16..4: 69.2% 25.0%  5.7%
+[libx264 @ 0x564c35ed62c0] mb P  I16..4:  0.4%  1.0%  0.3%  P16..4:  1.1%  0.1%  0.1%  0.0%  0.0%    skip:97.1%
+[libx264 @ 0x564c35ed62c0] mb B  I16..4:  0.1%  0.0%  0.0%  B16..8:  1.5%  0.0%  0.0%  direct: 0.1%  skip:98.3%  L0:60.6% L1:36.0% BI: 3.4%
+[libx264 @ 0x564c35ed62c0] 8x8 transform intra:42.0% inter:39.2%
+[libx264 @ 0x564c35ed62c0] coded y,uvDC,uvAC intra: 9.8% 5.3% 3.5% inter: 0.2% 0.1% 0.1%
+[libx264 @ 0x564c35ed62c0] i16 v,h,dc,p: 79% 19%  2%  0%
+[libx264 @ 0x564c35ed62c0] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 32% 19% 44%  1%  1%  1%  1%  1%  1%
+[libx264 @ 0x564c35ed62c0] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 34% 19% 23%  4%  4%  4%  4%  4%  4%
+[libx264 @ 0x564c35ed62c0] i8c dc,h,v,p: 87% 10%  3%  0%
+[libx264 @ 0x564c35ed62c0] Weighted P-Frames: Y:5.5% UV:3.2%
+[libx264 @ 0x564c35ed62c0] ref P L0: 70.3% 12.3% 13.0%  3.9%  0.5%
+[libx264 @ 0x564c35ed62c0] ref B L0: 58.4% 39.9%  1.8%
+[libx264 @ 0x564c35ed62c0] ref B L1: 98.7%  1.3%
+[libx264 @ 0x564c35ed62c0] kb/s:202.68
+[aac @ 0x564c363923c0] Qavg: 359.236
 [intro] $ /usr/bin/ffmpeg -y -i /home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation-with-audio.mp4 -c:v libvpx-vp9 -b:v 1100k -maxrate 1430k -bufsize 2200k -row-mt 1 -tile-columns 2 -g 240 -pix_fmt yuv420p -c:a libopus -b:a 96k -ar 48000 -deadline good -cpu-used 2 -pass 1 -passlogfile /tmp/vp9-intro -an -f null /dev/null
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
@@ -7275,11 +7275,11 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/runner/work/math-teach-skill/math
     Metadata:
       handler_name    : SoundHandler
       vendor_id       : [0][0][0][0]
-[out#0/null @ 0x5646d3f7dd40] Codec AVOption b:a (set bitrate (in bits/s)) has not been used for any stream. The most likely reason is either wrong type (e.g. a video option with no video streams) or that it is a private option of some decoder which was not actually used for any stream.
+[out#0/null @ 0x56303e26dd40] Codec AVOption b:a (set bitrate (in bits/s)) has not been used for any stream. The most likely reason is either wrong type (e.g. a video option with no video streams) or that it is a private option of some decoder which was not actually used for any stream.
 Stream mapping:
   Stream #0:0 -> #0:0 (h264 (native) -> vp9 (libvpx-vp9))
 Press [q] to stop, [?] for help
-[libvpx-vp9 @ 0x5646d3f7e380] v1.16.0
+[libvpx-vp9 @ 0x56303e26e380] v1.16.0
 Output #0, null, to '/dev/null':
   Metadata:
     major_brand     : isom
@@ -7294,9 +7294,9 @@ Output #0, null, to '/dev/null':
       vendor_id       : [0][0][0][0]
     Side data:
       cpb: bitrate max/min/avg: 1430000/0/1100000 buffer size: 2200000 vbv_delay: N/A
-frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:02.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:02.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:03.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:03.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:04.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:04.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:05.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:05.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:06.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:06.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:07.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:07.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:08.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:08.50    [out#0/null @ 0x5646d3f7dd40] video:0KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-[out#0/null @ 0x5646d3f7dd40] Output file is empty, nothing was encoded
-frame=    0 fps=0.0 q=0.0 Lsize=N/A time=N/A bitrate=N/A speed=N/A elapsed=0:00:08.72    
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:02.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:02.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:03.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:03.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:04.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:04.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:05.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:05.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:06.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:06.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:07.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:07.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:08.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:08.50    [out#0/null @ 0x56303e26dd40] video:0KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+[out#0/null @ 0x56303e26dd40] Output file is empty, nothing was encoded
+frame=    0 fps=0.0 q=0.0 Lsize=N/A time=N/A bitrate=N/A speed=N/A elapsed=0:00:08.67    
 [intro] $ /usr/bin/ffmpeg -y -i /home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation-with-audio.mp4 -c:v libvpx-vp9 -b:v 1100k -maxrate 1430k -bufsize 2200k -row-mt 1 -tile-columns 2 -g 240 -pix_fmt yuv420p -c:a libopus -b:a 96k -ar 48000 -deadline good -cpu-used 2 -pass 2 -passlogfile /tmp/vp9-intro /home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation.webm
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
@@ -7328,7 +7328,7 @@ Stream mapping:
   Stream #0:0 -> #0:0 (h264 (native) -> vp9 (libvpx-vp9))
   Stream #0:1 -> #0:1 (aac (native) -> opus (libopus))
 Press [q] to stop, [?] for help
-[libvpx-vp9 @ 0x56472a8f8340] v1.16.0
+[libvpx-vp9 @ 0x55efe5738340] v1.16.0
 Output #0, webm, to '/home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation.webm':
   Metadata:
     major_brand     : isom
@@ -7348,8 +7348,8 @@ Output #0, webm, to '/home/runner/work/math-teach-skill/math-teach-skill/out/hes
       encoder         : Lavc62.11.100 libopus
       handler_name    : SoundHandler
       vendor_id       : [0][0][0][0]
-frame=    0 fps=0.0 q=0.0 size=       1KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.50    frame=   12 fps= 12 q=14.0 size=       1KiB time=00:00:00.40 bitrate=  18.8kbits/s speed= 0.4x elapsed=0:00:01.00    frame=   19 fps= 13 q=13.0 size=       1KiB time=00:00:00.63 bitrate=  11.9kbits/s speed=0.422x elapsed=0:00:01.50    frame=   24 fps= 12 q=13.0 size=       1KiB time=00:00:00.80 bitrate=   9.4kbits/s speed= 0.4x elapsed=0:00:02.00    frame=   35 fps= 14 q=11.0 size=       1KiB time=00:00:01.16 bitrate=   6.5kbits/s speed=0.466x elapsed=0:00:02.50    frame=   36 fps= 12 q=11.0 size=       1KiB time=00:00:01.20 bitrate=   6.3kbits/s speed= 0.4x elapsed=0:00:03.00    frame=   48 fps= 14 q=11.0 size=       1KiB time=00:00:01.60 bitrate=   4.7kbits/s speed=0.457x elapsed=0:00:03.50    frame=   54 fps= 13 q=11.0 size=       1KiB time=00:00:01.80 bitrate=   4.2kbits/s speed=0.45x elapsed=0:00:04.00    frame=   60 fps= 13 q=10.0 size=       1KiB time=00:00:02.00 bitrate=   3.8kbits/s speed=0.444x elapsed=0:00:04.50    frame=   67 fps= 13 q=14.0 size=       1KiB time=00:00:02.23 bitrate=   3.4kbits/s speed=0.446x elapsed=0:00:05.00    frame=   97 fps= 18 q=7.0 size=       1KiB time=00:00:03.23 bitrate=   2.3kbits/s speed=0.588x elapsed=0:00:05.50    frame=  171 fps= 28 q=6.0 size=     256KiB time=00:00:05.70 bitrate= 367.9kbits/s speed=0.95x elapsed=0:00:06.00    frame=  240 fps= 37 q=6.0 size=     256KiB time=00:00:08.00 bitrate= 262.1kbits/s speed=1.23x elapsed=0:00:06.50    frame=  274 fps= 39 q=5.0 size=     512KiB time=00:00:09.13 bitrate= 459.2kbits/s speed= 1.3x elapsed=0:00:07.00    frame=  276 fps= 37 q=21.0 size=     512KiB time=00:00:09.20 bitrate= 455.9kbits/s speed=1.23x elapsed=0:00:07.50    frame=  276 fps= 34 q=21.0 size=     512KiB time=00:00:09.20 bitrate= 455.9kbits/s speed=1.15x elapsed=0:00:08.00    frame=  280 fps= 33 q=23.0 size=     512KiB time=00:00:09.33 bitrate= 449.4kbits/s speed= 1.1x elapsed=0:00:08.50    frame=  282 fps= 31 q=21.0 size=     512KiB time=00:00:09.40 bitrate= 446.2kbits/s speed=1.04x elapsed=0:00:09.00    frame=  291 fps= 31 q=10.0 size=     512KiB time=00:00:09.70 bitrate= 432.4kbits/s speed=1.02x elapsed=0:00:09.50    frame=  294 fps= 29 q=10.0 size=     512KiB time=00:00:09.80 bitrate= 428.0kbits/s speed=0.979x elapsed=0:00:10.00    frame=  306 fps= 29 q=7.0 size=     512KiB time=00:00:10.20 bitrate= 411.2kbits/s speed=0.971x elapsed=0:00:10.50    frame=  318 fps= 29 q=5.0 size=     512KiB time=00:00:10.60 bitrate= 395.7kbits/s speed=0.963x elapsed=0:00:11.00    frame=  324 fps= 28 q=4.0 size=     512KiB time=00:00:10.80 bitrate= 388.4kbits/s speed=0.939x elapsed=0:00:11.50    frame=  330 fps= 27 q=4.0 size=     512KiB time=00:00:11.00 bitrate= 381.3kbits/s speed=0.916x elapsed=0:00:12.00    frame=  345 fps= 28 q=26.0 size=     512KiB time=00:00:11.50 bitrate= 364.7kbits/s speed=0.92x elapsed=0:00:12.50    frame=  353 fps= 27 q=12.0 size=     512KiB time=00:00:11.76 bitrate= 356.5kbits/s speed=0.905x elapsed=0:00:13.00    frame=  412 fps= 31 q=8.0 size=    1024KiB time=00:00:13.73 bitrate= 610.8kbits/s speed=1.02x elapsed=0:00:13.50    frame=  447 fps= 32 q=24.0 size=    1024KiB time=00:00:14.90 bitrate= 563.0kbits/s speed=1.06x elapsed=0:00:14.00    frame=  447 fps= 31 q=24.0 size=    1024KiB time=00:00:14.90 bitrate= 563.0kbits/s speed=1.03x elapsed=0:00:14.50    frame=  451 fps= 30 q=23.0 size=    1024KiB time=00:00:15.03 bitrate= 558.0kbits/s speed=   1x elapsed=0:00:15.00    frame=  452 fps= 29 q=0.0 size=    1024KiB time=00:00:15.06 bitrate= 556.8kbits/s speed=0.972x elapsed=0:00:15.50    frame=  463 fps= 29 q=13.0 size=    1024KiB time=00:00:15.43 bitrate= 543.5kbits/s speed=0.964x elapsed=0:00:16.00    frame=  470 fps= 28 q=6.0 size=    1024KiB time=00:00:15.66 bitrate= 535.4kbits/s speed=0.949x elapsed=0:00:16.50    frame=  480 fps= 28 q=15.0 size=    1024KiB time=00:00:16.00 bitrate= 524.3kbits/s speed=0.941x elapsed=0:00:17.00    frame=  488 fps= 28 q=3.0 size=    1280KiB time=00:00:16.26 bitrate= 644.6kbits/s speed=0.929x elapsed=0:00:17.51    frame=  492 fps= 27 q=3.0 size=    1280KiB time=00:00:16.40 bitrate= 639.4kbits/s speed=0.911x elapsed=0:00:18.01    frame=  504 fps= 27 q=2.0 size=    1280KiB time=00:00:16.80 bitrate= 624.2kbits/s speed=0.908x elapsed=0:00:18.51    frame=  509 fps= 27 q=4.0 size=    1280KiB time=00:00:16.96 bitrate= 618.0kbits/s speed=0.892x elapsed=0:00:19.01    frame=  521 fps= 27 q=0.0 size=    1280KiB time=00:00:17.36 bitrate= 603.8kbits/s speed=0.89x elapsed=0:00:19.51    frame=  528 fps= 26 q=0.0 size=    1280KiB time=00:00:17.60 bitrate= 595.8kbits/s speed=0.879x elapsed=0:00:20.01    frame=  536 fps= 26 q=0.0 size=    1280KiB time=00:00:17.86 bitrate= 586.9kbits/s speed=0.871x elapsed=0:00:20.51    frame=  543 fps= 26 q=0.0 size=    1280KiB time=00:00:18.10 bitrate= 579.3kbits/s speed=0.861x elapsed=0:00:21.01    frame=  551 fps= 26 q=0.0 size=    1280KiB time=00:00:18.36 bitrate= 570.9kbits/s speed=0.854x elapsed=0:00:21.51    frame=  558 fps= 25 q=0.0 size=    1280KiB time=00:00:18.60 bitrate= 563.8kbits/s speed=0.845x elapsed=0:00:22.01    frame=  566 fps= 25 q=0.0 size=    1280KiB time=00:00:18.86 bitrate= 555.8kbits/s speed=0.838x elapsed=0:00:22.51    frame=  573 fps= 25 q=0.0 size=    1280KiB time=00:00:19.10 bitrate= 549.0kbits/s speed=0.83x elapsed=0:00:23.01    frame=  581 fps= 25 q=0.0 size=    1280KiB time=00:00:19.36 bitrate= 541.4kbits/s speed=0.824x elapsed=0:00:23.51    frame=  588 fps= 24 q=0.0 size=    1280KiB time=00:00:19.60 bitrate= 535.0kbits/s speed=0.816x elapsed=0:00:24.01    frame=  596 fps= 24 q=0.0 size=    1280KiB time=00:00:19.86 bitrate= 527.8kbits/s speed=0.81x elapsed=0:00:24.51    frame=  603 fps= 24 q=0.0 size=    1280KiB time=00:00:20.10 bitrate= 521.7kbits/s speed=0.803x elapsed=0:00:25.01    frame=  611 fps= 24 q=0.0 size=    1280KiB time=00:00:20.36 bitrate= 514.8kbits/s speed=0.798x elapsed=0:00:25.51    frame=  617 fps= 24 q=0.0 size=    1280KiB time=00:00:20.56 bitrate= 509.8kbits/s speed=0.79x elapsed=0:00:26.01    frame=  617 fps= 23 q=0.0 size=    1280KiB time=00:00:20.56 bitrate= 509.8kbits/s speed=0.776x elapsed=0:00:26.51    frame=  621 fps= 23 q=11.0 size=    1280KiB time=00:00:20.70 bitrate= 506.6kbits/s speed=0.766x elapsed=0:00:27.01    frame=  623 fps= 23 q=19.0 size=    1280KiB time=00:00:20.76 bitrate= 504.9kbits/s speed=0.755x elapsed=0:00:27.51    frame=  633 fps= 23 q=7.0 size=    1792KiB time=00:00:21.10 bitrate= 695.7kbits/s speed=0.753x elapsed=0:00:28.01    frame=  635 fps= 22 q=9.0 size=    1792KiB time=00:00:21.16 bitrate= 693.5kbits/s speed=0.742x elapsed=0:00:28.51    frame=  647 fps= 22 q=4.0 size=    1792KiB time=00:00:21.56 bitrate= 680.7kbits/s speed=0.743x elapsed=0:00:29.01    frame=  659 fps= 22 q=3.0 size=    1792KiB time=00:00:21.96 bitrate= 668.3kbits/s speed=0.744x elapsed=0:00:29.52    frame=  659 fps= 22 q=3.0 size=    1792KiB time=00:00:21.96 bitrate= 668.3kbits/s speed=0.732x elapsed=0:00:30.02    frame=  667 fps= 22 q=5.0 size=    1792KiB time=00:00:22.23 bitrate= 660.3kbits/s speed=0.728x elapsed=0:00:30.52    frame=  671 fps= 22 q=3.0 size=    1792KiB time=00:00:22.36 bitrate= 656.3kbits/s speed=0.721x elapsed=0:00:31.02    frame=  679 fps= 22 q=1.0 size=    1792KiB time=00:00:22.63 bitrate= 648.6kbits/s speed=0.718x elapsed=0:00:31.52    frame=  687 fps= 21 q=1.0 size=    1792KiB time=00:00:22.90 bitrate= 641.1kbits/s speed=0.715x elapsed=0:00:32.02    frame=  696 fps= 21 q=1.0 size=    1792KiB time=00:00:23.20 bitrate= 632.8kbits/s speed=0.713x elapsed=0:00:32.52    frame=  703 fps= 21 q=0.0 size=    1792KiB time=00:00:23.43 bitrate= 626.5kbits/s speed=0.71x elapsed=0:00:33.02    frame=  710 fps= 21 q=0.0 size=    1792KiB time=00:00:23.66 bitrate= 620.3kbits/s speed=0.706x elapsed=0:00:33.52    frame=  717 fps= 21 q=0.0 size=    1792KiB time=00:00:23.90 bitrate= 614.2kbits/s speed=0.702x elapsed=0:00:34.02    frame=  723 fps= 21 q=0.0 size=    2048KiB time=00:00:24.10 bitrate= 696.2kbits/s speed=0.698x elapsed=0:00:34.52    frame=  733 fps= 21 q=0.0 size=    2048KiB time=00:00:24.43 bitrate= 686.7kbits/s speed=0.698x elapsed=0:00:35.02    frame=  743 fps= 21 q=0.0 size=    2048KiB time=00:00:24.76 bitrate= 677.4kbits/s speed=0.697x elapsed=0:00:35.52    frame=  753 fps= 21 q=0.0 size=    2048KiB time=00:00:25.10 bitrate= 668.4kbits/s speed=0.697x elapsed=0:00:36.02    frame=  764 fps= 21 q=0.0 size=    2048KiB time=00:00:25.46 bitrate= 658.8kbits/s speed=0.697x elapsed=0:00:36.52    frame=  774 fps= 21 q=0.0 size=    2048KiB time=00:00:25.80 bitrate= 650.3kbits/s speed=0.697x elapsed=0:00:37.02    frame=  784 fps= 21 q=0.0 size=    2048KiB time=00:00:26.13 bitrate= 642.0kbits/s speed=0.696x elapsed=0:00:37.52    frame=  795 fps= 21 q=0.0 size=    2048KiB time=00:00:26.50 bitrate= 633.1kbits/s speed=0.697x elapsed=0:00:38.02    frame=  804 fps= 21 q=0.0 size=    2048KiB time=00:00:26.80 bitrate= 626.0kbits/s speed=0.696x elapsed=0:00:38.52    frame=  805 fps= 21 q=21.0 size=    2048KiB time=00:00:26.83 bitrate= 625.2kbits/s speed=0.688x elapsed=0:00:39.02    frame=  807 fps= 20 q=19.0 size=    2048KiB time=00:00:26.90 bitrate= 623.7kbits/s speed=0.681x elapsed=0:00:39.52    frame=  812 fps= 20 q=22.0 size=    2048KiB time=00:00:27.06 bitrate= 619.8kbits/s speed=0.676x elapsed=0:00:40.02    frame=  815 fps= 20 q=22.0 size=    2048KiB time=00:00:27.16 bitrate= 617.6kbits/s speed=0.67x elapsed=0:00:40.52    frame=  827 fps= 20 q=14.0 size=    2048KiB time=00:00:27.56 bitrate= 608.6kbits/s speed=0.672x elapsed=0:00:41.02    frame=  839 fps= 20 q=9.0 size=    2048KiB time=00:00:27.96 bitrate= 599.9kbits/s speed=0.673x elapsed=0:00:41.52    frame=  844 fps= 20 q=7.0 size=    2048KiB time=00:00:28.13 bitrate= 596.3kbits/s speed=0.669x elapsed=0:00:42.02    frame=  851 fps= 20 q=6.0 size=    2048KiB time=00:00:28.36 bitrate= 591.4kbits/s speed=0.667x elapsed=0:00:42.52    frame=  863 fps= 20 q=5.0 size=    2048KiB time=00:00:28.76 bitrate= 583.2kbits/s speed=0.669x elapsed=0:00:43.02    frame=  863 fps= 20 q=5.0 size=    2048KiB time=00:00:28.76 bitrate= 583.2kbits/s speed=0.661x elapsed=0:00:43.53    frame=  885 fps= 20 q=3.0 size=    2560KiB time=00:00:29.50 bitrate= 710.9kbits/s speed=0.67x elapsed=0:00:44.03    frame=  952 fps= 21 q=3.0 size=    2560KiB time=00:00:31.73 bitrate= 660.9kbits/s speed=0.713x elapsed=0:00:44.53    frame=  975 fps= 22 q=3.0 size=    2560KiB time=00:00:32.50 bitrate= 645.3kbits/s speed=0.722x elapsed=0:00:45.03    frame=  978 fps= 21 q=12.0 size=    2560KiB time=00:00:32.60 bitrate= 643.3kbits/s speed=0.716x elapsed=0:00:45.53    frame=  981 fps= 21 q=25.0 size=    2560KiB time=00:00:32.70 bitrate= 641.3kbits/s speed=0.71x elapsed=0:00:46.03    frame=  985 fps= 21 q=11.0 size=    2560KiB time=00:00:32.83 bitrate= 638.7kbits/s speed=0.706x elapsed=0:00:46.53    frame=  997 fps= 21 q=8.0 size=    2560KiB time=00:00:33.23 bitrate= 631.0kbits/s speed=0.707x elapsed=0:00:47.03    frame= 1009 fps= 21 q=6.0 size=    2560KiB time=00:00:33.63 bitrate= 623.5kbits/s speed=0.708x elapsed=0:00:47.53    frame= 1009 fps= 21 q=6.0 size=    2560KiB time=00:00:33.63 bitrate= 623.5kbits/s speed= 0.7x elapsed=0:00:48.03    frame= 1012 fps= 21 q=13.0 size=    2560KiB time=00:00:33.73 bitrate= 621.7kbits/s speed=0.695x elapsed=0:00:48.53    frame= 1018 fps= 21 q=23.0 size=    2560KiB time=00:00:33.93 bitrate= 618.0kbits/s speed=0.692x elapsed=0:00:49.03    frame= 1021 fps= 21 q=23.0 size=    2560KiB time=00:00:34.03 bitrate= 616.2kbits/s speed=0.687x elapsed=0:00:49.53    frame= 1042 fps= 21 q=10.0 size=    2816KiB time=00:00:34.73 bitrate= 664.2kbits/s speed=0.694x elapsed=0:00:50.03    frame= 1090 fps= 22 q=7.0 size=    2816KiB time=00:00:36.33 bitrate= 634.9kbits/s speed=0.719x elapsed=0:00:50.53    frame= 1130 fps= 22 q=6.0 size=    3072KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:51.03    [out#0/webm @ 0x56472a8f7d00] video:2840KiB audio:443KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.658482%
-frame= 1155 fps= 23 q=6.0 Lsize=    3305KiB time=00:00:38.48 bitrate= 703.5kbits/s speed=0.751x elapsed=0:00:51.23    
+frame=    0 fps=0.0 q=0.0 size=       1KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.50    frame=   12 fps= 12 q=14.0 size=       1KiB time=00:00:00.40 bitrate=  18.8kbits/s speed= 0.4x elapsed=0:00:01.00    frame=   19 fps= 13 q=13.0 size=       1KiB time=00:00:00.63 bitrate=  11.9kbits/s speed=0.422x elapsed=0:00:01.50    frame=   24 fps= 12 q=13.0 size=       1KiB time=00:00:00.80 bitrate=   9.4kbits/s speed= 0.4x elapsed=0:00:02.00    frame=   33 fps= 13 q=12.0 size=       1KiB time=00:00:01.10 bitrate=   6.8kbits/s speed=0.44x elapsed=0:00:02.50    frame=   36 fps= 12 q=11.0 size=       1KiB time=00:00:01.20 bitrate=   6.3kbits/s speed= 0.4x elapsed=0:00:03.00    frame=   48 fps= 14 q=11.0 size=       1KiB time=00:00:01.60 bitrate=   4.7kbits/s speed=0.457x elapsed=0:00:03.50    frame=   53 fps= 13 q=11.0 size=       1KiB time=00:00:01.76 bitrate=   4.3kbits/s speed=0.441x elapsed=0:00:04.00    frame=   60 fps= 13 q=10.0 size=       1KiB time=00:00:02.00 bitrate=   3.8kbits/s speed=0.444x elapsed=0:00:04.50    frame=   66 fps= 13 q=12.0 size=       1KiB time=00:00:02.20 bitrate=   3.4kbits/s speed=0.44x elapsed=0:00:05.00    frame=   91 fps= 17 q=8.0 size=       1KiB time=00:00:03.03 bitrate=   2.5kbits/s speed=0.551x elapsed=0:00:05.50    frame=  164 fps= 27 q=6.0 size=     256KiB time=00:00:05.46 bitrate= 383.6kbits/s speed=0.91x elapsed=0:00:06.00    frame=  239 fps= 37 q=6.0 size=     256KiB time=00:00:07.96 bitrate= 263.2kbits/s speed=1.22x elapsed=0:00:06.50    frame=  269 fps= 38 q=5.0 size=     512KiB time=00:00:08.96 bitrate= 467.8kbits/s speed=1.28x elapsed=0:00:07.00    frame=  276 fps= 37 q=21.0 size=     512KiB time=00:00:09.20 bitrate= 455.9kbits/s speed=1.23x elapsed=0:00:07.50    frame=  276 fps= 34 q=21.0 size=     512KiB time=00:00:09.20 bitrate= 455.9kbits/s speed=1.15x elapsed=0:00:08.00    frame=  280 fps= 33 q=23.0 size=     512KiB time=00:00:09.33 bitrate= 449.4kbits/s speed= 1.1x elapsed=0:00:08.50    frame=  282 fps= 31 q=21.0 size=     512KiB time=00:00:09.40 bitrate= 446.2kbits/s speed=1.04x elapsed=0:00:09.00    frame=  289 fps= 30 q=10.0 size=     512KiB time=00:00:09.63 bitrate= 435.4kbits/s speed=1.01x elapsed=0:00:09.50    frame=  294 fps= 29 q=10.0 size=     512KiB time=00:00:09.80 bitrate= 428.0kbits/s speed=0.979x elapsed=0:00:10.00    frame=  306 fps= 29 q=7.0 size=     512KiB time=00:00:10.20 bitrate= 411.2kbits/s speed=0.971x elapsed=0:00:10.50    frame=  317 fps= 29 q=5.0 size=     512KiB time=00:00:10.56 bitrate= 396.9kbits/s speed=0.96x elapsed=0:00:11.00    frame=  319 fps= 28 q=0.0 size=     512KiB time=00:00:10.63 bitrate= 394.4kbits/s speed=0.924x elapsed=0:00:11.50    frame=  330 fps= 27 q=4.0 size=     512KiB time=00:00:11.00 bitrate= 381.3kbits/s speed=0.916x elapsed=0:00:12.00    frame=  344 fps= 28 q=3.0 size=     512KiB time=00:00:11.46 bitrate= 365.8kbits/s speed=0.917x elapsed=0:00:12.50    frame=  351 fps= 27 q=12.0 size=     512KiB time=00:00:11.70 bitrate= 358.5kbits/s speed=0.899x elapsed=0:00:13.00    frame=  401 fps= 30 q=8.0 size=    1024KiB time=00:00:13.36 bitrate= 627.6kbits/s speed=0.99x elapsed=0:00:13.50    frame=  447 fps= 32 q=24.0 size=    1024KiB time=00:00:14.90 bitrate= 563.0kbits/s speed=1.06x elapsed=0:00:14.00    frame=  447 fps= 31 q=24.0 size=    1024KiB time=00:00:14.90 bitrate= 563.0kbits/s speed=1.03x elapsed=0:00:14.50    frame=  451 fps= 30 q=23.0 size=    1024KiB time=00:00:15.03 bitrate= 558.0kbits/s speed=   1x elapsed=0:00:15.00    frame=  451 fps= 29 q=23.0 size=    1024KiB time=00:00:15.03 bitrate= 558.0kbits/s speed=0.969x elapsed=0:00:15.50    frame=  463 fps= 29 q=13.0 size=    1024KiB time=00:00:15.43 bitrate= 543.5kbits/s speed=0.964x elapsed=0:00:16.00    frame=  470 fps= 28 q=6.0 size=    1024KiB time=00:00:15.66 bitrate= 535.4kbits/s speed=0.949x elapsed=0:00:16.50    frame=  480 fps= 28 q=15.0 size=    1024KiB time=00:00:16.00 bitrate= 524.3kbits/s speed=0.941x elapsed=0:00:17.00    frame=  485 fps= 28 q=3.0 size=    1280KiB time=00:00:16.16 bitrate= 648.6kbits/s speed=0.923x elapsed=0:00:17.51    frame=  492 fps= 27 q=3.0 size=    1280KiB time=00:00:16.40 bitrate= 639.4kbits/s speed=0.911x elapsed=0:00:18.01    frame=  504 fps= 27 q=2.0 size=    1280KiB time=00:00:16.80 bitrate= 624.2kbits/s speed=0.908x elapsed=0:00:18.51    frame=  507 fps= 27 q=4.0 size=    1280KiB time=00:00:16.90 bitrate= 620.5kbits/s speed=0.889x elapsed=0:00:19.01    frame=  520 fps= 27 q=0.0 size=    1280KiB time=00:00:17.33 bitrate= 604.9kbits/s speed=0.888x elapsed=0:00:19.51    frame=  528 fps= 26 q=0.0 size=    1280KiB time=00:00:17.60 bitrate= 595.8kbits/s speed=0.88x elapsed=0:00:20.01    frame=  536 fps= 26 q=0.0 size=    1280KiB time=00:00:17.86 bitrate= 586.9kbits/s speed=0.871x elapsed=0:00:20.51    frame=  543 fps= 26 q=0.0 size=    1280KiB time=00:00:18.10 bitrate= 579.3kbits/s speed=0.861x elapsed=0:00:21.01    frame=  551 fps= 26 q=0.0 size=    1280KiB time=00:00:18.36 bitrate= 570.9kbits/s speed=0.854x elapsed=0:00:21.51    frame=  558 fps= 25 q=0.0 size=    1280KiB time=00:00:18.60 bitrate= 563.8kbits/s speed=0.845x elapsed=0:00:22.01    frame=  566 fps= 25 q=0.0 size=    1280KiB time=00:00:18.86 bitrate= 555.8kbits/s speed=0.838x elapsed=0:00:22.51    frame=  573 fps= 25 q=0.0 size=    1280KiB time=00:00:19.10 bitrate= 549.0kbits/s speed=0.83x elapsed=0:00:23.01    frame=  581 fps= 25 q=0.0 size=    1280KiB time=00:00:19.36 bitrate= 541.4kbits/s speed=0.824x elapsed=0:00:23.51    frame=  588 fps= 24 q=0.0 size=    1280KiB time=00:00:19.60 bitrate= 535.0kbits/s speed=0.816x elapsed=0:00:24.01    frame=  596 fps= 24 q=0.0 size=    1280KiB time=00:00:19.86 bitrate= 527.8kbits/s speed=0.81x elapsed=0:00:24.51    frame=  603 fps= 24 q=0.0 size=    1280KiB time=00:00:20.10 bitrate= 521.7kbits/s speed=0.804x elapsed=0:00:25.01    frame=  611 fps= 24 q=0.0 size=    1280KiB time=00:00:20.36 bitrate= 514.8kbits/s speed=0.798x elapsed=0:00:25.51    frame=  617 fps= 24 q=0.0 size=    1280KiB time=00:00:20.56 bitrate= 509.8kbits/s speed=0.791x elapsed=0:00:26.01    frame=  617 fps= 23 q=0.0 size=    1280KiB time=00:00:20.56 bitrate= 509.8kbits/s speed=0.776x elapsed=0:00:26.51    frame=  621 fps= 23 q=11.0 size=    1280KiB time=00:00:20.70 bitrate= 506.6kbits/s speed=0.766x elapsed=0:00:27.01    frame=  623 fps= 23 q=19.0 size=    1280KiB time=00:00:20.76 bitrate= 504.9kbits/s speed=0.755x elapsed=0:00:27.51    frame=  633 fps= 23 q=7.0 size=    1792KiB time=00:00:21.10 bitrate= 695.7kbits/s speed=0.753x elapsed=0:00:28.01    frame=  635 fps= 22 q=9.0 size=    1792KiB time=00:00:21.16 bitrate= 693.5kbits/s speed=0.742x elapsed=0:00:28.51    frame=  647 fps= 22 q=4.0 size=    1792KiB time=00:00:21.56 bitrate= 680.7kbits/s speed=0.743x elapsed=0:00:29.01    frame=  659 fps= 22 q=3.0 size=    1792KiB time=00:00:21.96 bitrate= 668.3kbits/s speed=0.744x elapsed=0:00:29.51    frame=  659 fps= 22 q=3.0 size=    1792KiB time=00:00:21.96 bitrate= 668.3kbits/s speed=0.732x elapsed=0:00:30.01    frame=  667 fps= 22 q=5.0 size=    1792KiB time=00:00:22.23 bitrate= 660.3kbits/s speed=0.729x elapsed=0:00:30.51    frame=  671 fps= 22 q=3.0 size=    1792KiB time=00:00:22.36 bitrate= 656.3kbits/s speed=0.721x elapsed=0:00:31.01    frame=  679 fps= 22 q=1.0 size=    1792KiB time=00:00:22.63 bitrate= 648.6kbits/s speed=0.718x elapsed=0:00:31.51    frame=  687 fps= 21 q=1.0 size=    1792KiB time=00:00:22.90 bitrate= 641.1kbits/s speed=0.715x elapsed=0:00:32.01    frame=  696 fps= 21 q=1.0 size=    1792KiB time=00:00:23.20 bitrate= 632.8kbits/s speed=0.713x elapsed=0:00:32.51    frame=  703 fps= 21 q=0.0 size=    1792KiB time=00:00:23.43 bitrate= 626.5kbits/s speed=0.71x elapsed=0:00:33.01    frame=  710 fps= 21 q=0.0 size=    1792KiB time=00:00:23.66 bitrate= 620.3kbits/s speed=0.706x elapsed=0:00:33.51    frame=  717 fps= 21 q=0.0 size=    1792KiB time=00:00:23.90 bitrate= 614.2kbits/s speed=0.703x elapsed=0:00:34.01    frame=  723 fps= 21 q=0.0 size=    2048KiB time=00:00:24.10 bitrate= 696.2kbits/s speed=0.698x elapsed=0:00:34.51    frame=  733 fps= 21 q=0.0 size=    2048KiB time=00:00:24.43 bitrate= 686.7kbits/s speed=0.698x elapsed=0:00:35.02    frame=  743 fps= 21 q=0.0 size=    2048KiB time=00:00:24.76 bitrate= 677.4kbits/s speed=0.697x elapsed=0:00:35.52    frame=  753 fps= 21 q=0.0 size=    2048KiB time=00:00:25.10 bitrate= 668.4kbits/s speed=0.697x elapsed=0:00:36.02    frame=  763 fps= 21 q=0.0 size=    2048KiB time=00:00:25.43 bitrate= 659.7kbits/s speed=0.696x elapsed=0:00:36.52    frame=  774 fps= 21 q=0.0 size=    2048KiB time=00:00:25.80 bitrate= 650.3kbits/s speed=0.697x elapsed=0:00:37.02    frame=  784 fps= 21 q=0.0 size=    2048KiB time=00:00:26.13 bitrate= 642.0kbits/s speed=0.696x elapsed=0:00:37.52    frame=  794 fps= 21 q=0.0 size=    2048KiB time=00:00:26.46 bitrate= 633.9kbits/s speed=0.696x elapsed=0:00:38.02    frame=  804 fps= 21 q=0.0 size=    2048KiB time=00:00:26.80 bitrate= 626.0kbits/s speed=0.696x elapsed=0:00:38.52    frame=  805 fps= 21 q=21.0 size=    2048KiB time=00:00:26.83 bitrate= 625.2kbits/s speed=0.688x elapsed=0:00:39.02    frame=  806 fps= 20 q=0.0 size=    2048KiB time=00:00:26.86 bitrate= 624.5kbits/s speed=0.68x elapsed=0:00:39.52    frame=  811 fps= 20 q=35.0 size=    2048KiB time=00:00:27.03 bitrate= 620.6kbits/s speed=0.675x elapsed=0:00:40.02    frame=  815 fps= 20 q=22.0 size=    2048KiB time=00:00:27.16 bitrate= 617.6kbits/s speed=0.67x elapsed=0:00:40.52    frame=  827 fps= 20 q=14.0 size=    2048KiB time=00:00:27.56 bitrate= 608.6kbits/s speed=0.672x elapsed=0:00:41.02    frame=  839 fps= 20 q=9.0 size=    2048KiB time=00:00:27.96 bitrate= 599.9kbits/s speed=0.674x elapsed=0:00:41.52    frame=  843 fps= 20 q=7.0 size=    2048KiB time=00:00:28.10 bitrate= 597.1kbits/s speed=0.669x elapsed=0:00:42.02    frame=  851 fps= 20 q=6.0 size=    2048KiB time=00:00:28.36 bitrate= 591.4kbits/s speed=0.667x elapsed=0:00:42.52    frame=  863 fps= 20 q=5.0 size=    2048KiB time=00:00:28.76 bitrate= 583.2kbits/s speed=0.669x elapsed=0:00:43.02    frame=  863 fps= 20 q=5.0 size=    2048KiB time=00:00:28.76 bitrate= 583.2kbits/s speed=0.661x elapsed=0:00:43.52    frame=  885 fps= 20 q=3.0 size=    2560KiB time=00:00:29.50 bitrate= 710.9kbits/s speed=0.67x elapsed=0:00:44.02    frame=  949 fps= 21 q=3.0 size=    2560KiB time=00:00:31.63 bitrate= 663.0kbits/s speed=0.71x elapsed=0:00:44.52    frame=  975 fps= 22 q=3.0 size=    2560KiB time=00:00:32.50 bitrate= 645.3kbits/s speed=0.722x elapsed=0:00:45.02    frame=  978 fps= 21 q=12.0 size=    2560KiB time=00:00:32.60 bitrate= 643.3kbits/s speed=0.716x elapsed=0:00:45.52    frame=  979 fps= 21 q=21.0 size=    2560KiB time=00:00:32.63 bitrate= 642.6kbits/s speed=0.709x elapsed=0:00:46.02    frame=  985 fps= 21 q=11.0 size=    2560KiB time=00:00:32.83 bitrate= 638.7kbits/s speed=0.706x elapsed=0:00:46.52    frame=  997 fps= 21 q=8.0 size=    2560KiB time=00:00:33.23 bitrate= 631.0kbits/s speed=0.707x elapsed=0:00:47.02    frame= 1009 fps= 21 q=6.0 size=    2560KiB time=00:00:33.63 bitrate= 623.5kbits/s speed=0.708x elapsed=0:00:47.52    frame= 1009 fps= 21 q=6.0 size=    2560KiB time=00:00:33.63 bitrate= 623.5kbits/s speed= 0.7x elapsed=0:00:48.02    frame= 1011 fps= 21 q=6.0 size=    2560KiB time=00:00:33.70 bitrate= 622.3kbits/s speed=0.694x elapsed=0:00:48.53    frame= 1016 fps= 21 q=28.0 size=    2560KiB time=00:00:33.86 bitrate= 619.2kbits/s speed=0.691x elapsed=0:00:49.03    frame= 1021 fps= 21 q=23.0 size=    2560KiB time=00:00:34.03 bitrate= 616.2kbits/s speed=0.687x elapsed=0:00:49.53    frame= 1036 fps= 21 q=10.0 size=    2816KiB time=00:00:34.53 bitrate= 668.0kbits/s speed=0.69x elapsed=0:00:50.03    frame= 1067 fps= 21 q=7.0 size=    2816KiB time=00:00:35.56 bitrate= 648.6kbits/s speed=0.704x elapsed=0:00:50.53    frame= 1112 fps= 22 q=0.0 size=    2816KiB time=00:00:37.06 bitrate= 622.4kbits/s speed=0.726x elapsed=0:00:51.03    [out#0/webm @ 0x55efe5737d00] video:2840KiB audio:443KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.658482%
+frame= 1155 fps= 22 q=6.0 Lsize=    3305KiB time=00:00:38.48 bitrate= 703.5kbits/s speed=0.75x elapsed=0:00:51.34    
 [intro] WebM با 1100k: 3.23 MB
 [intro] $ /usr/bin/ffmpeg -y -i /home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation-with-audio.mp4 -filter_complex [0:v]scale=1080:1920:force_original_aspect_ratio=increase,boxblur=42:2,crop=1080:1920[bg];[0:v]scale=1040:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)*0.40 -c:v libx264 -profile:v high -preset medium -crf 23 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart -r 30 /home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation-vertical.mp4
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
@@ -7384,9 +7384,9 @@ Stream mapping:
   overlay:default -> Stream #0:0 (libx264)
   Stream #0:1 -> #0:1 (aac (native) -> aac (native))
 Press [q] to stop, [?] for help
-[libx264 @ 0x5576ac315240] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2 AVX512
-[libx264 @ 0x5576ac315240] profile High, level 4.0, 4:2:0, 8-bit
-[libx264 @ 0x5576ac315240] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+[libx264 @ 0x557e14f35240] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2 AVX512
+[libx264 @ 0x557e14f35240] profile High, level 4.0, 4:2:0, 8-bit
+[libx264 @ 0x557e14f35240] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
 Output #0, mp4, to '/home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation-vertical.mp4':
   Metadata:
     major_brand     : isom
@@ -7404,28 +7404,28 @@ Output #0, mp4, to '/home/runner/work/math-teach-skill/math-teach-skill/out/hesa
       encoder         : Lavc62.11.100 aac
       handler_name    : SoundHandler
       vendor_id       : [0][0][0][0]
-frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:02.00    frame=    3 fps=1.2 q=29.0 size=       0KiB time=00:00:00.03 bitrate=  11.5kbits/s speed=0.0133x elapsed=0:00:02.50    frame=   13 fps=4.3 q=29.0 size=       0KiB time=00:00:00.36 bitrate=   1.0kbits/s speed=0.122x elapsed=0:00:03.00    frame=   24 fps=6.9 q=29.0 size=       0KiB time=00:00:00.73 bitrate=   0.5kbits/s speed=0.209x elapsed=0:00:03.50    frame=   34 fps=8.5 q=29.0 size=       0KiB time=00:00:01.06 bitrate=   0.4kbits/s speed=0.267x elapsed=0:00:04.00    frame=   44 fps=9.8 q=29.0 size=       0KiB time=00:00:01.40 bitrate=   0.3kbits/s speed=0.311x elapsed=0:00:04.50    frame=   55 fps= 11 q=29.0 size=       0KiB time=00:00:01.76 bitrate=   0.2kbits/s speed=0.353x elapsed=0:00:05.00    frame=   65 fps= 12 q=29.0 size=       0KiB time=00:00:02.10 bitrate=   0.2kbits/s speed=0.382x elapsed=0:00:05.50    frame=   76 fps= 13 q=29.0 size=       0KiB time=00:00:02.46 bitrate=   0.2kbits/s speed=0.411x elapsed=0:00:06.00    frame=   86 fps= 13 q=29.0 size=       0KiB time=00:00:02.80 bitrate=   0.1kbits/s speed=0.431x elapsed=0:00:06.50    frame=   97 fps= 14 q=29.0 size=       0KiB time=00:00:03.16 bitrate=   0.1kbits/s speed=0.452x elapsed=0:00:07.00    frame=  106 fps= 14 q=29.0 size=       0KiB time=00:00:03.46 bitrate=   0.1kbits/s speed=0.462x elapsed=0:00:07.50    frame=  117 fps= 15 q=29.0 size=       0KiB time=00:00:03.83 bitrate=   0.1kbits/s speed=0.479x elapsed=0:00:08.00    frame=  127 fps= 15 q=29.0 size=       0KiB time=00:00:04.16 bitrate=   0.1kbits/s speed=0.49x elapsed=0:00:08.50    frame=  138 fps= 15 q=29.0 size=       0KiB time=00:00:04.53 bitrate=   0.1kbits/s speed=0.504x elapsed=0:00:09.00    frame=  148 fps= 16 q=29.0 size=       0KiB time=00:00:04.86 bitrate=   0.1kbits/s speed=0.512x elapsed=0:00:09.50    frame=  158 fps= 16 q=29.0 size=       0KiB time=00:00:05.20 bitrate=   0.1kbits/s speed=0.52x elapsed=0:00:10.00    frame=  169 fps= 16 q=29.0 size=       0KiB time=00:00:05.56 bitrate=   0.1kbits/s speed=0.53x elapsed=0:00:10.50    frame=  179 fps= 16 q=29.0 size=       0KiB time=00:00:05.90 bitrate=   0.1kbits/s speed=0.536x elapsed=0:00:11.00    frame=  190 fps= 17 q=29.0 size=       0KiB time=00:00:06.26 bitrate=   0.1kbits/s speed=0.545x elapsed=0:00:11.50    frame=  201 fps= 17 q=29.0 size=       0KiB time=00:00:06.63 bitrate=   0.1kbits/s speed=0.553x elapsed=0:00:12.00    frame=  211 fps= 17 q=29.0 size=       0KiB time=00:00:06.96 bitrate=   0.1kbits/s speed=0.557x elapsed=0:00:12.50    frame=  221 fps= 17 q=29.0 size=       0KiB time=00:00:07.33 bitrate=   0.1kbits/s speed=0.564x elapsed=0:00:13.00    frame=  232 fps= 17 q=29.0 size=       0KiB time=00:00:07.66 bitrate=   0.1kbits/s speed=0.568x elapsed=0:00:13.50    frame=  243 fps= 17 q=29.0 size=       0KiB time=00:00:08.03 bitrate=   0.0kbits/s speed=0.574x elapsed=0:00:14.00    frame=  253 fps= 17 q=29.0 size=     256KiB time=00:00:08.36 bitrate= 250.7kbits/s speed=0.577x elapsed=0:00:14.50    frame=  263 fps= 18 q=29.0 size=     256KiB time=00:00:08.70 bitrate= 241.1kbits/s speed=0.58x elapsed=0:00:15.00    frame=  274 fps= 18 q=29.0 size=     256KiB time=00:00:09.06 bitrate= 231.3kbits/s speed=0.585x elapsed=0:00:15.50    frame=  284 fps= 18 q=29.0 size=     256KiB time=00:00:09.40 bitrate= 223.1kbits/s speed=0.587x elapsed=0:00:16.00    frame=  294 fps= 18 q=29.0 size=     256KiB time=00:00:09.73 bitrate= 215.5kbits/s speed=0.59x elapsed=0:00:16.50    frame=  305 fps= 18 q=29.0 size=     256KiB time=00:00:10.10 bitrate= 207.7kbits/s speed=0.594x elapsed=0:00:17.00    frame=  315 fps= 18 q=29.0 size=     256KiB time=00:00:10.43 bitrate= 201.0kbits/s speed=0.596x elapsed=0:00:17.50    frame=  326 fps= 18 q=29.0 size=     256KiB time=00:00:10.80 bitrate= 194.2kbits/s speed= 0.6x elapsed=0:00:18.00    frame=  336 fps= 18 q=29.0 size=     256KiB time=00:00:11.13 bitrate= 188.4kbits/s speed=0.602x elapsed=0:00:18.50    frame=  346 fps= 18 q=29.0 size=     256KiB time=00:00:11.46 bitrate= 182.9kbits/s speed=0.603x elapsed=0:00:19.00    frame=  357 fps= 18 q=29.0 size=     256KiB time=00:00:11.83 bitrate= 177.3kbits/s speed=0.607x elapsed=0:00:19.50    frame=  367 fps= 18 q=29.0 size=     256KiB time=00:00:12.16 bitrate= 172.4kbits/s speed=0.608x elapsed=0:00:20.00    frame=  378 fps= 18 q=29.0 size=     256KiB time=00:00:12.53 bitrate= 167.4kbits/s speed=0.611x elapsed=0:00:20.50    frame=  389 fps= 19 q=29.0 size=     256KiB time=00:00:12.90 bitrate= 162.6kbits/s speed=0.614x elapsed=0:00:21.00    frame=  399 fps= 19 q=29.0 size=     256KiB time=00:00:13.23 bitrate= 158.5kbits/s speed=0.615x elapsed=0:00:21.50    frame=  410 fps= 19 q=29.0 size=     256KiB time=00:00:13.60 bitrate= 154.2kbits/s speed=0.618x elapsed=0:00:22.01    frame=  420 fps= 19 q=29.0 size=     256KiB time=00:00:13.93 bitrate= 150.5kbits/s speed=0.619x elapsed=0:00:22.51    frame=  431 fps= 19 q=29.0 size=     256KiB time=00:00:14.30 bitrate= 146.7kbits/s speed=0.621x elapsed=0:00:23.01    frame=  441 fps= 19 q=29.0 size=     256KiB time=00:00:14.63 bitrate= 143.3kbits/s speed=0.622x elapsed=0:00:23.51    frame=  452 fps= 19 q=29.0 size=     256KiB time=00:00:15.00 bitrate= 139.8kbits/s speed=0.625x elapsed=0:00:24.01    frame=  462 fps= 19 q=29.0 size=     512KiB time=00:00:15.33 bitrate= 273.6kbits/s speed=0.626x elapsed=0:00:24.51    frame=  472 fps= 19 q=29.0 size=     512KiB time=00:00:15.66 bitrate= 267.7kbits/s speed=0.626x elapsed=0:00:25.01    frame=  483 fps= 19 q=29.0 size=     512KiB time=00:00:16.03 bitrate= 261.6kbits/s speed=0.628x elapsed=0:00:25.51    frame=  493 fps= 19 q=29.0 size=     512KiB time=00:00:16.36 bitrate= 256.3kbits/s speed=0.629x elapsed=0:00:26.01    frame=  504 fps= 19 q=29.0 size=     512KiB time=00:00:16.73 bitrate= 250.7kbits/s speed=0.631x elapsed=0:00:26.51    frame=  514 fps= 19 q=29.0 size=     512KiB time=00:00:17.06 bitrate= 245.8kbits/s speed=0.632x elapsed=0:00:27.01    frame=  525 fps= 19 q=29.0 size=     512KiB time=00:00:17.43 bitrate= 240.6kbits/s speed=0.634x elapsed=0:00:27.51    frame=  535 fps= 19 q=29.0 size=     512KiB time=00:00:17.76 bitrate= 236.1kbits/s speed=0.634x elapsed=0:00:28.01    frame=  546 fps= 19 q=29.0 size=     512KiB time=00:00:18.13 bitrate= 231.3kbits/s speed=0.636x elapsed=0:00:28.51    frame=  556 fps= 19 q=29.0 size=     512KiB time=00:00:18.46 bitrate= 227.1kbits/s speed=0.636x elapsed=0:00:29.01    frame=  567 fps= 19 q=29.0 size=     512KiB time=00:00:18.83 bitrate= 222.7kbits/s speed=0.638x elapsed=0:00:29.51    frame=  577 fps= 19 q=29.0 size=     512KiB time=00:00:19.16 bitrate= 218.9kbits/s speed=0.639x elapsed=0:00:30.01    frame=  588 fps= 19 q=29.0 size=     512KiB time=00:00:19.53 bitrate= 214.7kbits/s speed=0.64x elapsed=0:00:30.51    frame=  599 fps= 19 q=29.0 size=     512KiB time=00:00:19.90 bitrate= 210.8kbits/s speed=0.642x elapsed=0:00:31.01    frame=  609 fps= 19 q=29.0 size=     512KiB time=00:00:20.23 bitrate= 207.3kbits/s speed=0.642x elapsed=0:00:31.51    frame=  619 fps= 19 q=29.0 size=     512KiB time=00:00:20.56 bitrate= 204.0kbits/s speed=0.642x elapsed=0:00:32.01    frame=  629 fps= 19 q=29.0 size=     512KiB time=00:00:20.90 bitrate= 200.7kbits/s speed=0.643x elapsed=0:00:32.51    frame=  640 fps= 19 q=29.0 size=     512KiB time=00:00:21.26 bitrate= 197.2kbits/s speed=0.644x elapsed=0:00:33.01    frame=  650 fps= 19 q=29.0 size=     512KiB time=00:00:21.60 bitrate= 194.2kbits/s speed=0.644x elapsed=0:00:33.51    frame=  661 fps= 19 q=29.0 size=     512KiB time=00:00:21.96 bitrate= 191.0kbits/s speed=0.646x elapsed=0:00:34.01    frame=  671 fps= 19 q=29.0 size=     768KiB time=00:00:22.30 bitrate= 282.1kbits/s speed=0.646x elapsed=0:00:34.51    frame=  682 fps= 19 q=29.0 size=     768KiB time=00:00:22.66 bitrate= 277.6kbits/s speed=0.647x elapsed=0:00:35.01    frame=  692 fps= 19 q=29.0 size=     768KiB time=00:00:23.00 bitrate= 273.6kbits/s speed=0.648x elapsed=0:00:35.51    frame=  702 fps= 19 q=29.0 size=     768KiB time=00:00:23.33 bitrate= 269.7kbits/s speed=0.648x elapsed=0:00:36.01    frame=  713 fps= 20 q=29.0 size=     768KiB time=00:00:23.70 bitrate= 265.5kbits/s speed=0.649x elapsed=0:00:36.51    frame=  723 fps= 20 q=29.0 size=     768KiB time=00:00:24.03 bitrate= 261.8kbits/s speed=0.649x elapsed=0:00:37.01    frame=  734 fps= 20 q=29.0 size=     768KiB time=00:00:24.40 bitrate= 257.9kbits/s speed=0.65x elapsed=0:00:37.51    frame=  744 fps= 20 q=29.0 size=     768KiB time=00:00:24.73 bitrate= 254.4kbits/s speed=0.651x elapsed=0:00:38.01    frame=  755 fps= 20 q=29.0 size=     768KiB time=00:00:25.10 bitrate= 250.7kbits/s speed=0.652x elapsed=0:00:38.51    frame=  765 fps= 20 q=29.0 size=     768KiB time=00:00:25.43 bitrate= 247.4kbits/s speed=0.652x elapsed=0:00:39.01    frame=  776 fps= 20 q=29.0 size=     768KiB time=00:00:25.80 bitrate= 243.9kbits/s speed=0.653x elapsed=0:00:39.51    frame=  786 fps= 20 q=29.0 size=     768KiB time=00:00:26.13 bitrate= 240.8kbits/s speed=0.653x elapsed=0:00:40.01    frame=  797 fps= 20 q=29.0 size=     768KiB time=00:00:26.50 bitrate= 237.4kbits/s speed=0.654x elapsed=0:00:40.51    frame=  807 fps= 20 q=29.0 size=     768KiB time=00:00:26.83 bitrate= 234.5kbits/s speed=0.654x elapsed=0:00:41.01    frame=  818 fps= 20 q=29.0 size=     768KiB time=00:00:27.20 bitrate= 231.3kbits/s speed=0.655x elapsed=0:00:41.51    frame=  828 fps= 20 q=29.0 size=     768KiB time=00:00:27.53 bitrate= 228.5kbits/s speed=0.655x elapsed=0:00:42.01    frame=  839 fps= 20 q=29.0 size=     768KiB time=00:00:27.90 bitrate= 225.5kbits/s speed=0.656x elapsed=0:00:42.51    frame=  850 fps= 20 q=29.0 size=     768KiB time=00:00:28.26 bitrate= 222.6kbits/s speed=0.657x elapsed=0:00:43.01    frame=  860 fps= 20 q=29.0 size=     768KiB time=00:00:28.60 bitrate= 220.0kbits/s speed=0.657x elapsed=0:00:43.51    frame=  870 fps= 20 q=29.0 size=     768KiB time=00:00:28.93 bitrate= 217.5kbits/s speed=0.657x elapsed=0:00:44.01    frame=  881 fps= 20 q=29.0 size=     768KiB time=00:00:29.30 bitrate= 214.7kbits/s speed=0.658x elapsed=0:00:44.51    frame=  891 fps= 20 q=29.0 size=     768KiB time=00:00:29.63 bitrate= 212.3kbits/s speed=0.658x elapsed=0:00:45.01    frame=  902 fps= 20 q=29.0 size=    1024KiB time=00:00:30.00 bitrate= 279.6kbits/s speed=0.659x elapsed=0:00:45.51    frame=  912 fps= 20 q=29.0 size=    1024KiB time=00:00:30.33 bitrate= 276.6kbits/s speed=0.659x elapsed=0:00:46.01    frame=  923 fps= 20 q=29.0 size=    1024KiB time=00:00:30.70 bitrate= 273.3kbits/s speed=0.66x elapsed=0:00:46.51    frame=  933 fps= 20 q=29.0 size=    1024KiB time=00:00:31.03 bitrate= 270.3kbits/s speed=0.66x elapsed=0:00:47.01    frame=  944 fps= 20 q=29.0 size=    1024KiB time=00:00:31.40 bitrate= 267.2kbits/s speed=0.661x elapsed=0:00:47.51    frame=  955 fps= 20 q=29.0 size=    1024KiB time=00:00:31.76 bitrate= 264.1kbits/s speed=0.662x elapsed=0:00:48.01    frame=  965 fps= 20 q=29.0 size=    1024KiB time=00:00:32.10 bitrate= 261.3kbits/s speed=0.662x elapsed=0:00:48.51    frame=  975 fps= 20 q=29.0 size=    1024KiB time=00:00:32.43 bitrate= 258.7kbits/s speed=0.662x elapsed=0:00:49.01    frame=  986 fps= 20 q=29.0 size=    1024KiB time=00:00:32.80 bitrate= 255.8kbits/s speed=0.662x elapsed=0:00:49.51    frame=  996 fps= 20 q=29.0 size=    1024KiB time=00:00:33.13 bitrate= 253.2kbits/s speed=0.662x elapsed=0:00:50.01    frame= 1007 fps= 20 q=29.0 size=    1024KiB time=00:00:33.50 bitrate= 250.4kbits/s speed=0.663x elapsed=0:00:50.51    frame= 1017 fps= 20 q=29.0 size=    1024KiB time=00:00:33.83 bitrate= 248.0kbits/s speed=0.663x elapsed=0:00:51.01    frame= 1028 fps= 20 q=29.0 size=    1024KiB time=00:00:34.20 bitrate= 245.3kbits/s speed=0.664x elapsed=0:00:51.51    frame= 1039 fps= 20 q=29.0 size=    1024KiB time=00:00:34.56 bitrate= 242.7kbits/s speed=0.664x elapsed=0:00:52.01    frame= 1049 fps= 20 q=29.0 size=    1024KiB time=00:00:34.90 bitrate= 240.4kbits/s speed=0.665x elapsed=0:00:52.51    frame= 1060 fps= 20 q=29.0 size=    1024KiB time=00:00:35.26 bitrate= 237.9kbits/s speed=0.665x elapsed=0:00:53.01    frame= 1070 fps= 20 q=29.0 size=    1024KiB time=00:00:35.60 bitrate= 235.6kbits/s speed=0.665x elapsed=0:00:53.52    frame= 1081 fps= 20 q=29.0 size=    1024KiB time=00:00:35.96 bitrate= 233.2kbits/s speed=0.666x elapsed=0:00:54.02    frame= 1091 fps= 20 q=29.0 size=    1280KiB time=00:00:36.30 bitrate= 288.9kbits/s speed=0.666x elapsed=0:00:54.52    frame= 1102 fps= 20 q=29.0 size=    1280KiB time=00:00:36.66 bitrate= 286.0kbits/s speed=0.666x elapsed=0:00:55.02    [mp4 @ 0x5576ac314d40] Starting second pass: moving the moov atom to the beginning of the file
-[out#0/mp4 @ 0x5576ac27ae40] video:721KiB audio:606KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 3.204496%
-frame= 1155 fps= 21 q=-1.0 Lsize=    1370KiB time=00:00:38.43 bitrate= 292.1kbits/s speed=0.694x elapsed=0:00:55.37    
-[libx264 @ 0x5576ac315240] frame I:5     Avg QP:11.98  size: 20029
-[libx264 @ 0x5576ac315240] frame P:329   Avg QP:14.82  size:  1282
-[libx264 @ 0x5576ac315240] frame B:821   Avg QP:15.36  size:   263
-[libx264 @ 0x5576ac315240] consecutive B-frames:  3.4%  3.3%  6.8% 86.6%
-[libx264 @ 0x5576ac315240] mb I  I16..4: 42.4% 51.3%  6.2%
-[libx264 @ 0x5576ac315240] mb P  I16..4:  1.9%  1.9%  0.1%  P16..4:  2.3%  0.3%  0.1%  0.0%  0.0%    skip:93.3%
-[libx264 @ 0x5576ac315240] mb B  I16..4:  0.2%  0.1%  0.0%  B16..8:  1.6%  0.0%  0.0%  direct: 0.1%  skip:98.0%  L0:48.4% L1:50.0% BI: 1.6%
-[libx264 @ 0x5576ac315240] 8x8 transform intra:47.7% inter:73.3%
-[libx264 @ 0x5576ac315240] coded y,uvDC,uvAC intra: 5.4% 2.8% 1.2% inter: 0.1% 0.3% 0.0%
-[libx264 @ 0x5576ac315240] i16 v,h,dc,p: 31% 40%  2% 28%
-[libx264 @ 0x5576ac315240] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 26% 26% 42%  1%  1%  1%  2%  0%  1%
-[libx264 @ 0x5576ac315240] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 33% 26% 18%  3%  5%  3%  5%  3%  4%
-[libx264 @ 0x5576ac315240] i8c dc,h,v,p: 89%  9%  2%  0%
-[libx264 @ 0x5576ac315240] Weighted P-Frames: Y:5.2% UV:2.7%
-[libx264 @ 0x5576ac315240] ref P L0: 80.1%  3.4% 12.2%  3.3%  0.9%
-[libx264 @ 0x5576ac315240] ref B L0: 54.6% 43.9%  1.6%
-[libx264 @ 0x5576ac315240] ref B L1: 96.4%  3.6%
-[libx264 @ 0x5576ac315240] kb/s:153.35
-[aac @ 0x5576ac289e40] Qavg: 327.640
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.00    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.50    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:02.00    frame=    2 fps=0.8 q=29.0 size=       0KiB time=00:00:00.00 bitrate=N/A speed=   0x elapsed=0:00:02.50    frame=   13 fps=4.3 q=29.0 size=       0KiB time=00:00:00.36 bitrate=   1.0kbits/s speed=0.122x elapsed=0:00:03.00    frame=   23 fps=6.6 q=29.0 size=       0KiB time=00:00:00.70 bitrate=   0.5kbits/s speed= 0.2x elapsed=0:00:03.50    frame=   33 fps=8.2 q=29.0 size=       0KiB time=00:00:01.03 bitrate=   0.4kbits/s speed=0.258x elapsed=0:00:04.00    frame=   44 fps=9.8 q=29.0 size=       0KiB time=00:00:01.40 bitrate=   0.3kbits/s speed=0.311x elapsed=0:00:04.50    frame=   54 fps= 11 q=29.0 size=       0KiB time=00:00:01.73 bitrate=   0.2kbits/s speed=0.347x elapsed=0:00:05.00    frame=   65 fps= 12 q=29.0 size=       0KiB time=00:00:02.10 bitrate=   0.2kbits/s speed=0.382x elapsed=0:00:05.50    frame=   75 fps= 12 q=29.0 size=       0KiB time=00:00:02.43 bitrate=   0.2kbits/s speed=0.405x elapsed=0:00:06.00    frame=   86 fps= 13 q=29.0 size=       0KiB time=00:00:02.80 bitrate=   0.1kbits/s speed=0.431x elapsed=0:00:06.50    frame=   96 fps= 14 q=29.0 size=       0KiB time=00:00:03.13 bitrate=   0.1kbits/s speed=0.447x elapsed=0:00:07.00    frame=  106 fps= 14 q=29.0 size=       0KiB time=00:00:03.46 bitrate=   0.1kbits/s speed=0.462x elapsed=0:00:07.50    frame=  117 fps= 15 q=29.0 size=       0KiB time=00:00:03.83 bitrate=   0.1kbits/s speed=0.479x elapsed=0:00:08.00    frame=  127 fps= 15 q=29.0 size=       0KiB time=00:00:04.16 bitrate=   0.1kbits/s speed=0.49x elapsed=0:00:08.50    frame=  138 fps= 15 q=29.0 size=       0KiB time=00:00:04.53 bitrate=   0.1kbits/s speed=0.504x elapsed=0:00:09.00    frame=  148 fps= 16 q=29.0 size=       0KiB time=00:00:04.86 bitrate=   0.1kbits/s speed=0.512x elapsed=0:00:09.50    frame=  159 fps= 16 q=29.0 size=       0KiB time=00:00:05.23 bitrate=   0.1kbits/s speed=0.523x elapsed=0:00:10.00    frame=  169 fps= 16 q=29.0 size=       0KiB time=00:00:05.56 bitrate=   0.1kbits/s speed=0.53x elapsed=0:00:10.50    frame=  180 fps= 16 q=29.0 size=       0KiB time=00:00:05.93 bitrate=   0.1kbits/s speed=0.539x elapsed=0:00:11.00    frame=  190 fps= 17 q=29.0 size=       0KiB time=00:00:06.26 bitrate=   0.1kbits/s speed=0.545x elapsed=0:00:11.50    frame=  201 fps= 17 q=29.0 size=       0KiB time=00:00:06.63 bitrate=   0.1kbits/s speed=0.553x elapsed=0:00:12.00    frame=  211 fps= 17 q=29.0 size=       0KiB time=00:00:06.96 bitrate=   0.1kbits/s speed=0.557x elapsed=0:00:12.50    frame=  222 fps= 17 q=29.0 size=       0KiB time=00:00:07.33 bitrate=   0.1kbits/s speed=0.564x elapsed=0:00:13.00    frame=  233 fps= 17 q=29.0 size=       0KiB time=00:00:07.70 bitrate=   0.0kbits/s speed=0.57x elapsed=0:00:13.50    frame=  243 fps= 17 q=29.0 size=       0KiB time=00:00:08.03 bitrate=   0.0kbits/s speed=0.574x elapsed=0:00:14.00    frame=  254 fps= 18 q=29.0 size=     256KiB time=00:00:08.40 bitrate= 249.7kbits/s speed=0.579x elapsed=0:00:14.50    frame=  265 fps= 18 q=29.0 size=     256KiB time=00:00:08.76 bitrate= 239.3kbits/s speed=0.584x elapsed=0:00:15.00    frame=  275 fps= 18 q=29.0 size=     256KiB time=00:00:09.10 bitrate= 230.5kbits/s speed=0.587x elapsed=0:00:15.50    frame=  285 fps= 18 q=29.0 size=     256KiB time=00:00:09.43 bitrate= 222.4kbits/s speed=0.589x elapsed=0:00:16.00    frame=  296 fps= 18 q=29.0 size=     256KiB time=00:00:09.80 bitrate= 214.0kbits/s speed=0.594x elapsed=0:00:16.50    frame=  307 fps= 18 q=29.0 size=     256KiB time=00:00:10.16 bitrate= 206.3kbits/s speed=0.598x elapsed=0:00:17.00    frame=  317 fps= 18 q=29.0 size=     256KiB time=00:00:10.50 bitrate= 199.8kbits/s speed= 0.6x elapsed=0:00:17.50    frame=  327 fps= 18 q=29.0 size=     256KiB time=00:00:10.83 bitrate= 193.6kbits/s speed=0.602x elapsed=0:00:18.00    frame=  337 fps= 18 q=29.0 size=     256KiB time=00:00:11.16 bitrate= 187.8kbits/s speed=0.603x elapsed=0:00:18.50    frame=  347 fps= 18 q=29.0 size=     256KiB time=00:00:11.50 bitrate= 182.4kbits/s speed=0.605x elapsed=0:00:19.00    frame=  358 fps= 18 q=29.0 size=     256KiB time=00:00:11.86 bitrate= 176.8kbits/s speed=0.608x elapsed=0:00:19.50    frame=  368 fps= 18 q=29.0 size=     256KiB time=00:00:12.20 bitrate= 171.9kbits/s speed=0.61x elapsed=0:00:20.00    frame=  378 fps= 18 q=29.0 size=     256KiB time=00:00:12.53 bitrate= 167.4kbits/s speed=0.611x elapsed=0:00:20.50    frame=  389 fps= 19 q=29.0 size=     256KiB time=00:00:12.90 bitrate= 162.6kbits/s speed=0.614x elapsed=0:00:21.00    frame=  399 fps= 19 q=29.0 size=     256KiB time=00:00:13.23 bitrate= 158.5kbits/s speed=0.615x elapsed=0:00:21.50    frame=  410 fps= 19 q=29.0 size=     256KiB time=00:00:13.60 bitrate= 154.2kbits/s speed=0.618x elapsed=0:00:22.00    frame=  420 fps= 19 q=29.0 size=     256KiB time=00:00:13.93 bitrate= 150.5kbits/s speed=0.619x elapsed=0:00:22.50    frame=  431 fps= 19 q=29.0 size=     256KiB time=00:00:14.30 bitrate= 146.7kbits/s speed=0.622x elapsed=0:00:23.00    frame=  441 fps= 19 q=29.0 size=     256KiB time=00:00:14.63 bitrate= 143.3kbits/s speed=0.623x elapsed=0:00:23.50    frame=  451 fps= 19 q=29.0 size=     256KiB time=00:00:14.96 bitrate= 140.1kbits/s speed=0.623x elapsed=0:00:24.00    frame=  461 fps= 19 q=29.0 size=     512KiB time=00:00:15.30 bitrate= 274.2kbits/s speed=0.624x elapsed=0:00:24.50    frame=  472 fps= 19 q=29.0 size=     512KiB time=00:00:15.66 bitrate= 267.7kbits/s speed=0.626x elapsed=0:00:25.00    frame=  482 fps= 19 q=29.0 size=     512KiB time=00:00:16.00 bitrate= 262.2kbits/s speed=0.627x elapsed=0:00:25.50    frame=  493 fps= 19 q=29.0 size=     512KiB time=00:00:16.36 bitrate= 256.3kbits/s speed=0.629x elapsed=0:00:26.00    frame=  503 fps= 19 q=29.0 size=     512KiB time=00:00:16.70 bitrate= 251.2kbits/s speed=0.63x elapsed=0:00:26.50    frame=  513 fps= 19 q=29.0 size=     512KiB time=00:00:17.03 bitrate= 246.3kbits/s speed=0.631x elapsed=0:00:27.00    frame=  524 fps= 19 q=29.0 size=     512KiB time=00:00:17.40 bitrate= 241.1kbits/s speed=0.633x elapsed=0:00:27.50    frame=  534 fps= 19 q=29.0 size=     512KiB time=00:00:17.73 bitrate= 236.5kbits/s speed=0.633x elapsed=0:00:28.00    frame=  545 fps= 19 q=29.0 size=     512KiB time=00:00:18.10 bitrate= 231.8kbits/s speed=0.635x elapsed=0:00:28.50    frame=  555 fps= 19 q=29.0 size=     512KiB time=00:00:18.43 bitrate= 227.6kbits/s speed=0.635x elapsed=0:00:29.00    frame=  566 fps= 19 q=29.0 size=     512KiB time=00:00:18.80 bitrate= 223.1kbits/s speed=0.637x elapsed=0:00:29.50    frame=  576 fps= 19 q=29.0 size=     512KiB time=00:00:19.13 bitrate= 219.2kbits/s speed=0.638x elapsed=0:00:30.00    frame=  587 fps= 19 q=29.0 size=     512KiB time=00:00:19.50 bitrate= 215.1kbits/s speed=0.639x elapsed=0:00:30.50    frame=  597 fps= 19 q=29.0 size=     512KiB time=00:00:19.83 bitrate= 211.5kbits/s speed=0.64x elapsed=0:00:31.00    frame=  608 fps= 19 q=29.0 size=     512KiB time=00:00:20.20 bitrate= 207.7kbits/s speed=0.641x elapsed=0:00:31.50    frame=  618 fps= 19 q=29.0 size=     512KiB time=00:00:20.53 bitrate= 204.3kbits/s speed=0.641x elapsed=0:00:32.00    frame=  628 fps= 19 q=29.0 size=     512KiB time=00:00:20.86 bitrate= 201.0kbits/s speed=0.642x elapsed=0:00:32.50    frame=  638 fps= 19 q=29.0 size=     512KiB time=00:00:21.20 bitrate= 197.9kbits/s speed=0.642x elapsed=0:00:33.00    frame=  649 fps= 19 q=29.0 size=     512KiB time=00:00:21.56 bitrate= 194.5kbits/s speed=0.644x elapsed=0:00:33.50    frame=  660 fps= 19 q=29.0 size=     512KiB time=00:00:21.93 bitrate= 191.2kbits/s speed=0.645x elapsed=0:00:34.00    frame=  670 fps= 19 q=29.0 size=     768KiB time=00:00:22.26 bitrate= 282.6kbits/s speed=0.645x elapsed=0:00:34.50    frame=  681 fps= 19 q=29.0 size=     768KiB time=00:00:22.63 bitrate= 278.0kbits/s speed=0.646x elapsed=0:00:35.00    frame=  691 fps= 19 q=29.0 size=     768KiB time=00:00:22.96 bitrate= 274.0kbits/s speed=0.647x elapsed=0:00:35.50    frame=  702 fps= 19 q=29.0 size=     768KiB time=00:00:23.33 bitrate= 269.7kbits/s speed=0.648x elapsed=0:00:36.00    frame=  712 fps= 20 q=29.0 size=     768KiB time=00:00:23.66 bitrate= 265.9kbits/s speed=0.648x elapsed=0:00:36.50    frame=  722 fps= 20 q=29.0 size=     768KiB time=00:00:24.00 bitrate= 262.2kbits/s speed=0.648x elapsed=0:00:37.01    frame=  733 fps= 20 q=29.0 size=     768KiB time=00:00:24.36 bitrate= 258.2kbits/s speed=0.65x elapsed=0:00:37.51    frame=  743 fps= 20 q=29.0 size=     768KiB time=00:00:24.70 bitrate= 254.7kbits/s speed=0.65x elapsed=0:00:38.01    frame=  754 fps= 20 q=29.0 size=     768KiB time=00:00:25.06 bitrate= 251.0kbits/s speed=0.651x elapsed=0:00:38.51    frame=  764 fps= 20 q=29.0 size=     768KiB time=00:00:25.40 bitrate= 247.7kbits/s speed=0.651x elapsed=0:00:39.01    frame=  774 fps= 20 q=29.0 size=     768KiB time=00:00:25.73 bitrate= 244.5kbits/s speed=0.651x elapsed=0:00:39.51    frame=  785 fps= 20 q=29.0 size=     768KiB time=00:00:26.10 bitrate= 241.1kbits/s speed=0.652x elapsed=0:00:40.01    frame=  795 fps= 20 q=29.0 size=     768KiB time=00:00:26.46 bitrate= 237.7kbits/s speed=0.653x elapsed=0:00:40.51    frame=  806 fps= 20 q=29.0 size=     768KiB time=00:00:26.80 bitrate= 234.8kbits/s speed=0.653x elapsed=0:00:41.01    frame=  816 fps= 20 q=29.0 size=     768KiB time=00:00:27.13 bitrate= 231.9kbits/s speed=0.654x elapsed=0:00:41.51    frame=  827 fps= 20 q=29.0 size=     768KiB time=00:00:27.50 bitrate= 228.8kbits/s speed=0.655x elapsed=0:00:42.01    frame=  837 fps= 20 q=29.0 size=     768KiB time=00:00:27.83 bitrate= 226.1kbits/s speed=0.655x elapsed=0:00:42.51    frame=  848 fps= 20 q=29.0 size=     768KiB time=00:00:28.20 bitrate= 223.1kbits/s speed=0.656x elapsed=0:00:43.01    frame=  858 fps= 20 q=29.0 size=     768KiB time=00:00:28.53 bitrate= 220.5kbits/s speed=0.656x elapsed=0:00:43.51    frame=  869 fps= 20 q=29.0 size=     768KiB time=00:00:28.90 bitrate= 217.7kbits/s speed=0.657x elapsed=0:00:44.01    frame=  879 fps= 20 q=29.0 size=     768KiB time=00:00:29.23 bitrate= 215.2kbits/s speed=0.657x elapsed=0:00:44.51    frame=  889 fps= 20 q=29.0 size=     768KiB time=00:00:29.56 bitrate= 212.8kbits/s speed=0.657x elapsed=0:00:45.01    frame=  900 fps= 20 q=29.0 size=    1024KiB time=00:00:29.93 bitrate= 280.3kbits/s speed=0.658x elapsed=0:00:45.51    frame=  910 fps= 20 q=29.0 size=    1024KiB time=00:00:30.26 bitrate= 277.2kbits/s speed=0.658x elapsed=0:00:46.01    frame=  921 fps= 20 q=29.0 size=    1024KiB time=00:00:30.63 bitrate= 273.9kbits/s speed=0.659x elapsed=0:00:46.51    frame=  932 fps= 20 q=29.0 size=    1024KiB time=00:00:31.00 bitrate= 270.6kbits/s speed=0.659x elapsed=0:00:47.01    frame=  942 fps= 20 q=29.0 size=    1024KiB time=00:00:31.33 bitrate= 267.7kbits/s speed=0.659x elapsed=0:00:47.51    frame=  952 fps= 20 q=29.0 size=    1024KiB time=00:00:31.66 bitrate= 264.9kbits/s speed=0.659x elapsed=0:00:48.01    frame=  963 fps= 20 q=29.0 size=    1024KiB time=00:00:32.03 bitrate= 261.9kbits/s speed=0.66x elapsed=0:00:48.51    frame=  973 fps= 20 q=29.0 size=    1024KiB time=00:00:32.36 bitrate= 259.2kbits/s speed=0.66x elapsed=0:00:49.01    frame=  983 fps= 20 q=29.0 size=    1024KiB time=00:00:32.70 bitrate= 256.5kbits/s speed=0.66x elapsed=0:00:49.51    frame=  993 fps= 20 q=29.0 size=    1024KiB time=00:00:33.03 bitrate= 254.0kbits/s speed=0.66x elapsed=0:00:50.01    frame= 1003 fps= 20 q=29.0 size=    1024KiB time=00:00:33.36 bitrate= 251.4kbits/s speed=0.661x elapsed=0:00:50.51    frame= 1014 fps= 20 q=29.0 size=    1024KiB time=00:00:33.73 bitrate= 248.7kbits/s speed=0.661x elapsed=0:00:51.01    frame= 1024 fps= 20 q=29.0 size=    1024KiB time=00:00:34.06 bitrate= 246.3kbits/s speed=0.661x elapsed=0:00:51.51    frame= 1034 fps= 20 q=29.0 size=    1024KiB time=00:00:34.40 bitrate= 243.9kbits/s speed=0.661x elapsed=0:00:52.01    frame= 1044 fps= 20 q=29.0 size=    1024KiB time=00:00:34.73 bitrate= 241.5kbits/s speed=0.661x elapsed=0:00:52.52    frame= 1055 fps= 20 q=29.0 size=    1024KiB time=00:00:35.10 bitrate= 239.0kbits/s speed=0.662x elapsed=0:00:53.02    frame= 1066 fps= 20 q=29.0 size=    1024KiB time=00:00:35.46 bitrate= 236.5kbits/s speed=0.663x elapsed=0:00:53.52    frame= 1076 fps= 20 q=29.0 size=    1024KiB time=00:00:35.80 bitrate= 234.3kbits/s speed=0.663x elapsed=0:00:54.02    frame= 1087 fps= 20 q=29.0 size=    1280KiB time=00:00:36.16 bitrate= 289.9kbits/s speed=0.663x elapsed=0:00:54.52    frame= 1097 fps= 20 q=29.0 size=    1280KiB time=00:00:36.50 bitrate= 287.3kbits/s speed=0.663x elapsed=0:00:55.02    frame= 1138 fps= 20 q=29.0 size=    1280KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:55.52    [mp4 @ 0x557e14f34d40] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 0x557e14e9ae40] video:721KiB audio:606KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 3.204496%
+frame= 1155 fps= 21 q=-1.0 Lsize=    1370KiB time=00:00:38.43 bitrate= 292.1kbits/s speed=0.691x elapsed=0:00:55.59    
+[libx264 @ 0x557e14f35240] frame I:5     Avg QP:11.98  size: 20029
+[libx264 @ 0x557e14f35240] frame P:329   Avg QP:14.82  size:  1282
+[libx264 @ 0x557e14f35240] frame B:821   Avg QP:15.36  size:   263
+[libx264 @ 0x557e14f35240] consecutive B-frames:  3.4%  3.3%  6.8% 86.6%
+[libx264 @ 0x557e14f35240] mb I  I16..4: 42.4% 51.3%  6.2%
+[libx264 @ 0x557e14f35240] mb P  I16..4:  1.9%  1.9%  0.1%  P16..4:  2.3%  0.3%  0.1%  0.0%  0.0%    skip:93.3%
+[libx264 @ 0x557e14f35240] mb B  I16..4:  0.2%  0.1%  0.0%  B16..8:  1.6%  0.0%  0.0%  direct: 0.1%  skip:98.0%  L0:48.4% L1:50.0% BI: 1.6%
+[libx264 @ 0x557e14f35240] 8x8 transform intra:47.7% inter:73.3%
+[libx264 @ 0x557e14f35240] coded y,uvDC,uvAC intra: 5.4% 2.8% 1.2% inter: 0.1% 0.3% 0.0%
+[libx264 @ 0x557e14f35240] i16 v,h,dc,p: 31% 40%  2% 28%
+[libx264 @ 0x557e14f35240] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 26% 26% 42%  1%  1%  1%  2%  0%  1%
+[libx264 @ 0x557e14f35240] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 33% 26% 18%  3%  5%  3%  5%  3%  4%
+[libx264 @ 0x557e14f35240] i8c dc,h,v,p: 89%  9%  2%  0%
+[libx264 @ 0x557e14f35240] Weighted P-Frames: Y:5.2% UV:2.7%
+[libx264 @ 0x557e14f35240] ref P L0: 80.1%  3.4% 12.2%  3.3%  0.9%
+[libx264 @ 0x557e14f35240] ref B L0: 54.6% 43.9%  1.6%
+[libx264 @ 0x557e14f35240] ref B L1: 96.4%  3.6%
+[libx264 @ 0x557e14f35240] kb/s:153.35
+[aac @ 0x557e14ea9e40] Qavg: 327.640
 [intro] $ /usr/bin/ffmpeg -y -ss 31.0 -i /home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation-with-audio.mp4 -frames:v 1 -vf scale=1280:-2 -c:v libwebp -quality 82 /home/runner/work/math-teach-skill/math-teach-skill/out/poster.webp
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
@@ -7468,8 +7468,8 @@ Output #0, webp, to '/home/runner/work/math-teach-skill/math-teach-skill/out/pos
       encoder         : Lavc62.11.100 libwebp
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[out#0/webp @ 0x562204647c00] video:16KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
-frame=    1 fps=0.0 q=-0.0 Lsize=      16KiB time=00:00:00.06 bitrate=1995.4kbits/s speed= 0.6x elapsed=0:00:00.11    
+[out#0/webp @ 0x5642b56bdc00] video:16KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
+frame=    1 fps=0.0 q=-0.0 Lsize=      16KiB time=00:00:00.06 bitrate=1995.4kbits/s speed=0.586x elapsed=0:00:00.11    
 [intro] $ /usr/bin/ffmpeg -y -ss 31.0 -i /home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation-vertical.mp4 -frames:v 1 -vf scale=720:-2 -c:v libwebp -quality 82 /home/runner/work/math-teach-skill/math-teach-skill/out/poster-vertical.webp
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
@@ -7513,8 +7513,8 @@ Output #0, webp, to '/home/runner/work/math-teach-skill/math-teach-skill/out/pos
       encoder         : Lavc62.11.100 libwebp
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[out#0/webp @ 0x55933a5b60c0] video:11KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
-frame=    1 fps=0.0 q=-0.0 Lsize=      11KiB time=00:00:00.03 bitrate=2744.7kbits/s speed=0.127x elapsed=0:00:00.26    
+[out#0/webp @ 0x5557c471b0c0] video:11KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
+frame=    1 fps=0.0 q=-0.0 Lsize=      11KiB time=00:00:00.03 bitrate=2744.7kbits/s speed=0.125x elapsed=0:00:00.26    
 [intro] زیرنویس نوشته شد: /home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation.fa.vtt
 [intro] $ /usr/bin/ffmpeg -y -ss 4.54 -i /home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation-with-audio.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-1.png
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
@@ -7558,10 +7558,10 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x561f05981400] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-1.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x561f05981400] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x561f059debc0] video:97KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.03 bitrate=N/A dup=1 drop=0 speed=0.34x elapsed=0:00:00.09    
+[image2 @ 0x55e47cefc400] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-1.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x55e47cefc400] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x55e47cf59bc0] video:97KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.03 bitrate=N/A dup=1 drop=0 speed=0.322x elapsed=0:00:00.10    
 [intro] $ /usr/bin/ffmpeg -y -ss 11.88 -i /home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation-with-audio.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-2.png
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
@@ -7604,10 +7604,10 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x5584762db400] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-2.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x5584762db400] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x558476338bc0] video:71KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.03 bitrate=N/A dup=1 drop=0 speed=0.608x elapsed=0:00:00.05    
+[image2 @ 0x5643bb7ca400] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-2.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x5643bb7ca400] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x5643bb827bc0] video:71KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.03 bitrate=N/A dup=1 drop=0 speed=0.613x elapsed=0:00:00.05    
 [intro] $ /usr/bin/ffmpeg -y -ss 17.48 -i /home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation-with-audio.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-3.png
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
@@ -7650,10 +7650,10 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x55817cea8400] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-3.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x55817cea8400] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x55817cf05bc0] video:67KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.03 bitrate=N/A speed=0.642x elapsed=0:00:00.05    
+[image2 @ 0x563a9a448400] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-3.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x563a9a448400] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x563a9a4a5bc0] video:67KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.03 bitrate=N/A speed=0.579x elapsed=0:00:00.05    
 [intro] $ /usr/bin/ffmpeg -y -ss 23.35 -i /home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation-with-audio.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-4.png
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
@@ -7696,10 +7696,10 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x55862f9e5400] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-4.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x55862f9e5400] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x55862fa42bc0] video:71KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.03 bitrate=N/A speed=0.532x elapsed=0:00:00.06    
+[image2 @ 0x55918cd90400] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-4.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x55918cd90400] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x55918cdedbc0] video:71KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.03 bitrate=N/A speed=0.502x elapsed=0:00:00.06    
 [intro] $ /usr/bin/ffmpeg -y -ss 29.22 -i /home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation-with-audio.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-5.png
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
@@ -7742,10 +7742,10 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x561d64015400] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-5.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x561d64015400] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x561d64072bc0] video:61KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.03 bitrate=N/A speed=0.655x elapsed=0:00:00.05    
+[image2 @ 0x55b7902f2400] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-5.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x55b7902f2400] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x55b79034fbc0] video:61KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.03 bitrate=N/A speed=0.665x elapsed=0:00:00.05    
 [intro] $ /usr/bin/ffmpeg -y -ss 34.97 -i /home/runner/work/math-teach-skill/math-teach-skill/out/hesaban1-final-roots-equation-with-audio.mp4 -frames:v 1 -vf scale=960:-2 /home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-6.png
 ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
   built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
@@ -7788,10 +7788,10 @@ Output #0, image2, to '/home/runner/work/math-teach-skill/math-teach-skill/out/s
       encoder         : Lavc62.11.100 png
       handler_name    : VideoHandler
       vendor_id       : [0][0][0][0]
-[image2 @ 0x55613e962400] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-6.png' does not contain an image sequence pattern or a pattern is invalid.
-[image2 @ 0x55613e962400] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
-[out#0/image2 @ 0x55613e9bfbc0] video:93KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.03 bitrate=N/A dup=1 drop=0 speed=0.516x elapsed=0:00:00.06    
+[image2 @ 0x564844bce400] The specified filename '/home/runner/work/math-teach-skill/math-teach-skill/out/storyboard/scene-6.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x564844bce400] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x564844c2bbc0] video:93KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.03 bitrate=N/A dup=1 drop=0 speed=0.51x elapsed=0:00:00.06    
 [intro] 6 فریم استوری‌بورد ساخته شد
 [intro] {"engine": "audio8", "voice": "voice1", "voice_label": "audio8:voice1", "total_seconds": 38.491862, "planned_seconds": 37.933, "rendered_seconds": 38.491862, "poster_at": 31.0, "files": {"hesaban1-final-roots-equation.mp4": 1755.5, "hesaban1-final-roots-equation.webm": 3305.1, "hesaban1-final-roots-equation-vertical.mp4": 1370.3, "poster.webp": 16.2}, "narration_seconds": {"s1": 0.0, "s2": 0.0, "s3": 0.0, "s4": 0.0, "s5": 0.0, "s6": 0.0}, "missing_narration": ["s1", "s2", "s3", "s4", "s5", "s6"]}
 [intro] [warn] این خطوط گویندگی ندارند: s1, s2, s3, s4, s5, s6
