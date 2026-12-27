@@ -32,8 +32,10 @@ on:
 permissions:
   contents: write
 
+# هر درس گروه هم‌زمانی خودش را دارد تا چند ویدیو بتوانند هم‌زمان رندر شوند
+# (رندرهای هم‌زمانِ یک درس پشت سر هم صف می‌کشند، ولی درس‌های مختلف موازی‌اند).
 concurrency:
-  group: render-lesson-${{ github.ref }}
+  group: render-lesson-${{ github.ref }}-${{ inputs.slug || github.run_id }}
   cancel-in-progress: false
 
 jobs:
