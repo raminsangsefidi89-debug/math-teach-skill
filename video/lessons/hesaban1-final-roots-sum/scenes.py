@@ -218,7 +218,7 @@ class RootsSum(Scene):
         badge.move_to(np.array([0.0, 2.2, 0.0]))
         title = fit(fa_text("مجموع ریشه‌های معادلهٔ درجه دوم", size=60, color=INK, weight="BOLD"), 11.0)
         title.next_to(badge, DOWN, buff=0.45)
-        question = fit(fa_text("مجموع ریشه‌های 4x² − 3x − 7 = 0 برابر −4/3 است؟", size=31, color=TEAL), 10.4)
+        question = fit(fa_text("آیا مجموع ریشه‌های معادلهٔ 4x² − 3x − 7 = 0 برابر منهای چهار سوم است؟", size=31, color=TEAL), 10.4)
         question.next_to(title, DOWN, buff=0.5)
         rule = Line(LEFT * 3.2, RIGHT * 3.2, color=GOLD, stroke_width=5)
         rule.next_to(question, DOWN, buff=0.45)
@@ -307,7 +307,7 @@ class RootsSum(Scene):
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
         head = self.heading("پس گزارهٔ آزمون…", y=3.15)
 
-        answer = fit(fa_text("گزاره نادرست است؛ مجموع ریشه‌ها ۳/۴ است", size=44, color=CREAM, weight="BOLD"), 9.4)
+        answer = fit(fa_text("گزاره نادرست است؛ مجموع ریشه‌ها سه چهارم است", size=44, color=CREAM, weight="BOLD"), 9.4)
         answer_box = card(answer.width + 1.2, answer.height + 0.75, TEAL, 0.96)
         answer_box.move_to(np.array([0.0, 0.9, 0.0]))
         answer.move_to(answer_box.get_center())
