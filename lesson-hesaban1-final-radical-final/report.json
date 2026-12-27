@@ -1,0 +1,24 @@
+{
+  "engine": "chatterbox",
+  "voice": "voice1",
+  "voice_label": "chatterbox:voice1",
+  "total_seconds": 50.493164,
+  "planned_seconds": 49.99,
+  "rendered_seconds": 50.493164,
+  "poster_at": 41.5,
+  "files": {
+    "hesaban1-final-radical.mp4": 2335.8,
+    "hesaban1-final-radical.webm": 4485.2,
+    "hesaban1-final-radical-vertical.mp4": 1845.0,
+    "poster.webp": 19.8
+  },
+  "narration_seconds": {
+    "s1": 9.49,
+    "s2": 7.838,
+    "s3": 8.048,
+    "s4": 6.1,
+    "s5": 8.272,
+    "s6": 5.642
+  },
+  "missing_narration": []
+}
