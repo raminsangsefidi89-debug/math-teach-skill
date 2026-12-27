@@ -230,6 +230,7 @@ class HalfLife(Scene):
             numbers.add(label)
         bars.arrange(RIGHT, buff=0.2)
         bars.move_to(np.array([0.0, 0.35, 0.0]))
+        bars.align_to(np.array([0.0, -1.45, 0.0]), DOWN)
         for index, bar in enumerate(bars):
             numbers[index].next_to(bar, DOWN, buff=0.14)
         return bars, numbers
@@ -418,15 +419,15 @@ class HalfLife(Scene):
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
 
         heading = fit(fa_text("همان جواب، این‌بار با فرمول", size=40, color=INK, weight="BOLD"), 10.6)
-        heading.move_to(np.array([0.0, 3.15, 0.0]))
+        heading.move_to(np.array([0.0, 3.3, 0.0]))
         self.anim(FadeIn(heading, shift=DOWN * 0.2), run_time=0.6)
 
         formula = MathTex(
             r"m = a_1 \left(\tfrac{1}{2}\right)^{\,t / T}",
             font_size=58, color=INK,
         )
-        fit(formula, 7.4)
-        formula.move_to(np.array([0.0, 1.85, 0.0]))
+        fit(formula, 7.0)
+        formula.move_to(np.array([0.0, 1.95, 0.0]))
         formula_box = card(formula.width + 1.2, formula.height + 0.62, CREAM, 0.95, TEAL)
         formula_box.move_to(formula.get_center())
         self.anim(Create(formula_box), run_time=0.5)
@@ -438,23 +439,20 @@ class HalfLife(Scene):
             font_size=46, color=TEAL,
         )
         fit(plug, 10.4)
-        plug.move_to(np.array([0.0, 0.45, 0.0]))
+        plug.move_to(np.array([0.0, 0.6, 0.0]))
         self.anim(Write(plug), run_time=0.9)
 
-        warn = fit(
-            fa_text("اگر توان ۹ بنویسیم، جواب ۰٫۲۵ می‌شود؛ دو برابرِ جواب درست.", size=26, color=RED),
-            10.0,
+        warnings = VGroup(
+            fa_text("اشتباه رایج: توان ۹ به‌جای ۱۰", size=27, color=RED, weight="BOLD"),
+            fa_text("جواب ۰٫۲۵ می‌شود، یعنی دو برابر جواب درست.", size=27, color=RED),
+            fa_text("واحد را جا نگذاریم: میلی‌گرم، نه گرم.", size=27, color=SIENNA),
         )
-        warn.move_to(np.array([0.0, -0.95, 0.0]))
-        unit = fit(
-            fa_text("واحد را هم جا نگذاریم: ۰٫۱۲۵ میلی‌گرم، نه گرم.", size=26, color=SIENNA),
-            10.0,
-        )
-        unit.move_to(np.array([0.0, -1.65, 0.0]))
-        self.anim(FadeIn(warn, shift=UP * 0.1), run_time=0.5)
-        self.anim(FadeIn(unit, shift=UP * 0.1), run_time=0.5)
+        warnings.arrange(DOWN, buff=0.3, aligned_edge=RIGHT)
+        warnings.move_to(np.array([0.0, -1.25, 0.0]))
+        self.anim(FadeIn(warnings, shift=UP * 0.1), run_time=0.7)
 
         final_caption = self.show_caption("جواب نهایی: ۰٫۱۲۵ میلی‌گرم")
+        self.add(warnings)
         self.wait_to(SEG[5][1])
 
     # ---------------------------------------------------------------- اجرای صحنه‌ها
