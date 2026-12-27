@@ -35,7 +35,135 @@
       hasGraph: true,
       hasVideo: true,
       sections: ["explain", "graph", "steps", "tip", "practice"],
-      tags: ["امتحان نهایی", "دنباله هندسی", "نیمه‌عمر", "حسابان ۱", "یازدهم ریاضی", "شهریور ۱۴۰۳"],
+      tags: ["امتحان نهایی", "دنباله هندسی", "نیمه‌عمر", "حسابان ۱", "یازدهم ریاضی", "خرداد ۱۴۰۳"],
+      updatedAt: "۱۴۰۵/۱۰/۰۶"
+    },
+    {
+      slug: "hesaban1-final-roots-sum",
+      file: "lessons/hesaban1-final-roots-sum.html",
+      title: "مجموع ریشه‌های 4x² − 3x − 7 برابر −۴/۳ است؟",
+      summary:
+        "سؤال صحیح/غلط امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳، سؤال ۱-الف): مجموع ریشه‌ها با فرمول ویتا ۳/۴ است و گزاره نادرست — با انیمیشن سهمی و اسلایدر ضریب a.",
+      topic: "حسابان ۱",
+      grade: "پایه یازدهم ریاضی و فیزیک",
+      lessonType: "graphing",
+      lessonTypeLabel: "نموداری و جبری",
+      hasGraph: true,
+      hasVideo: false,
+      sections: ["explain", "graph", "steps", "tip", "practice"],
+      tags: ["امتحان نهایی", "فرمول ویتا", "مجموع ریشه‌ها", "معادلهٔ درجه دوم", "حسابان ۱", "خرداد ۱۴۰۳"],
+      updatedAt: "۱۴۰۵/۱۰/۰۶"
+    },
+    {
+      slug: "hesaban1-final-quadratic-delta",
+      file: "lessons/hesaban1-final-quadratic-delta.html",
+      title: "ریشه‌های 4x² − 3x − 7 کدام‌اند؟",
+      summary:
+        "حل معادلهٔ درجه دوم با دلتا: Δ=۱۲۱ و ریشه‌های ۷/۴ و −۱ بر پایهٔ سؤال ۱-الف امتحان نهایی خرداد ۱۴۰۳ — با نمودار سهمی و اسلایدر ضریب a.",
+      topic: "حسابان ۱",
+      grade: "پایه یازدهم ریاضی و فیزیک",
+      lessonType: "graphing",
+      lessonTypeLabel: "نموداری و جبری",
+      hasGraph: true,
+      hasVideo: false,
+      sections: ["explain", "graph", "steps", "tip", "practice"],
+      tags: ["امتحان نهایی", "دلتا", "فرمول حل", "سهمی", "حسابان ۱", "خرداد ۱۴۰۳"],
+      updatedAt: "۱۴۰۵/۱۰/۰۶"
+    },
+    {
+      slug: "hesaban1-final-radical",
+      file: "lessons/hesaban1-final-radical.html",
+      title: "معادلهٔ √(x+1) = x − 5 را حل کن",
+      summary:
+        "معادلهٔ گنگ سؤال ۵ امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳): توان دو، دو جواب ظاهری ۸ و ۳، و رد شدن جواب خارجی — با نمودار دو تابع و اسلایدر x.",
+      topic: "حسابان ۱",
+      grade: "پایه یازدهم ریاضی و فیزیک",
+      lessonType: "graphing",
+      lessonTypeLabel: "نموداری و جبری",
+      hasGraph: true,
+      hasVideo: false,
+      sections: ["explain", "graph", "steps", "tip", "practice"],
+      tags: ["امتحان نهایی", "معادلهٔ گنگ", "رادیکال", "جواب خارجی", "حسابان ۱", "خرداد ۱۴۰۳"],
+      updatedAt: "۱۴۰۵/۱۰/۰۶"
+    },
+    {
+      slug: "hesaban1-final-abs-relation",
+      file: "lessons/hesaban1-final-abs-relation.html",
+      title: "در |y| = x + 1، آیا y تابعی از x است؟",
+      summary:
+        "سؤال ۱-ب امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳): قدرمطلق دو مقدار می‌سازد، پس y تابع x نیست — با دو نیم‌خط و اسلایدر x.",
+      topic: "حسابان ۱",
+      grade: "پایه یازدهم ریاضی و فیزیک",
+      lessonType: "graphing",
+      lessonTypeLabel: "نموداری و جبری",
+      hasGraph: true,
+      hasVideo: false,
+      sections: ["explain", "graph", "steps", "tip", "practice"],
+      tags: ["امتحان نهایی", "قدرمطلق", "تابع", "نمودار", "حسابان ۱", "خرداد ۱۴۰۳"],
+      updatedAt: "۱۴۰۵/۱۰/۰۶"
+    },
+    {
+      slug: "hesaban1-final-point-line",
+      file: "lessons/hesaban1-final-point-line.html",
+      title: "فاصلهٔ A(−2,4) از خط 4x − 3y + 12 = 0 چقدر است؟",
+      summary:
+        "سؤال ۶ امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳): فرمول فاصلهٔ نقطه از خط، صورت ۸ و مخرج ۵، جواب ۸/۵ — با پارهٔ عمود و اسلایدر جابه‌جایی نقطه.",
+      topic: "حسابان ۱",
+      grade: "پایه یازدهم ریاضی و فیزیک",
+      lessonType: "graphing",
+      lessonTypeLabel: "نموداری و جبری",
+      hasGraph: true,
+      hasVideo: false,
+      sections: ["explain", "graph", "steps", "tip", "practice"],
+      tags: ["امتحان نهایی", "فاصلهٔ نقطه از خط", "هندسه تحلیلی", "حسابان ۱", "خرداد ۱۴۰۳"],
+      updatedAt: "۱۴۰۵/۱۰/۰۶"
+    },
+    {
+      slug: "hesaban1-final-abs-distance",
+      file: "lessons/hesaban1-final-abs-distance.html",
+      title: "«فاصلهٔ بین x و ۳ برابر ۷ است» را با قدرمطلق بنویس",
+      summary:
+        "سؤال ۲-الف امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳): |x−3|=7 با دو جواب ۱۰ و −۴ — با محور اعداد و اسلایدر اندازهٔ فاصله.",
+      topic: "حسابان ۱",
+      grade: "پایه یازدهم ریاضی و فیزیک",
+      lessonType: "graphing",
+      lessonTypeLabel: "نموداری و جبری",
+      hasGraph: true,
+      hasVideo: false,
+      sections: ["explain", "graph", "steps", "tip", "practice"],
+      tags: ["امتحان نهایی", "قدرمطلق", "فاصله", "معادلهٔ قدرمطلق", "حسابان ۱", "خرداد ۱۴۰۳"],
+      updatedAt: "۱۴۰۵/۱۰/۰۶"
+    },
+    {
+      slug: "hesaban1-final-abs-inequality",
+      file: "lessons/hesaban1-final-abs-inequality.html",
+      title: "نامعادلهٔ |x − 3| < 7 را حل کن",
+      summary:
+        "تمرین هم‌خانوادهٔ سؤال ۲-الف امتحان نهایی خرداد ۱۴۰۳: نامعادلهٔ قدرمطلق و بازهٔ (−۴، ۱۰) — با نمایش بازه روی محور و اسلایدر x.",
+      topic: "حسابان ۱",
+      grade: "پایه یازدهم ریاضی و فیزیک",
+      lessonType: "graphing",
+      lessonTypeLabel: "نموداری و جبری",
+      hasGraph: true,
+      hasVideo: false,
+      sections: ["explain", "graph", "steps", "tip", "practice"],
+      tags: ["قدرمطلق", "نامعادله", "بازه", "تمرین هم‌خانواده", "حسابان ۱"],
+      updatedAt: "۱۴۰۵/۱۰/۰۶"
+    },
+    {
+      slug: "hesaban1-final-roots-equation",
+      file: "lessons/hesaban1-final-roots-equation.html",
+      title: "معادله‌ای بساز که ریشه‌هایش ۲ و −۳ باشند",
+      summary:
+        "تمرین وارونِ سؤال ۱-الف امتحان نهایی خرداد ۱۴۰۳: تشکیل معادلهٔ درجه دوم از مجموع و حاصل‌ضرب ریشه‌ها → x² + x − 6 = 0 — با اسلایدر ریشهٔ دوم.",
+      topic: "حسابان ۱",
+      grade: "پایه یازدهم ریاضی و فیزیک",
+      lessonType: "graphing",
+      lessonTypeLabel: "نموداری و جبری",
+      hasGraph: true,
+      hasVideo: false,
+      sections: ["explain", "graph", "steps", "tip", "practice"],
+      tags: ["ویتا", "تشکیل معادله", "ریشه‌های معادله", "تمرین وارون", "حسابان ۱"],
       updatedAt: "۱۴۰۵/۱۰/۰۶"
     },
     {
