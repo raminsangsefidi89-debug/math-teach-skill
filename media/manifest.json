@@ -65,7 +65,7 @@
     "poster": "./media/hesaban1-final-mult6-sums-poster.webp",
     "siteFile": "./media/hesaban1-final-mult6-sums.mp4",
     "duration": "0:43",
-    "size": "2.1MB (mp4) + 4.4MB (webm)",
+    "size": "2.1MB (mp4) + 1.9MB (webm)",
     "language": "fa",
     "voice": "chatterbox:voice1 (Chatterbox فارسی — amirzandi/Chatterbox-Persian-TTS، ساخته‌شده با Manim در GitHub Actions)",
     "note": "سؤال امتحان نهایی حسابان ۱ (فصل ۱) — مجموع اعداد دو رقمی مضرب ۶. mp4 و webm هر دو در media/ هستند؛ webm اول بارگذاری می‌شود."
