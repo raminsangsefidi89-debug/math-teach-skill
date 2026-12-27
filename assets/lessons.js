@@ -18,7 +18,8 @@
       hasGraph: true,
       hasVideo: false,
       sections: ["explain", "graph", "steps", "tip", "practice"],
-      tags: ["دنباله حسابی", "مجموع جملات", "تعیین علامت", "نامعادله"]
+      tags: ["دنباله حسابی", "مجموع جملات", "تعیین علامت", "نامعادله"],
+      updatedAt: "۱۴۰۵/۱۰/۰۶"
     },
     {
       slug: "hesaban1-chapter1",
