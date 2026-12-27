@@ -33,7 +33,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "نموداری و جبری",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "graph", "steps", "tip", "practice"],
       tags: ["امتحان نهایی", "دنباله هندسی", "نیمه‌عمر", "حسابان ۱", "یازدهم ریاضی", "شهریور ۱۴۰۳"],
       updatedAt: "۱۴۰۵/۱۰/۰۶"

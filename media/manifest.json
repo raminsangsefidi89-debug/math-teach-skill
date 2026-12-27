@@ -69,5 +69,18 @@
     "language": "fa",
     "voice": "chatterbox:voice1 (Chatterbox فارسی — amirzandi/Chatterbox-Persian-TTS، ساخته‌شده با Manim در GitHub Actions)",
     "note": "سؤال امتحان نهایی حسابان ۱ (فصل ۱) — مجموع اعداد دو رقمی مضرب ۶. mp4 و webm هر دو در media/ هستند؛ webm اول بارگذاری می‌شود."
+  },
+  "hesaban1HalfLife": {
+    "available": true,
+    "webm": "./media/hesaban1-final-half-life.webm",
+    "mp4": "./media/hesaban1-final-half-life.mp4",
+    "vtt": "./media/hesaban1-final-half-life.fa.vtt",
+    "poster": "./media/hesaban1-final-half-life-poster.webp",
+    "siteFile": "./media/hesaban1-final-half-life.mp4",
+    "duration": "0:45",
+    "size": "2.1MB (mp4) + 4.1MB (webm)",
+    "language": "fa",
+    "voice": "chatterbox:voice1 (Chatterbox فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "سؤال امتحان نهایی حسابان ۱ (فصل ۱) — نیمه‌عمر و جرم باقی‌مانده. webm اول بارگذاری می‌شود و mp4 برای Safari می‌ماند."
   }
 }
