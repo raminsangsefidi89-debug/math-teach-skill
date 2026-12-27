@@ -524,34 +524,8 @@ async function runMediaProbe(browser) {
         } catch (err) {
           before.playException = String(err && err.message ? err.message : err).slice(0, 160);
         }
-        /* [دیباگ موقت] آیا همین فایل webm به‌تنهایی در همین مرورگر پخش می‌شود؟ */
-        let probeWebm = "-";
-        try {
-          const wbSrc = document.querySelector('main video source[type="video/webm"]');
-          const wbUrl = wbSrc && (wbSrc.getAttribute("src") || wbSrc.getAttribute("data-src"));
-          if (wbUrl) {
-            const http = await fetch(wbUrl, { headers: { Range: "bytes=0-2047" } })
-              .then((r) => r.status + "/" + (r.headers.get("content-type") || "?"))
-              .catch((e) => "fetchfail:" + (e && e.name));
-            const el = document.createElement("video");
-            el.muted = true;
-            el.preload = "auto";
-            el.src = wbUrl;
-            document.body.appendChild(el);
-            const r = await new Promise((res) => {
-              const t = setTimeout(() => res("timeout"), 5000);
-              el.addEventListener("loadedmetadata", () => { clearTimeout(t); res("meta:" + Math.round(el.duration) + "s"); });
-              el.addEventListener("error", () => { clearTimeout(t); res("error:" + (el.error ? el.error.code : "?")); });
-            });
-            el.remove();
-            probeWebm = r + " http=" + http;
-          }
-        } catch (e) {
-          probeWebm = "throw:" + (e && e.message);
-        }
         const noteEl = v.closest(".player")?.querySelector(".player__note");
         return {
-          probeWebm,
           none: false,
           noteVisible: noteEl ? !noteEl.hidden : null,
           src: v.currentSrc,
@@ -575,7 +549,7 @@ async function runMediaProbe(browser) {
         const detail =
           `error=${video.errorCode ? names[video.errorCode] || video.errorCode : "none"} ` +
           `ready=${video.readyBefore}→${video.readyAfter} t=${(video.time || 0).toFixed(2)} ` +
-          `dur=${video.duration ? Math.round(video.duration) + "s" : "?"} play=${video.playResult || video.playException || "-"} probe=${video.probeWebm || "-"}`;
+          `dur=${video.duration ? Math.round(video.duration) + "s" : "?"} play=${video.playResult || video.playException || "-"}`;
         if (shouldPlay) {
           check(
             `${label}: فایل ویدیو بار می‌شود و پخش می‌شود`,
