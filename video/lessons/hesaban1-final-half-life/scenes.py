@@ -230,7 +230,9 @@ class HalfLife(Scene):
             numbers.add(label)
         bars.arrange(RIGHT, buff=0.2)
         bars.move_to(np.array([0.0, 0.35, 0.0]))
-        bars.align_to(np.array([0.0, -1.45, 0.0]), DOWN)
+        # arrange فقط وسطِ میله‌ها را هم‌تراز می‌کند؛ کف همه باید روی خط پایه باشد
+        for bar in bars:
+            bar.align_to(np.array([0.0, -1.45, 0.0]), DOWN)
         for index, bar in enumerate(bars):
             numbers[index].next_to(bar, DOWN, buff=0.14)
         return bars, numbers
