@@ -2,23 +2,23 @@
   "engine": "chatterbox",
   "voice": "voice1",
   "voice_label": "chatterbox:voice1",
-  "total_seconds": 47.427148,
-  "planned_seconds": 46.886,
-  "rendered_seconds": 47.427148,
-  "poster_at": 37.4,
+  "total_seconds": 47.994141,
+  "planned_seconds": 47.586,
+  "rendered_seconds": 47.994141,
+  "poster_at": 38.4,
   "files": {
-    "hesaban1-final-roots-sum.mp4": 2269.2,
-    "hesaban1-final-roots-sum.webm": 4421.0,
-    "hesaban1-final-roots-sum-vertical.mp4": 1809.4,
-    "poster.webp": 21.3
+    "hesaban1-final-roots-sum.mp4": 2261.9,
+    "hesaban1-final-roots-sum.webm": 4221.1,
+    "hesaban1-final-roots-sum-vertical.mp4": 1769.6,
+    "poster.webp": 20.0
   },
   "narration_seconds": {
-    "s1": 11.136,
-    "s2": 7.927,
-    "s3": 4.385,
-    "s4": 6.67,
-    "s5": 5.544,
-    "s6": 6.624
+    "s1": 11.601,
+    "s2": 7.911,
+    "s3": 4.383,
+    "s4": 7.412,
+    "s5": 5.345,
+    "s6": 6.334
   },
   "missing_narration": []
 }
