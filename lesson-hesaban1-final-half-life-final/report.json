@@ -1,0 +1,24 @@
+{
+  "engine": "chatterbox",
+  "voice": "voice1",
+  "voice_label": "chatterbox:voice1",
+  "total_seconds": 44.59349,
+  "planned_seconds": 43.931,
+  "rendered_seconds": 44.59349,
+  "poster_at": 34.0,
+  "files": {
+    "hesaban1-final-half-life.mp4": 2025.1,
+    "hesaban1-final-half-life.webm": 4099.7,
+    "hesaban1-final-half-life-vertical.mp4": 1601.4,
+    "poster.webp": 19.0
+  },
+  "narration_seconds": {
+    "s1": 7.17,
+    "s2": 5.863,
+    "s3": 5.402,
+    "s4": 7.484,
+    "s5": 6.349,
+    "s6": 7.063
+  },
+  "missing_narration": []
+}
