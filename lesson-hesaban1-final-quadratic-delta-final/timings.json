@@ -3,42 +3,42 @@
     "key": "s1",
     "text": "این هم همان معادلهٔ سؤال یک آزمون نهایی حسابان یک، خرداد هزار و چهارصد و سه است؛ این‌بار می‌خواهیم ریشه‌های چهار ایکس مربع منهای سه ایکس منهای هفت را پیدا کنیم.",
     "start": 0.5,
-    "duration": 10.236,
+    "duration": 9.508,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s1.wav"
   },
   {
     "key": "s2",
     "text": "کلید حل معادلهٔ درجه دوم، دلتاست: بی مربع منهای چهار ای سی؛ علامت دلتا می‌گوید چند ریشهٔ حقیقی داریم.",
-    "start": 11.236,
-    "duration": 7.408,
+    "start": 10.508,
+    "duration": 6.999,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s2.wav"
   },
   {
     "key": "s3",
     "text": "دلتا را حساب می‌کنیم: منهای سه به توان دو می‌شود نه، منهای چهار ضربدر چهار ضربدر منهای هفت می‌شود صد و دوازده، جمعشان صد و بیست و یک.",
-    "start": 19.144,
-    "duration": 7.736,
+    "start": 18.007,
+    "duration": 8.308,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s3.wav"
   },
   {
     "key": "s4",
     "text": "ریشهٔ صد و بیست و یک یازده است؛ پس ایکس می‌شود منهای بی به‌علاوه یا منهای رادیکال دلتا، تقسیم بر دو ای، یعنی سه به‌علاوه یا منهای یازده تقسیم بر هشت.",
-    "start": 27.38,
-    "duration": 8.039,
+    "start": 26.815,
+    "duration": 8.403,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s4.wav"
   },
   {
     "key": "s5",
     "text": "پس دو ریشه داریم: هفت چهارم و منهای یک.",
-    "start": 35.919,
-    "duration": 2.648,
+    "start": 35.718,
+    "duration": 2.357,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s5.wav"
   },
   {
     "key": "s6",
     "text": "با فرمول ویتا هم چک می‌کنیم: جمعشان سه چهارم است و ضربشان منهای هفت چهارم؛ دقیقاً همان چیزی که ضرایب می‌گفتند.",
-    "start": 39.067,
-    "duration": 6.87,
+    "start": 38.575,
+    "duration": 7.129,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s6.wav"
   }
 ]
