@@ -1,0 +1,24 @@
+{
+  "engine": "chatterbox",
+  "voice": "voice1",
+  "voice_label": "chatterbox:voice1",
+  "total_seconds": 47.427148,
+  "planned_seconds": 46.886,
+  "rendered_seconds": 47.427148,
+  "poster_at": 37.4,
+  "files": {
+    "hesaban1-final-roots-sum.mp4": 2269.2,
+    "hesaban1-final-roots-sum.webm": 4421.0,
+    "hesaban1-final-roots-sum-vertical.mp4": 1809.4,
+    "poster.webp": 21.3
+  },
+  "narration_seconds": {
+    "s1": 11.136,
+    "s2": 7.927,
+    "s3": 4.385,
+    "s4": 6.67,
+    "s5": 5.544,
+    "s6": 6.624
+  },
+  "missing_narration": []
+}
