@@ -24,6 +24,10 @@ on:
         description: "مرحله (storyboard یا final)"
         default: "final"
         required: false
+      engine:
+        description: "موتور گویندگی: chatterbox یا audio8 یا piper"
+        default: "chatterbox"
+        required: false
 
 permissions:
   contents: write
@@ -39,12 +43,26 @@ jobs:
     env:
       SLUG: ${{ github.event.inputs.slug || 'derivative-tangent' }}
       STAGE: ${{ github.event.inputs.stage || 'final' }}
-      TTS_ENGINE: chatterbox
+      TTS_ENGINE: ${{ github.event.inputs.engine || 'chatterbox' }}
       TTS_VOICE: ${{ vars.TTS_VOICE || 'voice1' }}
       PIPER_VOICE: ${{ vars.PIPER_VOICE || 'fa_IR-gyro-medium' }}
     steps:
       - name: دریافت ریپو
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: تعیین اسلاگ ویدیو
+        # با dispatch، اسلاگ از ورودی می‌آید؛ با push، از پوشه‌ای که در همین کامیت عوض شده
+        run: |
+          slug="${{ github.event.inputs.slug }}"
+          if [ -z "$slug" ]; then
+            slug=$(git diff --name-only HEAD^ HEAD -- video/lessons \
+              | cut -d/ -f3 | grep -v '^$' | sort -u | head -1)
+          fi
+          if [ -z "$slug" ]; then slug="derivative-tangent"; fi
+          echo "SLUG=$slug" >> "$GITHUB_ENV"
+          echo "اسلاگ این رندر: $slug"
 
       - name: پایتون
         uses: actions/setup-python@v5
