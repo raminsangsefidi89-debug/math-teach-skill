@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-27T09:28:18.172Z",
+  "startedAt": "2026-12-27T09:30:31.253Z",
   "runs": [
     {
       "name": "desktop",
@@ -153,7 +153,7 @@
         {
           "label": "mobile: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
           "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.23\"}"
+          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.24\"}"
         },
         {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
@@ -333,7 +333,7 @@
         {
           "label": "absolute-value-geometry: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.54 dur=249s play=playing probe=meta:249s http=206/video/webm | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2470,suspend@2470"
+          "detail": "error=none ready=4→4 t=1.55 dur=249s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2483,suspend@2483"
         },
         {
           "label": "absolute-value-geometry: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -377,13 +377,13 @@
         },
         {
           "label": "hesaban1-final-mult6-sums: فایل ویدیو بار می‌شود و پخش می‌شود",
-          "pass": false,
-          "detail": "error=none ready=0→0 t=0.00 dur=? play=timeout-3s probe=error:4 http=404/text/plain; charset=utf-8 | net=3 buf=0 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.mp4 | events=waiting@2384"
+          "pass": true,
+          "detail": "error=none ready=4→4 t=1.55 dur=43s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.webm | events=progress@2397,suspend@2397"
         },
         {
           "label": "hesaban1-final-mult6-sums: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
           "pass": true,
-          "detail": "http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.mp4"
+          "detail": "http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.webm"
         },
         {
           "label": "hesaban1-final-mult6-sums: فایل کنترل media/hero-loop.webm بار می‌شود",
@@ -403,7 +403,7 @@
         {
           "label": "quadratic-vertex: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.54 dur=117s play=playing probe=meta:117s http=206/video/webm | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/quadratic-vertex.webm | events=progress@2370,suspend@2370,progress@2393,suspend@2393"
+          "detail": "error=none ready=4→4 t=1.55 dur=117s play=playing | net=1 buf=2 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/quadratic-vertex.webm | events=progress@2364,suspend@2364"
         },
         {
           "label": "quadratic-vertex: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -417,36 +417,10 @@
         }
       ],
       "roundTrips": 0,
-      "consoleErrors": 9
+      "consoleErrors": 3
     }
   ],
-  "errors": [
-    {
-      "run": "media",
-      "kind": "check",
-      "detail": "hesaban1-final-mult6-sums: فایل ویدیو بار می‌شود و پخش می‌شود error=none ready=0→0 t=0.00 dur=? play=timeout-3s probe=error:4 http=404/text/plain; charset=utf-8 | net=3 buf=0 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.mp4 | events=waiting@2384"
-    },
-    {
-      "run": "media",
-      "kind": "console",
-      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.webm"
-    },
-    {
-      "run": "media",
-      "kind": "console",
-      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.mp4"
-    },
-    {
-      "run": "media",
-      "kind": "console",
-      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.webm"
-    },
-    {
-      "run": "media",
-      "kind": "console",
-      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.webm"
-    }
-  ],
-  "ok": false,
-  "finishedAt": "2026-12-27T09:29:05.915Z"
+  "errors": [],
+  "ok": true,
+  "finishedAt": "2026-12-27T09:31:15.462Z"
 }
