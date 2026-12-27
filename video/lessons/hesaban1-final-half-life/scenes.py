@@ -463,3 +463,13 @@ class HalfLife(Scene):
 
         final_caption = self.show_caption("جواب نهایی: ۰٫۱۲۵ میلی‌گرم")
         self.wait_to(SEG[5][1])
+
+    # ---------------------------------------------------------------- اجرای صحنه‌ها
+
+    def construct(self) -> None:
+        p1 = self.part_one()
+        p2 = self.part_two(p1)
+        p3 = self.part_three(p2)
+        p4 = self.part_four(p3)
+        p5 = self.part_five(p4)
+        self.part_six(p5)
