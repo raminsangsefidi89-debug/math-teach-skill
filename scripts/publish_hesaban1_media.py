@@ -55,6 +55,13 @@ ASSET_NAMES = [
 ]
 
 
+def sync_artifacts() -> None:
+    subprocess.run(
+        ["git", "fetch", "-q", "origin", f"refs/heads/render-artifacts:refs/remotes/{ARTIFACTS_REF}"],
+        cwd=ROOT, check=True,
+    )
+
+
 def git_show(path: str) -> bytes:
     return subprocess.run(
         ["git", "show", f"{ARTIFACTS_REF}:{path}"],
@@ -154,6 +161,7 @@ def main(argv: list[str]) -> int:
     slugs = argv[1:]
     if not slugs:
         raise SystemExit(__doc__)
+    sync_artifacts()
     for slug in slugs:
         print(f"== {slug}")
         publish(slug)

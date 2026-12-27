@@ -97,7 +97,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "نموداری و جبری",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "graph", "steps", "tip", "practice"],
       tags: ["امتحان نهایی", "قدرمطلق", "تابع", "نمودار", "حسابان ۱", "خرداد ۱۴۰۳"],
       updatedAt: "۱۴۰۵/۱۰/۰۶"
@@ -113,7 +113,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "نموداری و جبری",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "graph", "steps", "tip", "practice"],
       tags: ["امتحان نهایی", "فاصلهٔ نقطه از خط", "هندسه تحلیلی", "حسابان ۱", "خرداد ۱۴۰۳"],
       updatedAt: "۱۴۰۵/۱۰/۰۶"
@@ -129,7 +129,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "نموداری و جبری",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "graph", "steps", "tip", "practice"],
       tags: ["امتحان نهایی", "قدرمطلق", "فاصله", "معادلهٔ قدرمطلق", "حسابان ۱", "خرداد ۱۴۰۳"],
       updatedAt: "۱۴۰۵/۱۰/۰۶"

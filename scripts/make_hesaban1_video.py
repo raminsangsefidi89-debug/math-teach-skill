@@ -719,7 +719,8 @@ def tex_clean(value: str) -> str:
     بعضی رشته‌های این فایل با یک بک‌اسلش و بعضی با دو تا نوشته شده‌اند؛
     همه پیش از نوشتن در scenes.py یکدست می‌شوند.
     """
-    value = value.replace(chr(92) * 2, chr(92))
+    while chr(92) * 2 in value:
+        value = value.replace(chr(92) * 2, chr(92))
     # «	ext{یا}» داخل ریاضی با فونت لاتک رندر نمی‌شود؛ جای آن نماد منطقی \lor می‌نشیند.
     value = re.sub(r"\\text\{[^}]*[\u0600-\u06FF][^}]*\}", r"\\lor", value)
     return value
