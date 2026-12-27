@@ -39,5 +39,21 @@
 - [x] درس‌های ۱ و ۲: صفحه + انیمیشن + ویدیوی Chatterbox در `media/` و روی سایت.
 - [x] درس‌های ۳ تا ۱۰: صفحه + انیمیشن مشترک (`assets/hesaban1-stage.js` + اسکریپت اختصاصی هر درس) + ثبت در `lessons.js`.
 - [x] آزمون‌ها: `node tests/static-check.mjs` (۰ خطا) و `SMOKE_BASE_URL=... node tests/graph-smoke.mjs` برای هر هشت صفحهٔ تازه (تخته ساخته می‌شود، هیچ ۴۰۴ و هیچ خطای کنسولی نیست).
-- [ ] ویدیوی درس‌های ۳ تا ۸ با Chatterbox/Audio8 رندر و در `media/` منتشر می‌شود.
+- [x] ویدیوی هر هشت درس با Chatterbox (۳ تا ۵) و Audio8 (۶ تا ۱۰) رندر و در `media/` منتشر شد؛ زیرنویس فارسی، کاور و کلید manifest هم ثبت شد.
+- [x] بازبینی فریم: صحیح‌بودن ریاضی روی تصویر (S = −b/a ، ∨ و …) در دو ویدیو بررسی شد.
 - [ ] بازبینی حجم: هر ویدیوی ۷۲۰p حدود ۲ تا ۴ مگابایت؛ سقف اعلام‌شده در `AGENTS.md` صد مگابایت است.
+
+## ویدیوهای منتشرشده
+
+| اسلاگ | طول | حجم (mp4 + webm) | صدا |
+|---|---|---|---|
+| `hesaban1-final-roots-sum` | 0:45 | 2.1MB (mp4) + 3.9MB (webm) | chatterbox:voice1 |
+| `hesaban1-final-quadratic-delta` | 0:47 | 2.1MB (mp4) + 4.3MB (webm) | chatterbox:voice1 |
+| `hesaban1-final-radical` | 0:50 | 2.3MB (mp4) + 4.4MB (webm) | chatterbox:voice1 |
+| `hesaban1-final-abs-relation` | 0:38 | 1.7MB (mp4) + 3.2MB (webm) | audio8:voice1 |
+| `hesaban1-final-abs-distance` | 0:40 | 1.8MB (mp4) + 3.4MB (webm) | audio8:voice1 |
+| `hesaban1-final-point-line` | 0:40 | 1.9MB (mp4) + 3.5MB (webm) | audio8:voice1 |
+| `hesaban1-final-abs-inequality` | 0:41 | 1.8MB (mp4) + 3.5MB (webm) | audio8:voice1 |
+| `hesaban1-final-roots-equation` | 0:38 | 1.7MB (mp4) + 3.2MB (webm) | audio8:voice1 |
+
+زیرنویس فارسی هر هشت ویدیو در `media/<slug>.fa.vtt` است و `media/manifest.json` کلید هر درس را دارد.
