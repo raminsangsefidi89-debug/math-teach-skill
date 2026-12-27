@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""انتشار ویدیوی درس‌های حسابان ۱ در سایت.
+
+برای هر اسلاگ:
+  ۱) فایل‌های آرتیفکت را از شاخهٔ `render-artifacts` در `media/` می‌نویسد،
+  ۲) مسیرها را در `.gitignore` سفید می‌کند (تلهٔ همیشگی: فایل روی دیسک باشد ولی کامیت نشود،
+     یعنی ۴۰۴ در CI),
+  ۳) کلید درس را در `media/manifest.json` می‌سازد،
+  ۴) `hasVideo` را در `assets/lessons.js` روشن می‌کند،
+  ۵) صفحهٔ درس را دوباره می‌سازد تا پلیر ظاهر شود.
+
+اجرا:  python3 scripts/publish_hesaban1_media.py <slug> [<slug> ...]
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MEDIA = ROOT / "media"
+ARTIFACTS_REF = "origin/render-artifacts"
+GEN = ROOT / "scripts" / "make_hesaban1_lesson.py"
+
+MANIFEST_KEYS = {
+    "hesaban1-final-roots-sum": "hesaban1RootsSum",
+    "hesaban1-final-quadratic-delta": "hesaban1QuadraticDelta",
+    "hesaban1-final-radical": "hesaban1Radical",
+    "hesaban1-final-abs-relation": "hesaban1AbsRelation",
+    "hesaban1-final-point-line": "hesaban1PointLine",
+    "hesaban1-final-abs-distance": "hesaban1AbsDistance",
+    "hesaban1-final-abs-inequality": "hesaban1AbsInequality",
+    "hesaban1-final-roots-equation": "hesaban1RootsEquation",
+}
+
+NOTES = {
+    "hesaban1-final-roots-sum": "سؤال امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳، سؤال ۱-الف) — مجموع ریشه‌ها با فرمول ویتا.",
+    "hesaban1-final-quadratic-delta": "همان معادلهٔ سؤال ۱-الف (خرداد ۱۴۰۳) — حل با دلتا و ریشه‌های ۷/۴ و −۱.",
+    "hesaban1-final-radical": "سؤال ۵ امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — معادلهٔ گنگ و حذف جواب خارجی.",
+    "hesaban1-final-abs-relation": "سؤال ۱-ب امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — قدرمطلق و تابع‌بودن.",
+    "hesaban1-final-point-line": "سؤال ۶ امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — فاصلهٔ نقطه از خط.",
+    "hesaban1-final-abs-distance": "سؤال ۲-الف امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — قدرمطلق به‌معنای فاصله.",
+    "hesaban1-final-abs-inequality": "تمرین هم‌خانوادهٔ سؤال ۲-الف (خرداد ۱۴۰۳) — نامعادلهٔ قدرمطلق.",
+    "hesaban1-final-roots-equation": "تمرین وارونِ سؤال ۱-الف (خرداد ۱۴۰۳) — تشکیل معادله از ریشه‌ها.",
+}
+
+ASSET_NAMES = [
+    "{slug}.mp4",
+    "{slug}.webm",
+    "{slug}.fa.vtt",
+    "{slug}-poster.webp",
+]
+
+
+def git_show(path: str) -> bytes:
+    return subprocess.run(
+        ["git", "show", f"{ARTIFACTS_REF}:{path}"],
+        cwd=ROOT, check=True, capture_output=True,
+    ).stdout
+
+
+def human_size(total: int) -> str:
+    return f"{total / (1024 * 1024):.1f}MB"
+
+
+def publish(slug: str) -> None:
+    folder = f"lesson-{slug}-final"
+    MEDIA.mkdir(exist_ok=True)
+    for pattern in ASSET_NAMES:
+        name = pattern.format(slug=slug)
+        source = name if not name.endswith("-poster.webp") else "poster.webp"
+        data = git_show(f"{folder}/{source}")
+        floor = 1024 if name.endswith((".mp4", ".webm", ".webp")) else 16
+        if len(data) < floor and name.endswith(".fa.vtt"):
+            # زیرنویس خالی: از متن گویندگی و timing.json ساخته می‌شود
+            subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "vtt_from_timing.py"), slug], cwd=ROOT, check=True
+            )
+            continue
+        if len(data) < floor:
+            raise SystemExit(f"فایل آرتیفکت خیلی کوچک است: {folder}/{source}")
+        (MEDIA / name).write_bytes(data)
+        print(f"  نوشته شد media/{name} ({human_size(len(data))})")
+
+    timing = json.loads(git_show(f"{folder}/timing.json").decode("utf-8"))
+    total = float(timing.get("total") or 0)
+    voice = git_show(f"{folder}/voice.txt").decode("utf-8").strip() or "chatterbox:voice1"
+    engine, _, voice_name = voice.partition(":")
+    engine_label = {
+        "chatterbox": "Chatterbox فارسی",
+        "audio8": "Audio8 فارسی",
+        "piper": "Piper فارسی",
+    }.get(engine, engine)
+
+    mp4 = (MEDIA / f"{slug}.mp4").stat().st_size
+    webm = (MEDIA / f"{slug}.webm").stat().st_size
+
+    # ۱) سفیدکردن مسیرها در gitignore
+    ignore = (ROOT / ".gitignore").read_text(encoding="utf-8")
+    lines = []
+    for pattern in ASSET_NAMES:
+        name = pattern.format(slug=slug)
+        lines.append(f"!media/{name}")
+    missing = [line for line in lines if line not in ignore.splitlines()]
+    if missing:
+        anchor = "!media/hesaban1-final-half-life.fa.vtt"
+        if anchor not in ignore:
+            tail = "\n".join(
+                line for line in ignore.splitlines() if line.startswith("!media/hesaban1-final-")
+            )
+            anchor = tail.splitlines()[-1] if tail else ""
+        ignore = ignore.rstrip("\n") + "\n" + "\n".join(missing) + "\n"
+        (ROOT / ".gitignore").write_text(ignore, encoding="utf-8")
+        print(f"  gitignore: {len(missing)} مسیر سفید شد")
+
+    # ۲) کلید manifest
+    manifest_path = MEDIA / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest[MANIFEST_KEYS[slug]] = {
+        "available": True,
+        "webm": f"./media/{slug}.webm",
+        "mp4": f"./media/{slug}.mp4",
+        "vtt": f"./media/{slug}.fa.vtt",
+        "poster": f"./media/{slug}-poster.webp",
+        "siteFile": f"./media/{slug}.mp4",
+        "duration": f"{int(total // 60)}:{int(round(total % 60)):02d}",
+        "size": f"{human_size(mp4)} (mp4) + {human_size(webm)} (webm)",
+        "language": "fa",
+        "voice": f"{engine}:{voice_name} ({engine_label} — ساخته‌شده با Manim در GitHub Actions)",
+        "note": NOTES.get(slug, "سؤال امتحان نهایی حسابان ۱ (فصل ۱)."),
+    }
+    manifest["updated"] = "2026-12-27"
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"  manifest: {MANIFEST_KEYS[slug]} ({manifest[MANIFEST_KEYS[slug]]['duration']})")
+
+    # ۳) hasVideo در فهرست درس‌ها
+    lessons_js = (ROOT / "assets" / "lessons.js").read_text(encoding="utf-8")
+    pattern = re.compile(
+        r'(slug: "' + re.escape(slug) + r'",[\s\S]*?hasVideo: )(false|true)'
+    )
+    updated, count = pattern.subn(r"\1true", lessons_js, count=1)
+    if count == 0:
+        raise SystemExit(f"درس در lessons.js پیدا نشد: {slug}")
+    (ROOT / "assets" / "lessons.js").write_text(updated, encoding="utf-8")
+    print("  lessons.js: hasVideo = true")
+
+
+def main(argv: list[str]) -> int:
+    slugs = argv[1:]
+    if not slugs:
+        raise SystemExit(__doc__)
+    for slug in slugs:
+        print(f"== {slug}")
+        publish(slug)
+    subprocess.run([sys.executable, str(GEN)] + slugs, cwd=ROOT, check=True)
+    subprocess.run(["node", "--check", "assets/lessons.js"], cwd=ROOT, check=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))

@@ -49,7 +49,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "نموداری و جبری",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "graph", "steps", "tip", "practice"],
       tags: ["امتحان نهایی", "فرمول ویتا", "مجموع ریشه‌ها", "معادلهٔ درجه دوم", "حسابان ۱", "خرداد ۱۴۰۳"],
       updatedAt: "۱۴۰۵/۱۰/۰۶"
@@ -145,7 +145,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "نموداری و جبری",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "graph", "steps", "tip", "practice"],
       tags: ["قدرمطلق", "نامعادله", "بازه", "تمرین هم‌خانواده", "حسابان ۱"],
       updatedAt: "۱۴۰۵/۱۰/۰۶"
@@ -161,7 +161,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "نموداری و جبری",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "graph", "steps", "tip", "practice"],
       tags: ["ویتا", "تشکیل معادله", "ریشه‌های معادله", "تمرین وارون", "حسابان ۱"],
       updatedAt: "۱۴۰۵/۱۰/۰۶"

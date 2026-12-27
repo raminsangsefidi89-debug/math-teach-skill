@@ -63,3 +63,15 @@ dist/
 # Audio8 (کپی وندورشده از RenderingReal): مُهر نصب و کش مدل Hugging Face
 vendor/Audio8-Persian-TTS/.installed
 .cache/hf-audio8/
+!media/hesaban1-final-roots-sum.mp4
+!media/hesaban1-final-roots-sum.webm
+!media/hesaban1-final-roots-sum.fa.vtt
+!media/hesaban1-final-roots-sum-poster.webp
+!media/hesaban1-final-abs-inequality.mp4
+!media/hesaban1-final-abs-inequality.webm
+!media/hesaban1-final-abs-inequality.fa.vtt
+!media/hesaban1-final-abs-inequality-poster.webp
+!media/hesaban1-final-roots-equation.mp4
+!media/hesaban1-final-roots-equation.webm
+!media/hesaban1-final-roots-equation.fa.vtt
+!media/hesaban1-final-roots-equation-poster.webp

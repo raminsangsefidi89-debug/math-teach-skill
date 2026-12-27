@@ -82,5 +82,44 @@
     "language": "fa",
     "voice": "chatterbox:voice1 (Chatterbox فارسی — ساخته‌شده با Manim در GitHub Actions)",
     "note": "سؤال امتحان نهایی حسابان ۱ (فصل ۱) — نیمه‌عمر و جرم باقی‌مانده. webm اول بارگذاری می‌شود و mp4 برای Safari می‌ماند."
+  },
+  "hesaban1RootsSum": {
+    "available": true,
+    "webm": "./media/hesaban1-final-roots-sum.webm",
+    "mp4": "./media/hesaban1-final-roots-sum.mp4",
+    "vtt": "./media/hesaban1-final-roots-sum.fa.vtt",
+    "poster": "./media/hesaban1-final-roots-sum-poster.webp",
+    "siteFile": "./media/hesaban1-final-roots-sum.mp4",
+    "duration": "0:47",
+    "size": "2.2MB (mp4) + 4.3MB (webm)",
+    "language": "fa",
+    "voice": "chatterbox:voice1 (Chatterbox فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "سؤال امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳، سؤال ۱-الف) — مجموع ریشه‌ها با فرمول ویتا."
+  },
+  "hesaban1AbsInequality": {
+    "available": true,
+    "webm": "./media/hesaban1-final-abs-inequality.webm",
+    "mp4": "./media/hesaban1-final-abs-inequality.mp4",
+    "vtt": "./media/hesaban1-final-abs-inequality.fa.vtt",
+    "poster": "./media/hesaban1-final-abs-inequality-poster.webp",
+    "siteFile": "./media/hesaban1-final-abs-inequality.mp4",
+    "duration": "0:41",
+    "size": "1.8MB (mp4) + 3.5MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "تمرین هم‌خانوادهٔ سؤال ۲-الف (خرداد ۱۴۰۳) — نامعادلهٔ قدرمطلق."
+  },
+  "hesaban1RootsEquation": {
+    "available": true,
+    "webm": "./media/hesaban1-final-roots-equation.webm",
+    "mp4": "./media/hesaban1-final-roots-equation.mp4",
+    "vtt": "./media/hesaban1-final-roots-equation.fa.vtt",
+    "poster": "./media/hesaban1-final-roots-equation-poster.webp",
+    "siteFile": "./media/hesaban1-final-roots-equation.mp4",
+    "duration": "0:38",
+    "size": "1.7MB (mp4) + 3.2MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "تمرین وارونِ سؤال ۱-الف (خرداد ۱۴۰۳) — تشکیل معادله از ریشه‌ها."
   }
 }

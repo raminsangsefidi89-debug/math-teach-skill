@@ -657,12 +657,20 @@ def write_vtt(path: Path, clips: list[dict]) -> Path:
 
     lines = ["WEBVTT", ""]
     index = 0
-    for clip in clips:
-        if clip["duration"] <= 0:
+    for position, clip in enumerate(clips):
+        start = float(clip.get("start") or 0.0)
+        duration = float(clip.get("duration") or 0.0)
+        if duration <= 0:
+            # بعضی موتورهای گویندگی طول هر خط را برنمی‌گردانند؛ در آن حالت
+            # انتهای cue را از شروع خط بعدی می‌گیریم تا زیرنویس هیچ‌وقت خالی نماند.
+            if position + 1 < len(clips):
+                duration = max(1.2, float(clips[position + 1].get("start") or start) - start - 0.15)
+            else:
+                duration = 4.0
+        if start + duration <= 0:
             continue
         index += 1
-        start = clip["start"]
-        end = min(start + clip["duration"] + 0.4, start + clip["duration"] + 1.2)
+        end = min(start + duration + 0.4, start + duration + 1.2)
         lines.append(str(index))
         lines.append(f"{stamp(start)} --> {stamp(end)} line:86% position:50% align:middle")
         lines.append(clip["text"])
