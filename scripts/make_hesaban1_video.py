@@ -268,9 +268,11 @@ class {cls}(Scene):
         box.move_to(mob.get_center())
         self.anim(FadeIn(shadow), Create(box), run_time=0.5)
         self.anim(Write(mob), run_time=0.85)
-        self.anim(GrowFromCenter(Line(
+        underline = Line(
             box.get_left() + RIGHT * 0.28, box.get_right() + LEFT * 0.28, color=GOLD, stroke_width=2.5
-        )).move_to(np.array([box.get_center()[0], box.get_bottom()[1] + 0.10, 0.0])), run_time=0.45)
+        )
+        underline.move_to(np.array([box.get_center()[0], box.get_bottom()[1] + 0.10, 0.0]))
+        self.anim(GrowFromCenter(underline), run_time=0.45)
         return VGroup(box, mob)
 
     # ---------------------------------------------------------------- صحنه ۱
