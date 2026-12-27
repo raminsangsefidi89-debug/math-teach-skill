@@ -225,8 +225,8 @@ class HalfLife(Scene):
             )
             bar.align_to(np.array([0.0, -1.45, 0.0]), DOWN)
             bars.add(bar)
-            label = fa_text(fa_num(mass), size=20, color=INK, weight="BOLD")
-            label.next_to(bar, DOWN, buff=0.14)
+            label = fa_text(fa_num(mass), size=19, color=INK, weight="BOLD") if index in (0, 1, 2, 3, 4, 10) else VGroup()
+            label.next_to(bar, DOWN, buff=0.16)
             numbers.add(label)
         bars.arrange(RIGHT, buff=0.2)
         bars.move_to(np.array([0.0, 0.35, 0.0]))
@@ -268,7 +268,7 @@ class HalfLife(Scene):
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
 
         heading = fit(fa_text("هر نیمه‌عمر، جرم را نصف می‌کند", size=40, color=INK, weight="BOLD"), 10.6)
-        heading.move_to(np.array([0.0, 2.85, 0.0]))
+        heading.move_to(np.array([0.0, 3.15, 0.0]))
         self.anim(FadeIn(heading, shift=DOWN * 0.2), run_time=0.6)
 
         bars, numbers = self.bars()
@@ -276,13 +276,7 @@ class HalfLife(Scene):
         self.anim(FadeIn(bars, shift=UP * 0.12), run_time=0.8, lag_ratio=0.12)
         self.anim(FadeIn(numbers), run_time=0.5, lag_ratio=0.08)
 
-        zero_label = fa_text("۰ نیمه‌عمر", size=22, color=TEAL, weight="BOLD")
-        zero_label.move_to(bars[0].get_bottom() + DOWN * 0.62)
-        end_label = fa_text("۱۰ نیمه‌عمر", size=22, color=SIENNA, weight="BOLD")
-        end_label.move_to(bars[-1].get_bottom() + DOWN * 0.62)
-        self.anim(FadeIn(zero_label), run_time=0.4)
-        self.anim(FadeIn(end_label), run_time=0.4)
-        group.add(heading, zero_label, end_label)
+        group.add(heading)
 
         caption = self.show_caption("۱۲۸ → ۶۴ → ۳۲ → … هر بار دقیقاً نصف.")
         self.wait_to(SEG[1][1])
@@ -295,7 +289,7 @@ class HalfLife(Scene):
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
 
         heading = fit(fa_text("۳۰۰ سال چند نیمه‌عمر است؟", size=40, color=INK, weight="BOLD"), 10.6)
-        heading.move_to(np.array([0.0, 2.85, 0.0]))
+        heading.move_to(np.array([0.0, 3.15, 0.0]))
         self.anim(FadeIn(heading, shift=DOWN * 0.2), run_time=0.6)
 
         axis = Line(np.array([-4.6, -0.35, 0.0]), np.array([4.6, -0.35, 0.0]),
@@ -324,11 +318,10 @@ class HalfLife(Scene):
         self.anim(GrowFromCenter(brace), run_time=0.6)
         self.anim(FadeIn(brace_label), run_time=0.5)
 
-        equation = fit(
-            fa_text("۳۰۰ ÷ ۳۰ = ۱۰", size=52, color=TEAL, weight="BOLD"), 7.0,
-        )
-        equation.move_to(np.array([0.0, 1.15, 0.0]))
-        box = card(equation.width + 0.9, equation.height + 0.5, CREAM, 0.95, GOLD)
+        equation = MathTex(r"\frac{300}{30} = 10", font_size=68, color=TEAL)
+        fit(equation, 5.2)
+        equation.move_to(np.array([0.0, 1.35, 0.0]))
+        box = card(equation.width + 1.3, equation.height + 0.7, CREAM, 0.95, GOLD)
         box.move_to(equation.get_center())
         self.anim(Create(box), run_time=0.5)
         self.anim(Write(equation), run_time=0.8)
@@ -345,7 +338,7 @@ class HalfLife(Scene):
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
 
         heading = fit(fa_text("دنبالهٔ هندسی: نسبت ۱/۲", size=40, color=INK, weight="BOLD"), 10.6)
-        heading.move_to(np.array([0.0, 2.75, 0.0]))
+        heading.move_to(np.array([0.0, 3.05, 0.0]))
         self.anim(FadeIn(heading, shift=DOWN * 0.2), run_time=0.6)
 
         general = MathTex(r"a_n = a_1 \, r^{\,n-1}", font_size=64, color=INK)
@@ -404,7 +397,7 @@ class HalfLife(Scene):
         chain.move_to(np.array([0.0, 1.0, 0.0]))
         self.anim(Write(chain), run_time=1.0)
 
-        answer = fit(fa_text("۰٫۱۲۵ میلی‌گرم باقی می‌ماند", size=44, color=CREAM, weight="BOLD"), 8.6)
+        answer = fit(fa_text("جواب: ۰٫۱۲۵ میلی‌گرم باقی می‌ماند", size=42, color=CREAM, weight="BOLD"), 9.2)
         answer_box = card(answer.width + 1.1, answer.height + 0.7, TEAL, 0.96)
         answer_box.move_to(np.array([0.0, -1.15, 0.0]))
         answer.move_to(answer_box.get_center())
@@ -425,7 +418,7 @@ class HalfLife(Scene):
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
 
         heading = fit(fa_text("همان جواب، این‌بار با فرمول", size=40, color=INK, weight="BOLD"), 10.6)
-        heading.move_to(np.array([0.0, 2.8, 0.0]))
+        heading.move_to(np.array([0.0, 3.15, 0.0]))
         self.anim(FadeIn(heading, shift=DOWN * 0.2), run_time=0.6)
 
         formula = MathTex(
@@ -449,7 +442,7 @@ class HalfLife(Scene):
         self.anim(Write(plug), run_time=0.9)
 
         warn = fit(
-            fa_text("توان ۹ بنویسیم، جواب ۰٫۲۵ می‌شود؛ دو برابرِ جواب درست.", size=26, color=RED),
+            fa_text("اگر توان ۹ بنویسیم، جواب ۰٫۲۵ می‌شود؛ دو برابرِ جواب درست.", size=26, color=RED),
             10.0,
         )
         warn.move_to(np.array([0.0, -0.95, 0.0]))
