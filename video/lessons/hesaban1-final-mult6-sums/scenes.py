@@ -373,7 +373,7 @@ class Mult6Sums(Scene):
         center.move_to(np.array([bar_list[7].get_x(), 0.98, 0.0]))
         self.anim(FadeIn(center), run_time=0.6)
         caption2 = self.show_caption("هفت جفت ۱۰۸ و یک جملهٔ وسط که جفت ندارد: ۵۴", caption)
-        return VGroup(rows, labels, center, caption2), bars
+        return VGroup(rows, labels, center, caption2, numbers), bars
 
     # ---------------------------------------------------------------- صحنه ۵
 
