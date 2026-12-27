@@ -3,42 +3,42 @@
     "key": "s1",
     "text": "این سؤال از امتحان نهایی حسابان یک است، فصل اول؛ نیمه‌عمر سی سال است و از صد و بیست و هشت میلی‌گرم، جرم پس از سیصد سال را می‌خواهیم.",
     "start": 0.5,
-    "duration": 7.173,
+    "duration": 7.261,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s1.wav"
   },
   {
     "key": "s2",
     "text": "نیمه‌عمر یعنی هر سی سال، جرم نصف می‌شود؛ پس جرم‌ها نصف و نصف‌تر می‌شوند و یک‌باره صفر نمی‌شوند.",
-    "start": 8.173,
-    "duration": 5.814,
+    "start": 8.261,
+    "duration": 5.833,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s2.wav"
   },
   {
     "key": "s3",
     "text": "اول بشماریم سیصد سال چند نیمه‌عمر است: سیصد تقسیم بر سی می‌شود ده؛ یعنی ده بار نصف‌شدن.",
-    "start": 14.487,
-    "duration": 5.665,
+    "start": 14.594,
+    "duration": 5.89,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s3.wav"
   },
   {
     "key": "s4",
     "text": "جرم‌ها یک دنبالهٔ هندسی می‌سازند: جملهٔ اول صد و بیست و هشت و نسبت یک‌دوم؛ و از لحظهٔ صفر شروع می‌کنیم، پس توان می‌شود ده.",
-    "start": 20.652,
-    "duration": 6.917,
+    "start": 20.984,
+    "duration": 6.485,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s4.wav"
   },
   {
     "key": "s5",
     "text": "دو به توان ده می‌شود هزار و بیست و چهار؛ صد و بیست و هشت تقسیم بر آن می‌شود صدم و بیست و پنج هزارم، یعنی یک‌هشتم میلی‌گرم.",
-    "start": 28.069,
-    "duration": 6.677,
+    "start": 27.969,
+    "duration": 7.227,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s5.wav"
   },
   {
     "key": "s6",
     "text": "همان جواب با فرمول نیمه‌عمر هم درمی‌آید؛ فقط حواستان باشد توان نه نشود، چون آن‌وقت جواب دو برابر می‌شود.",
-    "start": 35.246,
-    "duration": 7.15,
+    "start": 35.696,
+    "duration": 6.572,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s6.wav"
   }
 ]
