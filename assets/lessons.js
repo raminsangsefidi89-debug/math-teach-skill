@@ -23,6 +23,22 @@
       updatedAt: "۱۴۰۵/۱۰/۰۶"
     },
     {
+      slug: "hesaban1-final-half-life",
+      file: "lessons/hesaban1-final-half-life.html",
+      title: "بعد از ۳۰۰ سال چقدر از ماده باقی می‌ماند؟",
+      summary:
+        "سؤال امتحان نهایی حسابان ۱: نیمه‌عمر ۳۰ سال و نمونهٔ ۱۲۸ میلی‌گرمی؛ جرم باقی‌مانده پس از ۳۰۰ سال با دنبالهٔ هندسی، توان ۱۰ و جواب ۰٫۱۲۵ میلی‌گرم — با انیمیشن مرحله‌به‌مرحله.",
+      topic: "حسابان ۱",
+      grade: "پایه یازدهم ریاضی و فیزیک",
+      lessonType: "graphing",
+      lessonTypeLabel: "نموداری و جبری",
+      hasGraph: true,
+      hasVideo: false,
+      sections: ["explain", "graph", "steps", "tip", "practice"],
+      tags: ["امتحان نهایی", "دنباله هندسی", "نیمه‌عمر", "حسابان ۱", "یازدهم ریاضی", "شهریور ۱۴۰۳"],
+      updatedAt: "۱۴۰۵/۱۰/۰۶"
+    },
+    {
       slug: "arithmetic-sum-inequality",
       file: "lessons/arithmetic-sum-inequality.html",
       title: "حداقل چند جمله تا مجموع بیشتر از ۴۹۳ شود؟",
