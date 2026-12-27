@@ -1,0 +1,44 @@
+[
+  {
+    "key": "s1",
+    "text": "این سؤال از امتحان نهایی حسابان یک است، فصل اول؛ می‌خواهیم مجموع همهٔ اعداد طبیعی دو رقمی که مضرب شش هستند را پیدا کنیم.",
+    "start": 0.5,
+    "duration": 7.095,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s1.wav"
+  },
+  {
+    "key": "s2",
+    "text": "یک تله دارد: شش خودش یک رقمی است و جزء دنباله نیست، پس دنباله از دوازده شروع می‌شود و با اختلاف شش تا نود و شش می‌رود.",
+    "start": 8.095,
+    "duration": 6.853,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s2.wav"
+  },
+  {
+    "key": "s3",
+    "text": "تعداد جمله‌ها را از جملهٔ عمومی می‌گیریم: نود و شش مساوی دوازده به‌علاوهٔ ان منهای یک ضربدر شش، پس ان پانزده است.",
+    "start": 15.448,
+    "duration": 6.59,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s3.wav"
+  },
+  {
+    "key": "s4",
+    "text": "حالا دو سر را جفت می‌کنیم: دوازده به‌علاوهٔ نود و شش صد و هشت، هجده به‌علاوهٔ نود هم صد و هشت؛ هر جفت از دو سر، صد و هشت می‌شود.",
+    "start": 22.538,
+    "duration": 6.589,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s4.wav"
+  },
+  {
+    "key": "s5",
+    "text": "هفت جفت داریم، هفت ضربدر صد و هشت می‌شود هفتصد و پنجاه و شش، و یک جملهٔ وسط که جفت ندارد: پنجاه و چهار.",
+    "start": 29.627,
+    "duration": 5.801,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s5.wav"
+  },
+  {
+    "key": "s6",
+    "text": "پس مجموع هشتصد و ده است؛ با فرمول هم پانزده ضربدر صد و هشت تقسیم بر دو، همان هشتصد و ده.",
+    "start": 35.928,
+    "duration": 4.998,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s6.wav"
+  }
+]
