@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-27T21:42:24.730Z",
+  "startedAt": "2026-12-27T21:45:58.796Z",
   "runs": [
     {
       "name": "desktop",
@@ -62,7 +62,7 @@
         {
           "label": "desktop: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
           "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.35\"}"
+          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.40\"}"
         },
         {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
@@ -333,7 +333,7 @@
         {
           "label": "absolute-value-geometry: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.55 dur=249s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2468,suspend@2468"
+          "detail": "error=none ready=4→4 t=1.55 dur=249s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2508,suspend@2508"
         },
         {
           "label": "absolute-value-geometry: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -513,7 +513,7 @@
         {
           "label": "hesaban1-final-abs-inequality: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.54 dur=42s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-abs-inequality.webm | events=progress@2353,suspend@2353"
+          "detail": "error=none ready=4→4 t=1.54 dur=42s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-abs-inequality.webm | events=progress@2349,suspend@2349"
         },
         {
           "label": "hesaban1-final-abs-inequality: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -538,7 +538,7 @@
         {
           "label": "hesaban1-final-abs-relation: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.54 dur=38s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-abs-relation.webm | events=progress@2363,suspend@2363"
+          "detail": "error=none ready=4→4 t=1.54 dur=38s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-abs-relation.webm | events=progress@2351,suspend@2351"
         },
         {
           "label": "hesaban1-final-abs-relation: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -563,7 +563,7 @@
         {
           "label": "hesaban1-final-half-life: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.55 dur=45s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-half-life.webm | events=progress@2520,suspend@2520"
+          "detail": "error=none ready=4→4 t=1.54 dur=45s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-half-life.webm | events=progress@2472,suspend@2472"
         },
         {
           "label": "hesaban1-final-half-life: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -588,7 +588,7 @@
         {
           "label": "hesaban1-final-mult6-sums: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.54 dur=43s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.webm | events=progress@2350,suspend@2350,progress@2373,suspend@2374"
+          "detail": "error=none ready=4→4 t=1.54 dur=43s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.webm | events=progress@2366,suspend@2366"
         },
         {
           "label": "hesaban1-final-mult6-sums: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -613,7 +613,7 @@
         {
           "label": "hesaban1-final-point-line: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.54 dur=41s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-point-line.webm | events=progress@2403,suspend@2403,progress@2436,suspend@2436"
+          "detail": "error=none ready=4→4 t=1.54 dur=41s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-point-line.webm | events=progress@2393,suspend@2393"
         },
         {
           "label": "hesaban1-final-point-line: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -638,7 +638,7 @@
         {
           "label": "hesaban1-final-quadratic-delta: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.54 dur=48s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-quadratic-delta.webm | events=progress@2371,suspend@2371"
+          "detail": "error=none ready=4→4 t=1.54 dur=48s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-quadratic-delta.webm | events=progress@2393,suspend@2393,progress@3400,suspend@3400"
         },
         {
           "label": "hesaban1-final-quadratic-delta: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -663,7 +663,7 @@
         {
           "label": "hesaban1-final-radical: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.54 dur=50s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-radical.webm | events=progress@2386,suspend@2387,progress@2397,suspend@2397"
+          "detail": "error=none ready=4→4 t=1.53 dur=50s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-radical.webm | events=progress@2407,suspend@2407,progress@2425,suspend@2425"
         },
         {
           "label": "hesaban1-final-radical: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -688,7 +688,7 @@
         {
           "label": "hesaban1-final-roots-equation: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.54 dur=39s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-roots-equation.webm | events=progress@2368,suspend@2368"
+          "detail": "error=none ready=4→4 t=1.54 dur=39s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-roots-equation.webm | events=progress@2387,suspend@2387"
         },
         {
           "label": "hesaban1-final-roots-equation: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -713,7 +713,7 @@
         {
           "label": "hesaban1-final-roots-sum: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.54 dur=46s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-roots-sum.webm | events=progress@2402,suspend@2402"
+          "detail": "error=none ready=4→4 t=1.53 dur=46s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-roots-sum.webm | events=progress@2373,suspend@2373,progress@2400,suspend@2400"
         },
         {
           "label": "hesaban1-final-roots-sum: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -738,7 +738,7 @@
         {
           "label": "quadratic-vertex: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.55 dur=117s play=playing | net=1 buf=2 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/quadratic-vertex.webm | events=progress@2376,suspend@2376"
+          "detail": "error=none ready=4→4 t=1.55 dur=117s play=playing | net=1 buf=2 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/quadratic-vertex.webm | events=progress@2395,suspend@2395"
         },
         {
           "label": "quadratic-vertex: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -752,10 +752,10 @@
         }
       ],
       "roundTrips": 0,
-      "consoleErrors": 13
+      "consoleErrors": 15
     }
   ],
   "errors": [],
   "ok": true,
-  "finishedAt": "2026-12-27T21:44:13.755Z"
+  "finishedAt": "2026-12-27T21:47:48.482Z"
 }
