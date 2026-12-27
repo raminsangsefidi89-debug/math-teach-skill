@@ -485,13 +485,27 @@ def synthesize(out_dir: Path) -> list[dict]:
     engine, voice = speaker()
     log(f"گویندگی محلی با موتور {engine} و صدای {voice or 'پیش‌فرض'}")
 
+    # Audio8: همهٔ خط‌ها با یک بار بارگذاری مدل خوانده می‌شوند (خط‌به‌خط بسیار کند بود)
+    if engine == "audio8":
+        try:
+            from video.tts import audio8_engine  # noqa: PLC0415
+
+            batch = audio8_engine.prefetch(
+                [(key, text, tts_dir / f"{key}.wav") for key, text, _ in NARRATION], voice
+            )
+            log(f"[info] گویندگی دسته‌ای Audio8: {len(batch)} خط در یک اجرا")
+        except Exception as exc:  # noqa: BLE001
+            log(f"[warn] گویندگی دسته‌ای Audio8 انجام نشد ({exc})؛ خط‌به‌خط ادامه می‌دهیم")
+
     clips: list[dict] = []
     for key, text, start in NARRATION:
         wav = tts_dir / f"{key}.wav"
         expected = max(1.6, len(text.split()) / EST_RATE)
         duration = 0.0
         try:
-            duration = synth_robust(text, wav, engine, voice)
+            duration = probe_duration(wav) if wav.exists() and wav.stat().st_size > 5000 else 0.0
+            if duration <= 0.4:
+                duration = synth_robust(text, wav, engine, voice)
             if duration > expected * 1.9:
                 # خروجی پرت (تکرار/کشیدگی): یک بار دیگر خوانده می‌شود
                 log(f"[warn] {key} خروجی پرت داد ({duration:.1f}s ≈ {expected:.1f}s)؛ یک بار دیگر")
