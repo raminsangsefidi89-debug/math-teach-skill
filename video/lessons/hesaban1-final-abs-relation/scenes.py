@@ -249,7 +249,7 @@ class AbsRelation(Scene):
         for line in lines:
             self.anim(FadeIn(line, shift=UP * 0.15), run_time=0.45)
 
-        formula = self.tex(r"|y| = 4 \\Rightarrow y = 4 \\;\\text{یا}\\; y = -4", size=54, color=TEAL, width=8.2)
+        formula = self.tex(r"|y| = 4 \Rightarrow y = 4 \;\lor\; y = -4", size=54, color=TEAL, width=8.2)
         formula.move_to(np.array([0.0, -1.45, 0.0]))
         boxed = self.carded(formula, TEAL)
 
@@ -267,7 +267,7 @@ class AbsRelation(Scene):
         label.move_to(np.array([0.0, 1.55, 0.0]))
         self.anim(FadeIn(label, shift=DOWN * 0.15), run_time=0.45)
 
-        first = self.tex(r"x + 1 \\ge 0 \\Rightarrow x \\ge -1", size=60, color=INK, width=10.0)
+        first = self.tex(r"x + 1 \ge 0 \Rightarrow x \ge -1", size=60, color=INK, width=10.0)
         first.move_to(np.array([0.0, 0.15, 0.0]))
         boxed = self.carded(first, TEAL)
 
@@ -289,7 +289,7 @@ class AbsRelation(Scene):
         label.move_to(np.array([0.0, 1.55, 0.0]))
         self.anim(FadeIn(label, shift=DOWN * 0.15), run_time=0.45)
 
-        second = self.tex(r"(3, 4) \\;,\\; (3, -4)", size=58, color=INK, width=10.2)
+        second = self.tex(r"(3, 4) \;,\; (3, -4)", size=58, color=INK, width=10.2)
         second.move_to(np.array([0.0, 0.2, 0.0]))
         self.anim(Write(second), run_time=1.0)
 
@@ -316,7 +316,7 @@ class AbsRelation(Scene):
         self.anim(answer_box.animate.scale(1.04), run_time=0.3)
         self.anim(answer_box.animate.scale(1 / 1.04), run_time=0.3)
 
-        check = self.tex(r"|y| = x + 1 \\Rightarrow y = \\pm (x+1)", size=46, color=SIENNA, width=9.6)
+        check = self.tex(r"|y| = x + 1 \Rightarrow y = \pm (x+1)", size=46, color=SIENNA, width=9.6)
         check.move_to(np.array([0.0, -1.2, 0.0]))
         self.anim(Write(check), run_time=0.9)
 
@@ -330,7 +330,7 @@ class AbsRelation(Scene):
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
         head = self.heading("چطور تشخیص بدهیم؟", y=3.3)
 
-        formula = self.tex(r"y = \\pm f(x) \\Rightarrow \\text{تابع نیست}", size=54, color=INK, width=7.6)
+        formula = self.tex(r"y = \pm f(x) \Rightarrow \lor", size=54, color=INK, width=7.6)
         formula.move_to(np.array([0.0, 1.95, 0.0]))
         boxed = self.carded(formula, TEAL)
 

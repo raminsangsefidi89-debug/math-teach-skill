@@ -267,7 +267,7 @@ class AbsDistance(Scene):
         label.move_to(np.array([0.0, 1.55, 0.0]))
         self.anim(FadeIn(label, shift=DOWN * 0.15), run_time=0.45)
 
-        first = self.tex(r"x - 3 = 7 \\quad\\text{یا}\\quad x - 3 = -7", size=60, color=INK, width=10.0)
+        first = self.tex(r"x - 3 = 7 \quad\lor\quad x - 3 = -7", size=60, color=INK, width=10.0)
         first.move_to(np.array([0.0, 0.15, 0.0]))
         boxed = self.carded(first, TEAL)
 
@@ -289,7 +289,7 @@ class AbsDistance(Scene):
         label.move_to(np.array([0.0, 1.55, 0.0]))
         self.anim(FadeIn(label, shift=DOWN * 0.15), run_time=0.45)
 
-        second = self.tex(r"x = 10 \\quad\\text{یا}\\quad x = -4", size=58, color=INK, width=10.2)
+        second = self.tex(r"x = 10 \quad\lor\quad x = -4", size=58, color=INK, width=10.2)
         second.move_to(np.array([0.0, 0.2, 0.0]))
         self.anim(Write(second), run_time=1.0)
 
@@ -316,7 +316,7 @@ class AbsDistance(Scene):
         self.anim(answer_box.animate.scale(1.04), run_time=0.3)
         self.anim(answer_box.animate.scale(1 / 1.04), run_time=0.3)
 
-        check = self.tex(r"|10-3| = 7 \\;,\\; |-4-3| = 7", size=46, color=SIENNA, width=9.6)
+        check = self.tex(r"|10-3| = 7 \;,\; |-4-3| = 7", size=46, color=SIENNA, width=9.6)
         check.move_to(np.array([0.0, -1.2, 0.0]))
         self.anim(Write(check), run_time=0.9)
 
@@ -330,7 +330,7 @@ class AbsDistance(Scene):
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
         head = self.heading("الگوی کلی", y=3.3)
 
-        formula = self.tex(r"|x - a| = b \\Rightarrow x = a \\pm b", size=54, color=INK, width=7.6)
+        formula = self.tex(r"|x - a| = b \Rightarrow x = a \pm b", size=54, color=INK, width=7.6)
         formula.move_to(np.array([0.0, 1.95, 0.0]))
         boxed = self.carded(formula, TEAL)
 

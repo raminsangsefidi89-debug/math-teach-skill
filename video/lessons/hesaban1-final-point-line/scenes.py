@@ -249,7 +249,7 @@ class PointLine(Scene):
         for line in lines:
             self.anim(FadeIn(line, shift=UP * 0.15), run_time=0.45)
 
-        formula = self.tex(r"d = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^{2}+b^{2}}}", size=54, color=TEAL, width=8.2)
+        formula = self.tex(r"d = \frac{|ax_0 + by_0 + c|}{\sqrt{a^{2}+b^{2}}}", size=54, color=TEAL, width=8.2)
         formula.move_to(np.array([0.0, -1.45, 0.0]))
         boxed = self.carded(formula, TEAL)
 
@@ -267,7 +267,7 @@ class PointLine(Scene):
         label.move_to(np.array([0.0, 1.55, 0.0]))
         self.anim(FadeIn(label, shift=DOWN * 0.15), run_time=0.45)
 
-        first = self.tex(r"\\sqrt{4^{2} + (-3)^{2}} = \\sqrt{25} = 5", size=60, color=INK, width=10.0)
+        first = self.tex(r"\sqrt{4^{2} + (-3)^{2}} = \sqrt{25} = 5", size=60, color=INK, width=10.0)
         first.move_to(np.array([0.0, 0.15, 0.0]))
         boxed = self.carded(first, TEAL)
 
@@ -316,7 +316,7 @@ class PointLine(Scene):
         self.anim(answer_box.animate.scale(1.04), run_time=0.3)
         self.anim(answer_box.animate.scale(1 / 1.04), run_time=0.3)
 
-        check = self.tex(r"d = \\frac{8}{5} = 1{,}6", size=46, color=SIENNA, width=9.6)
+        check = self.tex(r"d = \frac{8}{5} = 1{,}6", size=46, color=SIENNA, width=9.6)
         check.move_to(np.array([0.0, -1.2, 0.0]))
         self.anim(Write(check), run_time=0.9)
 
@@ -330,7 +330,7 @@ class PointLine(Scene):
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
         head = self.heading("فرمول و دو اشتباه رایج", y=3.3)
 
-        formula = self.tex(r"d = \\frac{|ax_0+by_0+c|}{\\sqrt{a^{2}+b^{2}}}", size=54, color=INK, width=7.6)
+        formula = self.tex(r"d = \frac{|ax_0+by_0+c|}{\sqrt{a^{2}+b^{2}}}", size=54, color=INK, width=7.6)
         formula.move_to(np.array([0.0, 1.95, 0.0]))
         boxed = self.carded(formula, TEAL)
 

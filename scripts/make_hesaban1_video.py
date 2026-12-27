@@ -11,6 +11,7 @@
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -712,7 +713,23 @@ BUILD_NARRATION_TMPL = '''NARRATION: list[tuple[str, str, float | None]] = [
 {lines}]'''
 
 
+def tex_clean(value: str) -> str:
+    """بک‌اسلش دوتایی در رشته‌های ریاضی، در LaTeX یعنی «خط جدید» و خطای dvi می‌دهد.
+
+    بعضی رشته‌های این فایل با یک بک‌اسلش و بعضی با دو تا نوشته شده‌اند؛
+    همه پیش از نوشتن در scenes.py یکدست می‌شوند.
+    """
+    value = value.replace(chr(92) * 2, chr(92))
+    # «	ext{یا}» داخل ریاضی با فونت لاتک رندر نمی‌شود؛ جای آن نماد منطقی \lor می‌نشیند.
+    value = re.sub(r"\\text\{[^}]*[\u0600-\u06FF][^}]*\}", r"\\lor", value)
+    return value
+
+
 def write_video(slug: str, spec: dict) -> None:
+    spec = dict(spec)
+    for key in ("idea_math", "step1_math", "step2_math", "check_math", "general_math"):
+        if isinstance(spec.get(key), str):
+            spec[key] = tex_clean(spec[key])
     out_dir = VIDEO_DIR / slug
     out_dir.mkdir(parents=True, exist_ok=True)
 

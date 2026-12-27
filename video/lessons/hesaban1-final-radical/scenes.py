@@ -249,7 +249,7 @@ class RadicalSolve(Scene):
         for line in lines:
             self.anim(FadeIn(line, shift=UP * 0.15), run_time=0.45)
 
-        formula = self.tex(r"\\sqrt{x+1} = x - 5 \\;\\Rightarrow\\; x \\ge 5", size=54, color=TEAL, width=8.2)
+        formula = self.tex(r"\sqrt{x+1} = x - 5 \;\Rightarrow\; x \ge 5", size=54, color=TEAL, width=8.2)
         formula.move_to(np.array([0.0, -1.45, 0.0]))
         boxed = self.carded(formula, TEAL)
 
@@ -289,7 +289,7 @@ class RadicalSolve(Scene):
         label.move_to(np.array([0.0, 1.55, 0.0]))
         self.anim(FadeIn(label, shift=DOWN * 0.15), run_time=0.45)
 
-        second = self.tex(r"x^{2} - 11x + 24 = 0 \\Rightarrow x = 8 \\;\\text{یا}\\; x = 3", size=58, color=INK, width=10.2)
+        second = self.tex(r"x^{2} - 11x + 24 = 0 \Rightarrow x = 8 \;\lor\; x = 3", size=58, color=INK, width=10.2)
         second.move_to(np.array([0.0, 0.2, 0.0]))
         self.anim(Write(second), run_time=1.0)
 
@@ -316,7 +316,7 @@ class RadicalSolve(Scene):
         self.anim(answer_box.animate.scale(1.04), run_time=0.3)
         self.anim(answer_box.animate.scale(1 / 1.04), run_time=0.3)
 
-        check = self.tex(r"x=3:\\; \\sqrt{4}=2 \\ne -2 \\quad x=8:\\; \\sqrt{9}=3", size=46, color=SIENNA, width=9.6)
+        check = self.tex(r"x=3:\; \sqrt{4}=2 \ne -2 \quad x=8:\; \sqrt{9}=3", size=46, color=SIENNA, width=9.6)
         check.move_to(np.array([0.0, -1.2, 0.0]))
         self.anim(Write(check), run_time=0.9)
 
@@ -330,7 +330,7 @@ class RadicalSolve(Scene):
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
         head = self.heading("قاعدهٔ طلایی معادلات گنگ", y=3.3)
 
-        formula = self.tex(r"\\sqrt{A} = B \\Rightarrow B \\ge 0 \\;,\\; A = B^{2}", size=54, color=INK, width=7.6)
+        formula = self.tex(r"\sqrt{A} = B \Rightarrow B \ge 0 \;,\; A = B^{2}", size=54, color=INK, width=7.6)
         formula.move_to(np.array([0.0, 1.95, 0.0]))
         boxed = self.carded(formula, TEAL)
 

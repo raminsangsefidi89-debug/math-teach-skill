@@ -249,7 +249,7 @@ class RootsSum(Scene):
         for line in lines:
             self.anim(FadeIn(line, shift=UP * 0.15), run_time=0.45)
 
-        formula = self.tex(r"S = -\\frac{b}{a} \\;,\\quad P = \\frac{c}{a}", size=54, color=TEAL, width=8.2)
+        formula = self.tex(r"S = -\frac{b}{a} \;,\quad P = \frac{c}{a}", size=54, color=TEAL, width=8.2)
         formula.move_to(np.array([0.0, -1.45, 0.0]))
         boxed = self.carded(formula, TEAL)
 
@@ -267,7 +267,7 @@ class RootsSum(Scene):
         label.move_to(np.array([0.0, 1.55, 0.0]))
         self.anim(FadeIn(label, shift=DOWN * 0.15), run_time=0.45)
 
-        first = self.tex(r"a = 4 \\;,\\; b = -3 \\;,\\; c = -7", size=60, color=INK, width=10.0)
+        first = self.tex(r"a = 4 \;,\; b = -3 \;,\; c = -7", size=60, color=INK, width=10.0)
         first.move_to(np.array([0.0, 0.15, 0.0]))
         boxed = self.carded(first, TEAL)
 
@@ -289,7 +289,7 @@ class RootsSum(Scene):
         label.move_to(np.array([0.0, 1.55, 0.0]))
         self.anim(FadeIn(label, shift=DOWN * 0.15), run_time=0.45)
 
-        second = self.tex(r"S = -\\frac{-3}{4} = \\frac{3}{4}", size=58, color=INK, width=10.2)
+        second = self.tex(r"S = -\frac{-3}{4} = \frac{3}{4}", size=58, color=INK, width=10.2)
         second.move_to(np.array([0.0, 0.2, 0.0]))
         self.anim(Write(second), run_time=1.0)
 
@@ -316,7 +316,7 @@ class RootsSum(Scene):
         self.anim(answer_box.animate.scale(1.04), run_time=0.3)
         self.anim(answer_box.animate.scale(1 / 1.04), run_time=0.3)
 
-        check = self.tex(r"P = \\frac{-7}{4} = -\\frac{7}{4}", size=46, color=SIENNA, width=9.6)
+        check = self.tex(r"P = \frac{-7}{4} = -\frac{7}{4}", size=46, color=SIENNA, width=9.6)
         check.move_to(np.array([0.0, -1.2, 0.0]))
         self.anim(Write(check), run_time=0.9)
 
@@ -330,7 +330,7 @@ class RootsSum(Scene):
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
         head = self.heading("همان جواب، این‌بار با حل کامل", y=3.3)
 
-        formula = self.tex(r"\\Delta = 9 + 112 = 121 \\Rightarrow x = \\frac{7}{4},\\, -1", size=54, color=INK, width=7.6)
+        formula = self.tex(r"\Delta = 9 + 112 = 121 \Rightarrow x = \frac{7}{4},\, -1", size=54, color=INK, width=7.6)
         formula.move_to(np.array([0.0, 1.95, 0.0]))
         boxed = self.carded(formula, TEAL)
 
