@@ -3,42 +3,42 @@
     "key": "s1",
     "text": "این سؤال از امتحان نهایی حسابان یک است، خرداد هزار و چهارصد و سه، سؤال پنج؛ می‌خواهد معادلهٔ رادیکال ایکس به‌علاوهٔ یک مساوی ایکس منهای پنج را حل کنیم.",
     "start": 0.5,
-    "duration": 9.49,
+    "duration": 9.137,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s1.wav"
   },
   {
     "key": "s2",
     "text": "رادیکال تنها یک طرف است، پس می‌توانیم دو طرف را به توان دو برسانیم؛ ولی یادمان باشد توان دو ممکن است جواب اضافی بسازد.",
-    "start": 10.49,
-    "duration": 7.838,
+    "start": 10.137,
+    "duration": 7.922,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s2.wav"
   },
   {
     "key": "s3",
     "text": "دو طرف را به توان دو می‌رسانیم: ایکس به‌علاوهٔ یک مساوی ایکس منهای پنج به توان دو، یعنی ایکس مربع منهای ده ایکس به‌علاوهٔ بیست و پنج.",
-    "start": 18.828,
-    "duration": 8.048,
+    "start": 18.559,
+    "duration": 8.007,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s3.wav"
   },
   {
     "key": "s4",
     "text": "همه را یک طرف می‌آوریم: ایکس مربع منهای یازده ایکس به‌علاوهٔ بیست و چهار مساوی صفر، که ریشه‌هایش هشت و سه است.",
-    "start": 27.376,
-    "duration": 6.1,
+    "start": 27.066,
+    "duration": 6.75,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s4.wav"
   },
   {
     "key": "s5",
     "text": "حالا هر دو جواب را در معادلهٔ اصلی امتحان می‌کنیم: برای سه، رادیکال چهار می‌شود دو، ولی سمت راست منهای دو است؛ پس سه جواب خارجی است.",
-    "start": 33.976,
-    "duration": 8.272,
+    "start": 34.316,
+    "duration": 8.156,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s5.wav"
   },
   {
     "key": "s6",
     "text": "برای هشت، رادیکال نه می‌شود سه و سمت راست هم سه است؛ پس فقط ایکس مساوی هشت جواب معادله است.",
-    "start": 42.748,
-    "duration": 5.642,
+    "start": 42.972,
+    "duration": 5.225,
     "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s6.wav"
   }
 ]
