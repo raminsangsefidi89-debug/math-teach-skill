@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-27T11:16:37.014Z",
+  "startedAt": "2026-12-27T14:55:42.346Z",
   "runs": [
     {
       "name": "desktop",
@@ -62,7 +62,7 @@
         {
           "label": "desktop: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
           "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.34\"}"
+          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.25\"}"
         },
         {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
@@ -82,7 +82,7 @@
         {
           "label": "جست‌وجوی زنده بعد از جابه‌جایی کار می‌کند",
           "pass": true,
-          "detail": "1"
+          "detail": "3"
         },
         {
           "label": "حالت «پیدا نشد» کار می‌کند",
@@ -153,7 +153,7 @@
         {
           "label": "mobile: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
           "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.23\"}"
+          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.22\"}"
         },
         {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
@@ -172,7 +172,7 @@
         }
       ],
       "roundTrips": 10,
-      "consoleErrors": 2
+      "consoleErrors": 4
     },
     {
       "name": "reduced-motion",
@@ -308,7 +308,7 @@
         {
           "label": "صفحه‌های دارای رسانه پیدا شد",
           "pass": true,
-          "detail": "[object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object]"
+          "detail": "[object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object]"
         },
         {
           "label": "absolute-value-equations: تخته‌ی absolute-value-equation رسم شد",
@@ -333,7 +333,7 @@
         {
           "label": "absolute-value-geometry: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.55 dur=249s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2435,suspend@2435,progress@2452,suspend@2452"
+          "detail": "error=none ready=4→4 t=1.54 dur=249s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2987,suspend@2987,progress@3011,suspend@3011"
         },
         {
           "label": "absolute-value-geometry: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -366,6 +366,36 @@
           "detail": "shown=false"
         },
         {
+          "label": "hesaban1-final-abs-distance: تخته‌ی abs-distance رسم شد",
+          "pass": true,
+          "detail": "گره‌ها 37، اندازه 636×398"
+        },
+        {
+          "label": "hesaban1-final-abs-distance: پیام «در حال آماده‌سازی» پنهان است",
+          "pass": true,
+          "detail": "shown=false"
+        },
+        {
+          "label": "hesaban1-final-abs-inequality: تخته‌ی abs-inequality رسم شد",
+          "pass": true,
+          "detail": "گره‌ها 37، اندازه 636×398"
+        },
+        {
+          "label": "hesaban1-final-abs-inequality: پیام «در حال آماده‌سازی» پنهان است",
+          "pass": true,
+          "detail": "shown=false"
+        },
+        {
+          "label": "hesaban1-final-abs-relation: تخته‌ی abs-relation رسم شد",
+          "pass": true,
+          "detail": "گره‌ها 38، اندازه 636×398"
+        },
+        {
+          "label": "hesaban1-final-abs-relation: پیام «در حال آماده‌سازی» پنهان است",
+          "pass": true,
+          "detail": "shown=false"
+        },
+        {
           "label": "hesaban1-final-half-life: تخته‌ی half-life رسم شد",
           "pass": true,
           "detail": "گره‌ها 185، اندازه 636×398"
@@ -378,7 +408,7 @@
         {
           "label": "hesaban1-final-half-life: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.54 dur=45s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-half-life.webm | events=progress@2482,suspend@2482"
+          "detail": "error=none ready=4→4 t=1.54 dur=45s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-half-life.webm | events=progress@2608,suspend@2608"
         },
         {
           "label": "hesaban1-final-half-life: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -403,7 +433,7 @@
         {
           "label": "hesaban1-final-mult6-sums: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.55 dur=43s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.webm | events=progress@2365,suspend@2365"
+          "detail": "error=none ready=4→4 t=1.54 dur=43s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/hesaban1-final-mult6-sums.webm | events=progress@2433,suspend@2433"
         },
         {
           "label": "hesaban1-final-mult6-sums: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -414,6 +444,56 @@
           "label": "hesaban1-final-mult6-sums: فایل کنترل media/hero-loop.webm بار می‌شود",
           "pass": true,
           "detail": "ok:25s ready=1"
+        },
+        {
+          "label": "hesaban1-final-point-line: تخته‌ی point-line رسم شد",
+          "pass": true,
+          "detail": "گره‌ها 34، اندازه 636×398"
+        },
+        {
+          "label": "hesaban1-final-point-line: پیام «در حال آماده‌سازی» پنهان است",
+          "pass": true,
+          "detail": "shown=false"
+        },
+        {
+          "label": "hesaban1-final-quadratic-delta: تخته‌ی quadratic-delta رسم شد",
+          "pass": true,
+          "detail": "گره‌ها 40، اندازه 636×398"
+        },
+        {
+          "label": "hesaban1-final-quadratic-delta: پیام «در حال آماده‌سازی» پنهان است",
+          "pass": true,
+          "detail": "shown=false"
+        },
+        {
+          "label": "hesaban1-final-radical: تخته‌ی radical رسم شد",
+          "pass": true,
+          "detail": "گره‌ها 43، اندازه 636×398"
+        },
+        {
+          "label": "hesaban1-final-radical: پیام «در حال آماده‌سازی» پنهان است",
+          "pass": true,
+          "detail": "shown=false"
+        },
+        {
+          "label": "hesaban1-final-roots-equation: تخته‌ی roots-equation رسم شد",
+          "pass": true,
+          "detail": "گره‌ها 38، اندازه 636×398"
+        },
+        {
+          "label": "hesaban1-final-roots-equation: پیام «در حال آماده‌سازی» پنهان است",
+          "pass": true,
+          "detail": "shown=false"
+        },
+        {
+          "label": "hesaban1-final-roots-sum: تخته‌ی roots-sum رسم شد",
+          "pass": true,
+          "detail": "گره‌ها 44، اندازه 636×398"
+        },
+        {
+          "label": "hesaban1-final-roots-sum: پیام «در حال آماده‌سازی» پنهان است",
+          "pass": true,
+          "detail": "shown=false"
         },
         {
           "label": "quadratic-vertex: تخته‌ی quadratic-vertex رسم شد",
@@ -428,7 +508,7 @@
         {
           "label": "quadratic-vertex: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.55 dur=117s play=playing | net=1 buf=2 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/quadratic-vertex.webm | events=progress@2352,suspend@2352"
+          "detail": "error=none ready=4→4 t=1.55 dur=117s play=playing | net=1 buf=2 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/quadratic-vertex.webm | events=progress@2425,suspend@2425"
         },
         {
           "label": "quadratic-vertex: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -447,5 +527,5 @@
   ],
   "errors": [],
   "ok": true,
-  "finishedAt": "2026-12-27T11:17:24.872Z"
+  "finishedAt": "2026-12-27T14:56:54.802Z"
 }
