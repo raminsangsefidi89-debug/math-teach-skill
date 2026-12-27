@@ -3,42 +3,42 @@
     "key": "s1",
     "text": "این سؤال از امتحان نهایی حسابان یک است، خرداد هزار و چهارصد و سه، سؤال دو الف؛ می‌خواهد عبارت «فاصلهٔ بین ایکس و سه برابر هفت است» را با نماد قدرمطلق بنویسیم.",
     "start": 0.5,
-    "duration": 0.0,
-    "file": null
+    "duration": 10.556,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s1.wav"
   },
   {
     "key": "s2",
     "text": "قدرمطلق همان فاصله است: قدرمطلق ایکس منهای سه، فاصلهٔ ایکس از سه را نشان می‌دهد؛ پس می‌نویسیم قدرمطلق ایکس منهای سه مساوی هفت.",
-    "start": 9.889,
-    "duration": 0.0,
-    "file": null
+    "start": 11.556,
+    "duration": 8.69,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s2.wav"
   },
   {
     "key": "s3",
     "text": "این معادله دو حالت دارد: ایکس منهای سه مساوی هفت، یا ایکس منهای سه مساوی منهای هفت.",
-    "start": 16.778,
-    "duration": 0.0,
-    "file": null
+    "start": 20.746,
+    "duration": 5.076,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s3.wav"
   },
   {
     "key": "s4",
     "text": "حالت اول می‌دهد ایکس مساوی ده، و حالت دوم می‌دهد ایکس مساوی منهای چهار.",
-    "start": 22.0,
-    "duration": 0.0,
-    "file": null
+    "start": 26.322,
+    "duration": 4.356,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s4.wav"
   },
   {
     "key": "s5",
     "text": "هر دو جواب را چک می‌کنیم: فاصلهٔ ده از سه هفت است و فاصلهٔ منهای چهار از سه هم هفت است.",
-    "start": 26.389,
-    "duration": 0.0,
-    "file": null
+    "start": 31.178,
+    "duration": 5.028,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s5.wav"
   },
   {
     "key": "s6",
     "text": "الگوی کلی هم همین است: قدرمطلق ایکس منهای ای مساوی بی، دو جواب دارد: ای به‌علاوهٔ بی و ای منهای بی.",
-    "start": 32.722,
-    "duration": 0.0,
-    "file": null
+    "start": 36.706,
+    "duration": 5.867,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s6.wav"
   }
 ]

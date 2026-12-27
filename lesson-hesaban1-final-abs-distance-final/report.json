@@ -1,31 +1,24 @@
 {
-  "engine": "audio8",
+  "engine": "chatterbox",
   "voice": "voice1",
-  "voice_label": "audio8:voice1",
-  "total_seconds": 40.625521,
-  "planned_seconds": 40.155,
-  "rendered_seconds": 40.625521,
-  "poster_at": 32.3,
+  "voice_label": "chatterbox:voice1",
+  "total_seconds": 44.661458,
+  "planned_seconds": 44.173,
+  "rendered_seconds": 44.661458,
+  "poster_at": 36.3,
   "files": {
-    "hesaban1-final-abs-distance.mp4": 1835.8,
-    "hesaban1-final-abs-distance.webm": 3526.9,
-    "hesaban1-final-abs-distance-vertical.mp4": 1434.3,
+    "hesaban1-final-abs-distance.mp4": 1958.6,
+    "hesaban1-final-abs-distance.webm": 3562.8,
+    "hesaban1-final-abs-distance-vertical.mp4": 1582.2,
     "poster.webp": 16.6
   },
   "narration_seconds": {
-    "s1": 0.0,
-    "s2": 0.0,
-    "s3": 0.0,
-    "s4": 0.0,
-    "s5": 0.0,
-    "s6": 0.0
+    "s1": 10.556,
+    "s2": 8.69,
+    "s3": 5.076,
+    "s4": 4.356,
+    "s5": 5.028,
+    "s6": 5.867
   },
-  "missing_narration": [
-    "s1",
-    "s2",
-    "s3",
-    "s4",
-    "s5",
-    "s6"
-  ]
+  "missing_narration": []
 }
