@@ -238,5 +238,31 @@
     "language": "fa",
     "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
     "note": "فصل ۲ (تابع) — نمودار وارون و تقارن نسبت به y = x."
+  },
+  "hesaban1Ch2Inverse": {
+    "available": true,
+    "webm": "./media/hesaban1-ch2-inverse.webm",
+    "mp4": "./media/hesaban1-ch2-inverse.mp4",
+    "vtt": "./media/hesaban1-ch2-inverse.fa.vtt",
+    "poster": "./media/hesaban1-ch2-inverse-poster.webp",
+    "siteFile": "./media/hesaban1-ch2-inverse.mp4",
+    "duration": "0:38",
+    "size": "1.8MB (mp4) + 3.6MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "فصل ۲ (تابع) — وارون تابع؛ سؤال ۷-ب خرداد ۱۴۰۳."
+  },
+  "hesaban1Ch2Piecewise": {
+    "available": true,
+    "webm": "./media/hesaban1-ch2-piecewise.webm",
+    "mp4": "./media/hesaban1-ch2-piecewise.mp4",
+    "vtt": "./media/hesaban1-ch2-piecewise.fa.vtt",
+    "poster": "./media/hesaban1-ch2-piecewise-poster.webp",
+    "siteFile": "./media/hesaban1-ch2-piecewise.mp4",
+    "duration": "0:38",
+    "size": "1.9MB (mp4) + 3.6MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "فصل ۲ (تابع) — تابع چندضابطه‌ای؛ سؤال ۶ خرداد ۱۴۰۳."
   }
 }
