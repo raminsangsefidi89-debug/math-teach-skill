@@ -41,7 +41,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     env:
       SLUG: ${{ github.event.inputs.slug || 'derivative-tangent' }}
       STAGE: ${{ github.event.inputs.stage || 'final' }}
@@ -99,7 +99,8 @@ jobs:
           path: |
             .cache/hf-voices
             .cache/piper-voices
-          key: tts-models-${{ env.TTS_ENGINE }}-${{ env.TTS_VOICE }}-${{ env.PIPER_VOICE }}-v2
+            .cache/hf-audio8
+          key: tts-models-${{ env.TTS_ENGINE }}-${{ env.TTS_VOICE }}-${{ env.PIPER_VOICE }}-v3
 
       - name: فهرست صداهای فارسی
         run: python -m video.tts.piper_engine voices | tee /tmp/voices.json || true
