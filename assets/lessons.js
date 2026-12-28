@@ -295,7 +295,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "نموداری و جبری",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "guide", "graph", "steps", "tip", "practice"],
       tags: ["درسنامهٔ کامل", "فصل ۲ تابع", "تابع", "دامنه و برد", "برابری توابع", "حسابان ۱", "خرداد ۱۴۰۳"],
       updatedAt: "۱۴۰۵/۱۰/۰۶"
@@ -400,7 +400,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "نموداری و جبری",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "guide", "graph", "steps", "tip", "practice"],
       tags: ["درسنامهٔ کامل", "فصل ۲ تابع", "دامنهٔ مرکب", "نامعادله", "رادیکال", "حسابان ۱"],
       updatedAt: "۱۴۰۵/۱۰/۰۶"
@@ -445,7 +445,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "نموداری و جبری",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "guide", "graph", "steps", "tip", "practice"],
       tags: ["درسنامهٔ کامل", "فصل ۲ تابع", "نمودارخوانی", "دامنه و برد", "یک‌به‌یک", "حسابان ۱"],
       updatedAt: "۱۴۰۵/۱۰/۰۶"
