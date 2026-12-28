@@ -2,15 +2,15 @@
   "engine": "audio8",
   "voice": "voice1",
   "voice_label": "audio8:voice1",
-  "total_seconds": 41.791211,
+  "total_seconds": 41.889583,
   "planned_seconds": 41.266,
-  "rendered_seconds": 41.791211,
+  "rendered_seconds": 41.889583,
   "poster_at": 32.2,
   "files": {
-    "hesaban1-final-abs-inequality.mp4": 1852.7,
-    "hesaban1-final-abs-inequality.webm": 3565.7,
-    "hesaban1-final-abs-inequality-vertical.mp4": 1441.9,
-    "poster.webp": 15.1
+    "hesaban1-final-abs-inequality.mp4": 2014.5,
+    "hesaban1-final-abs-inequality.webm": 3992.2,
+    "hesaban1-final-abs-inequality-vertical.mp4": 1562.5,
+    "poster.webp": 16.0
   },
   "narration_seconds": {
     "s1": 0.0,
