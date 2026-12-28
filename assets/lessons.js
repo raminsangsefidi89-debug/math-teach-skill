@@ -325,7 +325,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "نموداری و جبری",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "guide", "graph", "steps", "tip", "practice"],
       tags: ["درسنامهٔ کامل", "فصل ۲ تابع", "جزء صحیح", "نمودار پلکانی", "دامنه و برد", "حسابان ۱"],
       updatedAt: "۱۴۰۵/۱۰/۰۶"
@@ -370,7 +370,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "نموداری و جبری",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "guide", "graph", "steps", "tip", "practice"],
       tags: ["درسنامهٔ کامل", "فصل ۲ تابع", "نمودار وارون", "تقارن", "شیب", "حسابان ۱"],
       updatedAt: "۱۴۰۵/۱۰/۰۶"
