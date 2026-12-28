@@ -36,8 +36,8 @@ window.initCustomMathGraph = function (board) {
 
       return {
         onSlider: function (state) {
-          marker.setFirstPoint([state.value, -8]);
-          marker.setSecondPoint([state.value, 10]);
+          marker.point1.moveTo([state.value, -8]);
+          marker.point2.moveTo([state.value, 10]);
           markerLabel.moveTo([state.value, 8.6]);
           markerLabel.setText("x = " + window.Hesaban1Stage.toFa(state.value));
         },

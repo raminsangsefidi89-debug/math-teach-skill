@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-theme="light" data-font-size="md" data-reduce-motion="false" data-focus-mode="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>عنصرها در طبیعت: کانی‌ها و استخراج — درسنامهٔ شیمی ۲ | آموزش ریاضی</title>
+  <meta name="description" content="درسنامهٔ بلند شیمی ۲ فصل ۱ (بخش ۱-۵): شکل وجود عنصرها در طبیعت، کانی و سنگ معدن، نمونه‌های مهم (هماتیت، بوکسیت، کلسیت، هالیت) و روش‌های استخراج.">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/logo/favicon-16.png">
+  <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png">
+
+  <!-- اعمال زودهنگام تنظیمات حالت راحتی بدون پرش رنگ یا اندازه متن -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("math-teach-settings-v1");
+        var s = raw ? JSON.parse(raw) : null;
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var prefersReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var root = document.documentElement;
+        root.setAttribute("data-theme", s && (s.theme === "dark" || s.theme === "light") ? s.theme : (prefersDark ? "dark" : "light"));
+        root.setAttribute("data-font-size", s && /^(sm|md|lg|xl)$/.test(s.fontSize) ? s.fontSize : "md");
+        root.setAttribute("data-reduce-motion", s && typeof s.reduceMotion === "boolean" ? (s.reduceMotion ? "true" : "false") : (prefersReduce ? "true" : "false"));
+        root.setAttribute("data-focus-mode", s && s.focusMode ? "true" : "false");
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- توجه: هیچ CSS اختصاصی یا تگ style در صفحه درس مجاز نیست.
+       JSXGraph نیز نباید اینجا فراخوانی شود؛ app.js فقط در صورت وجود بخش نمودار آن را بارگذاری می‌کند. -->
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../assets/styles.css?v=7">
+</head>
+
+<body
+  class="lesson-page"
+  data-page="lesson"
+  data-lesson-type="graphing"
+  data-lesson-slug="chem11-ch1-minerals"
+  data-has-graph="true"
+>
+
+  <!-- نوار حالت تمرکز -->
+  <div class="focus-bar" role="region" aria-label="حالت تمرکز">
+    <div class="container container--reading focus-bar__inner">
+      <span class="focus-bar__status">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+        </svg>
+        حالت تمرکز فعال است
+      </span>
+      <div class="header-nav">
+        <button type="button" class="btn btn--sm" data-comfort-open>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
+          </svg>
+          تنظیمات
+        </button>
+        <button type="button" class="btn btn--sm btn--subtle" data-focus-exit>خروج از تمرکز</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- سربرگ مشترک -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../index.html" aria-label="آموزش ریاضی — صفحه اصلی">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="../assets/logo/logo-mark-96.png" alt="" width="38" height="38" class="brand__logo">
+        </span>
+        <span class="brand__text">آموزش ریاضی</span>
+      </a>
+
+      <nav class="header-nav" aria-label="ناوبری و ابزارهای مطالعه">
+        <a class="btn btn--quiet" href="../index.html" aria-label="فهرست درس‌ها">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span class="header-nav__home-full">فهرست درس‌ها</span>
+        </a>
+
+        <button type="button" class="btn btn--quiet btn--icon" data-focus-toggle aria-pressed="false" aria-label="حالت تمرکز" title="حالت تمرکز">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn--quiet btn--icon" data-theme-quick-toggle aria-pressed="false" aria-label="تغییر به حالت تاریک" title="حالت تاریک">
+          <svg class="icon" data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon" data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn" data-comfort-open>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
+          </svg>
+          <span class="btn__label--desktop">حالت راحتی</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- محتوای اصلی درس -->
+  <main class="container container--reading lesson-main">
+    <nav class="site-breadcrumb" aria-label="مسیر صفحه">
+      <a href="../index.html">فهرست درس‌ها</a>
+      <span aria-hidden="true">/</span>
+      <span>شیمی ۲ — فصل ۱</span>
+    </nav>
+
+    <header class="lesson-header">
+      <div class="lesson-header__meta"><span class="badge badge--accent">شیمی ۲</span><span class="badge">فصل ۱ — قدر هدایای زمینی را بدانیم</span><span class="badge">پایه یازدهم ریاضی و تجربی</span></div>
+      <h1 class="lesson-header__title">عنصرها در طبیعت چه شکلی دارند؟</h1>
+      <p class="lesson-header__lead">کانی، سنگ معدن و مسیر رسیدن از سنگ به فلز؛ با نمودار فراوانی و مثال‌های استخراج.</p>
+    </header>
+
+    <!-- فهرست خودکار بر اساس بخش‌های موجود در همین صفحه -->
+    <nav id="lesson-toc" class="lesson-toc" aria-label="بخش‌های این درس">
+      <p class="lesson-toc__label">بخش‌های این درس</p>
+      <ul id="lesson-toc-list" class="lesson-toc__list"></ul>
+    </nav>
+
+
+    <!-- ویدیوی آموزشی: یک فایل، با گویندگی و زیرنویس فارسی -->
+    <section class="lesson-video" aria-labelledby="lesson-video-title">
+      <div class="lesson-video__head">
+        <span class="lesson-video__eyebrow">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="5.5" width="19" height="13" rx="3"></rect>
+            <path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"></path>
+          </svg>
+          ویدیوی آموزشی فارسی
+        </span>
+        <h2 id="lesson-video-title" class="lesson-video__title">کل سؤال در یک ویدیو</h2>
+        <p class="lesson-video__lead">
+          از سنگ معدن تا فلز: کانی‌ها و روش‌های استخراج.
+        </p>
+      </div>
+
+      <div class="lesson-video__frame" data-video-player>
+        <video
+          class="lesson-video__media"
+          data-manifest="../media/manifest.json"
+          data-media-key="chem11Ch1Minerals"
+          data-note-unavailable="ویدیوی این درس هنوز منتشر نشده است؛ به‌زودی همین‌جا پخش می‌شود."
+          poster="../media/chem11-ch1-minerals-poster.webp"
+          controlslist="nodownload"
+          playsinline
+          preload="none"
+          aria-label="ویدیوی درس عنصرها در طبیعت: کانی‌ها و استخراج"
+        >
+          <source data-src="../media/chem11-ch1-minerals.webm" type="video/webm">
+          <source data-src="../media/chem11-ch1-minerals.mp4" type="video/mp4">
+          <track kind="subtitles" data-src="../media/chem11-ch1-minerals.fa.vtt" srclang="fa" label="فارسی">
+        </video>
+      </div>
+
+    </section>
+
+<div class="lesson-body">
+<section id="explain" class="lesson-section" data-module="explain" data-title="ایده"><div class="lesson-section__head"><h2 class="lesson-section__title">ایده</h2></div><div class="lesson-section__content"><p>در پوستهٔ زمین تقریباً هیچ فلز فعالی به شکل آزاد پیدا نمی‌شود؛ آن‌ها با اکسیژن، گوگرد، کربن یا سیلیسیم ترکیب شده‌اند. تنها فلزهای کم‌فعال مثل طلا، نقره و پلاتین به شکل آزاد یافت می‌شوند.</p>
+<p>به ترکیب طبیعیِ دارای ارزش اقتصادی که از زمین استخراج می‌شود «<b>سنگ معدن</b>» و به بخش معدنی آن «<b>کانی</b>» می‌گویند.</p></div></section>
+<section id="guide" class="lesson-section" data-module="guide" data-title="درسنامهٔ کامل"><div class="lesson-section__head"><h2 class="lesson-section__title">درسنامهٔ کامل</h2></div><div class="lesson-section__content"><h3 class="lesson-subhead">۱) مفهوم و تعریف دقیق</h3>
+<p>کانی، ماده‌ای طبیعی با ترکیب شیمیایی نسبتاً ثابت است. اگر غلظت کانی در جایی آن‌قدر باشد که استخراجش اقتصادی باشد، آن جا را سنگ معدن می‌نامیم. مثلاً هماتیت <bdi dir="ltr" class="math-inline" data-math="\mathrm{Fe_2O_3}">\mathrm{Fe_2O_3}</bdi> کانی است و معدن آهن، سنگ معدنی است که هماتیت دارد.</p>
+<p>الگوی عمومی: فلزهای گروه ۱ و ۲ (پایین‌ترین واکنش‌پذیری منفی) به‌شکل یون‌های محلول یا نمک یافت می‌شوند (هالیت <bdi dir="ltr" class="math-inline" data-math="\mathrm{NaCl}">\mathrm{NaCl}</bdi>، کلسیت <bdi dir="ltr" class="math-inline" data-math="\mathrm{CaCO_3}">\mathrm{CaCO_3}</bdi>). فلزهای میانی مانند آهن و مس به‌شکل اکسید و سولفید (هماتیت، مگنتیت، کالکوپیریت). فلزهای پایانی سری فعالیت به شکل آزاد.</p>
+<p>مسیر کلی استخراج سه گام است: تغلیظ و تغلیظ دوبارهٔ سنگ معدن، تبدیل کانی به ترکیب مناسب (برشته‌کردن یا کلسیناسیون) و در پایان <b>احیای</b> فلز. برای فلزهای بسیار فعال، احیای شیمیایی کافی نیست و از <b>الکترولیز</b> استفاده می‌کنیم.</p>
+<h3 class="lesson-subhead">۲) قاعده‌ها و فرمول‌های کلیدی</h3>
+<div class="formula-box"><span class="formula-box__label">کانی‌های مهم</span>
+<span class="math-block" dir="ltr" data-math="\mathrm{Fe_2O_3}\text{ (hematite)},\;\; \mathrm{Fe_3O_4}\text{ (magnetite)},\;\; \mathrm{Al_2O_3\cdot nH_2O}\text{ (bauxite)}">\mathrm{Fe_2O_3}\text{ (hematite)},\;\; \mathrm{Fe_3O_4}\text{ (magnetite)},\;\; \mathrm{Al_2O_3\cdot nH_2O}\text{ (bauxite)}</span>
+<span class="formula-box__note">هماتیت و مگنتیت برای آهن، بوکسیت برای آلومینیم.</span></div>
+<div class="formula-box"><span class="formula-box__label">نمک‌های طبیعی</span>
+<span class="math-block" dir="ltr" data-math="\mathrm{NaCl}\text{ (halite)},\;\; \mathrm{CaCO_3}\text{ (calcite)},\;\; \mathrm{CuFeS_2}\text{ (chalcopyrite)}">\mathrm{NaCl}\text{ (halite)},\;\; \mathrm{CaCO_3}\text{ (calcite)},\;\; \mathrm{CuFeS_2}\text{ (chalcopyrite)}</span>
+<span class="formula-box__note">هالیت و کلسیت در پوسته فراوان‌اند.</span></div>
+<div class="formula-box"><span class="formula-box__label">احیای آهن در کوره</span>
+<span class="math-block" dir="ltr" data-math="\mathrm{Fe_2O_3} + 3\mathrm{CO} \rightarrow 2\mathrm{Fe} + 3\mathrm{CO_2}">\mathrm{Fe_2O_3} + 3\mathrm{CO} \rightarrow 2\mathrm{Fe} + 3\mathrm{CO_2}</span>
+<span class="formula-box__note">کک، نخست مونوکسید کربن می‌سازد و سپس آهن را آزاد می‌کند.</span></div>
+<div class="formula-box"><span class="formula-box__label">الکترولیز آلومینیم</span>
+<span class="math-block" dir="ltr" data-math="2\mathrm{Al_2O_3} \xrightarrow{\text{electrolysis}} 4\mathrm{Al} + 3\mathrm{O_2}">2\mathrm{Al_2O_3} \xrightarrow{\text{electrolysis}} 4\mathrm{Al} + 3\mathrm{O_2}</span>
+<span class="formula-box__note">آلومینیم بسیار واکنش‌پذیر است؛ احیای شیمیایی کارآمد نیست.</span></div>
+<h3 class="lesson-subhead">۳) مثال حل‌شده، گام‌به‌گام</h3>
+<ol class="lesson-guide__steps">
+<li><p>درصد جرمی آهن در هماتیت را حساب کنیم. جرم مولی:</p>
+<span class="math-block" dir="ltr" data-math="M(\mathrm{Fe_2O_3}) = 2(56) + 3(16) = 160\ \mathrm{g/mol}">M(\mathrm{Fe_2O_3}) = 2(56) + 3(16) = 160\ \mathrm{g/mol}</span></li>
+<li><p>سهم جرمی آهن در یک مول هماتیت:</p>
+<span class="math-block" dir="ltr" data-math="\%\mathrm{Fe} = \frac{112}{160}\times 100 = 70\%">\%\mathrm{Fe} = \frac{112}{160}\times 100 = 70\%</span></li>
+<li><p>پس هر ۱۶۰ تن هماتیت در حالت آرمانی ۱۱۲ تن آهن می‌دهد؛ چون سنگ معدن خالص نیست، این عدد سقف است.</p>
+<span class="math-block" dir="ltr" data-math="m(\mathrm{Fe}) = m(\mathrm{ore}) \times \text{purity} \times 0.70">m(\mathrm{Fe}) = m(\mathrm{ore}) \times \text{purity} \times 0.70</span></li>
+<li><p>برای آلومینیم، از بوکسیت ابتدا آلومینای خالص <bdi dir="ltr" class="math-inline" data-math="\mathrm{Al_2O_3}">\mathrm{Al_2O_3}</bdi> می‌سازند و بعد الکترولیز می‌کنند.</p></li>
+<li><p>نتیجه: انتخاب روش استخراج به واکنش‌پذیری فلز بستگی دارد.</p>
+<span class="math-block" dir="ltr" data-math="\text{very reactive} \Rightarrow \text{electrolysis},\quad \text{moderately reactive} \Rightarrow \text{reduction}">\text{very reactive} \Rightarrow \text{electrolysis},\quad \text{moderately reactive} \Rightarrow \text{reduction}</span></li>
+</ol>
+<div class="concept-callout"><h4 class="concept-callout__title">نکتهٔ کتاب درسی</h4>
+<p>طلا و پلاتین به‌دلیل واکنش‌پذیری بسیار کم، به شکل آزاد یافت می‌شوند؛ به همین دلیل بشر هزاران سال است آن‌ها را می‌شناسد. آهن و آلومینیم برعکس، دیرتر شناخته شدند چون استخراجشان فناوری می‌خواهد.</p></div>
+<h3 class="lesson-subhead">۴) دام‌های رایج در آزمون</h3>
+<ul>
+<li>اشتباه‌گرفتن کانی با سنگ معدن؛ هر کانی سنگ معدن نیست.</li>
+<li>نوشتن فرمول بوکسیت به‌صورت خالص <bdi dir="ltr" class="math-inline" data-math="\mathrm{Al_2O_3}">\mathrm{Al_2O_3}</bdi> بدون آب تبلور.</li>
+<li>استفاده از احیای کربنی برای فلزهای گروه ۱ و ۲ که فقط با الکترولیز به‌دست می‌آیند.</li>
+<li>محاسبهٔ درصد فلز بدون تبدیل جرم به مول.</li>
+</ul></div></section>
+<section id="graph" class="lesson-section" data-module="graph" data-title="انیمیشن"><div class="lesson-section__head"><h2 class="lesson-section__title">انیمیشن</h2></div><div class="lesson-section__content"><figure class="graph-figure"><div class="graph-stage-wrap"><div id="lesson-graph-board" class="graph-stage" data-graph data-graph-type="chem11-minerals" data-xmin="-6" data-xmax="6" data-ymin="-3.4" data-ymax="3.4"></div><div class="graph-loading">در حال آماده‌سازی نمودار...</div></div><div class="graph-controls"><div class="graph-controls__actions"><button type="button" class="btn btn--sm" data-chem11minerals="prev">قبلی</button> <button type="button" class="btn btn--sm" data-chem11minerals="play">پخش</button> <button type="button" class="btn btn--sm" data-chem11minerals="next">بعدی</button> <button type="button" class="btn btn--sm" data-chem11minerals="speed">سرعت ۱×</button> <button type="button" class="btn btn--sm btn--subtle" data-chem11minerals="reset">از ابتدا</button></div><div class="slider-field"><div class="slider-field__head"><label for="chem11minerals-o">سنگ معدن</label><span class="slider-field__val" id="chem11minerals-oval">۰</span></div><input id="chem11minerals-o" type="range" min="0" max="4" value="0"></div></div><p class="graph-caption">مرحلهٔ <span id="chem11minerals-stepnum">۱ / ۶</span></p><figcaption class="graph-caption" id="chem11minerals-caption" aria-live="polite"></figcaption></figure></div></section>
+<section id="steps" class="lesson-section" data-module="steps" data-title="حل"><div class="lesson-section__head"><h2 class="lesson-section__title">حل</h2></div><div class="lesson-section__content"><p>۱) تعیین کن فلز در کدام قسمت سری فعالیت است.</p>
+<p>۲) کانی متناسب را بنویس (اکسید، سولفید، کربنات، هالید).</p>
+<p>۳) روش مناسب را انتخاب کن: احیا یا الکترولیز.</p>
+<p>۴) برای مسائل، جرم مولی کانی را حساب کن و درصد فلز را به‌دست بیاور.</p></div></section>
+<section id="tip" class="lesson-section" data-module="tip" data-title="اشتباه رایج"><div class="lesson-section__head"><h2 class="lesson-section__title">اشتباه رایج</h2></div><div class="lesson-section__content"><p>اشتباه رایج: یکسان دانستن «فراوانی» و «قابل استخراج بودن». بعضی عنصرها فراوان‌اند ولی غلظتشان در سنگ آن‌قدر کم است که استخراج اقتصادی نیست.</p></div></section>
+<section id="practice" class="lesson-section" data-module="practice" data-title="تمرین"><div class="lesson-section__head"><h2 class="lesson-section__title">تمرین</h2></div><div class="lesson-section__content"><p>۱) کانی اصلی آهن را نام ببر. <b>پاسخ:</b> هماتیت <bdi dir="ltr" class="math-inline" data-math="\mathrm{Fe_2O_3}">\mathrm{Fe_2O_3}</bdi> (و مگنتیت <bdi dir="ltr" class="math-inline" data-math="\mathrm{Fe_3O_4}">\mathrm{Fe_3O_4}</bdi>).</p>
+<p>۲) آلومینیم از کدام کانی به‌دست می‌آید؟ <b>پاسخ:</b> بوکسیت.</p>
+<p>۳) چرا سدیم را با الکترولیز به‌دست می‌آورند؟ <b>پاسخ:</b> واکنش‌پذیری بسیار بالاست و احیای شیمیایی کارآمد نیست.</p>
+<p>۴) درصد جرمی آهن در <bdi dir="ltr" class="math-inline" data-math="\mathrm{Fe_3O_4}">\mathrm{Fe_3O_4}</bdi> چقدر است؟ <b>پاسخ:</b> <bdi dir="ltr" class="math-inline" data-math="\frac{168}{232}\times 100 \approx 72\%">\frac{168}{232}\times 100 \approx 72\%</bdi>.</p>
+<p>۵) تمرین کتاب: تفاوت کانی و سنگ معدن را در یک جمله بنویس.</p>
+<p>۶) تمرین کتاب: چرا طلا به شکل آزاد در طبیعت یافت می‌شود؟</p></div></section>
+    </div>
+
+    <section id="related-lessons" class="related-lessons" aria-labelledby="related-lessons-title">
+      <h2 id="related-lessons-title" class="related-lessons__title">درس‌های دیگر</h2>
+      <div id="related-lessons-list" class="related-lessons__list"></div>
+    </section>
+  </main>
+
+  <!-- پاورقی مشترک -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <img class="site-footer__divider" src="../assets/decor/ornament-divider.webp" alt="" width="700" height="241" loading="lazy" decoding="async">
+      <span>آموزش ریاضی فارسی · قالب مشترک درس‌ها</span>
+      <a href="../index.html">بازگشت به فهرست درس‌ها</a>
+    </div>
+  </footer>
+
+  <!-- پنجره حالت راحتی (مشترک در همه صفحه‌ها) -->
+  <dialog id="comfort-dialog" class="comfort-dialog" aria-labelledby="comfort-dialog-title">
+    <div class="comfort-dialog__inner">
+      <div class="comfort-dialog__header">
+        <h2 id="comfort-dialog-title" class="comfort-dialog__title">تنظیمات حالت راحتی</h2>
+        <button type="button" class="btn btn--quiet btn--icon" data-comfort-close aria-label="بستن تنظیمات">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="comfort-dialog__body">
+        <div class="comfort-field">
+          <span class="comfort-field__label">رنگ صفحه</span>
+          <div class="segmented" role="group" aria-label="انتخاب رنگ صفحه">
+            <button type="button" class="segmented__btn" data-setting-theme="light" aria-pressed="true">روشن و گرم</button>
+            <button type="button" class="segmented__btn" data-setting-theme="dark" aria-pressed="false">تاریک و ملایم</button>
+          </div>
+        </div>
+
+        <div class="comfort-field">
+          <span class="comfort-field__label">اندازه متن و فرمول‌ها</span>
+          <div class="segmented segmented--fonts" role="group" aria-label="اندازه متن">
+            <button type="button" class="segmented__btn" data-setting-font="sm" aria-pressed="false">کوچک</button>
+            <button type="button" class="segmented__btn" data-setting-font="md" aria-pressed="true">متوسط</button>
+            <button type="button" class="segmented__btn" data-setting-font="lg" aria-pressed="false">بزرگ</button>
+            <button type="button" class="segmented__btn" data-setting-font="xl" aria-pressed="false">خیلی بزرگ</button>
+          </div>
+        </div>
+
+        <label class="switch-row" for="setting-reduce-motion">
+          <span class="switch-row__text">
+            <span class="switch-row__title">کاهش حرکت</span>
+            <span class="comfort-field__hint">خاموش کردن انیمیشن‌ها و جابه‌جایی‌های اضافی</span>
+          </span>
+          <input id="setting-reduce-motion" class="switch-control" type="checkbox">
+        </label>
+
+        <label class="switch-row" for="setting-focus-mode">
+          <span class="switch-row__text">
+            <span class="switch-row__title">حالت تمرکز</span>
+            <span class="comfort-field__hint">پنهان کردن فهرست و بخش‌های جانبی برای خواندن آرام‌تر</span>
+          </span>
+          <input id="setting-focus-mode" class="switch-control" type="checkbox">
+        </label>
+      </div>
+
+      <div class="comfort-dialog__footer">
+        <button type="button" class="btn btn--sm btn--quiet" id="comfort-reset-btn">بازنشانی</button>
+        <span id="comfort-save-status" class="comfort-status" aria-live="polite"></span>
+        <button type="button" class="btn btn--sm btn--primary" data-comfort-close>تمام</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../vendor/katex/katex.min.js" defer></script>
+  <script src="../assets/lessons.js" defer></script>
+  <script src="../assets/hesaban1-stage.js" defer></script>
+    <script src="../assets/chem11-ch1-minerals.js" defer></script>
+  <script src="../assets/app.js?v=7" defer></script>
+</body>
+</html>

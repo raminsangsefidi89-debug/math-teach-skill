@@ -27,7 +27,7 @@ window.initCustomMathGraph = function (board) {
       return {
         onSlider: function (state) {
           var y = state.value / 10;
-          guide.setFirstPoint([-4, y]); guide.setSecondPoint([5, y]);
+          guide.point1.moveTo([-4, y]); guide.point2.moveTo([5, y]);
         },
         paint: function (state) {
           var step = state.step;

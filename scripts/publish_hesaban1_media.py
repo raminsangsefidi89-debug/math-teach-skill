@@ -25,8 +25,11 @@ MEDIA = ROOT / "media"
 ARTIFACTS_REF = "origin/render-artifacts"
 GEN = ROOT / "scripts" / "make_hesaban1_lesson.py"
 GEN_CH2 = ROOT / "scripts" / "make_hesaban1_ch2.py"
+GEN_CHEM = ROOT / "scripts" / "make_chem11_ch1.py"
 
 MANIFEST_KEYS = {
+    "hesaban1-final-mult6-sums": "hesaban1Mult6Sums",
+    "hesaban1-final-half-life": "hesaban1HalfLife",
     "hesaban1-final-roots-sum": "hesaban1RootsSum",
     "hesaban1-final-quadratic-delta": "hesaban1QuadraticDelta",
     "hesaban1-final-radical": "hesaban1Radical",
@@ -46,9 +49,21 @@ MANIFEST_KEYS = {
     "hesaban1-ch2-even-odd": "hesaban1Ch2EvenOdd",
     "hesaban1-ch2-transformations": "hesaban1Ch2Transformations",
     "hesaban1-ch2-graph-reading": "hesaban1Ch2GraphReading",
+    "chem11-ch1-periodic-trends": "chem11Ch1PeriodicTrends",
+    "chem11-ch1-atomic-radius": "chem11Ch1AtomicRadius",
+    "chem11-ch1-d-block-colors": "chem11Ch1DBlockColors",
+    "chem11-ch1-minerals": "chem11Ch1Minerals",
+    "chem11-ch1-reactivity": "chem11Ch1Reactivity",
+    "chem11-ch1-stoichiometry": "chem11Ch1Stoichiometry",
+    "chem11-ch1-purity-yield": "chem11Ch1PurityYield",
+    "chem11-ch1-alkanes": "chem11Ch1Alkanes",
+    "chem11-ch1-alkenes-alkynes": "chem11Ch1AlkenesAlkynes",
+    "chem11-ch1-petroleum": "chem11Ch1Petroleum",
 }
 
 NOTES = {
+    "hesaban1-final-mult6-sums": "سؤال ۳ امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — مجموع اعداد دو رقمی مضرب ۶ با دنبالهٔ حسابی.",
+    "hesaban1-final-half-life": "سؤال ۹ امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — نیمه‌عمر و دنبالهٔ هندسی.",
     "hesaban1-final-roots-sum": "سؤال امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳، سؤال ۱-الف) — مجموع ریشه‌ها با فرمول ویتا.",
     "hesaban1-final-quadratic-delta": "همان معادلهٔ سؤال ۱-الف (خرداد ۱۴۰۳) — حل با دلتا و ریشه‌های ۷/۴ و −۱.",
     "hesaban1-final-radical": "سؤال ۵ امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — معادلهٔ گنگ و حذف جواب خارجی.",
@@ -68,6 +83,16 @@ NOTES = {
     "hesaban1-ch2-even-odd": "فصل ۲ (تابع) — توابع زوج و فرد.",
     "hesaban1-ch2-transformations": "فصل ۲ (تابع) — تبدیل نمودارها.",
     "hesaban1-ch2-graph-reading": "فصل ۲ (تابع) — نمودارخوانی و جمع‌بندی فصل.",
+    "chem11-ch1-periodic-trends": "شیمی ۲ یازدهم، فصل ۱ (۱-۲) — گروه، تناوب و روند خصلت فلزی.",
+    "chem11-ch1-atomic-radius": "شیمی ۲ یازدهم، فصل ۱ (۱-۳) — شعاع اتم و مقایسهٔ یون‌ها.",
+    "chem11-ch1-d-block-colors": "شیمی ۲ یازدهم، فصل ۱ (۱-۴) — فلزهای واسطه و رنگ ترکیب‌ها.",
+    "chem11-ch1-minerals": "شیمی ۲ یازدهم، فصل ۱ (۱-۵) — کانی، سنگ معدن و استخراج فلز.",
+    "chem11-ch1-reactivity": "شیمی ۲ یازدهم، فصل ۱ (۱-۶) — سری فعالیت و واکنش جانشینی.",
+    "chem11-ch1-stoichiometry": "شیمی ۲ یازدهم، فصل ۱ (۱-۶) — نسبت مولی و محاسبهٔ جرم فرآورده.",
+    "chem11-ch1-purity-yield": "شیمی ۲ یازدهم، فصل ۱ (۱-۶) — درصد خلوص و بازده درصدی.",
+    "chem11-ch1-alkanes": "شیمی ۲ یازدهم، فصل ۱ (۱-۷ و ۱-۸) — آلکان‌ها، نقطهٔ جوش و سوختن.",
+    "chem11-ch1-alkenes-alkynes": "شیمی ۲ یازدهم، فصل ۱ (۱-۸) — آلکن، آلکین و آزمون آب برم.",
+    "chem11-ch1-petroleum": "شیمی ۲ یازدهم، فصل ۱ (۱-۹) — تقطیر جزء به جزء و برش‌های نفت.",
 }
 
 ASSET_NAMES = [
@@ -160,7 +185,7 @@ def publish(slug: str) -> None:
         "size": f"{human_size(mp4)} (mp4) + {human_size(webm)} (webm)",
         "language": "fa",
         "voice": f"{engine}:{voice_name} ({engine_label} — ساخته‌شده با Manim در GitHub Actions)",
-        "note": NOTES.get(slug, "سؤال امتحان نهایی حسابان ۱ (فصل ۱)."),
+        "note": NOTES.get(slug, "درسنامهٔ ویدیویی سایت آموزش ریاضی."),
     }
     manifest["updated"] = "2026-12-27"
     manifest_path.write_text(
@@ -188,12 +213,19 @@ def main(argv: list[str]) -> int:
     for slug in slugs:
         print(f"== {slug}")
         publish(slug)
-    ch1 = [slug for slug in slugs if slug in MANIFEST_KEYS and not slug.startswith("hesaban1-ch2-")]
+    chem = [slug for slug in slugs if slug.startswith("chem11-ch1-")]
+    ch1 = [
+        slug
+        for slug in slugs
+        if slug in MANIFEST_KEYS and not slug.startswith(("hesaban1-ch2-", "chem11-ch1-"))
+    ]
     ch2 = [slug for slug in slugs if slug.startswith("hesaban1-ch2-")]
     if ch1:
         subprocess.run([sys.executable, str(GEN)] + ch1, cwd=ROOT, check=True)
     if ch2:
         subprocess.run([sys.executable, str(GEN_CH2)] + ch2, cwd=ROOT, check=True)
+    if chem:
+        subprocess.run([sys.executable, str(GEN_CHEM)] + chem, cwd=ROOT, check=True)
     subprocess.run(["node", "--check", "assets/lessons.js"], cwd=ROOT, check=True)
     return 0
 

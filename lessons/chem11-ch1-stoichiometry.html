@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-theme="light" data-font-size="md" data-reduce-motion="false" data-focus-mode="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>استوکیومتری واکنش‌ها — درسنامهٔ شیمی ۲ | آموزش ریاضی</title>
+  <meta name="description" content="درسنامهٔ بلند شیمی ۲ فصل ۱ (بخش ۱-۶): نسبت مولی، تبدیل جرم و مول، محاسبهٔ مقدار واکنش‌دهنده و فرآورده با مثال‌های گام‌به‌گام.">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/logo/favicon-16.png">
+  <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png">
+
+  <!-- اعمال زودهنگام تنظیمات حالت راحتی بدون پرش رنگ یا اندازه متن -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("math-teach-settings-v1");
+        var s = raw ? JSON.parse(raw) : null;
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var prefersReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var root = document.documentElement;
+        root.setAttribute("data-theme", s && (s.theme === "dark" || s.theme === "light") ? s.theme : (prefersDark ? "dark" : "light"));
+        root.setAttribute("data-font-size", s && /^(sm|md|lg|xl)$/.test(s.fontSize) ? s.fontSize : "md");
+        root.setAttribute("data-reduce-motion", s && typeof s.reduceMotion === "boolean" ? (s.reduceMotion ? "true" : "false") : (prefersReduce ? "true" : "false"));
+        root.setAttribute("data-focus-mode", s && s.focusMode ? "true" : "false");
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- توجه: هیچ CSS اختصاصی یا تگ style در صفحه درس مجاز نیست.
+       JSXGraph نیز نباید اینجا فراخوانی شود؛ app.js فقط در صورت وجود بخش نمودار آن را بارگذاری می‌کند. -->
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../assets/styles.css?v=7">
+</head>
+
+<body
+  class="lesson-page"
+  data-page="lesson"
+  data-lesson-type="graphing"
+  data-lesson-slug="chem11-ch1-stoichiometry"
+  data-has-graph="true"
+>
+
+  <!-- نوار حالت تمرکز -->
+  <div class="focus-bar" role="region" aria-label="حالت تمرکز">
+    <div class="container container--reading focus-bar__inner">
+      <span class="focus-bar__status">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+        </svg>
+        حالت تمرکز فعال است
+      </span>
+      <div class="header-nav">
+        <button type="button" class="btn btn--sm" data-comfort-open>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
+          </svg>
+          تنظیمات
+        </button>
+        <button type="button" class="btn btn--sm btn--subtle" data-focus-exit>خروج از تمرکز</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- سربرگ مشترک -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../index.html" aria-label="آموزش ریاضی — صفحه اصلی">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="../assets/logo/logo-mark-96.png" alt="" width="38" height="38" class="brand__logo">
+        </span>
+        <span class="brand__text">آموزش ریاضی</span>
+      </a>
+
+      <nav class="header-nav" aria-label="ناوبری و ابزارهای مطالعه">
+        <a class="btn btn--quiet" href="../index.html" aria-label="فهرست درس‌ها">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span class="header-nav__home-full">فهرست درس‌ها</span>
+        </a>
+
+        <button type="button" class="btn btn--quiet btn--icon" data-focus-toggle aria-pressed="false" aria-label="حالت تمرکز" title="حالت تمرکز">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn--quiet btn--icon" data-theme-quick-toggle aria-pressed="false" aria-label="تغییر به حالت تاریک" title="حالت تاریک">
+          <svg class="icon" data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon" data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn" data-comfort-open>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
+          </svg>
+          <span class="btn__label--desktop">حالت راحتی</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- محتوای اصلی درس -->
+  <main class="container container--reading lesson-main">
+    <nav class="site-breadcrumb" aria-label="مسیر صفحه">
+      <a href="../index.html">فهرست درس‌ها</a>
+      <span aria-hidden="true">/</span>
+      <span>شیمی ۲ — فصل ۱</span>
+    </nav>
+
+    <header class="lesson-header">
+      <div class="lesson-header__meta"><span class="badge badge--accent">شیمی ۲</span><span class="badge">فصل ۱ — قدر هدایای زمینی را بدانیم</span><span class="badge">پایه یازدهم ریاضی و تجربی</span></div>
+      <h1 class="lesson-header__title">استوکیومتری: حساب‌وکتاب واکنش‌ها</h1>
+      <p class="lesson-header__lead">از ضریب معادله تا جرم واقعی مواد؛ مسیر سه‌گامی جرم ← مول ← نسبت ← جرم.</p>
+    </header>
+
+    <!-- فهرست خودکار بر اساس بخش‌های موجود در همین صفحه -->
+    <nav id="lesson-toc" class="lesson-toc" aria-label="بخش‌های این درس">
+      <p class="lesson-toc__label">بخش‌های این درس</p>
+      <ul id="lesson-toc-list" class="lesson-toc__list"></ul>
+    </nav>
+
+
+    <!-- ویدیوی آموزشی: یک فایل، با گویندگی و زیرنویس فارسی -->
+    <section class="lesson-video" aria-labelledby="lesson-video-title">
+      <div class="lesson-video__head">
+        <span class="lesson-video__eyebrow">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="5.5" width="19" height="13" rx="3"></rect>
+            <path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"></path>
+          </svg>
+          ویدیوی آموزشی فارسی
+        </span>
+        <h2 id="lesson-video-title" class="lesson-video__title">کل سؤال در یک ویدیو</h2>
+        <p class="lesson-video__lead">
+          نسبت مولی و محاسبهٔ جرم فرآورده در سه گام.
+        </p>
+      </div>
+
+      <div class="lesson-video__frame" data-video-player>
+        <video
+          class="lesson-video__media"
+          data-manifest="../media/manifest.json"
+          data-media-key="chem11Ch1Stoichiometry"
+          data-note-unavailable="ویدیوی این درس هنوز منتشر نشده است؛ به‌زودی همین‌جا پخش می‌شود."
+          poster="../media/chem11-ch1-stoichiometry-poster.webp"
+          controlslist="nodownload"
+          playsinline
+          preload="none"
+          aria-label="ویدیوی درس استوکیومتری واکنش‌ها"
+        >
+          <source data-src="../media/chem11-ch1-stoichiometry.webm" type="video/webm">
+          <source data-src="../media/chem11-ch1-stoichiometry.mp4" type="video/mp4">
+          <track kind="subtitles" data-src="../media/chem11-ch1-stoichiometry.fa.vtt" srclang="fa" label="فارسی">
+        </video>
+      </div>
+
+    </section>
+
+<div class="lesson-body">
+<section id="explain" class="lesson-section" data-module="explain" data-title="ایده"><div class="lesson-section__head"><h2 class="lesson-section__title">ایده</h2></div><div class="lesson-section__content"><p>در هر واکنش شیمیایی، مقدار مواد مصرف‌شده و تولیدشده با <b>ضرایب معادلهٔ موازنه‌شده</b> به هم بسته است. به این نسبت‌ها «نسبت استوکیومتری» می‌گوییم و پایهٔ همهٔ محاسبه‌های کمی در شیمی است.</p>
+<p>مسیر همیشه سه‌گام است: جرم را به مول تبدیل کن، با نسبت مولی به مول مادهٔ دیگر برو، و در پایان به جرم برگردان.</p></div></section>
+<section id="guide" class="lesson-section" data-module="guide" data-title="درسنامهٔ کامل"><div class="lesson-section__head"><h2 class="lesson-section__title">درسنامهٔ کامل</h2></div><div class="lesson-section__content"><h3 class="lesson-subhead">۱) مفهوم و تعریف دقیق</h3>
+<p>مول، یکای مقدار ماده است و تعداد ذرات آن برابر عدد آووگادرو <bdi dir="ltr" class="math-inline" data-math="6.022\times 10^{23}">6.022\times 10^{23}</bdi> است. جرم یک مول از هر ماده را جرم مولی <bdi dir="ltr" class="math-inline" data-math="M">M</bdi> می‌نامیم و یکایش گرم بر مول است.</p>
+<p><bdi dir="ltr" class="math-inline" data-math="n = \dfrac{m}{M}">n = \dfrac{m}{M}</bdi> پل میان جرم و مول است. در معادلهٔ موازنه‌شده، نسبت ضرایب همان نسبت مول‌ها است؛ برای <bdi dir="ltr" class="math-inline" data-math="2\mathrm{H_2} + \mathrm{O_2} \rightarrow 2\mathrm{H_2O}">2\mathrm{H_2} + \mathrm{O_2} \rightarrow 2\mathrm{H_2O}</bdi> هر دو مول هیدروژن با یک مول اکسیژن واکنش می‌دهد و دو مول آب می‌سازد.</p>
+<p>گاهی دادهٔ مسئله جرم نیست، بلکه حجم گاز در شرایط استاندارد است. در آن حالت از <bdi dir="ltr" class="math-inline" data-math="n = V/22.4">n = V/22.4</bdi> (لیتر بر مول در شرایط STP) استفاده می‌کنیم.</p>
+<h3 class="lesson-subhead">۲) قاعده‌ها و فرمول‌های کلیدی</h3>
+<div class="formula-box"><span class="formula-box__label">پل جرم و مول</span>
+<span class="math-block" dir="ltr" data-math="n = \frac{m}{M} \quad \left(\mathrm{mol} = \frac{\mathrm{g}}{\mathrm{g/mol}}\right)">n = \frac{m}{M} \quad \left(\mathrm{mol} = \frac{\mathrm{g}}{\mathrm{g/mol}}\right)</span>
+<span class="formula-box__note">همیشه اول جرم را به مول برگردان.</span></div>
+<div class="formula-box"><span class="formula-box__label">نسبت مولی</span>
+<span class="math-block" dir="ltr" data-math="\frac{n(A)}{n(B)} = \frac{\text{coefficient of } A}{\text{coefficient of } B}">\frac{n(A)}{n(B)} = \frac{\text{coefficient of } A}{\text{coefficient of } B}</span>
+<span class="formula-box__note">ضرایب موازنه‌شده، نسبت مقدارها را می‌دهند.</span></div>
+<div class="formula-box"><span class="formula-box__label">گاز در شرایط استاندارد</span>
+<span class="math-block" dir="ltr" data-math="n = \frac{V}{22.4}\ \ (\mathrm{L/mol})">n = \frac{V}{22.4}\ \ (\mathrm{L/mol})</span>
+<span class="formula-box__note">فقط برای گاز و در شرایط STP.</span></div>
+<div class="formula-box"><span class="formula-box__label">نمونهٔ سوختن متان</span>
+<span class="math-block" dir="ltr" data-math="\mathrm{CH_4} + 2\mathrm{O_2} \rightarrow \mathrm{CO_2} + 2\mathrm{H_2O}">\mathrm{CH_4} + 2\mathrm{O_2} \rightarrow \mathrm{CO_2} + 2\mathrm{H_2O}</span>
+<span class="formula-box__note">یک مول متان، دو مول آب می‌دهد.</span></div>
+<h3 class="lesson-subhead">۳) مثال حل‌شده، گام‌به‌گام</h3>
+<ol class="lesson-guide__steps">
+<li><p>از ۸ گرم متان چند گرم آب به‌دست می‌آید؟ جرم مولی متان ۱۶ و آب ۱۸ گرم بر مول است.</p>
+<span class="math-block" dir="ltr" data-math="M(\mathrm{CH_4}) = 16,\quad M(\mathrm{H_2O}) = 18">M(\mathrm{CH_4}) = 16,\quad M(\mathrm{H_2O}) = 18</span></li>
+<li><p>گام اول: تبدیل جرم به مول.</p>
+<span class="math-block" dir="ltr" data-math="n(\mathrm{CH_4}) = \frac{8}{16} = 0.5\ \mathrm{mol}">n(\mathrm{CH_4}) = \frac{8}{16} = 0.5\ \mathrm{mol}</span></li>
+<li><p>گام دوم: نسبت مولی از معادله؛ یک مول متان دو مول آب می‌دهد.</p>
+<span class="math-block" dir="ltr" data-math="n(\mathrm{H_2O}) = 2 \times 0.5 = 1\ \mathrm{mol}">n(\mathrm{H_2O}) = 2 \times 0.5 = 1\ \mathrm{mol}</span></li>
+<li><p>گام سوم: برگشت به جرم.</p>
+<span class="math-block" dir="ltr" data-math="m(\mathrm{H_2O}) = 1 \times 18 = 18\ \mathrm{g}">m(\mathrm{H_2O}) = 1 \times 18 = 18\ \mathrm{g}</span></li>
+<li><p>نمونهٔ دوم: واکنش آلومینیم با اسید کلریدریک؛ از ۵۴ گرم آلومینیم چند لیتر هیدروژن در STP آزاد می‌شود؟</p>
+<span class="math-block" dir="ltr" data-math="2\mathrm{Al} + 6\mathrm{HCl} \rightarrow 2\mathrm{AlCl_3} + 3\mathrm{H_2}">2\mathrm{Al} + 6\mathrm{HCl} \rightarrow 2\mathrm{AlCl_3} + 3\mathrm{H_2}</span></li>
+<li><p><bdi dir="ltr" class="math-inline" data-math="n(\mathrm{Al})=54/27=2\ \mathrm{mol}">n(\mathrm{Al})=54/27=2\ \mathrm{mol}</bdi>، نسبت <bdi dir="ltr" class="math-inline" data-math="3/2">3/2</bdi> می‌دهد <bdi dir="ltr" class="math-inline" data-math="3\ \mathrm{mol}">3\ \mathrm{mol}</bdi> هیدروژن، و حجم برابر <bdi dir="ltr" class="math-inline" data-math="3\times 22.4 = 67.2\ \mathrm{L}">3\times 22.4 = 67.2\ \mathrm{L}</bdi>.</p></li>
+</ol>
+<div class="concept-callout"><h4 class="concept-callout__title">نکتهٔ کتاب درسی</h4>
+<p>در مسائل استوکیومتری، معادله باید <b>موازنه‌شده</b> باشد؛ اگر ضریب‌ها را اشتباه بنویسی، همهٔ محاسبه‌ها غلط می‌شود. همچنین مادهٔ محدودکننده را در مسائل با دو داده پیدا کن: ماده‌ای که مول آن کمتر از نسبت لازم است.</p></div>
+<h3 class="lesson-subhead">۴) دام‌های رایج در آزمون</h3>
+<ul>
+<li>استفاده از جرم به‌جای مول در نسبت‌گیری.</li>
+<li>فراموش‌کردن ضریب‌ها در معادله (مثلاً نسبت ۱:۱ فرض‌کردن).</li>
+<li>محاسبهٔ جرم مولی ترکیب بدون توجه به تعداد اتم‌ها در فرمول.</li>
+<li>به‌کار بردن <bdi dir="ltr" class="math-inline" data-math="22.4">22.4</bdi> برای مادهٔ جامد یا محلول.</li>
+</ul></div></section>
+<section id="graph" class="lesson-section" data-module="graph" data-title="انیمیشن"><div class="lesson-section__head"><h2 class="lesson-section__title">انیمیشن</h2></div><div class="lesson-section__content"><figure class="graph-figure"><div class="graph-stage-wrap"><div id="lesson-graph-board" class="graph-stage" data-graph data-graph-type="chem11-stoich" data-xmin="-6" data-xmax="6" data-ymin="-3.4" data-ymax="3.4"></div><div class="graph-loading">در حال آماده‌سازی نمودار...</div></div><div class="graph-controls"><div class="graph-controls__actions"><button type="button" class="btn btn--sm" data-chem11stoich="prev">قبلی</button> <button type="button" class="btn btn--sm" data-chem11stoich="play">پخش</button> <button type="button" class="btn btn--sm" data-chem11stoich="next">بعدی</button> <button type="button" class="btn btn--sm" data-chem11stoich="speed">سرعت ۱×</button> <button type="button" class="btn btn--sm btn--subtle" data-chem11stoich="reset">از ابتدا</button></div><div class="slider-field"><div class="slider-field__head"><label for="chem11stoich-n">مول واکنش‌دهنده</label><span class="slider-field__val" id="chem11stoich-nval">۲</span></div><input id="chem11stoich-n" type="range" min="1" max="10" value="2"></div></div><p class="graph-caption">مرحلهٔ <span id="chem11stoich-stepnum">۱ / ۶</span></p><figcaption class="graph-caption" id="chem11stoich-caption" aria-live="polite"></figcaption></figure></div></section>
+<section id="steps" class="lesson-section" data-module="steps" data-title="حل"><div class="lesson-section__head"><h2 class="lesson-section__title">حل</h2></div><div class="lesson-section__content"><p>۱) معادله را موازنه کن و جرم‌های مولی را بنویس.</p>
+<p>۲) داده را به مول تبدیل کن.</p>
+<p>۳) با نسبت ضرایب، مول مادهٔ خواسته‌شده را پیدا کن.</p>
+<p>۴) اگر جرم یا حجم خواسته شده، تبدیل نهایی را انجام بده.</p></div></section>
+<section id="tip" class="lesson-section" data-module="tip" data-title="اشتباه رایج"><div class="lesson-section__head"><h2 class="lesson-section__title">اشتباه رایج</h2></div><div class="lesson-section__content"><p>اشتباه رایج: پریدن از جرم مستقیم به جرم. همیشه از مول عبور کن؛ فقط با مول است که نسبت ضرایب معنا پیدا می‌کند.</p></div></section>
+<section id="practice" class="lesson-section" data-module="practice" data-title="تمرین"><div class="lesson-section__head"><h2 class="lesson-section__title">تمرین</h2></div><div class="lesson-section__content"><p>۱) جرم مولی <bdi dir="ltr" class="math-inline" data-math="\mathrm{CaCO_3}">\mathrm{CaCO_3}</bdi> چقدر است؟ <b>پاسخ:</b> <bdi dir="ltr" class="math-inline" data-math="40+12+48=100\ \mathrm{g/mol}">40+12+48=100\ \mathrm{g/mol}</bdi>.</p>
+<p>۲) از ۴ گرم هیدروژن چند مول آب می‌سازد؟ <b>پاسخ:</b> <bdi dir="ltr" class="math-inline" data-math="n=2">n=2</bdi> مول هیدروژن، دو مول آب.</p>
+<p>۳) در <bdi dir="ltr" class="math-inline" data-math="2\mathrm{H_2}+\mathrm{O_2}\rightarrow 2\mathrm{H_2O}">2\mathrm{H_2}+\mathrm{O_2}\rightarrow 2\mathrm{H_2O}</bdi> نسبت مولی هیدروژن به آب چیست؟ <b>پاسخ:</b> <bdi dir="ltr" class="math-inline" data-math="1:1">1:1</bdi>.</p>
+<p>۴) ۱۱٫۲ لیتر گاز در STP چند مول است؟ <b>پاسخ:</b> <bdi dir="ltr" class="math-inline" data-math="0.5">0.5</bdi> مول.</p>
+<p>۵) تمرین کتاب: از ۱۰ گرم <bdi dir="ltr" class="math-inline" data-math="\mathrm{CaCO_3}">\mathrm{CaCO_3}</bdi> چند گرم <bdi dir="ltr" class="math-inline" data-math="\mathrm{CaO}">\mathrm{CaO}</bdi> می‌شود؟ (<bdi dir="ltr" class="math-inline" data-math="M(\mathrm{CaO})=56">M(\mathrm{CaO})=56</bdi>) <b>پاسخ:</b> <bdi dir="ltr" class="math-inline" data-math="0.1 \times 56 = 5.6\ \mathrm{g}">0.1 \times 56 = 5.6\ \mathrm{g}</bdi>.</p>
+<p>۶) تمرین کتاب: چرا قبل از هر محاسبه باید معادله را موازنه کرد؟</p></div></section>
+    </div>
+
+    <section id="related-lessons" class="related-lessons" aria-labelledby="related-lessons-title">
+      <h2 id="related-lessons-title" class="related-lessons__title">درس‌های دیگر</h2>
+      <div id="related-lessons-list" class="related-lessons__list"></div>
+    </section>
+  </main>
+
+  <!-- پاورقی مشترک -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <img class="site-footer__divider" src="../assets/decor/ornament-divider.webp" alt="" width="700" height="241" loading="lazy" decoding="async">
+      <span>آموزش ریاضی فارسی · قالب مشترک درس‌ها</span>
+      <a href="../index.html">بازگشت به فهرست درس‌ها</a>
+    </div>
+  </footer>
+
+  <!-- پنجره حالت راحتی (مشترک در همه صفحه‌ها) -->
+  <dialog id="comfort-dialog" class="comfort-dialog" aria-labelledby="comfort-dialog-title">
+    <div class="comfort-dialog__inner">
+      <div class="comfort-dialog__header">
+        <h2 id="comfort-dialog-title" class="comfort-dialog__title">تنظیمات حالت راحتی</h2>
+        <button type="button" class="btn btn--quiet btn--icon" data-comfort-close aria-label="بستن تنظیمات">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="comfort-dialog__body">
+        <div class="comfort-field">
+          <span class="comfort-field__label">رنگ صفحه</span>
+          <div class="segmented" role="group" aria-label="انتخاب رنگ صفحه">
+            <button type="button" class="segmented__btn" data-setting-theme="light" aria-pressed="true">روشن و گرم</button>
+            <button type="button" class="segmented__btn" data-setting-theme="dark" aria-pressed="false">تاریک و ملایم</button>
+          </div>
+        </div>
+
+        <div class="comfort-field">
+          <span class="comfort-field__label">اندازه متن و فرمول‌ها</span>
+          <div class="segmented segmented--fonts" role="group" aria-label="اندازه متن">
+            <button type="button" class="segmented__btn" data-setting-font="sm" aria-pressed="false">کوچک</button>
+            <button type="button" class="segmented__btn" data-setting-font="md" aria-pressed="true">متوسط</button>
+            <button type="button" class="segmented__btn" data-setting-font="lg" aria-pressed="false">بزرگ</button>
+            <button type="button" class="segmented__btn" data-setting-font="xl" aria-pressed="false">خیلی بزرگ</button>
+          </div>
+        </div>
+
+        <label class="switch-row" for="setting-reduce-motion">
+          <span class="switch-row__text">
+            <span class="switch-row__title">کاهش حرکت</span>
+            <span class="comfort-field__hint">خاموش کردن انیمیشن‌ها و جابه‌جایی‌های اضافی</span>
+          </span>
+          <input id="setting-reduce-motion" class="switch-control" type="checkbox">
+        </label>
+
+        <label class="switch-row" for="setting-focus-mode">
+          <span class="switch-row__text">
+            <span class="switch-row__title">حالت تمرکز</span>
+            <span class="comfort-field__hint">پنهان کردن فهرست و بخش‌های جانبی برای خواندن آرام‌تر</span>
+          </span>
+          <input id="setting-focus-mode" class="switch-control" type="checkbox">
+        </label>
+      </div>
+
+      <div class="comfort-dialog__footer">
+        <button type="button" class="btn btn--sm btn--quiet" id="comfort-reset-btn">بازنشانی</button>
+        <span id="comfort-save-status" class="comfort-status" aria-live="polite"></span>
+        <button type="button" class="btn btn--sm btn--primary" data-comfort-close>تمام</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../vendor/katex/katex.min.js" defer></script>
+  <script src="../assets/lessons.js" defer></script>
+  <script src="../assets/hesaban1-stage.js" defer></script>
+    <script src="../assets/chem11-ch1-stoichiometry.js" defer></script>
+  <script src="../assets/app.js?v=7" defer></script>
+</body>
+</html>

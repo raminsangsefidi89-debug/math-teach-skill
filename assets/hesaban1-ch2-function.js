@@ -28,7 +28,7 @@ window.initCustomMathGraph = function (board) {
         onSlider: function (state) {
           var x = Math.max(0, state.value) / 100;
           dotF.moveTo([x, x * x]); dotG.moveTo([x, x]);
-          tie.setFirstPoint([x, 0]); tie.setSecondPoint([x, x]);
+          tie.point1.moveTo([x, 0]); tie.point2.moveTo([x, x]);
           labelF.moveTo([Math.min(x + 0.05, 0.95), x * x + 0.05]);
           labelF.setText("f = " + window.Hesaban1Stage.toFaDecimal(x * x));
           labelG.moveTo([Math.min(x + 0.05, 0.95), x + 0.05]);

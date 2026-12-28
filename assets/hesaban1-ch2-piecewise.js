@@ -33,7 +33,7 @@ window.initCustomMathGraph = function (board) {
           var x = state.value;
           var y = x < 0 ? x + 2 : Math.floor(x);
           dot.moveTo([x, y]);
-          guide.setFirstPoint([x, 0]); guide.setSecondPoint([x, y]);
+          guide.point1.moveTo([x, 0]); guide.point2.moveTo([x, y]);
           valueLabel.moveTo([-1.9, 2.1]);
           valueLabel.setText("f(" + window.Hesaban1Stage.toFa(x).replace("-", "−") + ") = " +
             window.Hesaban1Stage.toFa(y).replace("-", "−"));

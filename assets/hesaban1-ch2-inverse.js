@@ -30,7 +30,7 @@ window.initCustomMathGraph = function (board) {
           var x = Math.max(1, state.value) / 10;
           var y = x + 1;
           pG.moveTo([x, y]); pInv.moveTo([y, x]);
-          tie.setFirstPoint([x, y]); tie.setSecondPoint([y, x]);
+          tie.point1.moveTo([x, y]); tie.point2.moveTo([y, x]);
           labG.moveTo([x + 0.1, y + 0.35]);
           labG.setText("g(" + window.Hesaban1Stage.toFaDecimal(x) + ")=" + window.Hesaban1Stage.toFaDecimal(y));
           labI.moveTo([y + 0.1, x - 0.5]);

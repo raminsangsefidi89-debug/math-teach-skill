@@ -38,8 +38,8 @@ window.initCustomMathGraph = function (board) {
           var x = state.value;
           upper.moveTo([x, x + 1]);
           lower.moveTo([x, -(x + 1)]);
-          tie.setFirstPoint([x, -(x + 1)]);
-          tie.setSecondPoint([x, x + 1]);
+          tie.point1.moveTo([x, -(x + 1)]);
+          tie.point2.moveTo([x, x + 1]);
           tieLabel.moveTo([Math.min(x + 0.9, 6.4), 0]);
           tieLabel.setText("x = " + window.Hesaban1Stage.toFa(x) + " : y = " + window.Hesaban1Stage.toFa(x + 1) + " و " + window.Hesaban1Stage.toFa(-(x + 1)));
         },

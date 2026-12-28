@@ -191,3 +191,15 @@
 - ساخت صفحه و به‌روزکردن `assets/lessons.js`: `python3 scripts/make_hesaban1_ch2.py [slug …]`.
 - ساخت صحنه و متن گویندگی: `python3 scripts/make_hesaban1_ch2_video.py [slug …]`.
 - نقشهٔ کامل درس‌ها و منبع سؤال‌ها: `docs/hesaban1-ch2-plan.md`.
+
+## درس‌های شیمی ۲ (پایهٔ یازدهم، فصل ۱)
+
+- متن درسنامه در `content/chem11-ch1/<slug>.html`؛ همان نشانه‌های سری حسابان
+  (`<!--explain-->`، `<!--guide-->`، `<!--steps-->`، `<!--tip-->`، `<!--practice-->`).
+- ساخت صفحه و به‌روزکردن `assets/lessons.js`: `python3 scripts/make_chem11_ch1.py [slug …]`.
+  این اسکریپت عنوان و مسیر صفحه را هم برای شیمی بازنویسی می‌کند (قالب مشترک از حسابان آمده است).
+- انیمیشن هر درس: `assets/chem11-ch1-<slug>.js` روی موتور `assets/hesaban1-stage.js`
+  (کلید `data-graph-type` ناشناخته به `window.initCustomMathGraph` می‌رسد).
+- ویدیو: `python3 scripts/make_chem11_ch1_video.py` سه فایل `scenes.py` / `build.py` / `SCRIPT.md`
+  را از قالب `video/lessons/chem11_scene_template.py` می‌سازد؛ فرمول‌ها نوشتاری‌اند (بدون LaTeX).
+- نقشهٔ درس‌ها و وضعیت رندر: `docs/chem11-ch1-plan.md`.

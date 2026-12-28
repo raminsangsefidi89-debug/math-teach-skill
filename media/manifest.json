@@ -64,11 +64,11 @@
     "vtt": "./media/hesaban1-final-mult6-sums.fa.vtt",
     "poster": "./media/hesaban1-final-mult6-sums-poster.webp",
     "siteFile": "./media/hesaban1-final-mult6-sums.mp4",
-    "duration": "0:43",
-    "size": "2.1MB (mp4) + 1.9MB (webm)",
+    "duration": "0:46",
+    "size": "2.1MB (mp4) + 4.3MB (webm)",
     "language": "fa",
-    "voice": "chatterbox:voice1 (Chatterbox فارسی — amirzandi/Chatterbox-Persian-TTS، ساخته‌شده با Manim در GitHub Actions)",
-    "note": "سؤال امتحان نهایی حسابان ۱ (فصل ۱) — مجموع اعداد دو رقمی مضرب ۶. mp4 و webm هر دو در media/ هستند؛ webm اول بارگذاری می‌شود."
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "سؤال ۳ امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — مجموع اعداد دو رقمی مضرب ۶ با دنبالهٔ حسابی."
   },
   "hesaban1HalfLife": {
     "available": true,
@@ -77,11 +77,11 @@
     "vtt": "./media/hesaban1-final-half-life.fa.vtt",
     "poster": "./media/hesaban1-final-half-life-poster.webp",
     "siteFile": "./media/hesaban1-final-half-life.mp4",
-    "duration": "0:45",
-    "size": "2.1MB (mp4) + 4.1MB (webm)",
+    "duration": "0:42",
+    "size": "2.0MB (mp4) + 3.9MB (webm)",
     "language": "fa",
-    "voice": "chatterbox:voice1 (Chatterbox فارسی — ساخته‌شده با Manim در GitHub Actions)",
-    "note": "سؤال امتحان نهایی حسابان ۱ (فصل ۱) — نیمه‌عمر و جرم باقی‌مانده. webm اول بارگذاری می‌شود و mp4 برای Safari می‌ماند."
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "سؤال ۹ امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — نیمه‌عمر و دنبالهٔ هندسی."
   },
   "hesaban1RootsSum": {
     "available": true,
@@ -90,10 +90,10 @@
     "vtt": "./media/hesaban1-final-roots-sum.fa.vtt",
     "poster": "./media/hesaban1-final-roots-sum-poster.webp",
     "siteFile": "./media/hesaban1-final-roots-sum.mp4",
-    "duration": "0:45",
-    "size": "2.1MB (mp4) + 3.9MB (webm)",
+    "duration": "0:42",
+    "size": "2.2MB (mp4) + 4.3MB (webm)",
     "language": "fa",
-    "voice": "chatterbox:voice1 (Chatterbox فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
     "note": "سؤال امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳، سؤال ۱-الف) — مجموع ریشه‌ها با فرمول ویتا."
   },
   "hesaban1AbsInequality": {
@@ -104,7 +104,7 @@
     "poster": "./media/hesaban1-final-abs-inequality-poster.webp",
     "siteFile": "./media/hesaban1-final-abs-inequality.mp4",
     "duration": "0:41",
-    "size": "1.8MB (mp4) + 3.5MB (webm)",
+    "size": "2.0MB (mp4) + 3.9MB (webm)",
     "language": "fa",
     "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
     "note": "تمرین هم‌خانوادهٔ سؤال ۲-الف (خرداد ۱۴۰۳) — نامعادلهٔ قدرمطلق."
@@ -117,7 +117,7 @@
     "poster": "./media/hesaban1-final-roots-equation-poster.webp",
     "siteFile": "./media/hesaban1-final-roots-equation.mp4",
     "duration": "0:38",
-    "size": "1.7MB (mp4) + 3.2MB (webm)",
+    "size": "1.9MB (mp4) + 3.7MB (webm)",
     "language": "fa",
     "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
     "note": "تمرین وارونِ سؤال ۱-الف (خرداد ۱۴۰۳) — تشکیل معادله از ریشه‌ها."
@@ -130,7 +130,7 @@
     "poster": "./media/hesaban1-final-abs-relation-poster.webp",
     "siteFile": "./media/hesaban1-final-abs-relation.mp4",
     "duration": "0:38",
-    "size": "1.7MB (mp4) + 3.2MB (webm)",
+    "size": "1.9MB (mp4) + 3.5MB (webm)",
     "language": "fa",
     "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
     "note": "سؤال ۱-ب امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — قدرمطلق و تابع‌بودن."
@@ -143,7 +143,7 @@
     "poster": "./media/hesaban1-final-abs-distance-poster.webp",
     "siteFile": "./media/hesaban1-final-abs-distance.mp4",
     "duration": "0:40",
-    "size": "1.8MB (mp4) + 3.4MB (webm)",
+    "size": "2.0MB (mp4) + 3.9MB (webm)",
     "language": "fa",
     "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
     "note": "سؤال ۲-الف امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — قدرمطلق به‌معنای فاصله."
@@ -156,7 +156,7 @@
     "poster": "./media/hesaban1-final-point-line-poster.webp",
     "siteFile": "./media/hesaban1-final-point-line.mp4",
     "duration": "0:40",
-    "size": "1.9MB (mp4) + 3.5MB (webm)",
+    "size": "2.1MB (mp4) + 4.2MB (webm)",
     "language": "fa",
     "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
     "note": "سؤال ۶ امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — فاصلهٔ نقطه از خط."
@@ -168,10 +168,10 @@
     "vtt": "./media/hesaban1-final-quadratic-delta.fa.vtt",
     "poster": "./media/hesaban1-final-quadratic-delta-poster.webp",
     "siteFile": "./media/hesaban1-final-quadratic-delta.mp4",
-    "duration": "0:47",
-    "size": "2.1MB (mp4) + 4.3MB (webm)",
+    "duration": "0:44",
+    "size": "2.2MB (mp4) + 4.1MB (webm)",
     "language": "fa",
-    "voice": "chatterbox:voice1 (Chatterbox فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
     "note": "همان معادلهٔ سؤال ۱-الف (خرداد ۱۴۰۳) — حل با دلتا و ریشه‌های ۷/۴ و −۱."
   },
   "hesaban1Radical": {
@@ -181,10 +181,10 @@
     "vtt": "./media/hesaban1-final-radical.fa.vtt",
     "poster": "./media/hesaban1-final-radical-poster.webp",
     "siteFile": "./media/hesaban1-final-radical.mp4",
-    "duration": "0:50",
-    "size": "2.3MB (mp4) + 4.4MB (webm)",
+    "duration": "0:46",
+    "size": "2.2MB (mp4) + 4.5MB (webm)",
     "language": "fa",
-    "voice": "chatterbox:voice1 (Chatterbox فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
     "note": "سؤال ۵ امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — معادلهٔ گنگ و حذف جواب خارجی."
   },
   "hesaban1Ch2Composition": {
@@ -329,5 +329,135 @@
     "language": "fa",
     "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
     "note": "فصل ۲ (تابع) — توابع زوج و فرد."
+  },
+  "chem11Ch1PeriodicTrends": {
+    "available": true,
+    "webm": "./media/chem11-ch1-periodic-trends.webm",
+    "mp4": "./media/chem11-ch1-periodic-trends.mp4",
+    "vtt": "./media/chem11-ch1-periodic-trends.fa.vtt",
+    "poster": "./media/chem11-ch1-periodic-trends-poster.webp",
+    "siteFile": "./media/chem11-ch1-periodic-trends.mp4",
+    "duration": "0:35",
+    "size": "2.1MB (mp4) + 4.0MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "شیمی ۲ یازدهم، فصل ۱ (۱-۲) — گروه، تناوب و روند خصلت فلزی."
+  },
+  "chem11Ch1Alkanes": {
+    "available": true,
+    "webm": "./media/chem11-ch1-alkanes.webm",
+    "mp4": "./media/chem11-ch1-alkanes.mp4",
+    "vtt": "./media/chem11-ch1-alkanes.fa.vtt",
+    "poster": "./media/chem11-ch1-alkanes-poster.webp",
+    "siteFile": "./media/chem11-ch1-alkanes.mp4",
+    "duration": "0:35",
+    "size": "1.9MB (mp4) + 3.7MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "شیمی ۲ یازدهم، فصل ۱ (۱-۷ و ۱-۸) — آلکان‌ها، نقطهٔ جوش و سوختن."
+  },
+  "chem11Ch1DBlockColors": {
+    "available": true,
+    "webm": "./media/chem11-ch1-d-block-colors.webm",
+    "mp4": "./media/chem11-ch1-d-block-colors.mp4",
+    "vtt": "./media/chem11-ch1-d-block-colors.fa.vtt",
+    "poster": "./media/chem11-ch1-d-block-colors-poster.webp",
+    "siteFile": "./media/chem11-ch1-d-block-colors.mp4",
+    "duration": "0:35",
+    "size": "1.9MB (mp4) + 3.5MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "شیمی ۲ یازدهم، فصل ۱ (۱-۴) — فلزهای واسطه و رنگ ترکیب‌ها."
+  },
+  "chem11Ch1AtomicRadius": {
+    "available": true,
+    "webm": "./media/chem11-ch1-atomic-radius.webm",
+    "mp4": "./media/chem11-ch1-atomic-radius.mp4",
+    "vtt": "./media/chem11-ch1-atomic-radius.fa.vtt",
+    "poster": "./media/chem11-ch1-atomic-radius-poster.webp",
+    "siteFile": "./media/chem11-ch1-atomic-radius.mp4",
+    "duration": "0:35",
+    "size": "2.0MB (mp4) + 3.7MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "شیمی ۲ یازدهم، فصل ۱ (۱-۳) — شعاع اتم و مقایسهٔ یون‌ها."
+  },
+  "chem11Ch1Minerals": {
+    "available": true,
+    "webm": "./media/chem11-ch1-minerals.webm",
+    "mp4": "./media/chem11-ch1-minerals.mp4",
+    "vtt": "./media/chem11-ch1-minerals.fa.vtt",
+    "poster": "./media/chem11-ch1-minerals-poster.webp",
+    "siteFile": "./media/chem11-ch1-minerals.mp4",
+    "duration": "0:36",
+    "size": "2.0MB (mp4) + 3.8MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "شیمی ۲ یازدهم، فصل ۱ (۱-۵) — کانی، سنگ معدن و استخراج فلز."
+  },
+  "chem11Ch1Reactivity": {
+    "available": true,
+    "webm": "./media/chem11-ch1-reactivity.webm",
+    "mp4": "./media/chem11-ch1-reactivity.mp4",
+    "vtt": "./media/chem11-ch1-reactivity.fa.vtt",
+    "poster": "./media/chem11-ch1-reactivity-poster.webp",
+    "siteFile": "./media/chem11-ch1-reactivity.mp4",
+    "duration": "0:36",
+    "size": "2.0MB (mp4) + 3.9MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "شیمی ۲ یازدهم، فصل ۱ (۱-۶) — سری فعالیت و واکنش جانشینی."
+  },
+  "chem11Ch1Stoichiometry": {
+    "available": true,
+    "webm": "./media/chem11-ch1-stoichiometry.webm",
+    "mp4": "./media/chem11-ch1-stoichiometry.mp4",
+    "vtt": "./media/chem11-ch1-stoichiometry.fa.vtt",
+    "poster": "./media/chem11-ch1-stoichiometry-poster.webp",
+    "siteFile": "./media/chem11-ch1-stoichiometry.mp4",
+    "duration": "0:35",
+    "size": "1.8MB (mp4) + 3.5MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "شیمی ۲ یازدهم، فصل ۱ (۱-۶) — نسبت مولی و محاسبهٔ جرم فرآورده."
+  },
+  "chem11Ch1PurityYield": {
+    "available": true,
+    "webm": "./media/chem11-ch1-purity-yield.webm",
+    "mp4": "./media/chem11-ch1-purity-yield.mp4",
+    "vtt": "./media/chem11-ch1-purity-yield.fa.vtt",
+    "poster": "./media/chem11-ch1-purity-yield-poster.webp",
+    "siteFile": "./media/chem11-ch1-purity-yield.mp4",
+    "duration": "0:35",
+    "size": "1.9MB (mp4) + 3.7MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "شیمی ۲ یازدهم، فصل ۱ (۱-۶) — درصد خلوص و بازده درصدی."
+  },
+  "chem11Ch1AlkenesAlkynes": {
+    "available": true,
+    "webm": "./media/chem11-ch1-alkenes-alkynes.webm",
+    "mp4": "./media/chem11-ch1-alkenes-alkynes.mp4",
+    "vtt": "./media/chem11-ch1-alkenes-alkynes.fa.vtt",
+    "poster": "./media/chem11-ch1-alkenes-alkynes-poster.webp",
+    "siteFile": "./media/chem11-ch1-alkenes-alkynes.mp4",
+    "duration": "0:35",
+    "size": "2.0MB (mp4) + 3.7MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "شیمی ۲ یازدهم، فصل ۱ (۱-۸) — آلکن، آلکین و آزمون آب برم."
+  },
+  "chem11Ch1Petroleum": {
+    "available": true,
+    "webm": "./media/chem11-ch1-petroleum.webm",
+    "mp4": "./media/chem11-ch1-petroleum.mp4",
+    "vtt": "./media/chem11-ch1-petroleum.fa.vtt",
+    "poster": "./media/chem11-ch1-petroleum-poster.webp",
+    "siteFile": "./media/chem11-ch1-petroleum.mp4",
+    "duration": "0:35",
+    "size": "2.0MB (mp4) + 3.9MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "شیمی ۲ یازدهم، فصل ۱ (۱-۹) — تقطیر جزء به جزء و برش‌های نفت."
   }
 }

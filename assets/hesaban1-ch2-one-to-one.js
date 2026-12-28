@@ -26,7 +26,7 @@ window.initCustomMathGraph = function (board) {
       return {
         onSlider: function (state) {
           var y = state.value / 2;
-          guide.setFirstPoint([-0.5, y]); guide.setSecondPoint([7, y]);
+          guide.point1.moveTo([-0.5, y]); guide.point2.moveTo([7, y]);
           var d = Math.sqrt(Math.max(0, y));
           var x1 = 3 - d, x2 = 3 + d;
           var ok1 = x1 >= 0;
