@@ -167,6 +167,39 @@ class {cls}(Scene):
             self.wait(remaining)
         self.clock = max(self.clock, moment)
 
+    def add_grid(self) -> None:
+        """شبکهٔ نقطه‌ای کم‌رنگ؛ عمق می‌دهد و کارت‌ها روی آن می‌نشینند."""
+        step = 0.62
+        dots = VGroup()
+        y = -FRAME_H / 2 + step / 2
+        while y < FRAME_H / 2:
+            x = -FRAME_W / 2 + step / 2
+            while x < FRAME_W / 2:
+                dots.add(Dot(np.array([x, y, 0.0]), radius=0.012, color=INK, fill_opacity=0.10))
+                x += step
+            y += step
+        dots.set_z_index(-5)
+        self.add(dots)
+
+    def progress(self, index: int) -> None:
+        """نوار باریک پیشرفت در پایین صفحه: از کدام صحنه تا کدام."""
+        if getattr(self, "_progress", None) is None:
+            track = RoundedRectangle(corner_radius=0.03, width=7.4, height=0.055,
+                                     stroke_width=0, fill_color=INK, fill_opacity=0.10)
+            track.move_to(np.array([0.0, -FRAME_H / 2 + 0.16, 0.0]))
+            track.set_z_index(12)
+            self.add(track)
+            self._progress = track
+            self._progress_bar = RoundedRectangle(corner_radius=0.03, width=0.001, height=0.055,
+                                                  stroke_width=0, fill_color=GOLD)
+            self._progress_bar.move_to(np.array([-3.7, -FRAME_H / 2 + 0.16, 0.0]))
+            self._progress_bar.set_z_index(13)
+            self.add(self._progress_bar)
+        target = 7.4 * max(1, index) / 6
+        bar = self._progress_bar
+        bar.set_width(max(0.06, target))
+        bar.move_to(np.array([-3.7 + target / 2, -FRAME_H / 2 + 0.16, 0.0]))
+
     def add_watermark(self) -> None:
         if self.watermark_ready:
             return
@@ -228,16 +261,26 @@ class {cls}(Scene):
         return mob
 
     def carded(self, mob, stroke: str = TEAL, pad_w: float = 1.1, pad_h: float = 0.62):
-        box = card(mob.width + pad_w, mob.height + pad_h, CREAM, 0.95, stroke)
+        shadow = card(mob.width + pad_w, mob.height + pad_h, DARK, 0.07, None)
+        shadow.move_to(mob.get_center() + np.array([0.07, -0.09, 0.0]))
+        shadow.set_z_index(-2)
+        box = card(mob.width + pad_w, mob.height + pad_h, CREAM, 0.96, stroke)
         box.move_to(mob.get_center())
-        self.anim(Create(box), run_time=0.45)
-        self.anim(Write(mob), run_time=0.8)
+        self.anim(FadeIn(shadow), Create(box), run_time=0.5)
+        self.anim(Write(mob), run_time=0.85)
+        underline = Line(
+            box.get_left() + RIGHT * 0.28, box.get_right() + LEFT * 0.28, color=GOLD, stroke_width=2.5
+        )
+        underline.move_to(np.array([box.get_center()[0], box.get_bottom()[1] + 0.10, 0.0]))
+        self.anim(GrowFromCenter(underline), run_time=0.45)
         return VGroup(box, mob)
 
     # ---------------------------------------------------------------- صحنه ۱
 
     def part_one(self) -> Group:
+        self.add_grid()
         self.add_watermark()
+        self.progress(1)
         badge = fit(fa_text("{badge}", size=29, color=SIENNA, weight="BOLD"), 10.6)
         badge.move_to(np.array([0.0, 2.2, 0.0]))
         title = fit(fa_text("{title}", size=60, color=INK, weight="BOLD"), 11.0)
@@ -261,6 +304,7 @@ class {cls}(Scene):
 
     def part_two(self, previous: Group) -> VGroup:
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
+        self.progress(2)
         head = self.heading("{idea_title}")
 
         lines = VGroup()
@@ -284,6 +328,7 @@ class {cls}(Scene):
 
     def part_three(self, previous: VGroup) -> VGroup:
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
+        self.progress(3)
         head = self.heading("{step1_title}")
 
         label = fit(fa_text("{step1_label}", size=30, color=SIENNA, weight="BOLD"), 10.2)
@@ -306,6 +351,7 @@ class {cls}(Scene):
 
     def part_four(self, previous: VGroup) -> VGroup:
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
+        self.progress(4)
         head = self.heading("{step2_title}")
 
         label = fit(fa_text("{step2_label}", size=30, color=SIENNA, weight="BOLD"), 10.2)
@@ -328,6 +374,7 @@ class {cls}(Scene):
 
     def part_five(self, previous: VGroup) -> VGroup:
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
+        self.progress(5)
         head = self.heading("{answer_title}", y=3.15)
 
         answer = fit(fa_text("{answer}", size=44, color=CREAM, weight="BOLD"), 9.4)
@@ -338,6 +385,9 @@ class {cls}(Scene):
         self.anim(FadeIn(answer, shift=UP * 0.15), run_time=0.6)
         self.anim(answer_box.animate.scale(1.04), run_time=0.3)
         self.anim(answer_box.animate.scale(1 / 1.04), run_time=0.3)
+        ring = answer_box.copy().set_fill_opacity(0).set_stroke(GOLD, 3)
+        self.anim(Create(ring), run_time=0.4)
+        self.anim(ring.animate.scale(1.12).set_stroke_opacity(0), run_time=0.7)
 
         check = self.tex(r"{check_math}", size=46, color=SIENNA, width=9.6)
         check.move_to(np.array([0.0, -1.2, 0.0]))
@@ -351,6 +401,7 @@ class {cls}(Scene):
 
     def part_six(self, previous: VGroup) -> None:
         self.anim(FadeOut(previous, shift=UP * 0.3), run_time=0.6)
+        self.progress(6)
         head = self.heading("{general_title}", y=3.3)
 
         formula = self.tex(r"{general_math}", size=54, color=INK, width=7.6)
@@ -362,7 +413,8 @@ class {cls}(Scene):
             warnings.add(fa_text(text, size=27, color=color))
         warnings.arrange(DOWN, buff=0.3, aligned_edge=RIGHT)
         warnings.move_to(np.array([0.0, -1.25, 0.0]))
-        self.anim(FadeIn(warnings, shift=UP * 0.1), run_time=0.7)
+        self.anim(LaggedStart(*[FadeIn(w, shift=UP * 0.12) for w in warnings], lag_ratio=0.28),
+                  run_time=0.9)
 
         caption = self.show_caption("{caption6}")
         self.wait_to(SEG[5][1])
@@ -726,7 +778,7 @@ def tex_clean(value: str) -> str:
     return value
 
 
-def write_video(slug: str, spec: dict) -> None:
+def write_video(slug: str, spec: dict, pauses: dict[str, float] | None = None) -> None:
     spec = dict(spec)
     for key in ("idea_math", "step1_math", "step2_math", "check_math", "general_math"):
         if isinstance(spec.get(key), str):
@@ -783,11 +835,17 @@ def write_video(slug: str, spec: dict) -> None:
     template = (VIDEO_DIR / TEMPLATE_SLUG / "build.py").read_text(encoding="utf-8")
     build = template.replace("hesaban1-final-mult6-sums", slug).replace("Mult6Sums", spec["cls"])
     start = build.index("NARRATION: list[tuple[str, str, float | None]] = [")
-    end = build.index("]\n\nLEAD_IN", start) + 1
+    closing = build.find("\n]\n", start)
+    if closing == -1:
+        raise SystemExit(f"پایان بلوک NARRATION پیدا نشد: {slug}")
+    end = closing + 2
     narration = BUILD_NARRATION_TMPL.format(
         lines="\n".join(f'    ("s{i + 1}", "{text}", None),' for i, text in enumerate(spec["narration"]))
     )
     build = build[:start] + narration + build[end:]
+    pause_lines = "".join(f'    "{key}": {float(value)},\n' for key, value in sorted((pauses or {}).items()))
+    if pause_lines:
+        build = build.replace("PAUSES: dict[str, float] = {}", "PAUSES: dict[str, float] = {\n" + pause_lines + "}")
     build = build.replace("MAX_TOTAL = 42.5", "MAX_TOTAL = 50.0")
     build = build.replace(
         "STORYBOARD_TIMES: list[float] = [4.0, 10.5, 17.0, 23.5, 30.0, 37.0]",

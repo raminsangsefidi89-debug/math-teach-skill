@@ -38,6 +38,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 VENDOR_DIR = REPO_ROOT / "vendor" / "Audio8-Persian-TTS"
 CLI = VENDOR_DIR / "scripts" / "synthesize.py"
+BATCH_CLI = REPO_ROOT / "video" / "tts" / "audio8_batch.py"
 CONFIG_PATH = Path(__file__).resolve().parent / "audio8.json"
 CACHE_DIR = Path(os.environ.get("HF_AUDIO8_DIR", REPO_ROOT / ".cache" / "hf-audio8"))
 
@@ -161,6 +162,57 @@ def synth_line(text: str, wav_path: Path, voice: str | None = None) -> Path:
     finally:
         for piece in pieces:
             piece.unlink(missing_ok=True)
+
+
+def prefetch(lines: list[tuple[str, str, Path]], voice: str | None = None) -> dict[str, float]:
+    """همهٔ خط‌های گویندگی را در یک فرایند می‌خواند (یک بار بارگذاری مدل).
+
+    ``lines`` فهرستی از (کلید، متن، مسیر WAV) است. خروجی، نگاشت کلید به طول
+    ثانیهٔ صدای ساخته‌شده است؛ خط‌هایی که شکست بخورند در نگاشت نمی‌آیند تا
+    مسیر خط‌به‌خط قبلی (با تلاش دوباره) آن‌ها را بخواند.
+    """
+    if not lines:
+        return {}
+    cfg = load_config()
+    model = str(cfg.get("model") or DEFAULT_MODEL)
+    payload = {
+        "model": model,
+        "lang": str(cfg.get("language") or "fa"),
+        "temperature": cfg.get("temperature"),
+        "seed": cfg.get("seed"),
+        "lines": [{"key": key, "text": text, "out": str(path)} for key, text, path in lines],
+    }
+    reference = voice if voice and Path(voice).exists() else cfg.get("reference_audio")
+    if reference:
+        payload["reference_audio"] = str(reference)
+        if cfg.get("reference_text"):
+            payload["reference_text"] = str(cfg["reference_text"])
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        payload_path = Path(tmp) / "audio8-batch.json"
+        payload_path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+        env = dict(os.environ)
+        env.setdefault("HF_HUB_CACHE", str(CACHE_DIR))
+        env.setdefault("HF_HOME", str(CACHE_DIR))
+        result = subprocess.run(
+            [sys.executable, str(BATCH_CLI), "--payload", str(payload_path)],
+            capture_output=True, text=True, env=env,
+        )
+    if result.returncode != 0:
+        detail = (result.stderr or result.stdout or "").strip()[-1200:]
+        raise RuntimeError(f"Audio8 دسته‌ای ناموفق بود: {detail}")
+    try:
+        rows = json.loads(result.stdout.strip().splitlines()[-1])
+    except Exception as exc:  # noqa: BLE001
+        raise RuntimeError(f"خروجی دسته‌ای Audio8 خوانده نشد: {exc}") from exc
+    durations: dict[str, float] = {}
+    for row in rows:
+        if row.get("ok"):
+            durations[str(row.get("key"))] = float(row.get("seconds") or 0.0)
+        else:
+            print(f"[audio8] خط {row.get('key')} در حالت دسته‌ای خوانده نشد: {row.get('error')}", file=sys.stderr)
+    return durations
 
 
 def main(argv: list[str] | None = None) -> int:

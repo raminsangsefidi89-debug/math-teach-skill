@@ -37,10 +37,11 @@ FONT_OUT = HERE / "fonts"
 
 FPS = 30
 TOTAL = 34.0
-# گویندگی: پیش‌فرض چترباکس فارسی (صدای natural)؛ همه موتورها محلی اجرا می‌شوند
-ENGINE = os.environ.get("TTS_ENGINE", "chatterbox").strip().lower()
+# گویندگی: فقط Audio8 فارسی (Chatterbox از پروژه حذف شد)؛ Piper تنها پشتیبان اضطراری است
+# قانون: متن گویندگی با اعراب نوشته می‌شود و مکث‌های طبیعی با «،» و PAUSES ساخته می‌شوند.
+ENGINE = os.environ.get("TTS_ENGINE", "audio8").strip().lower()
 DEFAULT_VOICES = {
-    "chatterbox": "voice1",
+    "audio8": "voice1",
     "piper": "fa_IR-gyro-medium",
     "hf": "alifthi_s0",
     "mms": "mms_fas",
@@ -61,6 +62,9 @@ NARRATION: list[tuple[str, str, float | None]] = [
     ("s4", "کران بالا: ایکس منهای سه کوچک‌تر از هفت، پس ایکس کوچک‌تر از ده.", None),
     ("s5", "کران پایین: ایکس منهای سه بزرگ‌تر از منهای هفت، پس ایکس بزرگ‌تر از منهای چهار؛ دقت کن علامت با منفی برمی‌گردد.", None),
     ("s6", "جواب نهایی بازهٔ باز منهای چهار تا ده است؛ هر عددی مثل صفر را امتحان کن، فاصله‌اش از سه سه است و کوچک‌تر از هفت.", None),]
+
+# مکث‌های اختیاری بعد از هر خط (ثانیه) — برای نفس‌گرفتن‌های طبیعی و تأکید
+PAUSES: dict[str, float] = {}
 
 LEAD_IN = 0.5      # پیش از اولین جمله
 GAP = 0.5          # بین دو جمله (کوتاه: مکثِ اضافه نماند)
@@ -231,7 +235,8 @@ def plan_timing(clips: list[dict] | None = None, out_dir: Path | None = None) ->
     cursor = LEAD_IN
     for index in range(line_count):
         starts.append(round(cursor, 3))
-        cursor += need[index] + gap
+        key = NARRATION[index][0]
+        cursor += need[index] + gap + max(0.0, float(PAUSES.get(key, 0.0)))
     total = round(cursor - gap + tail, 3)
 
     boundaries = [0.0]
@@ -347,11 +352,11 @@ def speaker() -> tuple[str, str]:
     """موتور و صدای گویندگی؛ اگر موتور پیش‌فرض نصب نبود، به Piper برمی‌گردیم."""
     global ENGINE, VOICE
 
-    if ENGINE == "chatterbox":
+    if ENGINE == "audio8":
         try:
-            import chatterbox  # noqa: F401,PLC0415
+            import video.tts.audio8_engine  # noqa: F401,PLC0415
         except Exception as exc:
-            log(f"[warn] chatterbox در دسترس نیست ({exc})؛ گویندگی با piper انجام می‌شود")
+            log(f"[warn] Audio8 در دسترس نیست ({exc})؛ گویندگی با piper انجام می‌شود")
             ENGINE = "piper"
             VOICE = os.environ.get("PIPER_VOICE", DEFAULT_VOICES["piper"])
     return ENGINE, VOICE
@@ -476,13 +481,27 @@ def synthesize(out_dir: Path) -> list[dict]:
     engine, voice = speaker()
     log(f"گویندگی محلی با موتور {engine} و صدای {voice or 'پیش‌فرض'}")
 
+    # Audio8: همهٔ خط‌ها با یک بار بارگذاری مدل خوانده می‌شوند (خط‌به‌خط بسیار کند بود)
+    if engine == "audio8":
+        try:
+            from video.tts import audio8_engine  # noqa: PLC0415
+
+            batch = audio8_engine.prefetch(
+                [(key, text, tts_dir / f"{key}.wav") for key, text, _ in NARRATION], voice
+            )
+            log(f"[info] گویندگی دسته‌ای Audio8: {len(batch)} خط در یک اجرا")
+        except Exception as exc:  # noqa: BLE001
+            log(f"[warn] گویندگی دسته‌ای Audio8 انجام نشد ({exc})؛ خط‌به‌خط ادامه می‌دهیم")
+
     clips: list[dict] = []
     for key, text, start in NARRATION:
         wav = tts_dir / f"{key}.wav"
         expected = max(1.6, len(text.split()) / EST_RATE)
         duration = 0.0
         try:
-            duration = synth_robust(text, wav, engine, voice)
+            duration = probe_duration(wav) if wav.exists() and wav.stat().st_size > 5000 else 0.0
+            if duration <= 0.4:
+                duration = synth_robust(text, wav, engine, voice)
             if duration > expected * 1.9:
                 # خروجی پرت (تکرار/کشیدگی): یک بار دیگر خوانده می‌شود
                 log(f"[warn] {key} خروجی پرت داد ({duration:.1f}s ≈ {expected:.1f}s)؛ یک بار دیگر")

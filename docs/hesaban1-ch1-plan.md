@@ -7,7 +7,7 @@
 - هر درس = یک صفحهٔ مستقل بر پایهٔ `lessons/_template.html` (بدون CSS اختصاصی، JSXGraph اجباری، راست‌چین، بدون اسکرول افقی در ۳۶۰ پیکسل).
 - هر صفحه: منبع و نوبت و تاریخ سؤال، حل گام‌به‌گام، اشتباه رایج، تمرین با پاسخ، و انیمیشن تعاملی (پخش/مکث، قبلی/بعدی، سرعت، اسلایدر).
 - ویدیو: Manim Community + گویندگی محلی + زیرنویس فارسی `.vtt`، نسخهٔ ۷۲۰p در `media/` و ۱۰۸۰p در ریلیز `YT`.
-- گویندگی: درس‌های ۱ تا ۵ با **Chatterbox فارسی** (`TTS_ENGINE=chatterbox`، `TTS_VOICE=voice1`) و درس‌های ۶ تا ۱۰ با **Audio8 فارسی** (`TTS_ENGINE=audio8`، مدل `ArminRahimi/Audio8-TTS-Persian` از `vendor/Audio8-Persian-TTS`). Piper `fa_IR-gyro-medium` پشتیبان اضطراری است تا هیچ ویدیویی بی‌صدا نماند.
+- گویندگی: **فقط Audio8 فارسی** (`TTS_ENGINE=audio8`، `TTS_VOICE=voice1`، مدل `ArminRahimi/Audio8-TTS-Persian`). Chatterbox از پروژه حذف شد و درس‌های ۱ تا ۵ هم با Audio8 بازتولید می‌شوند. Piper `fa_IR-gyro-medium` پشتیبان اضطراری است تا هیچ ویدیویی بی‌صدا نماند.
 
 ## منبع متن سؤال‌ها
 

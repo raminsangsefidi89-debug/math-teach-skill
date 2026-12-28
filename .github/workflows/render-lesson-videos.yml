@@ -2,8 +2,8 @@ name: Render lesson videos
 
 # ویدیوی هر مبحث با Manim + گویندگی محلی رندر می‌شود و روی شاخه‌ی
 # render-artifacts می‌نشیند (ویدیو در git commit نمی‌شود).
-# گویندگی پیش‌فرض: Chatterbox فارسی (amirzandi/Chatterbox-Persian-TTS، صدای voice1)
-# — کاملاً محلی روی همان رانر؛ اگر نصب نشود، خودِ build.py به Piper برمی‌گردد.
+# گویندگی: فقط Audio8 فارسی (ArminRahimi/Audio8-TTS-Persian) — Chatterbox از پروژه حذف شد.
+# همه‌چیز محلی روی همان رانر؛ اگر Audio8 بالا نیاید، خودِ build.py به Piper برمی‌گردد.
 on:
   push:
     branches:
@@ -25,8 +25,8 @@ on:
         default: "final"
         required: false
       engine:
-        description: "موتور گویندگی: chatterbox یا audio8 یا piper"
-        default: "chatterbox"
+        description: "موتور گویندگی: audio8 (پیش‌فرض سری) یا piper (پشتیبان اضطراری)"
+        default: "audio8"
         required: false
 
 permissions:
@@ -41,11 +41,11 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     env:
       SLUG: ${{ github.event.inputs.slug || 'derivative-tangent' }}
       STAGE: ${{ github.event.inputs.stage || 'final' }}
-      TTS_ENGINE: ${{ github.event.inputs.engine || 'chatterbox' }}
+      TTS_ENGINE: ${{ github.event.inputs.engine || 'audio8' }}
       TTS_VOICE: ${{ vars.TTS_VOICE || 'voice1' }}
       PIPER_VOICE: ${{ vars.PIPER_VOICE || 'fa_IR-gyro-medium' }}
     steps:
@@ -82,15 +82,16 @@ jobs:
           sudo apt-get install -y --no-install-recommends dvisvgm || true
           which latex dvisvgm || true
 
-      - name: وابستگی‌های پایتون (Manim + موتورهای گویندگی محلی)
+      - name: وابستگی‌های پایتون (Manim + Audio8 + Piper)
         run: |
           python -m pip install --upgrade pip wheel setuptools
           pip install -r video/requirements.txt 2>&1 | tee /tmp/pip.log
           pip install --extra-index-url https://download.pytorch.org/whl/cpu torch torchaudio 2>&1 | tee -a /tmp/pip.log
-          pip install git+https://github.com/resemble-ai/chatterbox.git 2>&1 | tee -a /tmp/pip.log || true
           pip install "transformers==4.46.3" safetensors soundfile huggingface_hub imageio-ffmpeg 2>&1 | tee -a /tmp/pip.log || true
+          bash scripts/fetch_audio8.sh 2>&1 | tee -a /tmp/pip.log || true
+          python scripts/install_audio8.py 2>&1 | tee -a /tmp/pip.log || true
           python -c "import manim, piper; print('manim', manim.__version__)"
-          python -c "import chatterbox; print('chatterbox ok')" || echo "::warning title=tts::چترباکس نصب نشد؛ Piper جای آن را می‌گیرد"
+          python -c "from video.tts import audio8_engine; print('audio8 ok', audio8_engine.is_available())" || echo "::warning title=tts::Audio8 نصب نشد؛ Piper جای آن را می‌گیرد"
 
       - name: کش مدل‌های گویندگی
         uses: actions/cache@v4
@@ -98,7 +99,8 @@ jobs:
           path: |
             .cache/hf-voices
             .cache/piper-voices
-          key: tts-models-${{ env.TTS_ENGINE }}-${{ env.TTS_VOICE }}-${{ env.PIPER_VOICE }}-v2
+            .cache/hf-audio8
+          key: tts-models-${{ env.TTS_ENGINE }}-${{ env.TTS_VOICE }}-${{ env.PIPER_VOICE }}-v3
 
       - name: فهرست صداهای فارسی
         run: python -m video.tts.piper_engine voices | tee /tmp/voices.json || true
