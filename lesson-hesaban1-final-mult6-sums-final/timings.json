@@ -3,42 +3,42 @@
     "key": "s1",
     "text": "این سؤال از امتحان نهایی حسابان یک است، فصل اول؛ می‌خواهیم مجموع همهٔ اعداد طبیعی دو رقمی که مضرب شش هستند را پیدا کنیم.",
     "start": 0.5,
-    "duration": 7.417,
-    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s1.wav"
+    "duration": 0.0,
+    "file": null
   },
   {
     "key": "s2",
     "text": "یک تله دارد: شش خودش یک رقمی است و جزء دنباله نیست، پس دنباله از دوازده شروع می‌شود و با اختلاف شش تا نود و شش می‌رود.",
-    "start": 8.417,
-    "duration": 7.14,
-    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s2.wav"
+    "start": 7.667,
+    "duration": 0.0,
+    "file": null
   },
   {
     "key": "s3",
     "text": "تعداد جمله‌ها را از جملهٔ عمومی می‌گیریم: نود و شش مساوی دوازده به‌علاوهٔ ان منهای یک ضربدر شش، پس ان پانزده است.",
-    "start": 16.057,
-    "duration": 6.187,
-    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s3.wav"
+    "start": 15.667,
+    "duration": 0.0,
+    "file": null
   },
   {
     "key": "s4",
     "text": "حالا دو سر را جفت می‌کنیم: دوازده به‌علاوهٔ نود و شش صد و هشت، هجده به‌علاوهٔ نود هم صد و هشت؛ هر جفت از دو سر، صد و هشت می‌شود.",
-    "start": 22.744,
-    "duration": 6.547,
-    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s4.wav"
+    "start": 22.278,
+    "duration": 0.0,
+    "file": null
   },
   {
     "key": "s5",
     "text": "هفت جفت داریم، هفت ضربدر صد و هشت می‌شود هفتصد و پنجاه و شش، و یک جملهٔ وسط که جفت ندارد: پنجاه و چهار.",
-    "start": 29.791,
-    "duration": 5.423,
-    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s5.wav"
+    "start": 31.111,
+    "duration": 0.0,
+    "file": null
   },
   {
     "key": "s6",
     "text": "پس مجموع هشتصد و ده است؛ با فرمول هم پانزده ضربدر صد و هشت تقسیم بر دو، همان هشتصد و ده.",
-    "start": 35.714,
-    "duration": 5.2,
-    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s6.wav"
+    "start": 38.278,
+    "duration": 0.0,
+    "file": null
   }
 ]
