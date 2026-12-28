@@ -2,6 +2,9 @@
 
 ویدیوی درس «استوکیومتری: حساب‌وکتاب واکنش‌ها» — شیمی ۲، پایهٔ یازدهم، فصل ۱.
 متن صحنه‌ها در ``SPEC`` است و قالب مشترک، شش صحنهٔ استاندارد را می‌سازد.
+کلاس صحنه باید در همین فایل و به‌صورت مستقیم تعریف شود تا Manim آن را
+«تنها صحنهٔ فایل» بشناسد (کلاس ساخته‌شده با ``type`` به ماژول قالب نسبت داده
+می‌شد و Manim چند صحنه می‌دید).
 """
 
 from __future__ import annotations
@@ -11,9 +14,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from chem11_scene_template import build_class  # noqa: E402
+import chem11_scene_template as chem  # noqa: E402
 
-SPEC = {'badge': 'شیمی ۲ — فصل ۱: قدر هدایای زمینی را بدانیم · بخش ۱-۶: استوکیومتری',
+_SPEC = {'badge': 'شیمی ۲ — فصل ۱: قدر هدایای زمینی را بدانیم · بخش ۱-۶: استوکیومتری',
  'title': 'استوکیومتری: حساب\u200cوکتاب واکنش\u200cها',
  'question': 'از ۸ گرم متان چند گرم آب به\u200cدست می\u200cآید؟',
  'caption1': 'هر محاسبهٔ کمی، از مول می\u200cگذرد.',
@@ -42,4 +45,10 @@ SPEC = {'badge': 'شیمی ۲ — فصل ۱: قدر هدایای زمینی را
               ('۲۲٫۴ فقط برای گاز در STP است.', 'TEAL')],
  'caption6': 'پایان بخش ۱-۶: استوکیومتری.'}
 
-Chem11Stoichiometry = build_class("Chem11Stoichiometry", SPEC)
+SPEC = _SPEC
+
+
+class Chem11Stoichiometry(chem.ChemScene):
+    """صحنهٔ شش‌بخشی درس؛ متن‌ها از ``SPEC`` می‌آیند."""
+
+    SPEC = _SPEC

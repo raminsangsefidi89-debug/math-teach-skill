@@ -2,6 +2,9 @@
 
 ویدیوی درس «آلکن، آلکین و آزمون آب برم» — شیمی ۲، پایهٔ یازدهم، فصل ۱.
 متن صحنه‌ها در ``SPEC`` است و قالب مشترک، شش صحنهٔ استاندارد را می‌سازد.
+کلاس صحنه باید در همین فایل و به‌صورت مستقیم تعریف شود تا Manim آن را
+«تنها صحنهٔ فایل» بشناسد (کلاس ساخته‌شده با ``type`` به ماژول قالب نسبت داده
+می‌شد و Manim چند صحنه می‌دید).
 """
 
 from __future__ import annotations
@@ -11,9 +14,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from chem11_scene_template import build_class  # noqa: E402
+import chem11_scene_template as chem  # noqa: E402
 
-SPEC = {'badge': 'شیمی ۲ — فصل ۱: قدر هدایای زمینی را بدانیم · بخش ۱-۸: هیدروکربن\u200cهای سیرنشده',
+_SPEC = {'badge': 'شیمی ۲ — فصل ۱: قدر هدایای زمینی را بدانیم · بخش ۱-۸: هیدروکربن\u200cهای سیرنشده',
  'title': 'آلکن، آلکین و آزمون آب برم',
  'question': 'از کجا بفهمیم یک هیدروکربن پیوند دوگانه دارد؟',
  'caption1': 'پیوند چندگانه، نشانهٔ سیرنشدگی است.',
@@ -42,4 +45,10 @@ SPEC = {'badge': 'شیمی ۲ — فصل ۱: قدر هدایای زمینی را
               ('آب برم، دو آلکن را از هم جدا نمی\u200cکند.', 'TEAL')],
  'caption6': 'پایان: هیدروکربن\u200cهای سیرنشده.'}
 
-Chem11AlkenesAlkynes = build_class("Chem11AlkenesAlkynes", SPEC)
+SPEC = _SPEC
+
+
+class Chem11AlkenesAlkynes(chem.ChemScene):
+    """صحنهٔ شش‌بخشی درس؛ متن‌ها از ``SPEC`` می‌آیند."""
+
+    SPEC = _SPEC

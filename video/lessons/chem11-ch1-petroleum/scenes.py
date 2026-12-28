@@ -2,6 +2,9 @@
 
 ویدیوی درس «از نفت خام تا بنزین: تقطیر جزء به جزء» — شیمی ۲، پایهٔ یازدهم، فصل ۱.
 متن صحنه‌ها در ``SPEC`` است و قالب مشترک، شش صحنهٔ استاندارد را می‌سازد.
+کلاس صحنه باید در همین فایل و به‌صورت مستقیم تعریف شود تا Manim آن را
+«تنها صحنهٔ فایل» بشناسد (کلاس ساخته‌شده با ``type`` به ماژول قالب نسبت داده
+می‌شد و Manim چند صحنه می‌دید).
 """
 
 from __future__ import annotations
@@ -11,9 +14,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from chem11_scene_template import build_class  # noqa: E402
+import chem11_scene_template as chem  # noqa: E402
 
-SPEC = {'badge': 'شیمی ۲ — فصل ۱: قدر هدایای زمینی را بدانیم · بخش ۱-۹: نفت و اقتصاد',
+_SPEC = {'badge': 'شیمی ۲ — فصل ۱: قدر هدایای زمینی را بدانیم · بخش ۱-۹: نفت و اقتصاد',
  'title': 'از نفت خام تا بنزین: تقطیر جزء به جزء',
  'question': 'چرا برش\u200cهای نفت در ارتفاع\u200cهای مختلف برج جدا می\u200cشوند؟',
  'caption1': 'نفت خام، مخلوطی از هیدروکربن\u200cها است.',
@@ -42,4 +45,10 @@ SPEC = {'badge': 'شیمی ۲ — فصل ۱: قدر هدایای زمینی را
               ('قیر در پایین برج جمع می\u200cشود.', 'TEAL')],
  'caption6': 'پایان فصل ۱ شیمی ۲.'}
 
-Chem11Petroleum = build_class("Chem11Petroleum", SPEC)
+SPEC = _SPEC
+
+
+class Chem11Petroleum(chem.ChemScene):
+    """صحنهٔ شش‌بخشی درس؛ متن‌ها از ``SPEC`` می‌آیند."""
+
+    SPEC = _SPEC

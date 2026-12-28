@@ -497,6 +497,9 @@ SCENES_TEMPLATE = '''"""{title}
 
 ویدیوی درس «{title}» — شیمی ۲، پایهٔ یازدهم، فصل ۱.
 متن صحنه‌ها در ``SPEC`` است و قالب مشترک، شش صحنهٔ استاندارد را می‌سازد.
+کلاس صحنه باید در همین فایل و به‌صورت مستقیم تعریف شود تا Manim آن را
+«تنها صحنهٔ فایل» بشناسد (کلاس ساخته‌شده با ``type`` به ماژول قالب نسبت داده
+می‌شد و Manim چند صحنه می‌دید).
 """
 
 from __future__ import annotations
@@ -506,13 +509,18 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from chem11_scene_template import build_class  # noqa: E402
+import chem11_scene_template as chem  # noqa: E402
 
-SPEC = {spec}
+_SPEC = {spec}
 
-{cls} = build_class("{cls}", SPEC)
+SPEC = _SPEC
+
+
+class {cls}(chem.ChemScene):
+    """صحنهٔ شش‌بخشی درس؛ متن‌ها از ``SPEC`` می‌آیند."""
+
+    SPEC = _SPEC
 '''
-
 
 def _replace_block(text: str, header: str, end_marker: str, new_block: str) -> str:
     start = text.index(header)
