@@ -170,6 +170,21 @@ META: dict[str, dict] = {
     },
 }
 
+MEDIA_KEYS = {
+    "hesaban1-ch2-function": "hesaban1Ch2Function",
+    "hesaban1-ch2-piecewise": "hesaban1Ch2Piecewise",
+    "hesaban1-ch2-floor": "hesaban1Ch2Floor",
+    "hesaban1-ch2-one-to-one": "hesaban1Ch2OneToOne",
+    "hesaban1-ch2-inverse": "hesaban1Ch2Inverse",
+    "hesaban1-ch2-inverse-graph": "hesaban1Ch2InverseGraph",
+    "hesaban1-ch2-composition": "hesaban1Ch2Composition",
+    "hesaban1-ch2-composition-domain": "hesaban1Ch2CompositionDomain",
+    "hesaban1-ch2-even-odd": "hesaban1Ch2EvenOdd",
+    "hesaban1-ch2-transformations": "hesaban1Ch2Transformations",
+    "hesaban1-ch2-graph-reading": "hesaban1Ch2GraphReading",
+}
+
+
 PART_MARKERS = ("explain", "guide", "steps", "tip", "practice")
 DIGITS = str.maketrans("0123456789.-", "۰۱۲۳۴۵۶۷۸۹٫−")
 
@@ -274,7 +289,11 @@ def build(slug: str) -> Path:
         "steps": parts["steps"],
         "tip": parts["tip"],
         "practice": parts["practice"],
-        "video": meta["video"],
+        "video": {
+            **meta["video"],
+            "media_key": MEDIA_KEYS[slug],
+            "aria": f"ویدیوی درس {meta['title_short']}",
+        },
     }
     html = ch1.build_page(slug, spec)
     target = ROOT / "lessons" / f"{slug}.html"
