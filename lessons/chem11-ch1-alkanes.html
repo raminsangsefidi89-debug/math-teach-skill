@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-theme="light" data-font-size="md" data-reduce-motion="false" data-focus-mode="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نفت و آلکان‌ها — درسنامهٔ شیمی ۲ | آموزش ریاضی</title>
+  <meta name="description" content="درسنامهٔ بلند شیمی ۲ فصل ۱ (بخش ۱-۷ و ۱-۸): نفت خام، هیدروکربن‌ها، ساختار و نام‌گذاری آلکان‌ها، خواص فیزیکی و سوختن آن‌ها.">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/logo/favicon-16.png">
+  <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png">
+
+  <!-- اعمال زودهنگام تنظیمات حالت راحتی بدون پرش رنگ یا اندازه متن -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("math-teach-settings-v1");
+        var s = raw ? JSON.parse(raw) : null;
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var prefersReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var root = document.documentElement;
+        root.setAttribute("data-theme", s && (s.theme === "dark" || s.theme === "light") ? s.theme : (prefersDark ? "dark" : "light"));
+        root.setAttribute("data-font-size", s && /^(sm|md|lg|xl)$/.test(s.fontSize) ? s.fontSize : "md");
+        root.setAttribute("data-reduce-motion", s && typeof s.reduceMotion === "boolean" ? (s.reduceMotion ? "true" : "false") : (prefersReduce ? "true" : "false"));
+        root.setAttribute("data-focus-mode", s && s.focusMode ? "true" : "false");
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- توجه: هیچ CSS اختصاصی یا تگ style در صفحه درس مجاز نیست.
+       JSXGraph نیز نباید اینجا فراخوانی شود؛ app.js فقط در صورت وجود بخش نمودار آن را بارگذاری می‌کند. -->
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../assets/styles.css?v=7">
+</head>
+
+<body
+  class="lesson-page"
+  data-page="lesson"
+  data-lesson-type="graphing"
+  data-lesson-slug="chem11-ch1-alkanes"
+  data-has-graph="true"
+>
+
+  <!-- نوار حالت تمرکز -->
+  <div class="focus-bar" role="region" aria-label="حالت تمرکز">
+    <div class="container container--reading focus-bar__inner">
+      <span class="focus-bar__status">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+        </svg>
+        حالت تمرکز فعال است
+      </span>
+      <div class="header-nav">
+        <button type="button" class="btn btn--sm" data-comfort-open>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
+          </svg>
+          تنظیمات
+        </button>
+        <button type="button" class="btn btn--sm btn--subtle" data-focus-exit>خروج از تمرکز</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- سربرگ مشترک -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../index.html" aria-label="آموزش ریاضی — صفحه اصلی">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="../assets/logo/logo-mark-96.png" alt="" width="38" height="38" class="brand__logo">
+        </span>
+        <span class="brand__text">آموزش ریاضی</span>
+      </a>
+
+      <nav class="header-nav" aria-label="ناوبری و ابزارهای مطالعه">
+        <a class="btn btn--quiet" href="../index.html" aria-label="فهرست درس‌ها">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span class="header-nav__home-full">فهرست درس‌ها</span>
+        </a>
+
+        <button type="button" class="btn btn--quiet btn--icon" data-focus-toggle aria-pressed="false" aria-label="حالت تمرکز" title="حالت تمرکز">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn--quiet btn--icon" data-theme-quick-toggle aria-pressed="false" aria-label="تغییر به حالت تاریک" title="حالت تاریک">
+          <svg class="icon" data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon" data-icon-sun viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn" data-comfort-open>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
+          </svg>
+          <span class="btn__label--desktop">حالت راحتی</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- محتوای اصلی درس -->
+  <main class="container container--reading lesson-main">
+    <nav class="site-breadcrumb" aria-label="مسیر صفحه">
+      <a href="../index.html">فهرست درس‌ها</a>
+      <span aria-hidden="true">/</span>
+      <span>شیمی ۲ — فصل ۱</span>
+    </nav>
+
+    <header class="lesson-header">
+      <div class="lesson-header__meta"><span class="badge badge--accent">شیمی ۲</span><span class="badge">فصل ۱ — قدر هدایای زمینی را بدانیم</span><span class="badge">پایه یازدهم ریاضی و تجربی</span></div>
+      <h1 class="lesson-header__title">آلکان‌ها: ساده‌ترین خانوادهٔ هیدروکربن‌ها</h1>
+      <p class="lesson-header__lead">فرمول عمومی، نام‌گذاری، روند نقطهٔ جوش و واکنش سوختن؛ با زنجیرهٔ کربنی که با اسلایدر رشد می‌کند.</p>
+    </header>
+
+    <!-- فهرست خودکار بر اساس بخش‌های موجود در همین صفحه -->
+    <nav id="lesson-toc" class="lesson-toc" aria-label="بخش‌های این درس">
+      <p class="lesson-toc__label">بخش‌های این درس</p>
+      <ul id="lesson-toc-list" class="lesson-toc__list"></ul>
+    </nav>
+
+
+<div class="lesson-body">
+<section id="explain" class="lesson-section" data-module="explain" data-title="ایده"><div class="lesson-section__head"><h2 class="lesson-section__title">ایده</h2></div><div class="lesson-section__content"><p>نفت خام مخلوطی از <b>هیدروکربن‌ها</b> است؛ ترکیب‌هایی که فقط از کربن و هیدروژن ساخته شده‌اند. ساده‌ترین خانوادهٔ آن‌ها <b>آلکان‌ها</b> هستند: هیدروکربن‌های سیرشده که فقط پیوند یگانه دارند.</p>
+<p>آلکان‌ها پرشمارند، ولی با یک فرمول عمومی و یک قاعدهٔ نام‌گذاری می‌توان همهٔ آن‌ها را نامید.</p></div></section>
+<section id="guide" class="lesson-section" data-module="guide" data-title="درسنامهٔ کامل"><div class="lesson-section__head"><h2 class="lesson-section__title">درسنامهٔ کامل</h2></div><div class="lesson-section__content"><h3 class="lesson-subhead">۱) مفهوم و تعریف دقیق</h3>
+<p>آلکان‌ها هیدروکربن‌هایی با پیوند یگانهٔ کربن-کربن‌اند و «سیرشده» نامیده می‌شوند، چون بیشینهٔ هیدروژن را دارند. فرمول عمومی‌شان <bdi dir="ltr" class="math-inline" data-math="\mathrm{C_nH_{2n+2}}">\mathrm{C_nH_{2n+2}}</bdi> است و برای <bdi dir="ltr" class="math-inline" data-math="n\ge 1">n\ge 1</bdi> معنا دارد.</p>
+<p>هر کربن در آلکان چهار پیوند دارد و ساختار سه‌بعدی چهاروجهی می‌سازد. زنجیره می‌تواند مستقیم باشد (نرمال) یا شاخه داشته باشد؛ به این حالت‌ها <b>ایزومر</b> می‌گوییم: فرمول مولکولی یکسان، ساختار متفاوت.</p>
+<p>نام‌گذاری بر پایهٔ تعداد کربن است: مت(۱)، ات(۲)، پروپ(۳)، بوت(۴)، پنت(۵)، هگزان(۶)، هپتان(۷)، اکتان(۸)، نونان(۹)، دکان(۱۰). شاخه‌ها با پیشوند «متیل»، «اتیل» و شمارهٔ محلول نام‌گذاری می‌شوند.</p>
+<h3 class="lesson-subhead">۲) قاعده‌ها و فرمول‌های کلیدی</h3>
+<div class="formula-box"><span class="formula-box__label">فرمول عمومی</span>
+<span class="math-block" dir="ltr" data-math="\mathrm{C_nH_{2n+2}}">\mathrm{C_nH_{2n+2}}</span>
+<span class="formula-box__note">برای متان <bdi dir="ltr" class="math-inline" data-math="\mathrm{CH_4}">\mathrm{CH_4}</bdi> و برای پروپان <bdi dir="ltr" class="math-inline" data-math="\mathrm{C_3H_8}">\mathrm{C_3H_8}</bdi>.</span></div>
+<div class="formula-box"><span class="formula-box__label">سوختن کامل</span>
+<span class="math-block" dir="ltr" data-math="\mathrm{C_nH_{2n+2}} + \frac{3n+1}{2}\,\mathrm{O_2} \rightarrow n\,\mathrm{CO_2} + (n+1)\,\mathrm{H_2O}">\mathrm{C_nH_{2n+2}} + \frac{3n+1}{2}\,\mathrm{O_2} \rightarrow n\,\mathrm{CO_2} + (n+1)\,\mathrm{H_2O}</span>
+<span class="formula-box__note">سوختن ناقص، مونوکسید کربن و دوده می‌دهد.</span></div>
+<div class="formula-box"><span class="formula-box__label">روند نقطهٔ جوش</span>
+<span class="math-block" dir="ltr" data-math="\text{boiling point} \uparrow \;\text{as } n \uparrow">\text{boiling point} \uparrow \;\text{as } n \uparrow</span>
+<span class="formula-box__note">متان گاز، اکتان مایع و آلکان‌های سنگین جامدند.</span></div>
+<div class="formula-box"><span class="formula-box__label">ایزومری</span>
+<span class="math-block" dir="ltr" data-math="\mathrm{C_4H_{10}}:\; n\text{-butane},\;\; 2\text{-methylpropane}">\mathrm{C_4H_{10}}:\; n\text{-butane},\;\; 2\text{-methylpropane}</span>
+<span class="formula-box__note">فرمول یکی، ساختار دو تا.</span></div>
+<h3 class="lesson-subhead">۳) مثال حل‌شده، گام‌به‌گام</h3>
+<ol class="lesson-guide__steps">
+<li><p>فرمول مولکولی هپتان را از فرمول عمومی بنویس؛ <bdi dir="ltr" class="math-inline" data-math="n=7">n=7</bdi>.</p>
+<span class="math-block" dir="ltr" data-math="\mathrm{C_7H_{16}}">\mathrm{C_7H_{16}}</span></li>
+<li><p>معادلهٔ سوختن کامل آن را موازنه کن.</p>
+<span class="math-block" dir="ltr" data-math="\mathrm{C_7H_{16}} + 11\,\mathrm{O_2} \rightarrow 7\,\mathrm{CO_2} + 8\,\mathrm{H_2O}">\mathrm{C_7H_{16}} + 11\,\mathrm{O_2} \rightarrow 7\,\mathrm{CO_2} + 8\,\mathrm{H_2O}</span></li>
+<li><p>از ۱۰۰ گرم هپتان چند گرم آب می‌سازد؟ <bdi dir="ltr" class="math-inline" data-math="M(\mathrm{C_7H_{16}})=100">M(\mathrm{C_7H_{16}})=100</bdi>.</p>
+<span class="math-block" dir="ltr" data-math="n = 1\ \mathrm{mol} \Rightarrow n(\mathrm{H_2O}) = 8 \Rightarrow 144\ \mathrm{g}">n = 1\ \mathrm{mol} \Rightarrow n(\mathrm{H_2O}) = 8 \Rightarrow 144\ \mathrm{g}</span></li>
+<li><p>چرا نقطهٔ جوش اکتان از پنتان بالاتر است؟ زنجیرهٔ بلندتر، نیروی بین‌مولکولی بیشتر.</p>
+<span class="math-block" dir="ltr" data-math="\mathrm{C_8H_{18}} > \mathrm{C_5H_{12}} \;\text{in boiling point}">\mathrm{C_8H_{18}} > \mathrm{C_5H_{12}} \;\text{in boiling point}</span></li>
+<li><p>برای نام‌گذاری شاخه‌دار: بلندترین زنجیره را انتخاب کن و از نزدیک‌ترین سر شماره بده.</p></li>
+</ol>
+<div class="concept-callout"><h4 class="concept-callout__title">نکتهٔ کتاب درسی</h4>
+<p>متان و اتان گاز، پنتان تا حدود هپتادکان مایع و آلکان‌های بزرگ‌تر جامدند. این تفاوت نقطهٔ جوش، پایهٔ جداسازی برش‌های نفت با تقطیر جزء به جزء است.</p></div>
+<h3 class="lesson-subhead">۴) دام‌های رایج در آزمون</h3>
+<ul>
+<li>به‌کار بردن <bdi dir="ltr" class="math-inline" data-math="\mathrm{C_nH_{2n}}">\mathrm{C_nH_{2n}}</bdi> برای آلکان‌ها (این فرمول آلکن‌هاست).</li>
+<li>فراموش‌کردن ضریب اکسیژن در معادلهٔ سوختن.</li>
+<li>اشتباه در شماره‌گذاری شاخه‌ها (شروع از سر دورتر).</li>
+<li>یکسان دانستن ایزومرها با ترکیب‌های متفاوت.</li>
+</ul></div></section>
+<section id="graph" class="lesson-section" data-module="graph" data-title="انیمیشن"><div class="lesson-section__head"><h2 class="lesson-section__title">انیمیشن</h2></div><div class="lesson-section__content"><figure class="graph-figure"><div class="graph-stage-wrap"><div id="lesson-graph-board" class="graph-stage" data-graph data-graph-type="chem11-alkanes" data-xmin="-6" data-xmax="6" data-ymin="-3.4" data-ymax="3.4"></div><div class="graph-loading">در حال آماده‌سازی نمودار...</div></div><div class="graph-controls"><div class="graph-controls__actions"><button type="button" class="btn btn--sm" data-chem11alkanes="prev">قبلی</button> <button type="button" class="btn btn--sm" data-chem11alkanes="play">پخش</button> <button type="button" class="btn btn--sm" data-chem11alkanes="next">بعدی</button> <button type="button" class="btn btn--sm" data-chem11alkanes="speed">سرعت ۱×</button> <button type="button" class="btn btn--sm btn--subtle" data-chem11alkanes="reset">از ابتدا</button></div><div class="slider-field"><div class="slider-field__head"><label for="chem11alkanes-c">تعداد کربن</label><span class="slider-field__val" id="chem11alkanes-cval">۴</span></div><input id="chem11alkanes-c" type="range" min="1" max="8" value="4"></div></div><p class="graph-caption">مرحلهٔ <span id="chem11alkanes-stepnum">۱ / ۶</span></p><figcaption class="graph-caption" id="chem11alkanes-caption" aria-live="polite"></figcaption></figure></div></section>
+<section id="steps" class="lesson-section" data-module="steps" data-title="حل"><div class="lesson-section__head"><h2 class="lesson-section__title">حل</h2></div><div class="lesson-section__content"><p>۱) تعداد کربن را بشمار و فرمول را با <bdi dir="ltr" class="math-inline" data-math="\mathrm{C_nH_{2n+2}}">\mathrm{C_nH_{2n+2}}</bdi> بنویس.</p>
+<p>۲) برای سوختن، <bdi dir="ltr" class="math-inline" data-math="n">n</bdi> کربن دی‌اکسید و <bdi dir="ltr" class="math-inline" data-math="n+1">n+1</bdi> آب بگذار و اکسیژن را موازنه کن.</p>
+<p>۳) برای مسائل جرمی، از مول عبور کن.</p>
+<p>۴) برای نام‌گذاری، بلندترین زنجیره و نزدیک‌ترین سر شماره‌گذاری را انتخاب کن.</p></div></section>
+<section id="tip" class="lesson-section" data-module="tip" data-title="اشتباه رایج"><div class="lesson-section__head"><h2 class="lesson-section__title">اشتباه رایج</h2></div><div class="lesson-section__content"><p>اشتباه رایج: عادت‌کردن به معادلهٔ متان و استفادهٔ همان ضرایب برای بقیهٔ آلکان‌ها. ضرایب با <bdi dir="ltr" class="math-inline" data-math="n">n</bdi> عوض می‌شوند.</p></div></section>
+<section id="practice" class="lesson-section" data-module="practice" data-title="تمرین"><div class="lesson-section__head"><h2 class="lesson-section__title">تمرین</h2></div><div class="lesson-section__content"><p>۱) فرمول مولکولی پروپان را بنویس. <b>پاسخ:</b> <bdi dir="ltr" class="math-inline" data-math="\mathrm{C_3H_8}">\mathrm{C_3H_8}</bdi>.</p>
+<p>۲) در اکتان چند اتم هیدروژن هست؟ <b>پاسخ:</b> <bdi dir="ltr" class="math-inline" data-math="2(8)+2=18">2(8)+2=18</bdi>.</p>
+<p>۳) معادلهٔ سوختن کامل متان را بنویس. <b>پاسخ:</b> <bdi dir="ltr" class="math-inline" data-math="\mathrm{CH_4}+2\mathrm{O_2}\rightarrow\mathrm{CO_2}+2\mathrm{H_2O}">\mathrm{CH_4}+2\mathrm{O_2}\rightarrow\mathrm{CO_2}+2\mathrm{H_2O}</bdi>.</p>
+<p>۴) آیا بوتان و ۲-متیل‌پروپان ایزومرند؟ <b>پاسخ:</b> بله؛ هر دو <bdi dir="ltr" class="math-inline" data-math="\mathrm{C_4H_{10}}">\mathrm{C_4H_{10}}</bdi>.</p>
+<p>۵) تمرین کتاب: چرا نقطهٔ جوش آلکان‌ها با افزایش تعداد کربن زیاد می‌شود؟</p>
+<p>۶) تمرین کتاب: نام آلکان با ۶ کربن چیست؟ <b>پاسخ:</b> هگزان.</p></div></section>
+    </div>
+
+    <section id="related-lessons" class="related-lessons" aria-labelledby="related-lessons-title">
+      <h2 id="related-lessons-title" class="related-lessons__title">درس‌های دیگر</h2>
+      <div id="related-lessons-list" class="related-lessons__list"></div>
+    </section>
+  </main>
+
+  <!-- پاورقی مشترک -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <img class="site-footer__divider" src="../assets/decor/ornament-divider.webp" alt="" width="700" height="241" loading="lazy" decoding="async">
+      <span>آموزش ریاضی فارسی · قالب مشترک درس‌ها</span>
+      <a href="../index.html">بازگشت به فهرست درس‌ها</a>
+    </div>
+  </footer>
+
+  <!-- پنجره حالت راحتی (مشترک در همه صفحه‌ها) -->
+  <dialog id="comfort-dialog" class="comfort-dialog" aria-labelledby="comfort-dialog-title">
+    <div class="comfort-dialog__inner">
+      <div class="comfort-dialog__header">
+        <h2 id="comfort-dialog-title" class="comfort-dialog__title">تنظیمات حالت راحتی</h2>
+        <button type="button" class="btn btn--quiet btn--icon" data-comfort-close aria-label="بستن تنظیمات">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="comfort-dialog__body">
+        <div class="comfort-field">
+          <span class="comfort-field__label">رنگ صفحه</span>
+          <div class="segmented" role="group" aria-label="انتخاب رنگ صفحه">
+            <button type="button" class="segmented__btn" data-setting-theme="light" aria-pressed="true">روشن و گرم</button>
+            <button type="button" class="segmented__btn" data-setting-theme="dark" aria-pressed="false">تاریک و ملایم</button>
+          </div>
+        </div>
+
+        <div class="comfort-field">
+          <span class="comfort-field__label">اندازه متن و فرمول‌ها</span>
+          <div class="segmented segmented--fonts" role="group" aria-label="اندازه متن">
+            <button type="button" class="segmented__btn" data-setting-font="sm" aria-pressed="false">کوچک</button>
+            <button type="button" class="segmented__btn" data-setting-font="md" aria-pressed="true">متوسط</button>
+            <button type="button" class="segmented__btn" data-setting-font="lg" aria-pressed="false">بزرگ</button>
+            <button type="button" class="segmented__btn" data-setting-font="xl" aria-pressed="false">خیلی بزرگ</button>
+          </div>
+        </div>
+
+        <label class="switch-row" for="setting-reduce-motion">
+          <span class="switch-row__text">
+            <span class="switch-row__title">کاهش حرکت</span>
+            <span class="comfort-field__hint">خاموش کردن انیمیشن‌ها و جابه‌جایی‌های اضافی</span>
+          </span>
+          <input id="setting-reduce-motion" class="switch-control" type="checkbox">
+        </label>
+
+        <label class="switch-row" for="setting-focus-mode">
+          <span class="switch-row__text">
+            <span class="switch-row__title">حالت تمرکز</span>
+            <span class="comfort-field__hint">پنهان کردن فهرست و بخش‌های جانبی برای خواندن آرام‌تر</span>
+          </span>
+          <input id="setting-focus-mode" class="switch-control" type="checkbox">
+        </label>
+      </div>
+
+      <div class="comfort-dialog__footer">
+        <button type="button" class="btn btn--sm btn--quiet" id="comfort-reset-btn">بازنشانی</button>
+        <span id="comfort-save-status" class="comfort-status" aria-live="polite"></span>
+        <button type="button" class="btn btn--sm btn--primary" data-comfort-close>تمام</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../vendor/katex/katex.min.js" defer></script>
+  <script src="../assets/lessons.js" defer></script>
+  <script src="../assets/hesaban1-stage.js" defer></script>
+    <script src="../assets/chem11-ch1-alkanes.js" defer></script>
+  <script src="../assets/app.js?v=7" defer></script>
+</body>
+</html>
