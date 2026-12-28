@@ -40,8 +40,8 @@ window.initCustomMathGraph = function (board) {
           var d = state.value;
           right.moveTo([3 + d, 0]);
           left.moveTo([3 - d, 0]);
-          rightArc.setSecondPoint([3 + d, 0]);
-          leftArc.setSecondPoint([3 - d, 0]);
+          rightArc.point2.moveTo([3 + d, 0]);
+          leftArc.point2.moveTo([3 - d, 0]);
           rightLabel.moveTo([3 + d, 1.3]);
           rightLabel.setText(window.Hesaban1Stage.toFa(3 + d));
           leftLabel.moveTo([3 - d, 1.3]);

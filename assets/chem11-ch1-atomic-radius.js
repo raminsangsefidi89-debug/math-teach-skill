@@ -24,6 +24,17 @@ window.initCustomMathGraph = function (board) {
       { text: "اسلایدر را بکش و تناوب ۲، ۳ و ۴ را مقایسه کن؛ ستون‌ها همان روند را نشان می‌دهند." }
     ],
     scene: function (b, h) {
+      /* جابه‌جایی دو سرِ پاره‌خط: در نسخهٔ vendor، setFirstPoint وجود ندارد و
+         باید خودِ نقطه‌های سرِ خط را moveTo کرد. */
+      function moveSeg(seg, a, b) {
+        if (seg.point1 && typeof seg.point1.moveTo === "function") seg.point1.moveTo(a);
+        if (seg.point2 && typeof seg.point2.moveTo === "function") seg.point2.moveTo(b);
+        if (typeof seg.setFirstPoint === "function") {
+          seg.setFirstPoint(a);
+          seg.setSecondPoint(b);
+        }
+      }
+
       var xs = [1.0, 3.6, 6.2, 8.8, 11.4, 14.0, 16.6];
       var bars = [], syms = [], vals = [], i;
       for (i = 0; i < 7; i++) {
@@ -42,8 +53,7 @@ window.initCustomMathGraph = function (board) {
         var row = DATA[p] || DATA[3];
         for (var k = 0; k < 7; k++) {
           var r = row[k] ? row[k][1] : 0;
-          bars[k].setFirstPoint([xs[k], 0]);
-          bars[k].setSecondPoint([xs[k], Math.max(0.4, r / SCALE)]);
+          moveSeg(bars[k], [xs[k], 0], [xs[k], Math.max(0.4, r / SCALE)]);
           bars[k].setAttribute({ strokeColor: p === 2 ? "#2b5c59" : (p === 3 ? "#8a4f20" : "#6a5acd") });
           syms[k].setText(row[k] ? row[k][0] : "");
           vals[k].moveTo([xs[k], Math.max(0.4, r / SCALE) + 0.45]);

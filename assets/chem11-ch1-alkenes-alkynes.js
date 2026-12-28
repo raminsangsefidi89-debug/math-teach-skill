@@ -22,6 +22,17 @@ window.initCustomMathGraph = function (board) {
       { text: "اسلایدر را بکش؛ زنجیرهٔ آلکن رشد می‌کند و فرمول عوض می‌شود." }
     ],
     scene: function (b, h) {
+      /* جابه‌جایی دو سرِ پاره‌خط: در نسخهٔ vendor، setFirstPoint وجود ندارد و
+         باید خودِ نقطه‌های سرِ خط را moveTo کرد. */
+      function moveSeg(seg, a, b) {
+        if (seg.point1 && typeof seg.point1.moveTo === "function") seg.point1.moveTo(a);
+        if (seg.point2 && typeof seg.point2.moveTo === "function") seg.point2.moveTo(b);
+        if (typeof seg.setFirstPoint === "function") {
+          seg.setFirstPoint(a);
+          seg.setSecondPoint(b);
+        }
+      }
+
       var i, k, pts = [], letters = [], bonds = [], extra = [];
       for (i = 0; i < 6; i++) {
         pts.push(h.point(0, 0, "#241f1a"));
@@ -65,8 +76,7 @@ window.initCustomMathGraph = function (board) {
             var xa = x0 + span * bi, ya = (bi % 2 === 0) ? 0.45 : -0.45;
             var xb = x0 + span * (bi + 1), yb = ((bi + 1) % 2 === 0) ? 0.45 : -0.45;
             var off = (count === 1) ? 0 : (m - (count - 1) / 2) * 0.11;
-            seg.setFirstPoint([xa, ya + off]);
-            seg.setSecondPoint([xb, yb + off]);
+            moveSeg(seg, [xa, ya + off], [xb, yb + off]);
             seg.setAttribute({ visible: true });
           }
         }

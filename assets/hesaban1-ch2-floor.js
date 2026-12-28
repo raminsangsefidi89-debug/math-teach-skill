@@ -30,7 +30,7 @@ window.initCustomMathGraph = function (board) {
           var x = state.value / 10;
           var y = Math.floor(x);
           dot.moveTo([x, y]);
-          guide.setFirstPoint([x, 0]); guide.setSecondPoint([x, y]);
+          guide.point1.moveTo([x, 0]); guide.point2.moveTo([x, y]);
           valueLabel.setText("[" + window.Hesaban1Stage.toFaDecimal(x) + "] = " + window.Hesaban1Stage.toFa(y).replace("-", "−"));
         },
         paint: function (state) {

@@ -36,8 +36,8 @@ window.initCustomMathGraph = function (board) {
           var fx = x0 - 16 * signed, fy = y0 + 12 * signed;
           aPoint.moveTo([x0, y0]);
           foot.moveTo([fx, fy]);
-          drop.setFirstPoint([x0, y0]);
-          drop.setSecondPoint([fx, fy]);
+          drop.point1.moveTo([x0, y0]);
+          drop.point2.moveTo([fx, fy]);
           aLabel.moveTo([x0 - 0.9, y0 + 0.6]);
           aLabel.setText("A(" + window.Hesaban1Stage.toFa(x0) + " ، ۴)");
           var d = Math.abs(4 * x0 - 12 + 12) / 5;

@@ -30,7 +30,7 @@ window.initCustomMathGraph = function (board) {
           var x = state.value;
           var y = 2 * x + 1;
           pF.moveTo([x, y]); pI.moveTo([y, x]);
-          tie.setFirstPoint([x, y]); tie.setSecondPoint([y, x]);
+          tie.point1.moveTo([x, y]); tie.point2.moveTo([y, x]);
           labF.moveTo([x - 0.2, y + 0.3]);
           labF.setText("(" + window.Hesaban1Stage.toFa(x).replace("-", "−") + "," + window.Hesaban1Stage.toFa(y).replace("-", "−") + ")");
           labI.moveTo([y + 0.25, x - 0.3]);

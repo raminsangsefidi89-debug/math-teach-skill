@@ -29,7 +29,7 @@ window.initCustomMathGraph = function (board) {
           var x = state.value / 10;
           var y = x * x - 3;
           dot.moveTo([x, y]);
-          guide.setFirstPoint([x, -3]); guide.setSecondPoint([x, Math.max(y, 1)]);
+          guide.point1.moveTo([x, -3]); guide.point2.moveTo([x, Math.max(y, 1)]);
           domLabel.setText("x = " + window.Hesaban1Stage.toFaDecimal(x) + " ، g(x) = " + window.Hesaban1Stage.toFaDecimal(y) +
             (y <= 1 ? " ✓" : " ✗"));
         },

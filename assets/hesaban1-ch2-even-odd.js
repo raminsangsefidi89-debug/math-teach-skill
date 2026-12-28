@@ -31,8 +31,8 @@ window.initCustomMathGraph = function (board) {
           var x = state.value / 10;
           pE.moveTo([x, x * x - 3]); pEm.moveTo([-x, x * x - 3]);
           pO.moveTo([x, x * x * x - x]); pOm.moveTo([-x, -(x * x * x - x)]);
-          tieE.setFirstPoint([-x, x * x - 3]); tieE.setSecondPoint([x, x * x - 3]);
-          tieO.setFirstPoint([-x, -(x * x * x - x)]); tieO.setSecondPoint([x, x * x * x - x]);
+          tieE.point1.moveTo([-x, x * x - 3]); tieE.point2.moveTo([x, x * x - 3]);
+          tieO.point1.moveTo([-x, -(x * x * x - x)]); tieO.point2.moveTo([x, x * x * x - x]);
         },
         paint: function (state) {
           h.show([pE, pEm, pO, pOm, tieE, tieO], state.step >= 1);
