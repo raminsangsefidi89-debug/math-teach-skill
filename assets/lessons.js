@@ -475,7 +475,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "درسنامه + انیمیشن",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "guide", "graph", "steps", "tip", "practice"],
       tags: ["درسنامهٔ کامل", "شیمی یازدهم", "شعاع اتمی", "روندها", "بار مؤثر هسته", "شیمی ۲"],
       updatedAt: "۱۴۰۵/۱۰/۰۷"
@@ -505,7 +505,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "درسنامه + انیمیشن",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "guide", "graph", "steps", "tip", "practice"],
       tags: ["درسنامهٔ کامل", "شیمی یازدهم", "کانی", "سنگ معدن", "استخراج فلز", "شیمی ۲"],
       updatedAt: "۱۴۰۵/۱۰/۰۷"
@@ -520,7 +520,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "درسنامه + انیمیشن",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "guide", "graph", "steps", "tip", "practice"],
       tags: ["درسنامهٔ کامل", "شیمی یازدهم", "سری فعالیت", "واکنش جانشینی", "واکنش‌پذیری", "شیمی ۲"],
       updatedAt: "۱۴۰۵/۱۰/۰۷"
@@ -535,7 +535,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "درسنامه + انیمیشن",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "guide", "graph", "steps", "tip", "practice"],
       tags: ["درسنامهٔ کامل", "شیمی یازدهم", "استوکیومتری", "نسبت مولی", "جرم مولی", "شیمی ۲"],
       updatedAt: "۱۴۰۵/۱۰/۰۷"
@@ -550,7 +550,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "درسنامه + انیمیشن",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "guide", "graph", "steps", "tip", "practice"],
       tags: ["درسنامهٔ کامل", "شیمی یازدهم", "درصد خلوص", "بازده درصدی", "بازده نظری", "شیمی ۲"],
       updatedAt: "۱۴۰۵/۱۰/۰۷"
@@ -580,7 +580,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "درسنامه + انیمیشن",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "guide", "graph", "steps", "tip", "practice"],
       tags: ["درسنامهٔ کامل", "شیمی یازدهم", "آلکن", "آلکین", "آب برم", "بنزن", "شیمی ۲"],
       updatedAt: "۱۴۰۵/۱۰/۰۷"
