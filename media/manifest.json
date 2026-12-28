@@ -329,5 +329,44 @@
     "language": "fa",
     "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
     "note": "فصل ۲ (تابع) — توابع زوج و فرد."
+  },
+  "chem11Ch1PeriodicTrends": {
+    "available": true,
+    "webm": "./media/chem11-ch1-periodic-trends.webm",
+    "mp4": "./media/chem11-ch1-periodic-trends.mp4",
+    "vtt": "./media/chem11-ch1-periodic-trends.fa.vtt",
+    "poster": "./media/chem11-ch1-periodic-trends-poster.webp",
+    "siteFile": "./media/chem11-ch1-periodic-trends.mp4",
+    "duration": "0:35",
+    "size": "2.1MB (mp4) + 4.0MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "شیمی ۲ یازدهم، فصل ۱ (۱-۲) — گروه، تناوب و روند خصلت فلزی."
+  },
+  "chem11Ch1Alkanes": {
+    "available": true,
+    "webm": "./media/chem11-ch1-alkanes.webm",
+    "mp4": "./media/chem11-ch1-alkanes.mp4",
+    "vtt": "./media/chem11-ch1-alkanes.fa.vtt",
+    "poster": "./media/chem11-ch1-alkanes-poster.webp",
+    "siteFile": "./media/chem11-ch1-alkanes.mp4",
+    "duration": "0:35",
+    "size": "1.9MB (mp4) + 3.7MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "شیمی ۲ یازدهم، فصل ۱ (۱-۷ و ۱-۸) — آلکان‌ها، نقطهٔ جوش و سوختن."
+  },
+  "chem11Ch1DBlockColors": {
+    "available": true,
+    "webm": "./media/chem11-ch1-d-block-colors.webm",
+    "mp4": "./media/chem11-ch1-d-block-colors.mp4",
+    "vtt": "./media/chem11-ch1-d-block-colors.fa.vtt",
+    "poster": "./media/chem11-ch1-d-block-colors-poster.webp",
+    "siteFile": "./media/chem11-ch1-d-block-colors.mp4",
+    "duration": "0:35",
+    "size": "1.9MB (mp4) + 3.5MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "شیمی ۲ یازدهم، فصل ۱ (۱-۴) — فلزهای واسطه و رنگ ترکیب‌ها."
   }
 }

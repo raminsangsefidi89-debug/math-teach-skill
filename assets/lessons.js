@@ -460,7 +460,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "درسنامه + انیمیشن",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "guide", "graph", "steps", "tip", "practice"],
       tags: ["درسنامهٔ کامل", "شیمی یازدهم", "جدول تناوبی", "گروه و تناوب", "خصلت فلزی", "شیمی ۲"],
       updatedAt: "۱۴۰۵/۱۰/۰۷"
@@ -490,7 +490,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "درسنامه + انیمیشن",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "guide", "graph", "steps", "tip", "practice"],
       tags: ["درسنامهٔ کامل", "شیمی یازدهم", "فلزهای واسطه", "دسته d", "رنگ ترکیب‌ها", "شیمی ۲"],
       updatedAt: "۱۴۰۵/۱۰/۰۷"
@@ -565,7 +565,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "درسنامه + انیمیشن",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "guide", "graph", "steps", "tip", "practice"],
       tags: ["درسنامهٔ کامل", "شیمی یازدهم", "آلکان", "هیدروکربن", "نفت خام", "شیمی ۲"],
       updatedAt: "۱۴۰۵/۱۰/۰۷"
