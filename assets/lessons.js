@@ -415,7 +415,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "نموداری و جبری",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "guide", "graph", "steps", "tip", "practice"],
       tags: ["درسنامهٔ کامل", "فصل ۲ تابع", "زوج و فرد", "تقارن", "حسابان ۱"],
       updatedAt: "۱۴۰۵/۱۰/۰۶"

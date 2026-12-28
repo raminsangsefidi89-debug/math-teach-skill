@@ -316,5 +316,18 @@
     "language": "fa",
     "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
     "note": "فصل ۲ (تابع) — تبدیل نمودارها."
+  },
+  "hesaban1Ch2EvenOdd": {
+    "available": true,
+    "webm": "./media/hesaban1-ch2-even-odd.webm",
+    "mp4": "./media/hesaban1-ch2-even-odd.mp4",
+    "vtt": "./media/hesaban1-ch2-even-odd.fa.vtt",
+    "poster": "./media/hesaban1-ch2-even-odd-poster.webp",
+    "siteFile": "./media/hesaban1-ch2-even-odd.mp4",
+    "duration": "0:39",
+    "size": "1.9MB (mp4) + 3.6MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "فصل ۲ (تابع) — توابع زوج و فرد."
   }
 }
