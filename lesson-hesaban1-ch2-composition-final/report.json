@@ -1,0 +1,31 @@
+{
+  "engine": "audio8",
+  "voice": "voice1",
+  "voice_label": "audio8:voice1",
+  "total_seconds": 40.860482,
+  "planned_seconds": 40.228,
+  "rendered_seconds": 40.860482,
+  "poster_at": 33.6,
+  "files": {
+    "hesaban1-ch2-composition.mp4": 1984.0,
+    "hesaban1-ch2-composition.webm": 3953.4,
+    "hesaban1-ch2-composition-vertical.mp4": 1492.5,
+    "poster.webp": 15.7
+  },
+  "narration_seconds": {
+    "s1": 0.0,
+    "s2": 0.0,
+    "s3": 0.0,
+    "s4": 0.0,
+    "s5": 0.0,
+    "s6": 0.0
+  },
+  "missing_narration": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+  ]
+}
