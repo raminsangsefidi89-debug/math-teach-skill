@@ -186,5 +186,18 @@
     "language": "fa",
     "voice": "chatterbox:voice1 (Chatterbox فارسی — ساخته‌شده با Manim در GitHub Actions)",
     "note": "سؤال ۵ امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — معادلهٔ گنگ و حذف جواب خارجی."
+  },
+  "hesaban1Ch2Composition": {
+    "available": true,
+    "webm": "./media/hesaban1-ch2-composition.webm",
+    "mp4": "./media/hesaban1-ch2-composition.mp4",
+    "vtt": "./media/hesaban1-ch2-composition.fa.vtt",
+    "poster": "./media/hesaban1-ch2-composition-poster.webp",
+    "siteFile": "./media/hesaban1-ch2-composition.mp4",
+    "duration": "0:40",
+    "size": "1.9MB (mp4) + 3.9MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "فصل ۲ (تابع) — ترکیب توابع؛ سؤال ۸-ب خرداد ۱۴۰۳."
   }
 }
