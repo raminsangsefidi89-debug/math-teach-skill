@@ -430,7 +430,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "نموداری و جبری",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "guide", "graph", "steps", "tip", "practice"],
       tags: ["درسنامهٔ کامل", "فصل ۲ تابع", "تبدیل نمودار", "انتقال", "کشش", "بازتاب", "حسابان ۱"],
       updatedAt: "۱۴۰۵/۱۰/۰۶"
