@@ -595,7 +595,7 @@
       lessonType: "graphing",
       lessonTypeLabel: "درسنامه + انیمیشن",
       hasGraph: true,
-      hasVideo: false,
+      hasVideo: true,
       sections: ["explain", "guide", "graph", "steps", "tip", "practice"],
       tags: ["درسنامهٔ کامل", "شیمی یازدهم", "تقطیر جزء به جزء", "بنزین", "سوخت فسیلی", "شیمی ۲"],
       updatedAt: "۱۴۰۵/۱۰/۰۷"

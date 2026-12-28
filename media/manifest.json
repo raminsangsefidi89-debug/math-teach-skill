@@ -446,5 +446,18 @@
     "language": "fa",
     "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
     "note": "شیمی ۲ یازدهم، فصل ۱ (۱-۸) — آلکن، آلکین و آزمون آب برم."
+  },
+  "chem11Ch1Petroleum": {
+    "available": true,
+    "webm": "./media/chem11-ch1-petroleum.webm",
+    "mp4": "./media/chem11-ch1-petroleum.mp4",
+    "vtt": "./media/chem11-ch1-petroleum.fa.vtt",
+    "poster": "./media/chem11-ch1-petroleum-poster.webp",
+    "siteFile": "./media/chem11-ch1-petroleum.mp4",
+    "duration": "0:35",
+    "size": "2.0MB (mp4) + 3.9MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
+    "note": "شیمی ۲ یازدهم، فصل ۱ (۱-۹) — تقطیر جزء به جزء و برش‌های نفت."
   }
 }

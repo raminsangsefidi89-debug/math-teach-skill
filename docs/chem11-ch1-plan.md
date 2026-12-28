@@ -43,16 +43,18 @@
 
 | اسلاگ | وضعیت | طول |
 |---|---|---|
-| `chem11-ch1-periodic-trends` | در صف رندر | — |
-| `chem11-ch1-atomic-radius` | در صف رندر | — |
-| `chem11-ch1-d-block-colors` | در صف رندر | — |
-| `chem11-ch1-minerals` | در صف رندر | — |
-| `chem11-ch1-reactivity` | در صف رندر | — |
-| `chem11-ch1-stoichiometry` | در صف رندر | — |
-| `chem11-ch1-purity-yield` | در صف رندر | — |
-| `chem11-ch1-alkanes` | در صف رندر | — |
-| `chem11-ch1-alkenes-alkynes` | در صف رندر | — |
-| `chem11-ch1-petroleum` | در صف رندر | — |
+| `chem11-ch1-periodic-trends` | منتشرشده روی سایت (Audio8) | 0:35 |
+| `chem11-ch1-atomic-radius` | منتشرشده روی سایت (Audio8) | 0:35 |
+| `chem11-ch1-d-block-colors` | منتشرشده روی سایت (Audio8) | 0:35 |
+| `chem11-ch1-minerals` | منتشرشده روی سایت (Audio8) | 0:36 |
+| `chem11-ch1-reactivity` | منتشرشده روی سایت (Audio8) | 0:36 |
+| `chem11-ch1-stoichiometry` | منتشرشده روی سایت (Audio8) | 0:35 |
+| `chem11-ch1-purity-yield` | منتشرشده روی سایت (Audio8) | 0:35 |
+| `chem11-ch1-alkanes` | منتشرشده روی سایت (Audio8) | 0:35 |
+| `chem11-ch1-alkenes-alkynes` | منتشرشده روی سایت (Audio8) | 0:35 |
+| `chem11-ch1-petroleum` | منتشرشده روی سایت (Audio8) | 0:35 |
+
+مجموع: ده ویدیو، همه با گویندگی Audio8 (`voice1`)، زیرنویس فارسی و کاور.
 
 ## نکته‌های عملیاتی
 
