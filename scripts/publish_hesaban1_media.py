@@ -27,6 +27,8 @@ GEN = ROOT / "scripts" / "make_hesaban1_lesson.py"
 GEN_CH2 = ROOT / "scripts" / "make_hesaban1_ch2.py"
 
 MANIFEST_KEYS = {
+    "hesaban1-final-mult6-sums": "hesaban1Mult6Sums",
+    "hesaban1-final-half-life": "hesaban1HalfLife",
     "hesaban1-final-roots-sum": "hesaban1RootsSum",
     "hesaban1-final-quadratic-delta": "hesaban1QuadraticDelta",
     "hesaban1-final-radical": "hesaban1Radical",
@@ -49,6 +51,8 @@ MANIFEST_KEYS = {
 }
 
 NOTES = {
+    "hesaban1-final-mult6-sums": "سؤال ۳ امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — مجموع اعداد دو رقمی مضرب ۶ با دنبالهٔ حسابی.",
+    "hesaban1-final-half-life": "سؤال ۹ امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — نیمه‌عمر و دنبالهٔ هندسی.",
     "hesaban1-final-roots-sum": "سؤال امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳، سؤال ۱-الف) — مجموع ریشه‌ها با فرمول ویتا.",
     "hesaban1-final-quadratic-delta": "همان معادلهٔ سؤال ۱-الف (خرداد ۱۴۰۳) — حل با دلتا و ریشه‌های ۷/۴ و −۱.",
     "hesaban1-final-radical": "سؤال ۵ امتحان نهایی حسابان ۱ (خرداد ۱۴۰۳) — معادلهٔ گنگ و حذف جواب خارجی.",
