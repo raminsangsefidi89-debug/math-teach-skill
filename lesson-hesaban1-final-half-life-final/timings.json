@@ -3,42 +3,42 @@
     "key": "s1",
     "text": "این سؤال از امتحان نهایی حسابان یک است، فصل اول؛ نیمه‌عمر سی سال است و از صد و بیست و هشت میلی‌گرم، جرم پس از سیصد سال را می‌خواهیم.",
     "start": 0.5,
-    "duration": 7.091,
-    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s1.wav"
+    "duration": 0.0,
+    "file": null
   },
   {
     "key": "s2",
     "text": "نیمه‌عمر یعنی هر سی سال، جرم نصف می‌شود؛ پس جرم‌ها نصف و نصف‌تر می‌شوند و یک‌باره صفر نمی‌شوند.",
-    "start": 8.091,
-    "duration": 5.889,
-    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s2.wav"
+    "start": 9.056,
+    "duration": 0.0,
+    "file": null
   },
   {
     "key": "s3",
     "text": "اول بشماریم سیصد سال چند نیمه‌عمر است: سیصد تقسیم بر سی می‌شود ده؛ یعنی ده بار نصف‌شدن.",
-    "start": 14.48,
-    "duration": 5.336,
-    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s3.wav"
+    "start": 14.556,
+    "duration": 0.0,
+    "file": null
   },
   {
     "key": "s4",
     "text": "جرم‌ها یک دنبالهٔ هندسی می‌سازند: جملهٔ اول صد و بیست و هشت و نسبت یک‌دوم؛ و از لحظهٔ صفر شروع می‌کنیم، پس توان می‌شود ده.",
-    "start": 20.316,
-    "duration": 6.55,
-    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s4.wav"
+    "start": 19.778,
+    "duration": 0.0,
+    "file": null
   },
   {
     "key": "s5",
     "text": "دو به توان ده می‌شود هزار و بیست و چهار؛ صد و بیست و هشت تقسیم بر آن می‌شود صدم و بیست و پنج هزارم، یعنی یک‌هشتم میلی‌گرم.",
-    "start": 27.366,
-    "duration": 7.49,
-    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s5.wav"
+    "start": 27.222,
+    "duration": 0.0,
+    "file": null
   },
   {
     "key": "s6",
     "text": "همان جواب با فرمول نیمه‌عمر هم درمی‌آید؛ فقط حواستان باشد توان نه نشود، چون آن‌وقت جواب دو برابر می‌شود.",
-    "start": 35.356,
-    "duration": 6.74,
-    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s6.wav"
+    "start": 35.5,
+    "duration": 0.0,
+    "file": null
   }
 ]
