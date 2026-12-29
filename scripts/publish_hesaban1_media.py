@@ -176,6 +176,7 @@ def publish(slug: str) -> None:
     # ۲) کلید manifest
     manifest_path = MEDIA / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    tool = "Pillow" if slug.startswith("chem11-ch2-") else "Manim"
     manifest[MANIFEST_KEYS[slug]] = {
         "available": True,
         "webm": f"./media/{slug}.webm",
@@ -186,7 +187,7 @@ def publish(slug: str) -> None:
         "duration": f"{int(total // 60)}:{int(round(total % 60)):02d}",
         "size": f"{human_size(mp4)} (mp4) + {human_size(webm)} (webm)",
         "language": "fa",
-        "voice": f"{engine}:{voice_name} ({engine_label} — ساخته‌شده با Manim در GitHub Actions)",
+        "voice": f"{engine}:{voice_name} ({engine_label} — ساخته‌شده با {tool} در GitHub Actions)",
         "note": NOTES.get(slug, "درسنامهٔ ویدیویی سایت آموزش ریاضی."),
     }
     manifest["updated"] = "2026-12-27"

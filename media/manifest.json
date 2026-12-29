@@ -459,5 +459,18 @@
     "language": "fa",
     "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Manim در GitHub Actions)",
     "note": "شیمی ۲ یازدهم، فصل ۱ (۱-۹) — تقطیر جزء به جزء و برش‌های نفت."
+  },
+  "chem11Ch2Jame": {
+    "available": true,
+    "webm": "./media/chem11-ch2-jame.webm",
+    "mp4": "./media/chem11-ch2-jame.mp4",
+    "vtt": "./media/chem11-ch2-jame.fa.vtt",
+    "poster": "./media/chem11-ch2-jame-poster.webp",
+    "siteFile": "./media/chem11-ch2-jame.mp4",
+    "duration": "21:20",
+    "size": "48.5MB (mp4) + 39.8MB (webm)",
+    "language": "fa",
+    "voice": "audio8:voice1 (Audio8 فارسی — ساخته‌شده با Pillow در GitHub Actions)",
+    "note": "شیمی ۲ یازدهم، فصل ۲ (۲-۱ تا ۲-۶) — درس جامع: ترموشیمی، آنتالپی، قانون هس، سرعت واکنش و ردپای غذا."
   }
 }
