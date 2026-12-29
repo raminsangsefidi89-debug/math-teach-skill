@@ -247,12 +247,19 @@ def draw_fa(draw, xy, text, font, fill, anchor="ra", max_width=None, line_height
     line_height = line_height or int(font.size * 1.65)
     x, y = xy
     for index, line in enumerate(lines):
+        shaped = fa_text(SUBS_FOR(line))
+        # تراز بر مبنای لبهٔ واقعی جوهر تا متن از کادر بیرون نزند
+        try:
+            ink_right = draw.textbbox((0, 0), shaped, font=font, anchor="la")[2]
+        except Exception:  # pragma: no cover
+            ink_right = draw.textlength(shaped, font=font)
         if anchor == "ra":
-            draw.text((x, y + index * line_height), fa_text(line), font=font, fill=fill, anchor="ra")
+            draw.text((x - max(0.0, ink_right - draw.textlength(shaped, font=font)), y + index * line_height),
+                      shaped, font=font, fill=fill, anchor="ra")
         elif anchor == "ma":
-            draw.text((x, y + index * line_height), fa_text(line), font=font, fill=fill, anchor="ma")
+            draw.text((x, y + index * line_height), shaped, font=font, fill=fill, anchor="ma")
         else:
-            draw.text((x, y + index * line_height), fa_text(line), font=font, fill=fill, anchor="la")
+            draw.text((x, y + index * line_height), shaped, font=font, fill=fill, anchor="la")
     return len(lines) * line_height
 
 
@@ -280,7 +287,7 @@ def draw_ltr(draw, xy, text, font, fill, anchor="la") -> None:
 
 # وزیرمتن حروف یونانی و بعضی نمادها را ندارد؛ آن‌ها را با DejaVu رسم می‌کنیم.
 DEJAVU = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
-FALLBACK_CHARS = set("ΔΣΩΠαβγδεθλμσφω½→⇒↑↓←°·√∞±≈−⁄≡")
+FALLBACK_CHARS = set("ΔΣΩΠαβγδεθλμσφω½→⇒⇌↑↓←°·√∞±≈−⁄≡")
 SUBS = dict(zip("₀₁₂₃₄₅₆₇₈₉", "0123456789"))
 
 
@@ -1036,7 +1043,8 @@ def render_frame(fonts, chapter, beat, index, total, t: float, dur: float, seed:
     for line_index, line in enumerate(beat.get("lines", [])[:3]):
         p_line = tseg(0.22 + 0.12 * line_index, 0.62 + 0.12 * line_index)
         rise = int((1 - p_line) * 10)
-        if not re.search(r"[\u0600-\u06FF]", str(line)):
+        plain = re.sub(r"[\u06F0-\u06F9\u0660-\u0669\u066B\u066C]", "", str(line))
+        if not re.search(r"[\u0621-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]", plain):
             draw_sci(draw, (W - margin, y + 6 + rise), line, 27, fonts, ink(INK_SOFT, p_line), anchor="ra")
             y += 44
             continue
