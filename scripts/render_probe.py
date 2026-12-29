@@ -50,6 +50,15 @@ def ascii_art(image: Image.Image, width: int = 96, height: int = 22) -> str:
     return "\n".join(rows)
 
 
+def render(path, shaped: str, layout) -> str:
+    kwargs = {} if layout is None else {"layout_engine": layout}
+    font = ImageFont.truetype(str(path), 64, **kwargs)
+    canvas = Image.new("L", (700, 120), 255)
+    ImageDraw.Draw(canvas).text((20, 16), shaped, font=font, fill=0)
+    box = canvas.point(lambda v: 255 - v).getbbox() or (0, 0, 200, 80)
+    return ascii_art(canvas.crop(box))
+
+
 def main() -> int:
     print("pillow", Image.__version__, "raqm:", features.check("raqm"))
     text = "شروع فصل"
@@ -57,10 +66,10 @@ def main() -> int:
     print("logical:", text)
     print("shaped :", shaped)
     path = font_path()
-    font = ImageFont.truetype(str(path), 64)
-    canvas = Image.new("L", (700, 120), 255)
-    ImageDraw.Draw(canvas).text((20, 16), shaped, font=font, fill=0)
-    print(ascii_art(canvas.crop(canvas.point(lambda v: 255 - v).getbbox() or (0, 0, 200, 80))))
+    print("default layout:")
+    print(render(path, shaped, layout=None))
+    print("BASIC layout (همان چیزی که build.py استفاده می‌کند):")
+    print(render(path, shaped, layout=ImageFont.Layout.BASIC))
     return 0
 
 
