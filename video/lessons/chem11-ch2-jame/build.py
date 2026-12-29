@@ -231,7 +231,7 @@ def draw_ltr(draw, xy, text, font, fill, anchor="la") -> None:
 
 # وزیرمتن حروف یونانی و بعضی نمادها را ندارد؛ آن‌ها را با DejaVu رسم می‌کنیم.
 DEJAVU = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
-FALLBACK_CHARS = set("ΔΣΩΠαβγδεθλμσφω½→⇒°·√∞±≈−⁄")
+FALLBACK_CHARS = set("ΔΣΩΠαβγδεθλμσφω½→⇒↑↓←°·√∞±≈−⁄≡")
 
 
 def _runs(text: str):
@@ -295,12 +295,23 @@ def visual_kpis(draw, fonts, area, items) -> None:
     width = int((x1 - x0 - gap * (count - 1)) / count)
     value_font = ImageFont.truetype(str(fonts["bold"]), 54)
     label_font = ImageFont.truetype(str(fonts["regular"]), 22)
+    size = 54
     for index, (value, label) in enumerate(items):
         left = x1 - width - index * (width + gap)
         box = (left, y0, left + width, y1)
         rounded(draw, box, 22, fill=(255, 255, 255, 18), outline=(255, 255, 255, 46), width=2)
-        draw_fa(draw, ((box[0] + box[2]) // 2, y0 + 26), value, value_font, INK, anchor="ma", max_width=width - 30)
-        draw_fa(draw, ((box[0] + box[2]) // 2, y1 - 56), label, label_font, INK_DIM, anchor="ma", max_width=width - 24)
+        center = (box[0] + box[2]) // 2
+        text = str(value)
+        # عبارات علمی (لاتین/یونانی/عملگر) چپ‌به‌راست رسم می‌شوند؛ بقیه فارسی.
+        latin = not re.search(r"[\u0600-\u06FF]", text)
+        if latin:
+            fit = size
+            while fit > 26 and sci_width(draw, text, fit, fonts) > width - 26:
+                fit -= 3
+            draw_sci(draw, (center, y0 + 30 + (size - fit) // 2), text, fit, fonts, INK, anchor="ma")
+        else:
+            draw_fa(draw, (center, y0 + 26), text, value_font, INK, anchor="ma", max_width=width - 30)
+        draw_fa(draw, (center, y1 - 56), label, label_font, INK_DIM, anchor="ma", max_width=width - 24)
 
 
 def visual_bars(draw, fonts, area, items, unit="") -> None:
@@ -323,7 +334,10 @@ def visual_bars(draw, fonts, area, items, unit="") -> None:
         draw.rounded_rectangle((bar_right - bar_w, top + 8, bar_right, top + 30), radius=11, fill=_mix(MAGENTA, VIOLET, index / max(1, rows - 1)))
         draw.text((x0 + 84, top + 6), fa_num(f"{abs(float(value)):g}"), font=value_font, fill=INK, anchor="ra")
     if unit:
-        draw_sci(draw, (x0 + 84, y0 - 34), unit, 20, fonts, INK_DIM, anchor="ra")
+        if re.search(r"[\u0600-\u06FF]", str(unit)):
+            draw_fa(draw, (x1, y0 - 36), unit, label_font, INK_DIM, anchor="ra")
+        else:
+            draw_sci(draw, (x0 + 84, y0 - 34), unit, 20, fonts, INK_DIM, anchor="ra")
 
 
 def _mix(a, b, t):
@@ -486,14 +500,18 @@ def visual_flow(draw, fonts, area, steps) -> None:
     count = len(steps)
     gap = 16
     width = int((x1 - x0 - gap * (count - 1)) / count)
+    box_h = min(int(y1 - y0) - 40, 170)
+    top = y0 + max(0, (int(y1 - y0) - 40 - box_h) // 2)
     for index, step in enumerate(steps):
         left = x1 - width - index * (width + gap)
-        box = (left, y0, left + width, y1 - 40)
+        box = (left, top, left + width, top + box_h)
         color = _mix(MAGENTA, VIOLET, index / max(1, count - 1))
         rounded(draw, box, 18, fill=_mix(PLUM_1, color, 0.28), outline=color, width=2)
-        draw_fa(draw, ((box[0] + box[2]) // 2, box[1] + 18), step, label, INK, anchor="ma", max_width=width - 20)
+        draw_fa(draw, ((box[0] + box[2]) // 2, (box[1] + box[3]) // 2 - 18), step, label, INK, anchor="ma",
+                max_width=width - 20)
         if index < count - 1:
-            draw.line([(left - gap, (y0 + y1) // 2 - 20), (left - 2, (y0 + y1) // 2 - 20)], fill=LIME, width=3)
+            mid_y = (box[1] + box[3]) // 2
+            draw.line([(left - gap + 2, mid_y), (left - 2, mid_y)], fill=LIME, width=3)
 
 
 def visual_timeline(draw, fonts, area, nodes) -> None:
@@ -583,6 +601,11 @@ def render_still(background, fonts, chapter, beat, index, total, target: Path) -
     sub_font = ImageFont.truetype(str(fonts["regular"]), 27)
     y = 108 + used + 6
     for line in beat.get("lines", [])[:3]:
+        if not re.search(r"[\u0600-\u06FF]", str(line)):
+            # خط تماماً لاتین (فرمول) را چپ‌به‌راست و راست‌چین رسم می‌کنیم
+            draw_sci(draw, (W - margin, y + 6), line, 27, fonts, INK_SOFT, anchor="ra")
+            y += 44
+            continue
         used_line = draw_fa(draw, (W - margin, y), line, sub_font, INK_SOFT, anchor="ra", max_width=W - margin * 2, line_height=44)
         y += used_line
 

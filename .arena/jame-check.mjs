@@ -103,7 +103,30 @@ const quizScore = document.querySelector("[data-quiz-score]")?.textContent?.trim
 const calQ = document.querySelector("[data-out='q']")?.textContent?.trim();
 const progress = document.querySelector("[data-progress-label]")?.textContent?.trim();
 
+// چرخهٔ دوم: خروج از صفحه و برگشتن (SPA) — باید بی‌خطا و بدون تکرار المان باشد.
+try {
+  window.JameUI.destroy(document);
+} catch (e) {
+  errors.push("JameUI.destroy: " + e.message);
+}
+await new Promise((r) => setTimeout(r, 100));
+try {
+  window.JameUI.init(window.document);
+} catch (e) {
+  errors.push("JameUI.init (دوباره): " + e.message);
+}
+await new Promise((r) => setTimeout(r, 250));
+const labsAgain = [...document.querySelectorAll("[data-lab]")].map((el) => el.getAttribute("data-lab"));
+const labsAfter = document.querySelectorAll("[data-lab]").length;
+const quizAgain = document.querySelector("[data-quiz-score]")?.textContent?.trim();
+if (labsAgain.length !== labs.length) errors.push(`چرخهٔ دوم: ${labs.length} آزمایشگاه ← ${labsAgain.length}`);
+if (quizAgain !== "امتیاز: ۰ از ۸") errors.push("چرخهٔ دوم: امتیاز کوییز بازنشانی نشد: " + quizAgain);
+
 console.log(
-  JSON.stringify({ labs, diagrams, bars, quizScore, calQ, progress, errors: errors.slice(0, 12) }, null, 1)
+  JSON.stringify(
+    { labs, diagrams, bars, quizScore, calQ, progress, labsAfter, quizAgain, errors: errors.slice(0, 12) },
+    null,
+    1
+  )
 );
 process.exit(errors.length ? 1 : 0);
