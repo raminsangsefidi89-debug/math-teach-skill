@@ -200,7 +200,14 @@ def gradient_bar(draw, box, color_a, color_b, radius: int = 8) -> None:
 
 
 def rounded(draw, box, radius, fill=None, outline=None, width=2) -> None:
-    draw.rounded_rectangle(box, radius=radius, fill=fill, outline=outline, width=width)
+    x0, y0, x1, y1 = box
+    if x1 < x0:
+        x0, x1 = x1, x0
+    if y1 < y0:
+        y0, y1 = y1, y0
+    if x1 - x0 < 2 or y1 - y0 < 2:
+        return
+    draw.rounded_rectangle((x0, y0, x1, y1), radius=radius, fill=fill, outline=outline, width=width)
 
 
 def wrap_text(draw, text: str, font, max_width: int) -> list[str]:
@@ -514,6 +521,7 @@ def visual_heat(draw, fonts, area, q_value, delta_t) -> None:
     p_fill = tseg(0.6, 1.8)
     if p_fill > 0.01:
         top = y1 - int((y1 - y0) * fill_level * ease_out(p_fill))
+        top = min(top, y1 - 12)
         draw.rounded_rectangle((tube_left + 7, top, tube_left + 47, y1 - 7), radius=20, fill=ink(MAGENTA, 0.95))
         # سطح مایع درخشان
         draw.ellipse((tube_left + 9, top - 4, tube_left + 45, top + 8), fill=ink((255, 180, 210), 0.85 * p_fill))
@@ -953,7 +961,7 @@ def render_frame(fonts, chapter, beat, index, total, t: float, dur: float, seed:
     prev = index / max(1, total)
     now = (index + ease_out(tseg(0.2, 1.2))) / max(1, total)
     filled = margin + int((W - margin * 2) * now)
-    if filled - margin > 6:
+    if filled - margin > 6 and filled > margin:
         gradient_bar(draw, (margin, H - 34, filled, H - 27), MAGENTA, VIOLET, radius=4)
 
     composed = Image.alpha_composite(plate.convert("RGBA"), layer).convert("RGB")
