@@ -183,7 +183,7 @@ Requirement already satisfied: packaging>=20.0 in /opt/hostedtoolcache/Python/3.
 Collecting pyyaml>=5.1 (from transformers<5,>=4.57)
   Using cached pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
 Collecting regex!=2019.12.17 (from transformers<5,>=4.57)
-  Using cached regex-2026.12.31-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)
+  Downloading regex-2026.12.32-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)
 Collecting requests (from transformers<5,>=4.57)
   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
 Collecting tokenizers<=0.23.0,>=0.22.0 (from transformers<5,>=4.57)
@@ -209,7 +209,8 @@ Using cached hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.w
 Using cached tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
 Using cached safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
 Using cached pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
-Using cached regex-2026.12.31-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (974 kB)
+Downloading regex-2026.12.32-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (976 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 976.2/976.2 kB 55.0 MB/s  0:00:00
 Using cached requests-2.34.2-py3-none-any.whl (73 kB)
 Using cached charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
 Using cached idna-3.22-py3-none-any.whl (70 kB)
@@ -217,6 +218,6 @@ Using cached urllib3-2.8.1-py3-none-any.whl (137 kB)
 Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
 Installing collected packages: urllib3, safetensors, regex, pyyaml, idna, hf-xet, charset_normalizer, certifi, requests, huggingface_hub, tokenizers, transformers
 
-Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 hf-xet-1.8.2 huggingface_hub-0.36.2 idna-3.22 pyyaml-6.0.5 regex-2026.12.31 requests-2.34.2 safetensors-0.8.0 tokenizers-0.22.2 transformers-4.57.6 urllib3-2.8.1
+Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 hf-xet-1.8.2 huggingface_hub-0.36.2 idna-3.22 pyyaml-6.0.5 regex-2026.12.32 requests-2.34.2 safetensors-0.8.0 tokenizers-0.22.2 transformers-4.57.6 urllib3-2.8.1
 audio8 already present
 audio8: installed
