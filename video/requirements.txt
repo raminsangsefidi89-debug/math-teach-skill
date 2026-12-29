@@ -4,3 +4,7 @@ piper-tts>=1.9,<2
 imageio-ffmpeg>=0.5
 fonttools[woff]>=4.50
 brotli>=1.0
+pillow>=10
+arabic-reshaper>=3
+python-bidi>=0.4
+soundfile>=0.12
