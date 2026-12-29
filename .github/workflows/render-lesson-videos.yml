@@ -110,12 +110,16 @@ jobs:
       - name: فهرست صداهای فارسی
         run: python -m video.tts.piper_engine voices | tee /tmp/voices.json || true
 
-      - name: بازیابی صداهای ساخته‌شدهٔ ویدیوی جامع
+      - name: بازیابی صداها و فصل‌های ساخته‌شدهٔ ویدیوی جامع
         if: hashFiles('video/lessons/chem11-ch2-jame/chapters/*.py') != ''
         uses: actions/cache/restore@v4
         with:
-          path: out/tts
+          path: |
+            out/tts
+            out/chapters
           key: jame-tts-${{ hashFiles('video/lessons/chem11-ch2-jame/chapters/*.py') }}
+          restore-keys: |
+            jame-tts-
 
       - name: رندر ویدیوی درس
         run: |
@@ -124,13 +128,16 @@ jobs:
           python "video/lessons/$SLUG/build.py" --stage "$STAGE" --out out 2>&1 | tee /tmp/build.log
         env:
           PYTHONUNBUFFERED: "1"
+          JAME_REUSE_CHAPTERS: "1"
 
-      - name: ذخیرهٔ صداهای ساخته‌شدهٔ ویدیوی جامع
+      - name: ذخیرهٔ صداها و فصل‌های ساخته‌شدهٔ ویدیوی جامع
         if: always() && hashFiles('out/tts/*.wav') != ''
         continue-on-error: true
         uses: actions/cache/save@v4
         with:
-          path: out/tts
+          path: |
+            out/tts
+            out/chapters
           key: jame-tts-${{ hashFiles('video/lessons/chem11-ch2-jame/chapters/*.py') }}
 
       - name: نگه‌داشتن خروجی
@@ -169,7 +176,16 @@ jobs:
           cp /tmp/build.log out/logs/build.log 2>/dev/null || true
           cp /tmp/pip.log out/logs/pip.log 2>/dev/null || true
           cp /tmp/voices.json out/logs/voices.json 2>/dev/null || true
-          bash .github/scripts/publish-artifacts.sh "lesson-$SLUG-$STAGE" out 2>&1 | tee /tmp/publish.log
+          # فقط فایل‌های تحویلی منتشر می‌شوند؛ تصاویر و کلیپ‌های میانی روی شاخه نمی‌روند
+          stage="out/publish"
+          mkdir -p "$stage"
+          for pattern in "*.mp4" "*.webm" "*.vtt" "*-poster.webp" "poster.webp" "timing.json" "voice.txt" "report.json"; do
+            for file in out/$pattern; do
+              [ -f "$file" ] && cp "$file" "$stage/" || true
+            done
+          done
+          cp -R out/logs "$stage/logs" 2>/dev/null || true
+          bash .github/scripts/publish-artifacts.sh "lesson-$SLUG-$STAGE" "$stage" 2>&1 | tee /tmp/publish.log
           if [ "${PIPESTATUS[0]}" != "0" ]; then
             echo "::error title=publish::$(tail -c 700 /tmp/publish.log | tr '\n' '|' | sed 's/%/%25/g')"
             exit 1

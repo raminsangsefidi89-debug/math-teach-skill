@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -749,7 +750,25 @@ def beat_timeline(chapters) -> list[dict]:
     return timeline
 
 
+def build_hash() -> str:
+    """اثر انگشت همین فایل؛ با تغییر کد تصویر، کش فصل‌ها بی‌اعتبار می‌شود."""
+    return hashlib.md5(Path(__file__).read_bytes()).hexdigest()
+
+
 def build_chapter_video(chapter, fonts, background, out_dir: Path) -> Path:
+    cached_chapter = out_dir / "chapters" / f"{chapter['key']}.mp4"
+    marker = out_dir / "chapters" / ".buildhash"
+    cache_valid = (
+        os.environ.get("JAME_REUSE_CHAPTERS") == "1"
+        and cached_chapter.exists()
+        and cached_chapter.stat().st_size > 200_000
+        and marker.exists()
+        and marker.read_text(encoding="utf-8").strip() == build_hash()
+    )
+    if cache_valid:
+        log(f"[chapter] {chapter['key']} از کش بازاستفاده شد")
+        return cached_chapter
+
     stills_dir = out_dir / "stills" / chapter["key"]
     stills_dir.mkdir(parents=True, exist_ok=True)
     beats = chapter["beats"]
@@ -987,6 +1006,7 @@ def main() -> int:
     total = sum(len(chapter["beats"]) for chapter in chapters)
 
     chapter_files = [build_chapter_video(chapter, fonts, background, out_dir) for chapter in chapters]
+    (out_dir / "chapters" / ".buildhash").write_text(build_hash() + "\n", encoding="utf-8")
     timeline = beat_timeline(chapters)
     total_seconds = sum(row["duration"] for row in timeline)
     log(f"[video] طول کل: {total_seconds / 60:.1f} دقیقه در {len(chapter_files)} فصل")
@@ -1029,6 +1049,16 @@ def main() -> int:
     poster = make_poster(mp4, out_dir / "chem11-ch2-jame-poster.webp", at=min(14.0, total_seconds / 6))
     # نام‌هایی که اسکریپت انتشار (publish_hesaban1_media.py) انتظار دارد
     shutil.copy2(poster, out_dir / "poster.webp")
+    report = {
+        "slug": "chem11-ch2-jame",
+        "chapters": [chapter["key"] for chapter in chapters],
+        "beats": sum(len(chapter["beats"]) for chapter in chapters),
+        "total_seconds": round(total_seconds, 2),
+        "duration": f"{int(total_seconds // 60)}:{int(round(total_seconds % 60)):02d}",
+        "voice": f"{ENGINE}:{VOICE}",
+        "sizes": {path.name: path.stat().st_size for path in (mp4, webm, poster)},
+    }
+    (out_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     (out_dir / "timing.json").write_text(
         json.dumps({"total": round(total_seconds, 3), "clips": timeline}, ensure_ascii=False, indent=1),
         encoding="utf-8",
