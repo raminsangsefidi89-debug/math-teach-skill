@@ -3,6 +3,11 @@ name: TTS probe
 # آزمایش سلامت گویندگی Audio8 روی رانر: چرا ویدیوها بی‌صدا منتشر می‌شوند؟
 # سه حالت را هم‌زمان می‌سنجد و WAV + لاگ را بالا می‌گذارد.
 on:
+  push:
+    paths:
+      - "scripts/tts_probe.py"
+      - "scripts/audio8_torch_shim.py"
+      - ".github/workflows/tts-probe.yml"
   workflow_dispatch:
     inputs:
       text:
