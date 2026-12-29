@@ -66,10 +66,14 @@ def main() -> int:
     print("logical:", text)
     print("shaped :", shaped)
     path = font_path()
-    print("default layout:")
-    print(render(path, shaped, layout=None))
-    print("BASIC layout (همان چیزی که build.py استفاده می‌کند):")
-    print(render(path, shaped, layout=ImageFont.Layout.BASIC))
+    import hashlib  # noqa: PLC0415
+
+    for label, layout in (("default", None), ("basic", ImageFont.Layout.BASIC)):
+        art = render(path, shaped, layout=layout)
+        digest = hashlib.sha256(art.encode("utf-8")).hexdigest()[:16]
+        print(f"layout {label}: sha={digest}")
+        print(art)
+        print(f"::error title={label}-sha::{digest}")
     return 0
 
 
