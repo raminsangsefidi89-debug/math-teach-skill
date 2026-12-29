@@ -77,7 +77,7 @@ jobs:
         with:
           name: tts-probe-${{ matrix.variant }}
           path: out/
-          if-no-files-found: warn
+          if-no-files-found: error
 
       - name: خلاصه در صفحه‌ی ران
         if: always()

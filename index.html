@@ -28,7 +28,7 @@
   </script>
 
   <link rel="stylesheet" href="./vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="./assets/styles.css?v=7">
+  <link rel="stylesheet" href="./assets/styles.css?v=8">
 </head>
 <body class="catalog-page" data-page="catalog">
 
@@ -70,6 +70,7 @@
       </a>
 
       <nav class="header-nav" aria-label="ابزارهای مطالعه">
+        <a class="btn btn--quiet" href="./jame.html">دروس جامع</a>
         <button type="button" class="btn btn--quiet btn--icon" data-theme-quick-toggle aria-pressed="false" aria-label="تغییر به حالت تاریک" title="حالت تاریک">
           <svg class="icon" data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -234,6 +235,47 @@
       </article>
     </section>
 
+    <!-- دروس جامع: بخش تازه با تم قرمز-بنفش -->
+    <section id="jame-promo" class="jame-promo" aria-labelledby="jame-promo-title">
+      <div class="jame-app jame-promo__shell">
+        <div class="jame-container">
+          <div class="jame-course-card">
+            <div>
+              <span class="jame-course-card__badge">تازه · درس جامع</span>
+              <h2 id="jame-promo-title" class="jame-course-card__title">دروس جامع — یک فصل کامل، یک‌جا</h2>
+              <p class="jame-course-card__lead">
+                درسنامهٔ اینفوگرافیکی صفحه‌به‌صفحه، آزمایشگاه تعاملی برای هر مبحث، تمرین با بازخورد فوری
+                و یک ویدیوی ۲۰ دقیقه‌ای با گویندگی فارسی. شروع با فصل ۲ شیمی یازدهم: در پی غذای سالم.
+              </p>
+              <ul class="jame-course-card__list">
+                <li>۶ مبحث کامل (۲-۱ تا ۲-۶) و ۲۰ صفحهٔ کتاب درسی</li>
+                <li>۸ آزمایشگاه تعاملی: گرماسنج، نمودار انرژی، پیوند، قانون هس، برخورد ذره‌ها و…</li>
+                <li>برگهٔ فرمول، جدول‌های مقایسه‌ای و هشت پرسش با پاسخ فوری</li>
+              </ul>
+              <div class="jame-course-card__actions">
+                <a class="jame-btn" href="./lessons/chem11-ch2-jame.html">ورود به درس جامع</a>
+                <a class="jame-btn jame-btn--ghost" href="./jame.html">همهٔ دروس جامع</a>
+              </div>
+            </div>
+            <div class="jame-course-card__art" aria-hidden="true">
+              <div class="jame-mini-map">
+                <div class="jame-mini-map__cell"><b>۲-۱</b>دما و گرما</div>
+                <div class="jame-mini-map__cell"><b>۲-۲</b>گرماده/گرماگیر</div>
+                <div class="jame-mini-map__cell"><b>۲-۳</b>آنتالپی پیوند</div>
+                <div class="jame-mini-map__cell"><b>۲-۴</b>قانون هس</div>
+                <div class="jame-mini-map__cell"><b>۲-۵</b>سرعت واکنش</div>
+                <div class="jame-mini-map__cell"><b>۲-۶</b>ردپای غذا</div>
+              </div>
+              <div class="jame-formula">
+                <span class="jame-formula__main" dir="ltr">q = m · c · ΔT</span>
+                <span class="jame-formula__hint">از انرژی غذا تا قانون هس و ردپای کربن</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- جست‌وجو و فیلتر -->
     <section id="catalog-controls" class="catalog-controls" aria-label="جست‌وجو و فیلتر درس‌ها">
       <div class="search-box">
@@ -356,6 +398,6 @@
 
   <script src="./vendor/katex/katex.min.js" defer></script>
   <script src="./assets/lessons.js" defer></script>
-  <script src="./assets/app.js?v=7" defer></script>
+  <script src="./assets/app.js?v=8" defer></script>
 </body>
 </html>

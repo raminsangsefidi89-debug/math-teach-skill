@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-theme="light" data-font-size="md" data-reduce-motion="false" data-focus-mode="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>درس جامع فصل ۲ شیمی یازدهم — در پی غذای سالم | آموزش فارسی</title>
+  <meta name="description" content="درس جامع و کامل فصل ۲ شیمی ۲ (در پی غذای سالم): ترموشیمی، گرما و دما، ظرفیت گرمایی، گرماده و گرماگیر، آنتالپی و پیوند، گروه‌های عاملی، قانون هس، سرعت واکنش و ردپای غذا — با هشت آزمایشگاه تعاملی و ویدیوی ۲۰ دقیقه‌ای.">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/logo/favicon-16.png">
+  <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png">
+
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("math-teach-settings-v1");
+        var s = raw ? JSON.parse(raw) : null;
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var prefersReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var root = document.documentElement;
+        root.setAttribute("data-theme", s && (s.theme === "dark" || s.theme === "light") ? s.theme : (prefersDark ? "dark" : "light"));
+        root.setAttribute("data-font-size", s && /^(sm|md|lg|xl)$/.test(s.fontSize) ? s.fontSize : "md");
+        root.setAttribute("data-reduce-motion", s && typeof s.reduceMotion === "boolean" ? (s.reduceMotion ? "true" : "false") : (prefersReduce ? "true" : "false"));
+        root.setAttribute("data-focus-mode", s && s.focusMode ? "true" : "false");
+      } catch (_) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../assets/styles.css?v=8">
+</head>
+
+<body
+  class="lesson-page jame-page"
+  data-page="jame"
+  data-jame="lesson"
+  data-lesson-slug="chem11-ch2-jame"
+  data-has-graph="false"
+>
+
+  <div class="focus-bar" role="region" aria-label="حالت تمرکز">
+    <div class="container container--reading focus-bar__inner">
+      <span class="focus-bar__status">حالت تمرکز فعال است</span>
+      <div class="header-nav">
+        <button type="button" class="btn btn--sm" data-comfort-open>تنظیمات</button>
+        <button type="button" class="btn btn--sm btn--subtle" data-focus-exit>خروج از تمرکز</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../index.html" aria-label="آموزش فارسی — صفحه اصلی">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="../assets/logo/logo-mark-96.png" alt="" width="38" height="38" class="brand__logo">
+        </span>
+        <span class="brand__text">آموزش فارسی</span>
+      </a>
+
+      <nav class="header-nav" aria-label="ابزارهای مطالعه">
+        <a class="btn btn--quiet" href="../jame.html">دروس جامع</a>
+        <button type="button" class="btn btn--quiet btn--icon" data-theme-quick-toggle aria-pressed="false" aria-label="تغییر حالت رنگ" title="حالت تاریک/روشن">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn" data-comfort-open aria-label="حالت راحتی">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+            <circle cx="11" cy="18" r="2" fill="currentColor"></circle>
+          </svg>
+          <span class="btn__label--desktop">حالت راحتی</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="jame-app" data-jame="lesson">
+
+    <!-- ================= هیرو ================= -->
+    <section class="jame-hero" aria-labelledby="jame-heading">
+      <span class="jame-hero__glow" aria-hidden="true"></span>
+      <div class="jame-container jame-hero__inner">
+        <div>
+          <span class="jame-hero__kicker">درس جامع · شیمی ۲ یازدهم · فصل ۲</span>
+          <h1 id="jame-heading" class="jame-hero__title">
+            در پی <span class="jame-hero__accent">غذای سالم</span>
+          </h1>
+          <p class="jame-hero__lead">
+            یک فصل کامل، از «انرژی چیست؟» تا «ردپای کربنِ بشقاب شما». هر مبحث با همان ترتیب کتاب آمده،
+            هر بخش یک درسنامهٔ اینفوگرافیکی دارد و برای هر مبحث یک آزمایشگاه تعاملی ساخته شده که
+            عددها و نمودارها با حرکت اسلایدر زنده می‌شوند. آخر صفحه هم تمرین با بازخورد فوری است.
+          </p>
+
+          <div class="jame-hero__actions">
+            <a class="jame-btn" href="#jame-2">شروع از درس ۲-۱</a>
+            <a class="jame-btn jame-btn--ghost" href="#jame-video">تماشای ویدیوی ۲۰ دقیقه‌ای</a>
+            <a class="jame-btn jame-btn--ghost" href="#jame-quiz">آزمون کوتاه</a>
+          </div>
+
+          <div class="jame-hero__stats">
+            <div class="jame-stat">
+              <span class="jame-stat__value">۲۰</span>
+              <span class="jame-stat__label">صفحهٔ کتاب درسی</span>
+            </div>
+            <div class="jame-stat">
+              <span class="jame-stat__value">۶</span>
+              <span class="jame-stat__label">مبحث (۲-۱ تا ۲-۶)</span>
+            </div>
+            <div class="jame-stat">
+              <span class="jame-stat__value">۸</span>
+              <span class="jame-stat__label">آزمایشگاه تعاملی</span>
+            </div>
+            <div class="jame-stat">
+              <span class="jame-stat__value">۲۰:۰۰</span>
+              <span class="jame-stat__label">ویدیو با گویندگی</span>
+            </div>
+          </div>
+
+          <ul class="jame-chips" aria-label="سرفصل‌های فصل">
+            <li class="jame-chip jame-chip--magenta">ترموشیمی</li>
+            <li class="jame-chip">آنتالپی</li>
+            <li class="jame-chip">قانون هس</li>
+            <li class="jame-chip">سرعت واکنش</li>
+            <li class="jame-chip jame-chip--lime">ردپای کربن</li>
+          </ul>
+        </div>
+
+        <div class="jame-hero__art" aria-hidden="true">
+          <div class="jame-orbit">
+            <div class="jame-orbit__core">
+              ΔH
+              <span>انرژی · غذا · واکنش</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= نوار پیشرفت ================= -->
+    <div class="jame-progress" data-jame-progress>
+      <div class="jame-container jame-container--narrow">
+        <div class="jame-progress__track"><div class="jame-progress__bar" data-progress-bar></div></div>
+        <div class="jame-progress__meta">
+          <span data-progress-label>در حال مطالعهٔ فصل ۲</span>
+          <div class="jame-progress__chips" role="group" aria-label="پرش سریع به مبحث">
+            <button type="button" class="jame-jump" data-jump="jame-2">۲-۱</button>
+            <button type="button" class="jame-jump" data-jump="jame-3">۲-۱</button>
+            <button type="button" class="jame-jump" data-jump="jame-4">۲-۲</button>
+            <button type="button" class="jame-jump" data-jump="jame-5">۲-۳</button>
+            <button type="button" class="jame-jump" data-jump="jame-6">۲-۳</button>
+            <button type="button" class="jame-jump" data-jump="jame-7">۲-۴</button>
+            <button type="button" class="jame-jump" data-jump="jame-8">۲-۵</button>
+            <button type="button" class="jame-jump" data-jump="jame-9">۲-۶</button>
+            <button type="button" class="jame-jump" data-jump="jame-11">تمرین</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="jame-container jame-layout">
+      <!-- ================= فهرست کنار ================= -->
+      <aside class="jame-aside" aria-label="فهرست درس جامع">
+        <nav class="jame-nav">
+          <p class="jame-nav__title">فهرست این فصل</p>
+          <a class="jame-nav__link" href="#jame-1"><span class="jame-nav__index">۰</span><span>نقشهٔ فصل و ویدیو</span></a>
+          <a class="jame-nav__link" href="#jame-2"><span class="jame-nav__index">۱</span><span>۲-۱ انرژی، دما و گرما</span></a>
+          <a class="jame-nav__link" href="#jame-3"><span class="jame-nav__index">۲</span><span>۲-۱ ظرفیت گرمایی و q=mcΔT</span></a>
+          <a class="jame-nav__link" href="#jame-4"><span class="jame-nav__index">۳</span><span>۲-۲ گرماده و گرماگیر</span></a>
+          <a class="jame-nav__link" href="#jame-5"><span class="jame-nav__index">۴</span><span>۲-۳ آنتالپی و پیوند</span></a>
+          <a class="jame-nav__link" href="#jame-6"><span class="jame-nav__index">۵</span><span>۲-۳ گروه‌های عاملی و سوختن</span></a>
+          <a class="jame-nav__link" href="#jame-7"><span class="jame-nav__index">۶</span><span>۲-۴ قانون هس</span></a>
+          <a class="jame-nav__link" href="#jame-8"><span class="jame-nav__index">۷</span><span>۲-۵ سرعت واکنش</span></a>
+          <a class="jame-nav__link" href="#jame-9"><span class="jame-nav__index">۸</span><span>۲-۶ غذا، پسماند، ردپا</span></a>
+          <a class="jame-nav__link" href="#jame-10"><span class="jame-nav__index">۹</span><span>جمع‌بندی و برگهٔ فرمول</span></a>
+          <a class="jame-nav__link" href="#jame-11"><span class="jame-nav__index">۱۰</span><span>تمرین تعاملی</span></a>
+        </nav>
+
+        <div class="jame-card">
+          <h3 class="jame-card__title">مسیر پیشنهادی</h3>
+          <p class="jame-card__text">
+            هر بخش را بخوانید، بعد آزمایشگاه همان بخش را بازی کنید. اگر عجله دارید، ویدیوی ۲۰ دقیقه‌ای
+            کل فصل را به ترتیب مرور می‌کند.
+          </p>
+          <p><a class="jame-btn jame-btn--mini" href="#jame-video">رفتن به ویدیو</a></p>
+        </div>
+      </aside>
+
+      <!-- ================= متن درس ================= -->
+      <div class="jame-main">
+
+        <!-- ===== ۰. نقشهٔ فصل ===== -->
+        <section class="jame-section jame-reveal" id="jame-1" data-jame-section data-title="نقشهٔ فصل">
+          <div class="jame-section__head">
+            <span class="jame-section__num" aria-hidden="true">۰</span>
+            <div>
+              <p class="jame-section__kicker">شروع</p>
+              <h2 class="jame-section__title">نقشهٔ فصل ۲: از انرژی غذا تا سفر غذا</h2>
+              <p class="jame-section__lead">
+                این فصل یک داستان پیوسته است: بدن شما غذا را «می‌سوزاند» و از انرژی آن کار می‌کند.
+                برای فهمیدن این جمله باید بدانیم گرما و دما چه تفاوتی دارند، چه مقدار گرما در مواد
+                ذخیره می‌شود، چرا بعضی واکنش‌ها گرما می‌دهند و بعضی می‌گیرند، از کجا می‌توان
+                آنتالپی یک واکنش را حساب کرد، چه چیزی سرعت واکنش را تعیین می‌کند، و در پایان
+                اینکه انتخاب غذایی ما چه ردپایی روی زمین می‌گذارد.
+              </p>
+            </div>
+          </div>
+
+          <figure class="jame-figure">
+            <div class="jame-figure__frame">
+              <svg viewBox="0 0 900 300" role="img" aria-label="نقشهٔ شش مبحث فصل ۲ با مسیر یادگیری از انرژی تا پسماند" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="jmap-1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ff2d78"></stop>
+                    <stop offset="100%" stop-color="#a855f7"></stop>
+                  </linearGradient>
+                  <linearGradient id="jmap-line" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#ff2d78" stop-opacity="0.9"></stop>
+                    <stop offset="100%" stop-color="#6d28d9" stop-opacity="0.9"></stop>
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="900" height="300" fill="#0d0318"></rect>
+                <path d="M60 150 H840" stroke="url(#jmap-line)" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 10" opacity="0.65"></path>
+                <g font-family="Vazirmatn, Tahoma, sans-serif" text-anchor="middle">
+                  <g>
+                    <circle cx="100" cy="150" r="42" fill="url(#jmap-1)" opacity="0.95"></circle>
+                    <text x="100" y="146" fill="#fff" font-size="19" font-weight="700">۲-۱</text>
+                    <text x="100" y="168" fill="#fff" font-size="12">دما و گرما</text>
+                    <text x="100" y="240" fill="#d9c8ee" font-size="13">انرژی درونی</text>
+                    <text x="100" y="262" fill="#a893c6" font-size="12">q = mcΔT</text>
+                  </g>
+                  <g>
+                    <circle cx="256" cy="150" r="42" fill="#2a0f42" stroke="#ff2d78" stroke-width="2"></circle>
+                    <text x="256" y="146" fill="#fff" font-size="19" font-weight="700">۲-۲</text>
+                    <text x="256" y="168" fill="#ffd9e6" font-size="12">گرماده</text>
+                    <text x="256" y="240" fill="#d9c8ee" font-size="13">گرماگیر</text>
+                    <text x="256" y="262" fill="#a893c6" font-size="12">نمودار انرژی</text>
+                  </g>
+                  <g>
+                    <circle cx="412" cy="150" r="42" fill="#2a0f42" stroke="#a855f7" stroke-width="2"></circle>
+                    <text x="412" y="146" fill="#fff" font-size="19" font-weight="700">۲-۳</text>
+                    <text x="412" y="168" fill="#edd9ff" font-size="12">آنتالپی</text>
+                    <text x="412" y="240" fill="#d9c8ee" font-size="13">انرژی پیوند</text>
+                    <text x="412" y="262" fill="#a893c6" font-size="12">گروه‌های عاملی</text>
+                  </g>
+                  <g>
+                    <circle cx="568" cy="150" r="42" fill="#2a0f42" stroke="#a855f7" stroke-width="2"></circle>
+                    <text x="568" y="146" fill="#fff" font-size="19" font-weight="700">۲-۴</text>
+                    <text x="568" y="168" fill="#edd9ff" font-size="12">قانون هس</text>
+                    <text x="568" y="240" fill="#d9c8ee" font-size="13">ΔH°f</text>
+                    <text x="568" y="262" fill="#a893c6" font-size="12">مسیرهای واکنش</text>
+                  </g>
+                  <g>
+                    <circle cx="724" cy="150" r="42" fill="#2a0f42" stroke="#46e5d5" stroke-width="2"></circle>
+                    <text x="724" y="146" fill="#fff" font-size="19" font-weight="700">۲-۵</text>
+                    <text x="724" y="168" fill="#c9fff8" font-size="12">سرعت واکنش</text>
+                    <text x="724" y="240" fill="#d9c8ee" font-size="13">کاتالیزگر</text>
+                    <text x="724" y="262" fill="#a893c6" font-size="12">آنزیم</text>
+                  </g>
+                  <g>
+                    <circle cx="845" cy="150" r="34" fill="#1d0a2c" stroke="#d7ff4a" stroke-width="2"></circle>
+                    <text x="845" y="147" fill="#fff" font-size="15" font-weight="700">۲-۶</text>
+                    <text x="845" y="166" fill="#eaffb0" font-size="11">ردپا</text>
+                    <text x="845" y="228" fill="#d9c8ee" font-size="13">پسماند</text>
+                    <text x="845" y="250" fill="#a893c6" font-size="12">کربن</text>
+                  </g>
+                </g>
+                <text x="450" y="42" fill="#fff" font-size="17" font-weight="700" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif">مسیر فصل: از انرژی در ماده تا تصمیم درست غذایی</text>
+              </svg>
+            </div>
+            <figcaption class="jame-figure__caption">
+              هیچ‌کدام از این شش مبحث جدا نیست: برای حساب‌کردن آنتالپی سوختن (۲-۳) به گرمای اندازه‌گیری‌شده (۲-۱) نیاز دارید،
+              قانون هس (۲-۴) بر همان آنتالپی‌ها سوار است و سرعت واکنش (۲-۵) تعیین می‌کند آن انرژی با چه آهنگی آزاد شود.
+            </figcaption>
+          </figure>
+
+          <h3>ویدیوی کامل فصل</h3>
+          <p>
+            ویدیو اول نقشهٔ کل فصل را می‌گوید و بعد هر مبحث را یکی‌یکی با نمودار باز می‌کند:
+            از تعریف دما و گرما شروع می‌شود، به نمودار سطح انرژی و پیوند می‌رسد، قانون هس را
+            با یک مثال عددی حل می‌کند و در پایان سرعت واکنش و ردپای غذا را نشان می‌دهد.
+          </p>
+
+          <div class="jame-video" id="jame-video">
+            <div class="jame-video__frame">
+              <div class="video-player" data-video-player>
+                <video class="video-player__media"
+                       playsinline
+                       preload="none"
+                       poster="../media/chem11-ch2-jame-poster.webp"
+                       data-manifest="../media/manifest.json"
+                       data-media-key="chem11Ch2Jame"
+                       data-note-unavailable="پخش درون‌مرورگری ممکن نشد؛ MP4 را دانلود کنید."
+                       aria-label="ویدیوی جامع فصل ۲ شیمی یازدهم">
+                  <source data-src="../media/chem11-ch2-jame.webm" type="video/webm">
+                  <source data-src="../media/chem11-ch2-jame.mp4" type="video/mp4">
+                  <track kind="subtitles" data-src="../media/chem11-ch2-jame.fa.vtt" srclang="fa" label="فارسی" default>
+                </video>
+              </div>
+            </div>
+            <ul class="jame-video__meta">
+              <li>۲۰ دقیقه، ۱۱ بخش</li>
+              <li>گویندگی فارسی (Audio8)</li>
+              <li>زیرنویس هم‌زمان</li>
+              <li>گرافیک اینفوگرافیکی بنفش-قرمز</li>
+            </ul>
+            <p class="jame-figure__caption">
+              اگر ویدیو هنوز منتشر نشده باشد، جای آن همین‌جا می‌ماند و بقیهٔ درس کامل کار می‌کند؛
+              متن و آزمایشگاه‌ها همه آفلاین و بدون ویدیو هم در دسترس‌اند.
+            </p>
+          </div>
+
+          <div class="jame-note">
+            <span class="jame-note__title">چطور از این صفحه استفاده کنیم؟</span>
+            کافی است از بالا شروع کنید و هر بخش را به ترتیب بخوانید. دکمه‌های بالای صفحه شما را سریع
+            به هر مبحث می‌برند و نوار بالای صفحه نشان می‌دهد چقدر از فصل را خوانده‌اید. اگر
+            «کاهش حرکت» را در تنظیمات روشن کنید، انیمیشن‌ها آرام‌تر (یا خاموش) می‌شوند.
+          </div>
+        </section>
+
+        <!-- ===== ۱. درس ۲-۱ ===== -->
+        <section class="jame-section jame-reveal" id="jame-2" data-jame-section data-title="۲-۱ انرژی، دما و گرما">
+          <div class="jame-section__head">
+            <span class="jame-section__num" aria-hidden="true">۱</span>
+            <div>
+              <p class="jame-section__kicker">درس ۲-۱ · مفاهیم اولیهٔ ترموشیمی</p>
+              <h2 class="jame-section__title">انرژی، دما و گرما — سه واژه که نباید قاطی شوند</h2>
+              <p class="jame-section__lead">
+                در گفتار روزمره می‌گوییم «امروز هوا گرم است» و «بدنم گرم شد»، ولی در شیمی این واژه‌ها
+                معنی دقیق دارند. ترموشیمی، دانشِ اندازه‌گیری و محاسبهٔ همین انرژی‌های گرمایی است.
+              </p>
+            </div>
+          </div>
+
+          <h3>۱) دستگاه و محیط</h3>
+          <p>
+            هر وقت دربارهٔ یک واکنش حرف می‌زنیم، باید مشخص کنیم کدام بخش از جهان را بررسی می‌کنیم.
+            آن بخش را <strong>دستگاه (system)</strong> و بقیهٔ جهان را <strong>محیط (surroundings)</strong>
+            می‌نامیم. اگر دستگاه با محیط گرما مبادله نکند، <strong>دستگاه بسته</strong> است؛
+            مثل یک گرماسنج خوبِ بسته که گرما از آن فرار نمی‌کند. همهٔ انرژی‌هایی که در این فصل
+            حساب می‌کنیم، تغییر انرژیِ همین دستگاه است.
+          </p>
+
+          <h3>۲) انرژی درونی و دو شکل آن</h3>
+          <p>
+            هر مادّه از ذره‌های ریز (اتم، مولکول، یون) ساخته شده و این ذره‌ها همیشه در حال حرکت‌اند.
+            مجموع انرژی‌های جنبشی و پتانسیلی این ذره‌ها را <strong>انرژی درونی</strong> می‌نامیم؛
+            نمایش می‌دهیم با <bdi dir="ltr" class="jame-formula__main">U</bdi> و یکای آن ژول (J) است.
+          </p>
+
+          <div class="jame-cards">
+            <div class="jame-card">
+              <h3 class="jame-card__title">انرژی جنبشی ذره‌ها</h3>
+              <p class="jame-card__text">
+                به حرکت و سرعت ذره‌ها بسته است. هرچه ذره‌ها تندتر حرکت کنند، این بخش بزرگ‌تر است.
+              </p>
+            </div>
+            <div class="jame-card">
+              <h3 class="jame-card__title">انرژی پتانسیلی ذره‌ها</h3>
+              <p class="jame-card__text">
+                به موقعیت ذره‌ها و نیروهای بین آن‌ها بسته است؛ در پیوندها و برهم‌کنش‌های بین مولکولی ذخیره می‌شود.
+              </p>
+            </div>
+            <div class="jame-card">
+              <h3 class="jame-card__title">جمع این دو</h3>
+              <p class="jame-card__text">
+                همان انرژی درونی است. در واکنش شیمیایی، پیوندها می‌شکنند و ساخته می‌شوند؛ پس انرژی
+                درونیِ مواد تغییر می‌کند.
+              </p>
+            </div>
+          </div>
+
+          <h3>۳) دما چیست؟</h3>
+          <p>
+            <strong>دما</strong> معیاری از <em>میانگین</em> انرژی جنبشی ذره‌های یک نمونه است. دما به
+            مقدار ماده بستگی ندارد: یک استکان آب ۸۰ درجه و یک دیگ آب ۸۰ درجه، دمای یکسان دارند،
+            ولی انرژی درونی دیگ بسیار بیشتر است، چون تعداد مولکول‌هایش بیشتر است.
+          </p>
+          <div class="jame-warn">
+            <span class="jame-warn__title">اشتباه رایج</span>
+            «گرمای بیشتری دارد» با «دمای بیشتری دارد» یکی نیست. دما شدت است، گرما مقدار.
+            جملهٔ درست: «دیگ آب انرژی درونی بیشتری دارد»، نه «دمای بیشتری دارد».
+          </div>
+
+          <h3>۴) گرما چیست؟</h3>
+          <p>
+            <strong>گرما</strong> انرژی‌ای است که به‌سبب اختلاف دما، از جسم گرم‌تر به جسم سردتر
+            منتقل می‌شود. گرما «در» جسم نیست که آن را بشماریم؛ گرما یک <em>فرایند انتقال</em> است.
+            به همین دلیل می‌گوییم «گرما منتقل شد»، نه «گرما دارد».
+          </p>
+          <div class="jame-formula">
+            <span class="jame-formula__main">گرما ← از دمای بالاتر به دمای پایین‌تر</span>
+            <span class="jame-formula__hint">تا وقتی دو جسم به تعادل گرمایی برسند؛ بعد از آن، انتقال خالص گرما صفر است.</span>
+          </div>
+
+          <figure class="jame-figure">
+            <div class="jame-figure__frame">
+              <svg viewBox="0 0 900 320" role="img" aria-label="مقایسهٔ دما و گرما: استکان کوچک و دیگ بزرگ با دمای یکسان" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="jheat-a" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ff2d78"></stop>
+                    <stop offset="100%" stop-color="#ff3b30" stop-opacity="0.25"></stop>
+                  </linearGradient>
+                  <linearGradient id="jheat-b" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#a855f7"></stop>
+                    <stop offset="100%" stop-color="#46e5d5"></stop>
+                  </linearGradient>
+                </defs>
+                <rect width="900" height="320" fill="#0d0318"></rect>
+                <g font-family="Vazirmatn, Tahoma, sans-serif">
+                  <text x="450" y="34" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">دما شدتِ حرکت ذره‌هاست؛ گرما مقدارِ انرژیِ منتقل‌شده</text>
+
+                  <!-- استکان -->
+                  <g>
+                    <rect x="120" y="90" width="120" height="150" rx="14" fill="none" stroke="#ff2d78" stroke-width="3"></rect>
+                    <rect x="126" y="150" width="108" height="84" rx="8" fill="url(#jheat-a)"></rect>
+                    <text x="180" y="278" fill="#ffd9e6" font-size="14" text-anchor="middle">۵۰ گرم آب · ۸۰°C</text>
+                    <text x="180" y="300" fill="#a893c6" font-size="12" text-anchor="middle">انرژی درونی: کم</text>
+                    <g fill="#ffe9f2">
+                      <circle cx="150" cy="190" r="5"></circle>
+                      <circle cx="178" cy="176" r="5"></circle>
+                      <circle cx="206" cy="196" r="5"></circle>
+                      <circle cx="164" cy="216" r="5"></circle>
+                      <circle cx="198" cy="220" r="5"></circle>
+                    </g>
+                  </g>
+
+                  <!-- فلش انتقال گرما -->
+                  <g stroke="url(#jheat-b)" stroke-width="4" fill="none" stroke-linecap="round">
+                    <path d="M290 165 H 360"></path>
+                    <path d="M345 152 L 362 165 L 345 178"></path>
+                  </g>
+                  <text x="325" y="140" fill="#c9fff8" font-size="12" text-anchor="middle">انتقال گرما</text>
+
+                  <!-- دیگ -->
+                  <g>
+                    <rect x="410" y="70" width="360" height="190" rx="20" fill="none" stroke="#a855f7" stroke-width="3"></rect>
+                    <rect x="418" y="130" width="344" height="122" rx="14" fill="url(#jheat-a)" opacity="0.85"></rect>
+                    <text x="590" y="282" fill="#edd9ff" font-size="14" text-anchor="middle">۵ کیلوگرم آب · ۸۰°C</text>
+                    <text x="590" y="304" fill="#a893c6" font-size="12" text-anchor="middle">انرژی درونی: ۱۰۰ برابر بیشتر</text>
+                    <g fill="#ffe9f2" opacity="0.9">
+                      <circle cx="450" cy="160" r="5"></circle>
+                      <circle cx="486" cy="146" r="5"></circle>
+                      <circle cx="522" cy="168" r="5"></circle>
+                      <circle cx="558" cy="150" r="5"></circle>
+                      <circle cx="594" cy="172" r="5"></circle>
+                      <circle cx="630" cy="152" r="5"></circle>
+                      <circle cx="666" cy="170" r="5"></circle>
+                      <circle cx="702" cy="150" r="5"></circle>
+                      <circle cx="738" cy="172" r="5"></circle>
+                      <circle cx="470" cy="200" r="5"></circle>
+                      <circle cx="510" cy="216" r="5"></circle>
+                      <circle cx="552" cy="200" r="5"></circle>
+                      <circle cx="596" cy="218" r="5"></circle>
+                      <circle cx="640" cy="202" r="5"></circle>
+                      <circle cx="684" cy="218" r="5"></circle>
+                      <circle cx="726" cy="202" r="5"></circle>
+                    </g>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="jame-figure__caption">
+              هر دو نمونه دمای ۸۰ درجه دارند، پس میانگین انرژی جنبشی ذره‌هایشان یکی است؛ ولی تعداد ذره‌های دیگ
+              چند صد برابر است، پس انرژی درونی و ظرفیت گرمایی‌اش هم بسیار بیشتر است.
+            </figcaption>
+          </figure>
+
+          <h3>۵) یکاهای انرژی در شیمی غذا</h3>
+          <p>
+            روی بستهٔ خوراکی‌ها انرژی را با <strong>کیلوکالری (kcal)</strong> می‌نویسند، ولی در
+            محاسبه‌های شیمی از <strong>کیلوژول (kJ)</strong> استفاده می‌کنیم. تبدیل ساده است:
+          </p>
+          <div class="jame-formula">
+            <span class="jame-formula__main">۱ kcal = ۴٫۱۸۴ kJ</span>
+            <span class="jame-formula__hint">پس ۲۰۰۰ کیلوکالری (نیاز روزانهٔ تقریبی) برابر ۸۳۷۰ کیلوژول است.</span>
+          </div>
+
+          <div class="jame-example">
+            <span class="jame-example__title">مثال حل‌شده</span>
+            روی برچسب یک بسته بیسکویت نوشته شده «انرژی: ۵۰۰ کیلوکالری در هر بسته». این بسته چند کیلوژول انرژی دارد؟
+            <br>
+            <bdi dir="ltr">500 × 4.184 = 2092 kJ</bdi> — یعنی نزدیک به یک‌چهارم نیاز روزانهٔ یک نوجوان.
+          </div>
+
+          <div class="jame-chips">
+            <span class="jame-chip">دستگاه و محیط</span>
+            <span class="jame-chip">انرژی درونی U</span>
+            <span class="jame-chip">دما ~ میانگین انرژی جنبشی</span>
+            <span class="jame-chip">گرما = انتقال انرژی</span>
+            <span class="jame-chip jame-chip--lime">۱ kcal = ۴٫۱۸۴ kJ</span>
+          </div>
+        </section>
+
+        <!-- ===== ۲. ظرفیت گرمایی ===== -->
+        <section class="jame-section jame-reveal" id="jame-3" data-jame-section data-title="۲-۱ ظرفیت گرمایی">
+          <div class="jame-section__head">
+            <span class="jame-section__num" aria-hidden="true">۲</span>
+            <div>
+              <p class="jame-section__kicker">درس ۲-۱ · اندازه‌گیری گرما</p>
+              <h2 class="jame-section__title">ظرفیت گرمایی، گرمای ویژه و رابطهٔ طلایی q = m·c·ΔT</h2>
+              <p class="jame-section__lead">
+                اگر بخواهیم بدانیم برای گرم‌کردن یک نمونه چقدر انرژی لازم است، سه چیز تعیین‌کننده‌اند:
+                جرم نمونه، جنس مادّه و مقدار گرم‌شدن. همین سه، فرمول اصلی این فصل را می‌سازند.
+              </p>
+            </div>
+          </div>
+
+          <h3>۱) گرمای ویژه چیست؟</h3>
+          <p>
+            <strong>گرمای ویژه</strong> (با نماد c) مقدار گرمایی است که دمای یک گرم از مادّه را
+            یک درجهٔ سلسیوس بالا می‌برد. یکای آن <bdi dir="ltr">J/(g·°C)</bdi> است.
+            آب گرمای ویژهٔ بسیار بزرگی دارد (۴٫۱۸)؛ به همین دلیل آب دریاچه‌ها دیر گرم و دیر سرد می‌شوند
+            و بدن ما هم با عرق‌کردن می‌تواند خوب خنک شود.
+          </p>
+
+          <h3>۲) ظرفیت گرمایی چیست؟</h3>
+          <p>
+            اگر گرمای ویژه را در جرم ضرب کنیم، به <strong>ظرفیت گرمایی</strong> می‌رسیم:
+            مقدار گرمایی که دمای <em>کل نمونه</em> را یک درجه بالا می‌برد.
+          </p>
+          <div class="jame-formula">
+            <span class="jame-formula__main">C = m · c</span>
+            <span class="jame-formula__hint">یکای ظرفیت گرمایی: ژول بر درجهٔ سلسیوس (J/°C)</span>
+          </div>
+
+          <h3>۳) رابطهٔ اصلی</h3>
+          <div class="jame-formula">
+            <span class="jame-formula__main">q = m · c · ΔT</span>
+            <span class="jame-formula__hint">q گرما (ژول) · m جرم (گرم) · c گرمای ویژه · ΔT تغییر دما (درجه)</span>
+          </div>
+          <p>
+            اگر جسم گرما بگیرد، ΔT مثبت است و q مثبت؛ اگر گرما بدهد، ΔT منفی است و q منفی.
+            در مسئله‌های تعادلی، گرمای داده‌شده از جسم گرم با گرمای گرفته‌شده توسط جسم سرد برابر است:
+            <bdi dir="ltr">q<sub>گرم</sub> = −q<sub>سرد</sub></bdi>.
+          </p>
+
+          <div class="jame-table-wrap">
+            <table class="jame-table">
+              <caption>گرمای ویژهٔ چند مادّه (در فشار ثابت، تقریبی)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">مادّه</th>
+                  <th scope="col">c (J/g·°C)</th>
+                  <th scope="col">نکته</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>آب مایع</td><td dir="ltr">4.18</td><td>بالاترین در میان مواد روزمره</td></tr>
+                <tr><td>اتانول</td><td dir="ltr">2.44</td><td>الکل، گرمای ویژهٔ متوسط</td></tr>
+                <tr><td>روغن زیتون</td><td dir="ltr">1.97</td><td>در آشپزی دیر داغ می‌شود</td></tr>
+                <tr><td>آلومینیم</td><td dir="ltr">0.90</td><td>قابلمهٔ آلومینیمی زود گرم می‌شود</td></tr>
+                <tr><td>شیشه</td><td dir="ltr">0.84</td><td>—</td></tr>
+                <tr><td>آهن</td><td dir="ltr">0.45</td><td>ماهیتابهٔ چدنی</td></tr>
+                <tr><td>مس</td><td dir="ltr">0.385</td><td>رسانای خوب گرما</td></tr>
+                <tr><td>سرب</td><td dir="ltr">0.13</td><td>کم‌ترین در این جدول</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- آزمایشگاه ۱ -->
+          <div class="jame-lab" data-lab="calorimetry">
+            <div class="jame-lab__head">
+              <h3 class="jame-lab__title">آزمایشگاه گرماسنج</h3>
+              <span class="jame-lab__badge">تعاملی</span>
+            </div>
+            <div class="jame-lab__body">
+              <div class="jame-lab__controls">
+                <label class="jame-control">
+                  <span class="jame-control__row">
+                    <span>جرم نمونه</span>
+                    <span class="jame-control__value" data-out="mass">۲۰۰ گرم</span>
+                  </span>
+                  <input class="jame-range" type="range" min="20" max="800" step="10" value="200" data-in="mass" aria-label="جرم نمونه به گرم">
+                </label>
+
+                <div class="jame-control">
+                  <span class="jame-control__row"><span>جنس مادّه</span></span>
+                  <select class="jame-select" data-in="material" aria-label="جنس مادّه">
+                    <option value="4.18" data-name="آب" selected>آب — c = ۴٫۱۸</option>
+                    <option value="2.44" data-name="اتانول">اتانول — c = ۲٫۴۴</option>
+                    <option value="1.97" data-name="روغن">روغن — c = ۱٫۹۷</option>
+                    <option value="0.90" data-name="آلومینیم">آلومینیم — c = ۰٫۹۰</option>
+                    <option value="0.45" data-name="آهن">آهن — c = ۰٫۴۵</option>
+                    <option value="0.385" data-name="مس">مس — c = ۰٫۳۸۵</option>
+                  </select>
+                </div>
+
+                <label class="jame-control">
+                  <span class="jame-control__row">
+                    <span>افزایش دما (ΔT)</span>
+                    <span class="jame-control__value" data-out="dt">۳۰ °C</span>
+                  </span>
+                  <input class="jame-range" type="range" min="1" max="90" step="1" value="30" data-in="dt" aria-label="افزایش دما">
+                </label>
+
+                <div class="jame-segmented" role="group" aria-label="مقایسه">
+                  <button type="button" class="jame-seg" data-cal-compare="water" aria-pressed="true">مقایسه با آب</button>
+                  <button type="button" class="jame-seg" data-cal-compare="iron" aria-pressed="false">مقایسه با آهن</button>
+                </div>
+              </div>
+
+              <div class="jame-readout">
+                <div class="jame-thermo">
+                  <div class="jame-thermo__tube" aria-hidden="true">
+                    <div class="jame-thermo__fill" data-out="thermo"></div>
+                  </div>
+                  <div class="jame-thermo__scale" aria-hidden="true">
+                    <span>۹۰°</span><span>۶۰°</span><span>۳۰°</span><span>۰°</span>
+                  </div>
+                </div>
+
+                <div class="jame-kpis">
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="q">—</span>
+                    <span class="jame-kpi__label">گرمای لازم (J)</span>
+                  </div>
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="qkj">—</span>
+                    <span class="jame-kpi__label">کیلوژول</span>
+                  </div>
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="cap">—</span>
+                    <span class="jame-kpi__label">ظرفیت گرمایی (J/°C)</span>
+                  </div>
+                </div>
+
+                <div class="jame-bars" data-out="compare"></div>
+                <p class="jame-figure__caption" data-out="note"></p>
+              </div>
+            </div>
+            <p class="jame-lab__foot">
+              اسلایدر را حرکت دهید: با دو برابر شدن جرم یا ΔT، گرمای لازم هم دو برابر می‌شود؛
+              ولی اگر مادّه را از آب به آهن عوض کنید، برای همان ΔT گرمای بسیار کمتری لازم است.
+            </p>
+          </div>
+
+          <div class="jame-example">
+            <span class="jame-example__title">مثال حل‌شده ۱</span>
+            چقدر گرما لازم است تا دمای ۲۵۰ گرم آب از ۲۰ به ۷۰ درجه برسد؟
+            <br>
+            <bdi dir="ltr">q = 250 × 4.18 × 50 = 52 250 J = 52.25 kJ</bdi>
+          </div>
+          <div class="jame-example">
+            <span class="jame-example__title">مثال حل‌شده ۲ (تعادل گرمایی)</span>
+            ۱۰۰ گرم قطعهٔ آهن ۹۰ درجه را در ۲۰۰ گرم آب ۲۰ درجه می‌اندازیم. اگر گرمای تلف‌شده نداشته باشیم،
+            دمای نهایی بین ۲۰ و ۹۰ درجه و نزدیک‌تر به دمای آب است، چون ظرفیت گرمایی آب
+            (۲۰۰ × ۴٫۱۸ = ۸۳۶ J/°C) از آهن (۱۰۰ × ۰٫۴۵ = ۴۵ J/°C) حدود ۱۸ برابر بیشتر است.
+          </div>
+
+          <div class="jame-note">
+            <span class="jame-note__title">نکتهٔ محاسباتی</span>
+            همیشه یکاها را هم‌خانواده کنید: جرم به گرم، دما به سلسیوس (ΔT در سلسیوس و کلوین یکسان است).
+            اگر جرم را کیلوگرم بدهید، باید c را هم بر کیلوگرم بگیرید (۴۱۸۰ برای آب).
+          </div>
+        </section>
+
+        <!-- ===== ۳. گرماده/گرماگیر ===== -->
+        <section class="jame-section jame-reveal" id="jame-4" data-jame-section data-title="۲-۲ گرماده و گرماگیر">
+          <div class="jame-section__head">
+            <span class="jame-section__num" aria-hidden="true">۳</span>
+            <div>
+              <p class="jame-section__kicker">درس ۲-۲ · جاری شدن انرژی گرمایی</p>
+              <h2 class="jame-section__title">واکنش گرماده و گرماگیر: انرژی کجا می‌رود؟</h2>
+              <p class="jame-section__lead">
+                وقتی گاز طبیعی می‌سوزد، دست شما گرم می‌شود؛ وقتی بستهٔ کمپرس سرد، خودش سرد می‌شود.
+                در هر دو، انرژی جابه‌جا شده است — فقط جهت جابه‌جایی متفاوت است.
+              </p>
+            </div>
+          </div>
+
+          <h3>۱) واکنش گرماده (exothermic)</h3>
+          <p>
+            واکنشی که <strong>گرما آزاد</strong> می‌کند و دمای محیط را بالا می‌برد. در این حالت
+            انرژی درونی فرآورده‌ها از واکنش‌دهنده‌ها کمتر است و انرژی مازاد به محیط می‌رود.
+            برای چنین واکنشی <bdi dir="ltr">ΔH &lt; 0</bdi> است.
+            نمونه‌ها: سوختن متان، واکنش سدیم با آب، خنثی‌شدن اسید و باز، تنفس سلولی.
+          </p>
+
+          <h3>۲) واکنش گرماگیر (endothermic)</h3>
+          <p>
+            واکنشی که برای پیش‌رفتن، <strong>گرما از محیط می‌گیرد</strong>؛ در نتیجه محیط سرد می‌شود.
+            انرژی درونی فرآورده‌ها بیشتر از واکنش‌دهنده‌هاست و <bdi dir="ltr">ΔH &gt; 0</bdi>.
+            نمونه‌ها: ذوب یخ، تبخیر آب، حل‌شدن آمونیم نیترات در آب (کمپرس سرد)، فتوسنتز.
+          </p>
+
+          <h3>۳) آنتالپی چیست؟</h3>
+          <p>
+            در فشار ثابت (همان شرایط بیشتر آزمایش‌ها) گرمای مبادله‌شده را با کمیتی به نام
+            <strong>آنتالپی</strong> نشان می‌دهیم:
+          </p>
+          <div class="jame-formula">
+            <span class="jame-formula__main">H = U + PV</span>
+            <span class="jame-formula__hint">U انرژی درونی، P فشار، V حجم · در فشار ثابت: ΔH = q</span>
+          </div>
+          <p>
+            خودِ H را نمی‌توان اندازه گرفت، ولی <strong>تغییر</strong> آن را می‌توان:
+            <bdi dir="ltr">ΔH = H<sub>فرآورده</sub> − H<sub>واکنش‌دهنده</sub></bdi>.
+            به همین دلیل در همهٔ جدول‌ها و محاسبه‌ها با ΔH سروکار داریم، نه H.
+          </p>
+
+          <div class="jame-table-wrap">
+            <table class="jame-table">
+              <caption>مقایسهٔ دو نوع واکنش</caption>
+              <thead>
+                <tr><th scope="col">ویژگی</th><th scope="col">گرماده</th><th scope="col">گرماگیر</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>نشانهٔ ΔH</td><td dir="ltr">ΔH &lt; 0 (منفی)</td><td dir="ltr">ΔH &gt; 0 (مثبت)</td></tr>
+                <tr><td>دمای محیط</td><td>بالا می‌رود</td><td>پایین می‌آید</td></tr>
+                <tr><td>انرژی فرآورده‌ها</td><td>کمتر از واکنش‌دهنده‌ها</td><td>بیشتر از واکنش‌دهنده‌ها</td></tr>
+                <tr><td>نمونه</td><td>سوختن گازوئیل</td><td>ذوب یخ</td></tr>
+                <tr><td>در نمودار انرژی</td><td>سطح فرآورده پایین‌تر</td><td>سطح فرآورده بالاتر</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- آزمایشگاه ۲ -->
+          <div class="jame-lab" data-lab="energy">
+            <div class="jame-lab__head">
+              <h3 class="jame-lab__title">آزمایشگاه نمودار سطح انرژی</h3>
+              <span class="jame-lab__badge">تعاملی</span>
+            </div>
+            <div class="jame-lab__body">
+              <div class="jame-lab__controls">
+                <div class="jame-control">
+                  <span class="jame-control__row"><span>نوع واکنش</span></span>
+                  <div class="jame-segmented" role="group" aria-label="نوع واکنش">
+                    <button type="button" class="jame-seg" data-energy-kind="exo" aria-pressed="true">گرماده</button>
+                    <button type="button" class="jame-seg" data-energy-kind="endo" aria-pressed="false">گرماگیر</button>
+                  </div>
+                </div>
+
+                <label class="jame-control">
+                  <span class="jame-control__row">
+                    <span>اندازهٔ ΔH</span>
+                    <span class="jame-control__value" data-out="dhLabel">−۲۵۰ kJ</span>
+                  </span>
+                  <input class="jame-range" type="range" min="50" max="500" step="10" value="250" data-in="dh" aria-label="اندازهٔ تغییر آنتالپی">
+                </label>
+
+                <label class="jame-control">
+                  <span class="jame-control__row">
+                    <span>مقدار مادّه (mol)</span>
+                    <span class="jame-control__value" data-out="moles">۱ mol</span>
+                  </span>
+                  <input class="jame-range" type="range" min="1" max="5" step="0.5" value="1" data-in="moles" aria-label="مقدار مادّه">
+                </label>
+
+                <p class="jame-figure__caption">
+                  نمودار سمت روبه‌رو با حرکت اسلایدر دوباره رسم می‌شود؛ تفاوت ارتفاع دو سطح، همان ΔH است.
+                </p>
+              </div>
+
+              <div class="jame-readout">
+                <div data-out="diagram" aria-live="polite"></div>
+                <div class="jame-kpis">
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="dhValue">—</span>
+                    <span class="jame-kpi__label">ΔH واکنش</span>
+                  </div>
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="qTotal">—</span>
+                    <span class="jame-kpi__label">گرمای کل برای این مقدار</span>
+                  </div>
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="verdict">—</span>
+                    <span class="jame-kpi__label">نوع</span>
+                  </div>
+                </div>
+                <p class="jame-figure__caption" data-out="energyNote"></p>
+              </div>
+            </div>
+            <p class="jame-lab__foot">
+              توجه کنید وقتی مقدار مادّه دو برابر شود، ΔH هر مول ثابت می‌ماند ولی گرمای کل دو برابر می‌شود؛
+              ΔH کمیتی «مولِ واکنش» است، نه «مولِ مادّه».
+            </p>
+          </div>
+
+          <div class="jame-note">
+            <span class="jame-note__title">چرا واکنش گرماده خودبه‌خودی است؟</span>
+            آزادشدن گرما تنها یکی از دو عامل تعیین‌کنندهٔ خودبه‌خودی است؛ عامل دوم «بی‌نظمی» (آنتروپی) است
+            که در پایهٔ دوازدهم کامل می‌شود. در این فصل فقط عامل انرژی را بررسی می‌کنیم.
+          </div>
+        </section>
+
+        <!-- ===== ۴. آنتالپی پیوند ===== -->
+        <section class="jame-section jame-reveal" id="jame-5" data-jame-section data-title="۲-۳ آنتالپی پیوند">
+          <div class="jame-section__head">
+            <span class="jame-section__num" aria-hidden="true">۴</span>
+            <div>
+              <p class="jame-section__kicker">درس ۲-۳ · آنتالپی پیوند</p>
+              <h2 class="jame-section__title">واکنش شیمیایی، شکستن و ساختن پیوند</h2>
+              <p class="jame-section__lead">
+                هر واکنش دو نیمه دارد: پیوندهای واکنش‌دهنده‌ها می‌شکند (انرژی می‌گیرد) و پیوندهای
+                فرآورده‌ها ساخته می‌شود (انرژی می‌دهد). ترازوی این دو، علامت ΔH را تعیین می‌کند.
+              </p>
+            </div>
+          </div>
+
+          <h3>۱) آنتالپی پیوند</h3>
+          <p>
+            <strong>آنتالپی پیوند</strong> مقدار انرژی لازم برای شکستن یک مول از آن پیوند در حالت گازی است.
+            همیشه مثبت است، چون شکستن پیوند انرژی می‌خواهد. ساختن پیوند همان مقدار انرژی آزاد می‌کند.
+          </p>
+          <div class="jame-formula">
+            <span class="jame-formula__main">ΔH = Σ(انرژی پیوندهای شکسته‌شده) − Σ(انرژی پیوندهای ساخته‌شده)</span>
+            <span class="jame-formula__hint">اگر پیوندهای ساخته‌شده قوی‌تر باشند، ΔH منفی (گرماده) می‌شود.</span>
+          </div>
+
+          <div class="jame-table-wrap">
+            <table class="jame-table">
+              <caption>میانگین آنتالپی چند پیوند (kJ/mol)</caption>
+              <thead>
+                <tr><th scope="col">پیوند</th><th scope="col">انرژی</th><th scope="col">پیوند</th><th scope="col">انرژی</th></tr>
+              </thead>
+              <tbody>
+                <tr><td dir="ltr">H–H</td><td dir="ltr">436</td><td dir="ltr">O=O</td><td dir="ltr">498</td></tr>
+                <tr><td dir="ltr">Cl–Cl</td><td dir="ltr">243</td><td dir="ltr">C=O</td><td dir="ltr">799</td></tr>
+                <tr><td dir="ltr">H–Cl</td><td dir="ltr">431</td><td dir="ltr">O–H</td><td dir="ltr">463</td></tr>
+                <tr><td dir="ltr">C–H</td><td dir="ltr">413</td><td dir="ltr">N≡N</td><td dir="ltr">941</td></tr>
+                <tr><td dir="ltr">C–C</td><td dir="ltr">348</td><td dir="ltr">N–H</td><td dir="ltr">391</td></tr>
+                <tr><td dir="ltr">C=C</td><td dir="ltr">614</td><td dir="ltr">C≡C</td><td dir="ltr">839</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- آزمایشگاه ۳ -->
+          <div class="jame-lab" data-lab="bonds">
+            <div class="jame-lab__head">
+              <h3 class="jame-lab__title">آزمایشگاه شکستن و ساختن پیوند</h3>
+              <span class="jame-lab__badge">تعاملی</span>
+            </div>
+            <div class="jame-lab__body">
+              <div class="jame-lab__controls">
+                <div class="jame-control">
+                  <span class="jame-control__row"><span>واکنش را انتخاب کنید</span></span>
+                  <select class="jame-select" data-in="reaction" aria-label="انتخاب واکنش">
+                    <option value="hcl" selected>H₂ + Cl₂ → ۲ HCl</option>
+                    <option value="ammonia">N₂ + ۳H₂ → ۲ NH₃</option>
+                    <option value="water">۲H₂ + O₂ → ۲ H₂O</option>
+                    <option value="methane">CH₄ + ۲O₂ → CO₂ + ۲H₂O</option>
+                  </select>
+                </div>
+
+                <div class="jame-kpis">
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="broken">—</span>
+                    <span class="jame-kpi__label">جمع انرژی شکستن</span>
+                  </div>
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="formed">—</span>
+                    <span class="jame-kpi__label">جمع انرژی ساختن</span>
+                  </div>
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="dh">—</span>
+                    <span class="jame-kpi__label">ΔH واکنش</span>
+                  </div>
+                </div>
+
+                <p class="jame-figure__caption" data-out="bondNote"></p>
+              </div>
+
+              <div class="jame-readout">
+                <div data-out="bondDiagram" aria-live="polite"></div>
+                <div class="jame-bars" data-out="bondBars"></div>
+              </div>
+            </div>
+            <p class="jame-lab__foot">
+              این محاسبه با «میانگین» آنتالپی پیوند انجام می‌شود، بنابراین با مقدار واقعی آزمایشگاهی
+              چند کیلوژول اختلاف دارد؛ در آزمون هم همین روش خواسته می‌شود.
+            </p>
+          </div>
+
+          <div class="jame-example">
+            <span class="jame-example__title">مثال حل‌شده</span>
+            برای <bdi dir="ltr">H₂ + Cl₂ → ۲ HCl</bdi>:
+            شکستن: ۴۳۶ + ۲۴۳ = ۶۷۹ کیلوژول · ساختن: ۲ × ۴۳۱ = ۸۶۲ کیلوژول
+            <br>
+            <bdi dir="ltr">ΔH = 679 − 862 = −183 kJ</bdi> → واکنش گرماده است.
+          </div>
+        </section>
+
+        <!-- ===== ۵. گروه‌های عاملی و سوختن ===== -->
+        <section class="jame-section jame-reveal" id="jame-6" data-jame-section data-title="۲-۳ گروه‌های عاملی و سوختن">
+          <div class="jame-section__head">
+            <span class="jame-section__num" aria-hidden="true">۵</span>
+            <div>
+              <p class="jame-section__kicker">درس ۲-۳ · بخش دوم</p>
+              <h2 class="jame-section__title">گروه‌های عاملی اکسیژن‌دار و آنتالپی سوختن</h2>
+              <p class="jame-section__lead">
+                مولکول‌های آلی را می‌توان با «گروه عاملی» شناخت: بخشی که رفتار شیمیایی مولکول را تعیین می‌کند.
+                سه گروه اکسیژن‌دار مهم — هیدروکسیل، کربونیل و کربوکسیل — سهم بزرگی در شیمی غذا دارند.
+              </p>
+            </div>
+          </div>
+
+          <h3>۱) سه گروه اکسیژن‌دار اصلی</h3>
+          <div class="jame-cards">
+            <div class="jame-card">
+              <h3 class="jame-card__title">هیدروکسیل —OH (الکل)</h3>
+              <p class="jame-card__text">
+                متانول <bdi dir="ltr">CH₃OH</bdi> و اتانول <bdi dir="ltr">C₂H₅OH</bdi>. اتانول در نوشیدنی‌های
+                تخمیری و به‌عنوان سوخت زیستی کاربرد دارد؛ متانول بسیار سمی است.
+              </p>
+            </div>
+            <div class="jame-card">
+              <h3 class="jame-card__title">کربونیل C=O (آلدهید/کتون)</h3>
+              <p class="jame-card__text">
+                در آلدهید کربونیل به لبهٔ زنجیر چسبیده (فرمالدهید <bdi dir="ltr">HCHO</bdi>) و در کتون
+                میان زنجیر است (استون <bdi dir="ltr">CH₃COCH₃</bdi>).
+              </p>
+            </div>
+            <div class="jame-card">
+              <h3 class="jame-card__title">کربوکسیل —COOH (اسید)</h3>
+              <p class="jame-card__text">
+                اسید استیک <bdi dir="ltr">CH₃COOH</bdi> در سرکه؛ اسیدهای چرب و اسید آمینه‌ها هم
+                همین گروه را دارند. این گروه هم‌زمان هیدروکسیل و کربونیل دارد.
+              </p>
+            </div>
+          </div>
+
+          <div class="jame-table-wrap">
+            <table class="jame-table">
+              <caption>گروه‌های عاملی اکسیژن‌دار و نمونه‌های خانگی</caption>
+              <thead>
+                <tr><th scope="col">گروه</th><th scope="col">فرمول</th><th scope="col">خانواده</th><th scope="col">نمونه و کاربرد</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>هیدروکسیل</td><td dir="ltr">–OH</td><td>الکل</td><td>اتانول — ضدعفونی‌کننده و سوخت</td></tr>
+                <tr><td>کربونیل</td><td dir="ltr">C=O</td><td>آلدهید / کتون</td><td>استون — پاک‌کنندهٔ لاک</td></tr>
+                <tr><td>کربوکسیل</td><td dir="ltr">–COOH</td><td>اسید کربوکسیلیک</td><td>اسید استیک — سرکه</td></tr>
+                <tr><td>استر</td><td dir="ltr">–COO–</td><td>استر</td><td>بو و طعم میوه‌ها؛ در فصل ۳ کامل می‌شود</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>۲) آنتالپی سوختن</h3>
+          <p>
+            <strong>آنتالپی سوختن</strong> گرمای آزادشده هنگام سوختن کامل یک مول مادّه در اکسیژن است.
+            برای همهٔ سوخت‌های آلی منفی است، چون پیوندهای قوی <bdi dir="ltr">C=O</bdi> و <bdi dir="ltr">O–H</bdi>
+            در فرآورده‌ها ساخته می‌شوند و انرژی بیشتری از شکستن پیوندها آزاد می‌شود.
+          </p>
+
+          <!-- آزمایشگاه ۴ -->
+          <div class="jame-lab" data-lab="fuel">
+            <div class="jame-lab__head">
+              <h3 class="jame-lab__title">آزمایشگاه سوخت‌ها: کدام سوخت پرانرژی‌تر است؟</h3>
+              <span class="jame-lab__badge">تعاملی</span>
+            </div>
+            <div class="jame-lab__body">
+              <div class="jame-lab__controls">
+                <div class="jame-control">
+                  <span class="jame-control__row"><span>یکای مقایسه</span></span>
+                  <div class="jame-segmented" role="group" aria-label="یکای مقایسه">
+                    <button type="button" class="jame-seg" data-fuel-unit="mol" aria-pressed="true">به مول</button>
+                    <button type="button" class="jame-seg" data-fuel-unit="gram" aria-pressed="false">به گرم</button>
+                  </div>
+                </div>
+
+                <label class="jame-control">
+                  <span class="jame-control__row">
+                    <span>جرم سوخت</span>
+                    <span class="jame-control__value" data-out="fuelMass">۱۰ گرم</span>
+                  </span>
+                  <input class="jame-range" type="range" min="1" max="500" step="1" value="10" data-in="fuelMass" aria-label="جرم سوخت">
+                </label>
+
+                <label class="jame-control">
+                  <span class="jame-control__row"><span>سوخت</span></span>
+                  <select class="jame-select" data-in="fuel" aria-label="انتخاب سوخت">
+                    <option value="hydrogen" selected>هیدروژن H₂</option>
+                    <option value="methane">متان CH₄</option>
+                    <option value="methanol">متانول CH₃OH</option>
+                    <option value="ethanol">اتانول C₂H₅OH</option>
+                    <option value="propane">پروپان C₃H₈</option>
+                    <option value="octane">اکتان C₈H₁₈</option>
+                    <option value="glucose">گلوکز C₆H₁₂O₆</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="jame-readout">
+                <div class="jame-kpis">
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="fuelDh">—</span>
+                    <span class="jame-kpi__label">آنتالپی سوختن</span>
+                  </div>
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="fuelPerGram">—</span>
+                    <span class="jame-kpi__label">انرژی هر گرم</span>
+                  </div>
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="fuelTotal">—</span>
+                    <span class="jame-kpi__label">انرژی این جرم</span>
+                  </div>
+                </div>
+                <div class="jame-bars" data-out="fuelBars"></div>
+                <p class="jame-figure__caption" data-out="fuelNote"></p>
+              </div>
+            </div>
+            <p class="jame-lab__foot">
+              هیدروژن به ازای هر گرم بهترین سوخت است، ولی ذخیره و حمل آن سخت است؛ به همین دلیل
+              مقایسهٔ سوخت‌ها همیشه دو ستون دارد: انرژی هر مول و انرژی هر گرم.
+            </p>
+          </div>
+
+          <div class="jame-note">
+            <span class="jame-note__title">چرا اتانول در بنزین استفاده می‌شود؟</span>
+            اتانول اکسیژن دارد، پس سوختنش کامل‌تر است و مونوکسید کربن کمتری تولید می‌کند؛
+            ولی انرژی هر گرمش از بنزین کمتر است، بنابراین مصرف کمی بالا می‌رود.
+          </div>
+        </section>
+
+        <!-- ===== ۶. قانون هس ===== -->
+        <section class="jame-section jame-reveal" id="jame-7" data-jame-section data-title="۲-۴ قانون هس">
+          <div class="jame-section__head">
+            <span class="jame-section__num" aria-hidden="true">۶</span>
+            <div>
+              <p class="jame-section__kicker">درس ۲-۴ · تعیین آنتالپی واکنش</p>
+              <h2 class="jame-section__title">قانون هس: مسیر مهم نیست، مقصد مهم است</h2>
+              <p class="jame-section__lead">
+                بعضی واکنش‌ها را نمی‌توان مستقیم در گرماسنج انجام داد (مثلاً سوختن ناقص کربن به CO).
+                قانون هس راه‌حل می‌دهد: مسیر دیگری انتخاب کنید که ΔH آن را بدانید.
+              </p>
+            </div>
+          </div>
+
+          <h3>۱) چرا ΔH به مسیر بستگی ندارد؟</h3>
+          <p>
+            آنتالپی یک <strong>تابع حالت</strong> است؛ یعنی فقط به حالت آغاز و پایان بستگی دارد،
+            نه به راه رسیدن. پس اگر از A به B از دو مسیر برویم، مجموع ΔH هر دو مسیر یکی است.
+          </p>
+          <div class="jame-formula">
+            <span class="jame-formula__main">ΔH<sub>کل</sub> = ΔH<sub>۱</sub> + ΔH<sub>۲</sub> + …</span>
+            <span class="jame-formula__hint">حتی اگر مسیرها آزمایشگاهی نباشد؛ همین «کتابی» بودنِ ΔH کار ما را راحت می‌کند.</span>
+          </div>
+
+          <!-- آزمایشگاه ۵ -->
+          <div class="jame-lab" data-lab="hess">
+            <div class="jame-lab__head">
+              <h3 class="jame-lab__title">آزمایشگاه قانون هس</h3>
+              <span class="jame-lab__badge">تعاملی</span>
+            </div>
+            <div class="jame-lab__body">
+              <div class="jame-lab__controls">
+                <p class="jame-figure__caption">
+                  هدف: پیدا کردن ΔH واکنش <bdi dir="ltr">C(s) + ½O₂ → CO</bdi>. مسیر مستقیم اندازه‌گیری نشده،
+                  ولی مسیر دو مرحله‌ای معلوم است. دکمه‌ها را بزنید تا جمع‌ها دیده شوند.
+                </p>
+                <div class="jame-segmented" role="group" aria-label="نمایش مسیر">
+                  <button type="button" class="jame-seg" data-hess="direct" aria-pressed="true">مسیر مستقیم</button>
+                  <button type="button" class="jame-seg" data-hess="steps" aria-pressed="false">مسیر دو مرحله‌ای</button>
+                </div>
+                <div class="jame-kpis">
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="hessKnown1">−۳۹۳٫۵</span>
+                    <span class="jame-kpi__label">C + O₂ → CO₂</span>
+                  </div>
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="hessKnown2">−۲۸۳٫۰</span>
+                    <span class="jame-kpi__label">CO + ½O₂ → CO₂</span>
+                  </div>
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="hessResult">؟</span>
+                    <span class="jame-kpi__label">C + ½O₂ → CO</span>
+                  </div>
+                </div>
+                <p class="jame-figure__caption" data-out="hessNote"></p>
+              </div>
+              <div class="jame-readout">
+                <div data-out="hessDiagram" aria-live="polite"></div>
+              </div>
+            </div>
+            <p class="jame-lab__foot">
+              توجه: برای رفتن از CO₂ به CO، مرحلهٔ دوم را باید <em>برعکس</em> کرد؛ پس علامت آن هم عوض می‌شود.
+              همین یک نکته، بیشترین خطای دانش‌آموزها در قانون هس است.
+            </p>
+          </div>
+
+          <h3>۲) آنتالپی استاندارد تشکیل</h3>
+          <p>
+            <strong>ΔH°f</strong> آنتالپی واکنشی است که در آن <strong>یک مول</strong> مادّه از
+            عنصرهای سازنده‌اش در حالت استاندارد ساخته شود. آنتالپی تشکیل هر عنصر در حالت استاندارد
+            صفر است (مثل <bdi dir="ltr">O₂</bdi> و <bdi dir="ltr">C(گرافیت)</bdi>).
+          </p>
+          <div class="jame-formula">
+            <span class="jame-formula__main">ΔH°<sub>واکنش</sub> = ΣΔH°f(فرآورده‌ها) − ΣΔH°f(واکنش‌دهنده‌ها)</span>
+            <span class="jame-formula__hint">ضریب استوکیومتری هر مادّه را در ΔH°f آن ضرب کنید.</span>
+          </div>
+
+          <div class="jame-table-wrap">
+            <table class="jame-table">
+              <caption>آنتالپی استاندارد تشکیل چند مادّه (kJ/mol)</caption>
+              <thead>
+                <tr><th scope="col">مادّه</th><th scope="col">ΔH°f</th><th scope="col">مادّه</th><th scope="col">ΔH°f</th></tr>
+              </thead>
+              <tbody>
+                <tr><td dir="ltr">CH₄(g)</td><td dir="ltr">−74.8</td><td dir="ltr">CO₂(g)</td><td dir="ltr">−393.5</td></tr>
+                <tr><td dir="ltr">H₂O(l)</td><td dir="ltr">−285.8</td><td dir="ltr">H₂O(g)</td><td dir="ltr">−241.8</td></tr>
+                <tr><td dir="ltr">C₂H₅OH(l)</td><td dir="ltr">−277.7</td><td dir="ltr">C₆H₁₂O₆(s)</td><td dir="ltr">−1273</td></tr>
+                <tr><td dir="ltr">CO(g)</td><td dir="ltr">−110.5</td><td dir="ltr">O₂(g)</td><td dir="ltr">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="jame-example">
+            <span class="jame-example__title">مثال حل‌شده — سوختن اتانول</span>
+            <bdi dir="ltr">C₂H₅OH(l) + 3O₂(g) → 2CO₂(g) + 3H₂O(l)</bdi>
+            <br>
+            فرآورده‌ها: <bdi dir="ltr">2(−393.5) + 3(−285.8) = −1644.4</bdi> ·
+            واکنش‌دهنده‌ها: <bdi dir="ltr">(−277.7) + 0 = −277.7</bdi>
+            <br>
+            <bdi dir="ltr">ΔH = −1644.4 − (−277.7) = −1366.7 kJ</bdi> — همان مقدار جدولی ۱۳۶۷− کیلوژول بر مول.
+          </div>
+
+          <div class="jame-warn">
+            <span class="jame-warn__title">دو خطای پرتکرار</span>
+            ۱) عوض‌کردن علامت وقتی معادله را برعکس می‌کنید را فراموش نکنید.
+            ۲) اگر ضریب معادله را در ۲ یا ۳ ضرب کردید، ΔH را هم باید در همان عدد ضرب کنید.
+          </div>
+        </section>
+
+        <!-- ===== ۷. سرعت واکنش ===== -->
+        <section class="jame-section jame-reveal" id="jame-8" data-jame-section data-title="۲-۵ سرعت واکنش">
+          <div class="jame-section__head">
+            <span class="jame-section__num" aria-hidden="true">۷</span>
+            <div>
+              <p class="jame-section__kicker">درس ۲-۵ · سرعت فرایندهای شیمیایی</p>
+              <h2 class="jame-section__title">سرعت واکنش: چرا بعضی واکنش‌ها فوری‌اند و بعضی سال‌ها طول می‌کشند؟</h2>
+              <p class="jame-section__lead">
+                ΔH می‌گوید واکنش چقدر انرژی می‌دهد یا می‌گیرد، ولی نمی‌گوید <em>با چه سرعتی</em>.
+                این دو پرسش جدا هستند: سوختن زغال بسیار گرماده است، اما تا شعله نزنیم شروع نمی‌شود.
+              </p>
+            </div>
+          </div>
+
+          <h3>۱) تعریف سرعت واکنش</h3>
+          <p>
+            سرعت واکنش، تغییر غلظت یک واکنش‌دهنده یا فرآورده در واحد زمان است. یکایش
+            <bdi dir="ltr">mol/(L·s)</bdi> و در نمودار، شیب منحنی غلظت-زمان است. هرچه واکنش پیش می‌رود،
+            واکنش‌دهنده‌ها کم می‌شوند و سرعت معمولاً کاهش می‌یابد.
+          </p>
+
+          <h3>۲) نظریهٔ برخورد</h3>
+          <p>
+            برای اینکه واکنش رخ دهد، ذره‌ها باید <strong>برخورد مؤثر</strong> داشته باشند: انرژی جنبشی
+            کافی برای غلبه بر سد انرژی فعال‌سازی (<bdi dir="ltr">E<sub>a</sub></bdi>) و جهت‌گیری مناسب.
+            بیشتر برخوردها بی‌اثرند؛ فقط کسر کوچکی از آن‌ها واکنش می‌دهد.
+          </p>
+
+          <figure class="jame-figure">
+            <div class="jame-figure__frame">
+              <svg viewBox="0 0 900 320" role="img" aria-label="نمودار انرژی با سد انرژی فعال‌سازی و اثر کاتالیزگر" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="jea-g" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#ff2d78"></stop>
+                    <stop offset="60%" stop-color="#a855f7"></stop>
+                    <stop offset="100%" stop-color="#46e5d5"></stop>
+                  </linearGradient>
+                </defs>
+                <rect width="900" height="320" fill="#0d0318"></rect>
+                <g font-family="Vazirmatn, Tahoma, sans-serif">
+                  <line x1="90" y1="270" x2="830" y2="270" stroke="#4b3564" stroke-width="2"></line>
+                  <line x1="90" y1="270" x2="90" y2="40" stroke="#4b3564" stroke-width="2"></line>
+                  <text x="70" y="46" fill="#a893c6" font-size="12" text-anchor="end">انرژی</text>
+                  <text x="820" y="296" fill="#a893c6" font-size="12" text-anchor="end">پیشرفت واکنش</text>
+
+                  <path d="M120 210 H 300 Q 380 210 420 120 Q 460 60 500 120 Q 540 210 620 220 H 800"
+                        fill="none" stroke="url(#jea-g)" stroke-width="5" stroke-linecap="round"></path>
+                  <path d="M120 210 H 300 Q 390 210 430 150 Q 470 110 510 150 Q 550 210 640 220 H 800"
+                        fill="none" stroke="#d7ff4a" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round"></path>
+
+                  <line x1="420" y1="120" x2="420" y2="270" stroke="#ff2d78" stroke-width="2" stroke-dasharray="6 5"></line>
+                  <text x="430" y="112" fill="#ffd9e6" font-size="13">Ea (بدون کاتالیزگر)</text>
+                  <text x="440" y="146" fill="#eaffb0" font-size="13">Ea با کاتالیزگر</text>
+
+                  <line x1="120" y1="210" x2="800" y2="210" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.6"></line>
+                  <text x="800" y="204" fill="#d9c8ee" font-size="12" text-anchor="end">سطح واکنش‌دهنده‌ها</text>
+                  <text x="800" y="242" fill="#d9c8ee" font-size="12" text-anchor="end">سطح فرآورده‌ها (پایین‌تر = گرماده)</text>
+                  <text x="460" y="42" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">کاتالیزگر سد را کوتاه می‌کند، ولی ΔH را تغییر نمی‌دهد</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="jame-figure__caption">
+              خط بنفش مسیر بدون کاتالیزگر و خط چین لیمویی مسیر با کاتالیزگر است. سطح آغاز و پایان یکی است،
+              پس ΔH ثابت می‌ماند؛ فقط سد انرژی فعال‌سازی پایین‌تر می‌آید و واکنش سریع‌تر می‌شود.
+            </figcaption>
+          </figure>
+
+          <!-- آزمایشگاه ۶ -->
+          <div class="jame-lab" data-lab="kinetics">
+            <div class="jame-lab__head">
+              <h3 class="jame-lab__title">آزمایشگاه برخورد ذره‌ها</h3>
+              <span class="jame-lab__badge">شبیه‌سازی زنده</span>
+            </div>
+            <div class="jame-lab__body">
+              <div class="jame-lab__controls">
+                <label class="jame-control">
+                  <span class="jame-control__row">
+                    <span>دما</span>
+                    <span class="jame-control__value" data-out="temp">۲۵ °C</span>
+                  </span>
+                  <input class="jame-range" type="range" min="0" max="100" step="1" value="25" data-in="temp" aria-label="دما">
+                </label>
+
+                <label class="jame-control">
+                  <span class="jame-control__row">
+                    <span>غلظت</span>
+                    <span class="jame-control__value" data-out="conc">۴۰ ذره</span>
+                  </span>
+                  <input class="jame-range" type="range" min="10" max="120" step="5" value="40" data-in="conc" aria-label="غلظت">
+                </label>
+
+                <label class="jame-control">
+                  <span class="jame-control__row">
+                    <span>سطح تماس</span>
+                    <span class="jame-control__value" data-out="surface">پودر</span>
+                  </span>
+                  <input class="jame-range" type="range" min="1" max="3" step="1" value="3" data-in="surface" aria-label="سطح تماس">
+                </label>
+
+                <div class="jame-control">
+                  <span class="jame-control__row"><span>کاتالیزگر</span></span>
+                  <div class="jame-segmented" role="group" aria-label="کاتالیزگر">
+                    <button type="button" class="jame-seg" data-cat="off" aria-pressed="true">بدون کاتالیزگر</button>
+                    <button type="button" class="jame-seg" data-cat="on" aria-pressed="false">با کاتالیزگر</button>
+                  </div>
+                </div>
+
+                <div class="jame-kpis">
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="rate">—</span>
+                    <span class="jame-kpi__label">سرعت نسبی</span>
+                  </div>
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="collisions">—</span>
+                    <span class="jame-kpi__label">برخورد مؤثر / ثانیه</span>
+                  </div>
+                </div>
+
+                <p class="jame-figure__caption">
+                  دما را بالا ببرید تا ذره‌ها تندتر حرکت کنند؛ غلظت را زیاد کنید تا برخورد بیشتر شود؛
+                  کاتالیزگر آستانهٔ واکنش را پایین می‌آورد.
+                </p>
+              </div>
+
+              <div class="jame-readout">
+                <canvas class="jame-canvas" width="640" height="380" data-out="arena" aria-label="شبیه‌سازی برخورد ذره‌ها"></canvas>
+                <div class="jame-meter" aria-hidden="true"><div class="jame-meter__fill" data-out="rateBar"></div></div>
+                <p class="jame-figure__caption" data-out="kinNote"></p>
+              </div>
+            </div>
+            <p class="jame-lab__foot">
+              این شبیه‌سازی، مدل ساده‌ای از نظریهٔ برخورد است: ذره‌های آبی واکنش‌دهنده و ذره‌های صورتی فرآورده‌اند؛
+              وقتی دو ذرهٔ آبی با انرژی کافی به هم برسند، به فرآورده تبدیل می‌شوند.
+            </p>
+          </div>
+
+          <h3>۳) عوامل مؤثر بر سرعت</h3>
+          <div class="jame-table-wrap">
+            <table class="jame-table">
+              <caption>اثر هر عامل و دلیل ذره‌ای آن</caption>
+              <thead>
+                <tr><th scope="col">عامل</th><th scope="col">اثر</th><th scope="col">دلیل</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>افزایش غلظت</td><td>سرعت بیشتر</td><td>برخورد بیشتر در واحد حجم</td></tr>
+                <tr><td>افزایش دما</td><td>سرعت بسیار بیشتر</td><td>کسر بیشتری از ذره‌ها انرژی ≥ Ea دارند</td></tr>
+                <tr><td>افزایش سطح تماس</td><td>سرعت بیشتر</td><td>سطح در دسترس برای برخورد زیاد می‌شود</td></tr>
+                <tr><td>کاتالیزگر</td><td>سرعت بیشتر</td><td>مسیر با Ea کمتر؛ ΔH ثابت</td></tr>
+                <tr><td>افزایش فشار (گازها)</td><td>سرعت بیشتر</td><td>مثل افزایش غلظت</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>۴) آنزیم‌ها؛ کاتالیزگرهای زنده</h3>
+          <p>
+            <strong>آنزیم</strong> پروتئینی است که واکنش‌های زیستی را هزاران برابر سریع‌تر می‌کند.
+            آمیلاز نشاسته را می‌شکند، لیپاز چربی‌ها را، و لاکتاز قند شیر را. آنزیم‌ها بسیار
+            «گزینشی» عمل می‌کنند: هر آنزیم تقریباً فقط یک واکنش را سرعت می‌دهد.
+            همین آنزیم‌ها دلیل اصلی فاسدشدن غذا و اهمیت نگهداری سرد هستند.
+          </p>
+
+          <div class="jame-note">
+            <span class="jame-note__title">پیوند با آشپزی</span>
+            سیب‌زمینی در آب جوش سریع‌تر می‌پزد اگر قطعه‌قطعه شود (سطح تماس)، و گوشت در یخچال دیرتر
+            فاسد می‌شود (کاهش دما و سرعت واکنش آنزیمی).
+          </div>
+        </section>
+
+        <!-- ===== ۸. غذا و پسماند ===== -->
+        <section class="jame-section jame-reveal" id="jame-9" data-jame-section data-title="۲-۶ غذا، پسماند و ردپا">
+          <div class="jame-section__head">
+            <span class="jame-section__num" aria-hidden="true">۸</span>
+            <div>
+              <p class="jame-section__kicker">درس ۲-۶ · غذا، پسماند و ردپای آن</p>
+              <h2 class="jame-section__title">از برچسب تغذیه‌ای تا ردپای کربنِ بشقاب</h2>
+              <p class="jame-section__lead">
+                همهٔ آن انرژی و آنتالپی که حساب کردیم، یک سرانجام واقعی دارد: انتخاب غذایی ما.
+                در این بخش عددها را به تصمیم تبدیل می‌کنیم.
+              </p>
+            </div>
+          </div>
+
+          <h3>۱) انرژی غذا چگونه اندازه‌گیری می‌شود؟</h3>
+          <p>
+            انرژی مواد غذایی را با سوزاندن نمونه در «بمب کالری‌سنج» اندازه می‌گیرند؛ همان
+            <bdi dir="ltr">q = mcΔT</bdi> که در درس ۲-۱ خواندیم، این بار روی غذا. مقدار تقریبی
+            انرژی هر گرم درشت‌مغذی:
+          </p>
+          <div class="jame-cards">
+            <div class="jame-card">
+              <h3 class="jame-card__title">کربوهیدرات</h3>
+              <p class="jame-card__text">حدود ۱۷ کیلوژول بر گرم (۴ کیلوکالری) — نان، برنج، سیب‌زمینی.</p>
+            </div>
+            <div class="jame-card">
+              <h3 class="jame-card__title">پروتئین</h3>
+              <p class="jame-card__text">حدود ۱۷ کیلوژول بر گرم — گوشت، تخم‌مرغ، حبوبات.</p>
+            </div>
+            <div class="jame-card">
+              <h3 class="jame-card__title">چربی</h3>
+              <p class="jame-card__text">حدود ۳۸ کیلوژول بر گرم — روغن، کره، مغزها؛ پرانرژی‌ترین درشت‌مغذی.</p>
+            </div>
+          </div>
+
+          <!-- آزمایشگاه ۷ -->
+          <div class="jame-lab" data-lab="food">
+            <div class="jame-lab__head">
+              <h3 class="jame-lab__title">آزمایشگاه بشقاب من</h3>
+              <span class="jame-lab__badge">تعاملی</span>
+            </div>
+            <div class="jame-lab__body">
+              <div class="jame-lab__controls">
+                <p class="jame-figure__caption">غذاها را انتخاب کنید تا انرژی وعده و سهم آن از نیاز روزانه دیده شود.</p>
+                <div data-out="foodList"></div>
+              </div>
+              <div class="jame-readout">
+                <div class="jame-kpis">
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="foodKj">—</span>
+                    <span class="jame-kpi__label">انرژی وعده (kJ)</span>
+                  </div>
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="foodKcal">—</span>
+                    <span class="jame-kpi__label">کیلوکالری</span>
+                  </div>
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="foodPct">—</span>
+                    <span class="jame-kpi__label">از نیاز روزانه</span>
+                  </div>
+                </div>
+                <div class="jame-meter" aria-hidden="true"><div class="jame-meter__fill" data-out="foodBar"></div></div>
+                <div class="jame-bars" data-out="foodBars"></div>
+                <p class="jame-figure__caption" data-out="foodNote"></p>
+              </div>
+            </div>
+            <p class="jame-lab__foot">
+              نیاز روزانهٔ یک نوجوان حدود ۸۳۷۰ کیلوژول (۲۰۰۰ کیلوکالری) است؛ عدد دقیق به سن، جنس
+              و فعالیت بستگی دارد. این ارزش‌ها تقریبی و برای تمرین مفهوم‌اند.
+            </p>
+          </div>
+
+          <h3>۲) نگهداری غذا و سرعت واکنش</h3>
+          <p>
+            فاسدشدن غذا مجموعه‌ای از واکنش‌های آنزیمی و میکروبی است. هر روش نگهداری، یکی از
+            عوامل مؤثر بر سرعت را هدف می‌گیرد:
+          </p>
+          <div class="jame-table-wrap">
+            <table class="jame-table">
+              <caption>روش نگهداری و عامل مؤثر بر سرعت</caption>
+              <thead>
+                <tr><th scope="col">روش</th><th scope="col">چه می‌کند؟</th><th scope="col">کدام عامل</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>یخچال و فریزر</td><td>سرعت واکنش و رشد میکروب را کم می‌کند</td><td>دما</td></tr>
+                <tr><td>خشک کردن</td><td>آب در دسترس را حذف می‌کند</td><td>غلظت / فعالیت آب</td></tr>
+                <tr><td>نمک و شکر</td><td>آب میکروب را می‌گیرد</td><td>غلظت</td></tr>
+                <tr><td>کنسرو و پاستوریزه</td><td>میکروب‌ها را از بین می‌برد</td><td>دما (بالا)</td></tr>
+                <tr><td>سرکه و لیمو</td><td>محیط را اسیدی می‌کند</td><td>طبیعت محیط</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>۳) پسماند غذا و ردپای کربن</h3>
+          <p>
+            حدود <strong>یک‌سوم</strong> غذای تولیدشده در جهان هدر می‌رود. غذای دورریخته در محل
+            دفن، متان تولید می‌کند؛ گازی با اثر گرمایشی بسیار بیشتر از کربن‌دی‌اکسید.
+            از سوی دیگر، تولید هر غذا هم انرژی و آب مصرف می‌کند. مجموع این اثرها را با
+            <strong>ردپای کربن</strong> (گرم معادل CO₂) می‌سنجند.
+          </p>
+
+          <!-- آزمایشگاه ۸ -->
+          <div class="jame-lab" data-lab="carbon">
+            <div class="jame-lab__head">
+              <h3 class="jame-lab__title">آزمایشگاه ردپای کربن غذا</h3>
+              <span class="jame-lab__badge">تعاملی</span>
+            </div>
+            <div class="jame-lab__body">
+              <div class="jame-lab__controls">
+                <p class="jame-figure__caption">
+                  هر ستون، گرم معادل CO₂ برای ۱۰۰ گرم از آن غذاست (عددهای تقریبی و میانگین جهانی).
+                  ستون‌ها را لمس کنید تا جزئیات ببینید.
+                </p>
+                <div class="jame-kpis">
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="carbonPick">گوشت گاو</span>
+                    <span class="jame-kpi__label">غذای انتخاب‌شده</span>
+                  </div>
+                  <div class="jame-kpi">
+                    <span class="jame-kpi__value" data-out="carbonValue">—</span>
+                    <span class="jame-kpi__label">گرم CO₂e / ۱۰۰ گرم</span>
+                  </div>
+                </div>
+                <p class="jame-figure__caption" data-out="carbonNote"></p>
+              </div>
+              <div class="jame-readout">
+                <div class="jame-bars" data-out="carbonBars"></div>
+              </div>
+            </div>
+            <p class="jame-lab__foot">
+              جانشینی هوشمندانه ساده است: یک وعدهٔ حبوبات به‌جای گوشت، ردپای کربن آن وعده را
+              چند برابر کم می‌کند؛ درست مثل همان جای‌گذاری که در محاسبهٔ آنتالپی انجام دادیم.
+            </p>
+          </div>
+
+          <div class="jame-note">
+            <span class="jame-note__title">سه تصمیم کوچک با اثر بزرگ</span>
+            ۱) برنامه‌ریزی خرید تا دورریز کمتر شود. ۲) استفاده از باقی‌ماندهٔ غذا به‌جای دورریختن.
+            ۳) جانشین‌کردن بخشی از پروتئین حیوانی با حبوبات در هفته.
+          </div>
+        </section>
+
+        <!-- ===== ۹. جمع‌بندی ===== -->
+        <section class="jame-section jame-reveal" id="jame-10" data-jame-section data-title="جمع‌بندی و برگهٔ فرمول">
+          <div class="jame-section__head">
+            <span class="jame-section__num" aria-hidden="true">۹</span>
+            <div>
+              <p class="jame-section__kicker">جمع‌بندی فصل</p>
+              <h2 class="jame-section__title">برگهٔ فرمول و نقشهٔ ذهنی کل فصل</h2>
+              <p class="jame-section__lead">
+                این بخش برای مرور سریع است؛ اگر همهٔ فرمول‌ها و جدول‌های کلیدی را یک‌جا می‌خواهید،
+                همین‌جاست. با Ctrl+P هم می‌توانید همین برگه را چاپ کنید.
+              </p>
+            </div>
+          </div>
+
+          <div class="jame-cards">
+            <div class="jame-card">
+              <h3 class="jame-card__title">گرما و ظرفیت گرمایی</h3>
+              <p class="jame-card__text">
+                <bdi dir="ltr">q = m·c·ΔT</bdi><br>
+                <bdi dir="ltr">C = m·c</bdi><br>
+                <bdi dir="ltr">q<sub>گرم</sub> = −q<sub>سرد</sub></bdi>
+              </p>
+            </div>
+            <div class="jame-card">
+              <h3 class="jame-card__title">آنتالپی</h3>
+              <p class="jame-card__text">
+                <bdi dir="ltr">ΔH = H<sub>فرآورده</sub> − H<sub>واکنش‌دهنده</sub></bdi><br>
+                گرماده: <bdi dir="ltr">ΔH &lt; 0</bdi> · گرماگیر: <bdi dir="ltr">ΔH &gt; 0</bdi>
+              </p>
+            </div>
+            <div class="jame-card">
+              <h3 class="jame-card__title">پیوند</h3>
+              <p class="jame-card__text">
+                <bdi dir="ltr">ΔH = ΣE(شکسته) − ΣE(ساخته)</bdi>
+              </p>
+            </div>
+            <div class="jame-card">
+              <h3 class="jame-card__title">قانون هس</h3>
+              <p class="jame-card__text">
+                <bdi dir="ltr">ΔH<sub>کل</sub> = ΣΔH<sub>مرحله‌ها</sub></bdi><br>
+                <bdi dir="ltr">ΔH° = ΣΔH°f(فرآورده) − ΣΔH°f(واکنش‌دهنده)</bdi>
+              </p>
+            </div>
+            <div class="jame-card">
+              <h3 class="jame-card__title">سرعت</h3>
+              <p class="jame-card__text">
+                عوامل: غلظت، دما، سطح تماس، کاتالیزگر، فشار.<br>
+                کاتالیزگر: <bdi dir="ltr">E<sub>a</sub></bdi> کم، <bdi dir="ltr">ΔH</bdi> ثابت.
+              </p>
+            </div>
+            <div class="jame-card">
+              <h3 class="jame-card__title">یکاها</h3>
+              <p class="jame-card__text">
+                <bdi dir="ltr">1 kcal = 4.184 kJ</bdi><br>
+                کربوهیدرات و پروتئین: ۱۷ kJ/g · چربی: ۳۸ kJ/g
+              </p>
+            </div>
+          </div>
+
+          <h3>اشتباه‌های رایج در آزمون</h3>
+          <ul>
+            <li><strong>دما با گرما اشتباه می‌شود:</strong> دما شدت است، گرما مقدارِ منتقل‌شده.</li>
+            <li><strong>علامت ΔH جا می‌افتد:</strong> در واکنش گرماده حتماً منفی بنویسید.</li>
+            <li><strong>ΔT منفی و مثبت:</strong> در q = mcΔT اگر دما کاهش یابد، ΔT منفی و q منفی می‌شود.</li>
+            <li><strong>ضریب استوکیومتری در ΔH:</strong> معادلهٔ دو‌برابری، ΔH دو‌برابر.</li>
+            <li><strong>برعکس‌کردن معادله:</strong> علامت ΔH هم باید برعکس شود.</li>
+            <li><strong>کاتالیزگر و ΔH:</strong> کاتالیزگر ΔH را تغییر نمی‌دهد، فقط سرعت را.</li>
+            <li><strong>یکای جرم و c:</strong> گرم با J/(g·°C) و کیلوگرم با J/(kg·°C) جفت شود.</li>
+          </ul>
+
+          <div class="jame-note">
+            <span class="jame-note__title">آزمون سریع ذهنی</span>
+            اگر بتوانید در یک دقیقه بگویید «چرا واکنش گرماده است، چگونه ΔH را با پیوند حساب کنیم و
+            چرا کاتالیزگر ΔH را عوض نمی‌کند»، فصل را فهمیده‌اید.
+          </div>
+        </section>
+
+        <!-- ===== ۱۰. تمرین ===== -->
+        <section class="jame-section jame-reveal" id="jame-11" data-jame-section data-title="تمرین تعاملی">
+          <div class="jame-section__head">
+            <span class="jame-section__num" aria-hidden="true">۱۰</span>
+            <div>
+              <p class="jame-section__kicker">تمرین و آزمون</p>
+              <h2 class="jame-section__title">هشت پرسش برای سنجش فهم فصل</h2>
+              <p class="jame-section__lead">
+                هر پرسش بازخورد فوری دارد؛ پاسخ درست با رنگ لیمویی و پاسخ نادرست با قرمز مشخص می‌شود.
+                این پرسش‌ها «تمرین هم‌خانوادهٔ» کتاب‌اند و متن هیچ آزمون رسمی نیستند.
+              </p>
+            </div>
+          </div>
+
+          <div class="jame-quiz" data-quiz>
+            <div class="jame-q" data-answer="1">
+              <p class="jame-q__text">۱) کدام کمیت «تابع حالت» است و به مسیر واکنش بستگی ندارد؟</p>
+              <div class="jame-q__options">
+                <button type="button" class="jame-opt"><span class="jame-opt__key">الف</span>گرما (q)</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">ب</span>آنتالپی (H)</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">ج</span>کار (w)</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">د</span>هیچ‌کدام</button>
+              </div>
+              <p class="jame-q__feedback" aria-live="polite"></p>
+            </div>
+
+            <div class="jame-q" data-answer="0">
+              <p class="jame-q__text">۲) در یک واکنش گرماده، علامت ΔH چیست و دمای محیط چه می‌شود؟</p>
+              <div class="jame-q__options">
+                <button type="button" class="jame-opt"><span class="jame-opt__key">الف</span>منفی — دمای محیط بالا می‌رود</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">ب</span>مثبت — دمای محیط بالا می‌رود</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">ج</span>منفی — دمای محیط پایین می‌آید</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">د</span>صفر — دما ثابت است</button>
+              </div>
+              <p class="jame-q__feedback" aria-live="polite"></p>
+            </div>
+
+            <div class="jame-q" data-answer="2">
+              <p class="jame-q__text">۳) برای گرم‌کردن ۲۰۰ گرم آب به اندازهٔ ۳۰ درجه چند ژول لازم است؟ (c = ۴٫۱۸)</p>
+              <div class="jame-q__options">
+                <button type="button" class="jame-opt"><span class="jame-opt__key">الف</span>۲۵۰۸ ژول</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">ب</span>۶۰۰۰ ژول</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">ج</span>۲۵۰۸۰ ژول</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">د</span>۱۲۵۴۰ ژول</button>
+              </div>
+              <p class="jame-q__feedback" aria-live="polite"></p>
+            </div>
+
+            <div class="jame-q" data-answer="1">
+              <p class="jame-q__text">۴) اگر مجموع انرژی پیوندهای ساخته‌شده از شکسته‌شده‌ها بیشتر باشد، واکنش…</p>
+              <div class="jame-q__options">
+                <button type="button" class="jame-opt"><span class="jame-opt__key">الف</span>گرماگیر است</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">ب</span>گرماده است</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">ج</span>بدون تغییر انرژی است</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">د</span>قابل تعیین نیست</button>
+              </div>
+              <p class="jame-q__feedback" aria-live="polite"></p>
+            </div>
+
+            <div class="jame-q" data-answer="3">
+              <p class="jame-q__text">۵) قانون هس بر چه مبنایی استوار است؟</p>
+              <div class="jame-q__options">
+                <button type="button" class="jame-opt"><span class="jame-opt__key">الف</span>ثابت بودن دما در همهٔ واکنش‌ها</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">ب</span>وابستگی ΔH به سرعت واکنش</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">ج</span>صفر بودن آنتالپی عنصرها در هر شرایطی</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">د</span>تابع حالت بودن آنتالپی و استقلال ΔH از مسیر</button>
+              </div>
+              <p class="jame-q__feedback" aria-live="polite"></p>
+            </div>
+
+            <div class="jame-q" data-answer="2">
+              <p class="jame-q__text">۶) کاتالیزگر چه کاری می‌کند؟</p>
+              <div class="jame-q__options">
+                <button type="button" class="jame-opt"><span class="jame-opt__key">الف</span>ΔH واکنش را بیشتر می‌کند</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">ب</span>مقدار فرآورده را بیشتر می‌کند</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">ج</span>انرژی فعال‌سازی را کم می‌کند</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">د</span>واکنش را گرماگیر می‌کند</button>
+              </div>
+              <p class="jame-q__feedback" aria-live="polite"></p>
+            </div>
+
+            <div class="jame-q" data-answer="0">
+              <p class="jame-q__text">۷) چرا افزایش دما سرعت واکنش را زیاد می‌کند؟</p>
+              <div class="jame-q__options">
+                <button type="button" class="jame-opt"><span class="jame-opt__key">الف</span>کسر بیشتری از ذره‌ها انرژی کافی برای عبور از Ea دارند</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">ب</span>آنزیم‌ها فعال‌تر می‌شوند</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">ج</span>ΔH واکنش تغییر می‌کند</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">د</span>جرم مولی کم می‌شود</button>
+              </div>
+              <p class="jame-q__feedback" aria-live="polite"></p>
+            </div>
+
+            <div class="jame-q" data-answer="3">
+              <p class="jame-q__text">۸) انرژی ۵۰۰ کیلوکالری چند کیلوژول است؟</p>
+              <div class="jame-q__options">
+                <button type="button" class="jame-opt"><span class="jame-opt__key">الف</span>۱۱۹٫۵ کیلوژول</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">ب</span>۵۰۰ کیلوژول</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">ج</span>۸۳۷۰ کیلوژول</button>
+                <button type="button" class="jame-opt"><span class="jame-opt__key">د</span>۲۰۹۲ کیلوژول</button>
+              </div>
+              <p class="jame-q__feedback" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="jame-quiz__foot">
+            <span class="jame-quiz__score" data-quiz-score>امتیاز: ۰ از ۸</span>
+            <button type="button" class="jame-btn jame-btn--mini jame-btn--ghost" data-quiz-reset>شروع دوباره</button>
+          </div>
+
+          <div class="jame-note">
+            <span class="jame-note__title">بعد از تمرین</span>
+            به کارت «درس‌های مرتبط» پایین صفحه بروید و درس فصل ۱ شیمی را مرور کنید، یا از
+            <a href="../index.html">فهرست اصلی</a> مبحث دیگری انتخاب کنید.
+          </div>
+        </section>
+
+        <div id="related-lessons" class="lesson-section jame-reveal" data-module="related">
+          <h2 class="jame-section__title">درس‌های مرتبط</h2>
+          <div id="related-lessons-list" class="related-list"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>درس جامع شیمی ۲ — فصل ۲ · ۲۰ صفحهٔ کتاب، شش مبحث، هشت آزمایشگاه</span>
+      <a href="../jame.html">همهٔ دروس جامع</a>
+    </div>
+  </footer>
+
+  <dialog id="comfort-dialog" class="comfort-dialog" aria-labelledby="comfort-dialog-title">
+    <div class="comfort-dialog__inner">
+      <div class="comfort-dialog__header">
+        <h2 id="comfort-dialog-title" class="comfort-dialog__title">تنظیمات حالت راحتی</h2>
+        <button type="button" class="btn btn--quiet btn--icon" data-comfort-close aria-label="بستن تنظیمات">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="comfort-dialog__body">
+        <div class="comfort-field">
+          <span class="comfort-field__label">رنگ صفحه</span>
+          <div class="segmented" role="group" aria-label="انتخاب رنگ صفحه">
+            <button type="button" class="segmented__btn" data-setting-theme="light" aria-pressed="true">روشن و گرم</button>
+            <button type="button" class="segmented__btn" data-setting-theme="dark" aria-pressed="false">تاریک و ملایم</button>
+          </div>
+        </div>
+
+        <div class="comfort-field">
+          <span class="comfort-field__label">اندازه متن و فرمول‌ها</span>
+          <div class="segmented segmented--fonts" role="group" aria-label="اندازه متن">
+            <button type="button" class="segmented__btn" data-setting-font="sm" aria-pressed="false">کوچک</button>
+            <button type="button" class="segmented__btn" data-setting-font="md" aria-pressed="true">متوسط</button>
+            <button type="button" class="segmented__btn" data-setting-font="lg" aria-pressed="false">بزرگ</button>
+            <button type="button" class="segmented__btn" data-setting-font="xl" aria-pressed="false">خیلی بزرگ</button>
+          </div>
+        </div>
+
+        <label class="switch-row" for="setting-reduce-motion">
+          <span class="switch-row__text">
+            <span class="switch-row__title">کاهش حرکت</span>
+            <span class="comfort-field__hint">خاموش کردن انیمیشن‌ها و جابه‌جایی‌های اضافی</span>
+          </span>
+          <input id="setting-reduce-motion" class="switch-control" type="checkbox">
+        </label>
+
+        <label class="switch-row" for="setting-focus-mode">
+          <span class="switch-row__text">
+            <span class="switch-row__title">حالت تمرکز</span>
+            <span class="comfort-field__hint">حذف عوامل حواس‌پرتی برای خواندن آرام‌تر</span>
+          </span>
+          <input id="setting-focus-mode" class="switch-control" type="checkbox">
+        </label>
+      </div>
+
+      <div class="comfort-dialog__footer">
+        <button type="button" class="btn btn--sm btn--quiet" id="comfort-reset-btn">بازنشانی</button>
+        <span id="comfort-save-status" class="comfort-status" aria-live="polite"></span>
+        <button type="button" class="btn btn--sm btn--primary" data-comfort-close>تمام</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../vendor/katex/katex.min.js" defer></script>
+  <script src="../assets/lessons.js" defer></script>
+  <script src="../assets/app.js?v=8" defer></script>
+</body>
+</html>

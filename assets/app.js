@@ -3694,6 +3694,7 @@
      ------------------------------------------------------------------------ */
 
   var pageCleanups = [];
+  var jameGeneration = 0;
   var routeCache = {};
   var routeCacheKeys = [];
   var navigateSeq = 0;
@@ -3746,6 +3747,13 @@
   function runPageCleanups() {
     releaseGraphs();
 
+    jameGeneration += 1;
+    if (window.JameUI && typeof window.JameUI.destroy === "function") {
+      try {
+        window.JameUI.destroy();
+      } catch (_) {}
+    }
+
     var videos = document.querySelectorAll("main video");
     for (var v = 0; v < videos.length; v++) {
       try {
@@ -3770,6 +3778,44 @@
     if (typeof fn === "function") pageCleanups.push(fn);
   }
 
+  /* ------------------------------------------------------------------------
+     دروس جامع: موتور تعاملی assets/jame.js فقط وقتی بارگذاری می‌شود که صفحه
+     بخش [data-jame] داشته باشد؛ صفحه‌های دیگر هیچ هزینه‌ای نمی‌دهند.
+     ------------------------------------------------------------------------ */
+  var jameLoader = null;
+
+  function jameRoot() {
+    return document.documentElement.getAttribute("data-root") || "./";
+  }
+
+  function loadJameEngine() {
+    if (window.JameUI) return Promise.resolve(window.JameUI);
+    if (jameLoader) return jameLoader;
+    jameLoader = new Promise(function (resolve) {
+      var script = document.createElement("script");
+      script.src = jameRoot() + "assets/jame.js?v=1";
+      script.async = true;
+      script.onload = function () {
+        resolve(window.JameUI || null);
+      };
+      script.onerror = function () {
+        jameLoader = null;
+        resolve(null);
+      };
+      document.head.appendChild(script);
+    });
+    return jameLoader;
+  }
+
+  function initJamePages() {
+    if (!document.querySelector("[data-jame]")) return;
+    var generation = jameGeneration;
+    loadJameEngine().then(function (ui) {
+      if (generation !== jameGeneration) return;
+      if (ui && typeof ui.init === "function") ui.init(document);
+    });
+  }
+
   /* راه‌اندازی محتوای صفحه (برای بارگذاری اول و برای هر جابه‌جایی) */
   function initPageContent() {
     renderMathIn(document);
@@ -3778,6 +3824,7 @@
     initMathGraphs();
     initMediaPlayers();
     initHero();
+    initJamePages();
   }
 
   function isHtmlPageUrl(url) {

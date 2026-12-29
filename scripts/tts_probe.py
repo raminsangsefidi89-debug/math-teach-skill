@@ -44,6 +44,13 @@ def wav_stats(path: Path) -> dict:
     return {"seconds": round(frames / float(rate), 2), "rate": rate, "peak": peak, "rms": round(rms, 1)}
 
 
+def announce(message: str) -> None:
+    """خطای قابل‌دیدن در صفحهٔ ران (annotation) — لاگ‌ها همیشه دانلود نمی‌شوند."""
+    flat = " ".join(str(message).split())[:900]
+    print(flat)
+    print("::error title=TTS probe::" + flat.replace("%", "%25").replace("\r", "").replace("\n", " "))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="out/probe")
@@ -52,6 +59,17 @@ def main() -> int:
     args = parser.parse_args()
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
+    report_path = out_dir / "probe.txt"
+    report_path.write_text("started\n", encoding="utf-8")
+    try:
+        return _run(args, out_dir, report_path)
+    except Exception as exc:  # pragma: no cover - تشخیصی
+        report_path.write_text("exception: " + repr(exc), encoding="utf-8")
+        announce("exception: " + repr(exc))
+        return 9
+
+
+def _run(args, out_dir: Path, report_path: Path) -> int:
 
     print("== وضعیت تورچ ==")
     report = subprocess.run([sys.executable, str(SHIM), "--report"], capture_output=True, text=True)
@@ -59,6 +77,8 @@ def main() -> int:
 
     print("== CLI موجود؟ ==", CLI.exists())
     if not CLI.exists():
+        announce("CLI Audio8 پیدا نشد: " + str(CLI))
+        report_path.write_text("cli missing", encoding="utf-8")
         return 1
 
     wav = out_dir / "probe.wav"
@@ -86,17 +106,26 @@ def main() -> int:
     print(result.stdout[-4000:])
     if result.returncode != 0:
         print("STDERR:", result.stderr[-6000:])
+        report_path.write_text(
+            f"returncode={result.returncode}\n\nstdout:\n{result.stdout}\n\nstderr:\n{result.stderr}",
+            encoding="utf-8",
+        )
+        announce("گویندگی شکست خورد (rc=" + str(result.returncode) + "): " + result.stderr[-600:])
         return 2
     if not wav.exists():
-        print("wav ساخته نشد")
+        announce("wav ساخته نشد")
+        report_path.write_text("no wav", encoding="utf-8")
         return 3
     stats = wav_stats(wav)
     print("== آمار صدا ==", stats)
-    (out_dir / "probe.txt").write_text(
+    report_path.write_text(
         f"returncode={result.returncode}\nstats={stats}\n\nstdout:\n{result.stdout}\n\nstderr:\n{result.stderr}",
         encoding="utf-8",
     )
-    return 0 if stats["rms"] > 50 and stats["seconds"] > 0.5 else 4
+    ok = stats["rms"] > 50 and stats["seconds"] > 0.5
+    if not ok:
+        announce("صدای تولیدشده سکوت است: " + str(stats))
+    return 0 if ok else 4
 
 
 if __name__ == "__main__":
