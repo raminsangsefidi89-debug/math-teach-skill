@@ -87,7 +87,7 @@ jobs:
           python -m pip install --upgrade pip wheel setuptools
           pip install -r video/requirements.txt 2>&1 | tee /tmp/pip.log
           pip install --extra-index-url https://download.pytorch.org/whl/cpu torch torchaudio 2>&1 | tee -a /tmp/pip.log
-          pip install "transformers==4.46.3" safetensors soundfile huggingface_hub imageio-ffmpeg 2>&1 | tee -a /tmp/pip.log || true
+          pip install "transformers>=4.57,<5" safetensors soundfile huggingface_hub imageio-ffmpeg 2>&1 | tee -a /tmp/pip.log || true
           bash scripts/fetch_audio8.sh 2>&1 | tee -a /tmp/pip.log || true
           python scripts/install_audio8.py 2>&1 | tee -a /tmp/pip.log || true
           python -c "import manim, piper; print('manim', manim.__version__)"
