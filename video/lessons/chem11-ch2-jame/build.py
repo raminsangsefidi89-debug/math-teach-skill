@@ -65,7 +65,18 @@ def log(message: str) -> None:
 
 
 def run(cmd: list[str], **kwargs) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, check=True, **kwargs)
+    """اجرای دستور؛ در صورت خطا انتهای stderr را در لاگ می‌نویسد."""
+    if kwargs.get("stderr") == subprocess.DEVNULL:
+        kwargs["stderr"] = subprocess.PIPE
+        kwargs["text"] = True
+    try:
+        return subprocess.run(cmd, check=True, **kwargs)
+    except subprocess.CalledProcessError as exc:
+        tail = (exc.stderr or "")[-1200:] if isinstance(exc.stderr, str) else ""
+        log(f"[cmd] خطا در {Path(cmd[0]).name}: {' '.join(cmd[1:6])} …")
+        if tail:
+            log(tail)
+        raise
 
 
 def ffmpeg_bin() -> str:
@@ -676,12 +687,18 @@ def synthesize(chapters, out_dir: Path) -> dict[str, dict]:
     except Exception as exc:  # noqa: BLE001
         log(f"[tts] [warn] موتور گویندگی در دسترس نیست ({exc})؛ با تخمین طول پیش می‌رویم")
 
-    if ENGINE == "audio8":
+    def cached(path: Path) -> bool:
+        return path.exists() and path.stat().st_size > 4000 and wav_seconds(path) > 0.8
+
+    pending = [(c, i, b, path) for c, i, b, path in beats if not cached(path)]
+    if len(pending) < len(beats):
+        log(f"[tts] {len(beats) - len(pending)} خط از کش موجود است")
+    if ENGINE == "audio8" and pending:
         try:
             from video.tts import audio8_engine  # noqa: PLC0415
 
-            got = audio8_engine.prefetch([(f"{c['key']}-{i + 1:02d}", b["narration"], p) for c, i, b, p in beats], VOICE)
-            log(f"[tts] دسته‌ای: {len(got)} از {len(beats)} خط ساخته شد")
+            got = audio8_engine.prefetch([(f"{c['key']}-{i + 1:02d}", b["narration"], p) for c, i, b, p in pending], VOICE)
+            log(f"[tts] دسته‌ای: {len(got)} از {len(pending)} خط ساخته شد")
         except Exception as exc:  # noqa: BLE001
             log(f"[tts] [warn] دسته‌ای نشد ({exc})؛ خط‌به‌خط ادامه می‌دهیم")
 
@@ -765,13 +782,27 @@ def build_chapter_video(chapter, fonts, background, out_dir: Path) -> Path:
         clips.append(clip)
 
     concat_list = stills_dir / "list.txt"
-    concat_list.write_text("".join(f"file '{clip.as_posix()}'\n" for clip in clips), encoding="utf-8")
+    # مسیر مطلق لازم است: concat مسیرهای نسبی را نسبت به پوشهٔ فایل فهرست می‌خواند
+    concat_list.write_text("".join(f"file '{clip.resolve().as_posix()}'\n" for clip in clips), encoding="utf-8")
     silent_video = stills_dir / "video-silent.mp4"
-    run(
-        [ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(silent_video)],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
+    try:
+        run(
+            [ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(silent_video)],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    except subprocess.CalledProcessError:
+        # اگر جریان‌ها هم‌خوان نبودند، یک بار با بازکدگذاری می‌چسبانیم
+        log("[video] چسباندن مستقیم نشد؛ با بازکدگذاری دوباره تلاش می‌کنم")
+        run(
+            [
+                ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list),
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+                "-pix_fmt", "yuv420p", "-r", str(FPS), str(silent_video),
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
 
     # صدا: چسباندن WAVها با سکوت بین‌شان
     audio_parts = []
@@ -961,12 +992,25 @@ def main() -> int:
     log(f"[video] طول کل: {total_seconds / 60:.1f} دقیقه در {len(chapter_files)} فصل")
 
     concat_list = out_dir / "chapters" / "all.txt"
-    concat_list.write_text("".join(f"file '{path.as_posix()}'\n" for path in chapter_files), encoding="utf-8")
-    merged = out_dir / "merged.mp4"
-    run(
-        [ffmpeg_bin(), "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(merged)],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    concat_list.write_text(
+        "".join(f"file '{path.resolve().as_posix()}'\n" for path in chapter_files), encoding="utf-8"
     )
+    merged = out_dir / "merged.mp4"
+    try:
+        run(
+            [ffmpeg_bin(), "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-c", "copy", str(merged)],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+    except subprocess.CalledProcessError:
+        log("[video] چسباندن فصل‌ها با کپی نشد؛ با بازکدگذاری انجام می‌شود")
+        run(
+            [
+                ffmpeg_bin(), "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list),
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-b:a", "128k", str(merged),
+            ],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
 
     music = make_music(total_seconds, out_dir / "music.wav")
     mixed = out_dir / "mixed.mp4"

@@ -28,6 +28,10 @@ on:
         description: "موتور گویندگی: audio8 (پیش‌فرض سری) یا piper (پشتیبان اضطراری)"
         default: "audio8"
         required: false
+      chapters:
+        description: "فقط چند فصل از ویدیوی جامع (با کاما؛ خالی = همه)"
+        default: ""
+        required: false
 
 permissions:
   contents: write
@@ -47,6 +51,7 @@ jobs:
       STAGE: ${{ github.event.inputs.stage || 'final' }}
       TTS_ENGINE: ${{ github.event.inputs.engine || 'audio8' }}
       TTS_VOICE: ${{ vars.TTS_VOICE || 'voice1' }}
+      JAME_CHAPTERS: ${{ github.event.inputs.chapters || '' }}
       PIPER_VOICE: ${{ vars.PIPER_VOICE || 'fa_IR-gyro-medium' }}
     steps:
       - name: دریافت ریپو
@@ -105,6 +110,13 @@ jobs:
       - name: فهرست صداهای فارسی
         run: python -m video.tts.piper_engine voices | tee /tmp/voices.json || true
 
+      - name: بازیابی صداهای ساخته‌شدهٔ ویدیوی جامع
+        if: hashFiles('video/lessons/chem11-ch2-jame/chapters/*.py') != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: out/tts
+          key: jame-tts-${{ hashFiles('video/lessons/chem11-ch2-jame/chapters/*.py') }}
+
       - name: رندر ویدیوی درس
         run: |
           set -o pipefail
@@ -112,6 +124,14 @@ jobs:
           python "video/lessons/$SLUG/build.py" --stage "$STAGE" --out out 2>&1 | tee /tmp/build.log
         env:
           PYTHONUNBUFFERED: "1"
+
+      - name: ذخیرهٔ صداهای ساخته‌شدهٔ ویدیوی جامع
+        if: always() && hashFiles('out/tts/*.wav') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: out/tts
+          key: jame-tts-${{ hashFiles('video/lessons/chem11-ch2-jame/chapters/*.py') }}
 
       - name: نگه‌داشتن خروجی
         if: always()
