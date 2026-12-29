@@ -256,13 +256,32 @@ def draw_fa(draw, xy, text, font, fill, anchor="ra", max_width=None, line_height
     return len(lines) * line_height
 
 
+def tracked_width(draw, text, font, tracking=0.0) -> float:
+    """عرض متن با فاصلهٔ اضافی بین حروف."""
+    return sum(draw.textlength(ch, font=font) for ch in str(text)) + tracking * max(0, len(str(text)) - 1)
+
+
+def draw_tracked(draw, xy, text, font, fill, anchor="la", tracking=0.0) -> None:
+    """متن را حرف‌به‌حرف با فاصلهٔ اضافی رسم می‌کند تا ارقام به هم نچسبند."""
+    text = str(text)
+    width = tracked_width(draw, text, font, tracking)
+    x = xy[0] - width if anchor in ("ra", "ma") else xy[0]
+    if anchor == "ma":
+        x = xy[0] - width / 2
+    for char in text:
+        draw.text((x, xy[1]), char, font=font, fill=fill, anchor="la")
+        x += draw.textlength(char, font=font) + tracking
+
+
 def draw_ltr(draw, xy, text, font, fill, anchor="la") -> None:
-    draw.text(xy, str(text), font=font, fill=fill, anchor=anchor)
+    tracking = max(1.2, font.size * 0.055) if any(ch.isdigit() for ch in str(text)) else 0.0
+    draw_tracked(draw, xy, text, font, fill, anchor=anchor, tracking=tracking)
 
 
 # وزیرمتن حروف یونانی و بعضی نمادها را ندارد؛ آن‌ها را با DejaVu رسم می‌کنیم.
 DEJAVU = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
 FALLBACK_CHARS = set("ΔΣΩΠαβγδεθλμσφω½→⇒↑↓←°·√∞±≈−⁄≡")
+SUBS = dict(zip("₀₁₂₃₄₅₆₇₈₉", "0123456789"))
 
 
 def _runs(text: str):
@@ -276,27 +295,56 @@ def _runs(text: str):
     return runs
 
 
+def _segments(text: str):
+    """متن را به قطعه‌های معمولی و زیرنویس (₂) می‌شکند."""
+    segments: list[list] = []
+    for char in str(text):
+        kind = "sub" if char in SUBS else "txt"
+        if segments and segments[-1][1] == kind:
+            segments[-1][0] += char
+        else:
+            segments.append([char, kind])
+    return segments
+
+
 def sci_width(draw, text, size, fonts) -> float:
     from PIL import ImageFont  # noqa: PLC0415
 
     main = load_font(fonts["bold"], size)
     fallback = load_font(DEJAVU, size) if DEJAVU.exists() else main
-    return sum(draw.textlength(run, font=(fallback if flag else main)) for run, flag in _runs(text))
+    small = load_font(fonts["bold"], max(10, int(size * 0.62)))
+    total = 0.0
+    for chunk, kind in _segments(text):
+        if kind == "sub":
+            total += draw.textlength(SUBS_FOR(chunk), font=small)
+        else:
+            total += sum(draw.textlength(run, font=(fallback if flag else main)) for run, flag in _runs(chunk))
+    return total
+
+
+def SUBS_FOR(chunk: str) -> str:
+    return "".join(SUBS.get(ch, ch) for ch in chunk)
 
 
 def draw_sci(draw, xy, text, size, fonts, fill, anchor="la") -> None:
-    """متن علمی چپ‌به‌راست با فونت جایگزین برای نمادهای گم‌شده."""
-    from PIL import ImageFont  # noqa: PLC0415,F401
-
+    """متن علمی چپ‌به‌راست؛ نمادهای گم‌شده با DejaVu و زیرنویس‌ها کوچک‌تر و پایین‌تر."""
     main = load_font(fonts["bold"], size)
     fallback = load_font(DEJAVU, size) if DEJAVU.exists() else main
-    runs = _runs(str(text))
-    widths = [draw.textlength(run, font=(fallback if flag else main)) for run, flag in runs]
-    total = sum(widths)
+    small = load_font(fonts["bold"], max(10, int(size * 0.62)))
+    tracking = max(1.0, size * 0.045) if any(ch.isdigit() for ch in str(text)) else 0.0
+    total = sci_width(draw, text, size, fonts)
     x = xy[0] - total if anchor == "ra" else (xy[0] - total / 2 if anchor == "ma" else xy[0])
-    for (run, flag), width in zip(runs, widths):
-        draw.text((x, xy[1]), run, font=(fallback if flag else main), fill=fill, anchor="la")
-        x += width
+    dy = int(size * 0.30)
+    for chunk, kind in _segments(text):
+        if kind == "sub":
+            run = SUBS_FOR(chunk)
+            draw.text((x, xy[1] + dy), run, font=small, fill=fill, anchor="la")
+            x += draw.textlength(run, font=small)
+        else:
+            for run, flag in _runs(chunk):
+                fnt = fallback if flag else main
+                draw_tracked(draw, (x, xy[1]), run, fnt, fill, anchor="la", tracking=tracking)
+                x += draw.textlength(run, font=fnt) + tracking
 
 
 # ---------------------------------------------------------------------------
@@ -304,7 +352,8 @@ def draw_sci(draw, xy, text, size, fonts, fill, anchor="la") -> None:
 # ---------------------------------------------------------------------------
 
 def _pill_text(draw, xy, text, font, fill, anchor="ma") -> None:
-    width = draw.textlength(text, font=font)
+    tracking = max(1.2, font.size * 0.055)
+    width = tracked_width(draw, text, font, tracking)
     height = font.size + 10
     if anchor == "ma":
         left = xy[0] - width / 2
@@ -313,8 +362,9 @@ def _pill_text(draw, xy, text, font, fill, anchor="ma") -> None:
     else:
         left = xy[0]
     top = xy[1] - height / 2
-    draw.rounded_rectangle((left - 10, top, left + width + 10, top + height), radius=8, fill=(10, 2, 18))
-    draw.text(xy, text, font=font, fill=fill, anchor="ma" if anchor == "ma" else anchor)
+    draw.rounded_rectangle((left - 10, top, left + width + 10, top + height), radius=9,
+                           fill=(10, 2, 18), outline=(120, 90, 160), width=1)
+    draw_tracked(draw, (left, top + 5), text, font, fill, anchor="la", tracking=tracking)
 
 
 # ---------------------------------------------------------------------------
@@ -398,7 +448,9 @@ def visual_kpis(draw, fonts, area, items) -> None:
             continue
         rise = int((1 - p) * 26)
         left = x1 - width - index * (width + gap)
-        box = (left, y0 + rise, left + width, y1 + rise)
+        card_h = min(y1 - y0, 250)
+        card_top = y0 + (y1 - y0 - card_h) // 2
+        box = (left, card_top + rise, left + width, card_top + card_h + rise)
         # هالهٔ نرم پشت کارت
         draw.rounded_rectangle(
             (box[0] - 6, box[1] - 6, box[2] + 6, box[3] + 6), radius=26,
@@ -424,6 +476,7 @@ def visual_bars(draw, fonts, area, items, unit="") -> None:
     value_font = load_font(fonts["semi"], 24)
     rows = len(items)
     row_h = max(28, min(50, int((y1 - y0) / max(1, rows))))
+    y0 = y0 + max(0, (y1 - y0 - row_h * rows) // 2)
     values = [abs(float(value)) for _, value in items]
     peak = max(values) or 1
     label_w = 250
@@ -575,58 +628,115 @@ def visual_bonds(draw, fonts, area, broken, formed) -> None:
 
 
 def visual_hess(draw, fonts, area, r1, r2, result) -> None:
+    """نمودار قانون هس: مسیر مستقیم بالا، مسیر دومرحله‌ای پایین."""
     x0, y0, x1, y1 = area
-    node_font = load_font(fonts["semi"], 22)
+    node_font = load_font(fonts["semi"], 21)
     num_font = load_font(fonts["medium"], 22)
+    h_node = 62
+    labels = {"start": "C(s) + O₂(g)", "co2": "CO₂(g)", "co": "CO + ½ O₂(g)"}
+    widths = {key: int(sci_width(draw, text, 21, fonts)) + 46 for key, text in labels.items()}
+    top_y = y0 + 4
+    bot_y = y1 - h_node - 4
     nodes = {
-        "start": (x1 - 330, y0, x1 - 30, y0 + 70, "C(s) + O₂(g)"),
-        "co2": (x0 + 30, y0, x0 + 300, y0 + 70, "CO₂(g)"),
-        "co": (x1 - 330, y1 - 76, x1 - 30, y1 - 6, "CO + ½ O₂"),
+        "start": (x1 - 30 - widths["start"], top_y, x1 - 30, top_y + h_node),
+        "co2": (x0 + 30, top_y, x0 + 30 + widths["co2"], top_y + h_node),
+        "co": (x1 - 30 - widths["co"], bot_y, x1 - 30, bot_y + h_node),
     }
-    p_nodes = tseg(0.3, 0.85)
-    for key, (a, b, c, d, label) in nodes.items():
-        if p_nodes <= 0.01:
+
+    def center(box):
+        return ((box[0] + box[2]) // 2, (box[1] + box[3]) // 2)
+
+    def arrow(end, direction, color, progress) -> None:
+        """نوک فلش کوچک در انتهای مسیر."""
+        if progress < 0.92:
+            return
+        ex, ey = end
+        p = (progress - 0.92) / 0.08
+        size = 11 * ease_out(p)
+        if direction == "left":
+            pts = [(ex, ey), (ex + size * 1.5, ey - size), (ex + size * 1.5, ey + size)]
+        elif direction == "up":
+            pts = [(ex, ey), (ex - size, ey + size * 1.5), (ex + size, ey + size * 1.5)]
+        else:
+            pts = [(ex, ey), (ex - size * 1.5, ey - size), (ex - size * 1.5, ey + size)]
+        draw.polygon(pts, fill=color)
+
+    p_nodes = tseg(0.3, 0.9)
+    for index, (key, box) in enumerate(nodes.items()):
+        p = smooth(p_nodes * 1.4 - index * 0.2)
+        if p <= 0.01:
             continue
-        rounded(draw, (a, b, c, d), 16, fill=ink((255, 255, 255), 0.06 * p_nodes),
-                outline=ink((255, 255, 255), 0.24 * p_nodes), width=2)
-        draw_ltr(draw, ((a + c) // 2, (b + d) // 2 - 14), label, node_font, ink(INK, p_nodes), anchor="ma")
+        rise = int((1 - p) * 16)
+        box = (box[0], box[1] + rise, box[2], box[3] + rise)
+        rounded(draw, box, 16, fill=ink((255, 255, 255), 0.07 * p),
+                outline=ink((255, 255, 255), 0.26 * p), width=2)
+        draw_sci(draw, ((box[0] + box[2]) // 2, box[1] + 18), labels[key], 21, fonts, ink(INK, p), anchor="ma")
 
-    # مسیر مستقیم: از واکنش‌دهنده (راست) به فرآورده (چپ)
-    p_direct = tseg(0.75, 1.4)
+    # مسیر مستقیم بالا: از واکنش‌دهنده (راست) به فرآورده (چپ)
+    p_direct = tseg(0.85, 1.6)
+    y_line = top_y + h_node // 2
+    sx = nodes["start"][0] - 8
+    ex = nodes["co2"][2] + 8
     if p_direct > 0.01:
-        sx = nodes["start"][0] - 10
-        ex = nodes["co2"][2] + 10
-        x_now = sx + (ex - sx) * ease_out(p_direct)
-        draw.line([(sx, nodes["start"][1] + 37), (x_now, nodes["co2"][1] + 37)], fill=ink(MAGENTA, p_direct), width=4)
-        _pill_text(draw, ((nodes["co2"][2] + nodes["start"][0]) // 2, y0 + 14), fa_num(f"{r1:g}"), num_font,
-                   ink((255, 217, 230), tseg(1.15, 1.5)), "ma")
+        partial_line(draw, (sx, y_line), (ex, y_line), ease_out(p_direct), fill=ink(MAGENTA, p_direct), width=5)
+        arrow((ex, y_line), "left", ink(MAGENTA, p_direct), p_direct)
+        if p_direct > 0.45:
+            _pill_text(draw, ((sx + ex) // 2, y_line), fa_num(f"{r1:g}"), num_font,
+                       ink((255, 217, 230), tseg(0.45 + 0.55 * p_direct, 0.9)), "ma")
 
-    p_lime = tseg(1.15, 1.9)
-    if p_lime > 0.01:
-        sx = nodes["start"][0] + 120
-        sy = nodes["start"][3] + 6
-        ex = nodes["co"][0] + 120
-        ey = nodes["co"][1] - 6
-        draw.line([(sx, sy), (sx + (ex - sx) * ease_out(p_lime), sy + (ey - sy) * ease_out(p_lime))],
-                  fill=ink(LIME, p_lime), width=4)
-        _pill_text(draw, (nodes["co"][0] - 16, (nodes["start"][3] + nodes["co"][1]) // 2), fa_num(f"{result:g}"),
-                   num_font, ink(LIME, tseg(1.5, 1.85)), "ra")
+    # مسیر دو مرحله‌ای پایین: شروع → CO، سپس CO → CO₂
+    lime = (LIME if "LIME" in globals() else (170, 255, 90))
+    co_c = center(nodes["co"])
+    p_step1 = tseg(1.25, 1.85)
+    if p_step1 > 0.01:
+        mid_y = bot_y - 26
+        start_c = center(nodes["start"])
+        seg = [(start_c[0], nodes["start"][3] + 4), (start_c[0], mid_y), (co_c[0], mid_y)]
+        total = abs(seg[0][1] - seg[1][1]) + abs(seg[1][0] - seg[2][0])
+        drawn = total * ease_out(p_step1)
+        pts = [seg[0]]
+        acc = 0.0
+        for a, b in zip(seg, seg[1:]):
+            length = abs(a[1] - b[1]) + abs(a[0] - b[0])
+            if acc + length <= drawn:
+                pts.append(b)
+                acc += length
+            else:
+                k = (drawn - acc) / max(1e-6, length)
+                pts.append((a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k))
+                acc = drawn
+                break
+        if len(pts) > 1:
+            draw.line(pts, fill=ink(lime, p_step1), width=5, joint="curve")
+        if p_step1 > 0.55:
+            _pill_text(draw, ((start_c[0] + co_c[0]) // 2, mid_y), fa_num(f"{result:g}"), num_font,
+                       ink(lime, tseg(0.55 + 0.45 * p_step1, 0.95)), "ma")
 
-    p_vert = tseg(1.55, 2.0)
-    if p_vert > 0.01:
-        sy = nodes["co"][1] + 37
-        ey = nodes["co2"][3] + 6
-        draw.line([(nodes["co"][2] + 8, sy), (nodes["co"][2] + 8, sy + (ey - sy) * ease_out(p_vert))],
-                  fill=ink(LIME, p_vert), width=4)
-
-    p_last = tseg(1.85, 2.2)
-    if p_last > 0.01:
-        sx = nodes["co"][2] + 8
-        sy = nodes["co2"][3] + 6
-        ex = nodes["co2"][0] + 130
-        draw.line([(sx, sy), (sx + (ex - sx) * ease_out(p_last), sy)], fill=ink(LIME, p_last), width=4)
-        _pill_text(draw, ((nodes["co"][2] + nodes["co2"][0]) // 2 + 30, (nodes["co"][1] + nodes["co2"][3]) // 2),
-                   fa_num(f"{-r2:g}"), num_font, ink(LIME, tseg(2.1, 2.45)), "ma")
+    p_step2 = tseg(1.95, 2.55)
+    if p_step2 > 0.01:
+        lane_x = (nodes["co2"][0] + nodes["co2"][2]) // 2
+        seg = [(nodes["co"][0] - 4, co_c[1]), (lane_x, co_c[1]), (lane_x, nodes["co2"][3] + 8)]
+        total = abs(seg[0][0] - seg[1][0]) + abs(seg[1][1] - seg[2][1])
+        drawn = total * ease_out(p_step2)
+        pts = [seg[0]]
+        acc = 0.0
+        for a, b in zip(seg, seg[1:]):
+            length = abs(a[1] - b[1]) + abs(a[0] - b[0])
+            if acc + length <= drawn:
+                pts.append(b)
+                acc += length
+            else:
+                k = (drawn - acc) / max(1e-6, length)
+                pts.append((a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)
+                           )
+                acc = drawn
+                break
+        if len(pts) > 1:
+            draw.line(pts, fill=ink(lime, p_step2), width=5, joint="curve")
+        arrow((lane_x, nodes["co2"][3] + 8), "up", ink(lime, p_step2), p_step2)
+        if p_step2 > 0.5:
+            _pill_text(draw, ((pts[-1][0] + nodes["co"][0]) // 2, co_c[1] - 30),
+                       fa_num(f"{-r2:g}"), num_font, ink(lime, tseg(0.5 + 0.5 * p_step2, 1.0)), "ma")
 
 
 def visual_curve(draw, fonts, area) -> None:
