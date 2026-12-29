@@ -59,6 +59,7 @@ MANIFEST_KEYS = {
     "chem11-ch1-alkanes": "chem11Ch1Alkanes",
     "chem11-ch1-alkenes-alkynes": "chem11Ch1AlkenesAlkynes",
     "chem11-ch1-petroleum": "chem11Ch1Petroleum",
+    "chem11-ch2-jame": "chem11Ch2Jame",
 }
 
 NOTES = {
@@ -93,6 +94,7 @@ NOTES = {
     "chem11-ch1-alkanes": "شیمی ۲ یازدهم، فصل ۱ (۱-۷ و ۱-۸) — آلکان‌ها، نقطهٔ جوش و سوختن.",
     "chem11-ch1-alkenes-alkynes": "شیمی ۲ یازدهم، فصل ۱ (۱-۸) — آلکن، آلکین و آزمون آب برم.",
     "chem11-ch1-petroleum": "شیمی ۲ یازدهم، فصل ۱ (۱-۹) — تقطیر جزء به جزء و برش‌های نفت.",
+    "chem11-ch2-jame": "شیمی ۲ یازدهم، فصل ۲ (۲-۱ تا ۲-۶) — درس جامع: ترموشیمی، آنتالپی، قانون هس، سرعت واکنش و ردپای غذا.",
 }
 
 ASSET_NAMES = [
@@ -174,6 +176,7 @@ def publish(slug: str) -> None:
     # ۲) کلید manifest
     manifest_path = MEDIA / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    tool = "Pillow" if slug.startswith("chem11-ch2-") else "Manim"
     manifest[MANIFEST_KEYS[slug]] = {
         "available": True,
         "webm": f"./media/{slug}.webm",
@@ -184,7 +187,7 @@ def publish(slug: str) -> None:
         "duration": f"{int(total // 60)}:{int(round(total % 60)):02d}",
         "size": f"{human_size(mp4)} (mp4) + {human_size(webm)} (webm)",
         "language": "fa",
-        "voice": f"{engine}:{voice_name} ({engine_label} — ساخته‌شده با Manim در GitHub Actions)",
+        "voice": f"{engine}:{voice_name} ({engine_label} — ساخته‌شده با {tool} در GitHub Actions)",
         "note": NOTES.get(slug, "درسنامهٔ ویدیویی سایت آموزش ریاضی."),
     }
     manifest["updated"] = "2026-12-27"
@@ -217,7 +220,7 @@ def main(argv: list[str]) -> int:
     ch1 = [
         slug
         for slug in slugs
-        if slug in MANIFEST_KEYS and not slug.startswith(("hesaban1-ch2-", "chem11-ch1-"))
+        if slug in MANIFEST_KEYS and not slug.startswith(("hesaban1-ch2-", "chem11-ch1-", "chem11-ch2-"))
     ]
     ch2 = [slug for slug in slugs if slug.startswith("hesaban1-ch2-")]
     if ch1:

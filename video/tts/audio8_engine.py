@@ -39,6 +39,9 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 VENDOR_DIR = REPO_ROOT / "vendor" / "Audio8-Persian-TTS"
 CLI = VENDOR_DIR / "scripts" / "synthesize.py"
 BATCH_CLI = REPO_ROOT / "video" / "tts" / "audio8_batch.py"
+# پل سازگاری تورچ: تورچ‌های ۲٫۱۶ به بعد نام‌های عمومی torch.jit را برداشته‌اند و
+# کد کدِک Audio8 در زمان import می‌شکند؛ اجرای اسکریپت‌ها از این شیم می‌گذرد.
+SHIM = REPO_ROOT / "scripts" / "audio8_torch_shim.py"
 CONFIG_PATH = Path(__file__).resolve().parent / "audio8.json"
 CACHE_DIR = Path(os.environ.get("HF_AUDIO8_DIR", REPO_ROOT / ".cache" / "hf-audio8"))
 
@@ -101,9 +104,9 @@ def concat_wavs(paths: list[Path], out: Path) -> Path:
 
 def _synth_chunk(text: str, out: Path, cfg: dict) -> Path:
     """یک تکه متن را با CLI بالادست به WAV تبدیل می‌کند."""
+    launcher = [sys.executable, str(SHIM), str(CLI)] if SHIM.exists() else [sys.executable, str(CLI)]
     cmd = [
-        sys.executable,
-        str(CLI),
+        *launcher,
         "--model",
         str(cfg.get("model") or DEFAULT_MODEL),
         "--text",
@@ -196,7 +199,11 @@ def prefetch(lines: list[tuple[str, str, Path]], voice: str | None = None) -> di
         env.setdefault("HF_HUB_CACHE", str(CACHE_DIR))
         env.setdefault("HF_HOME", str(CACHE_DIR))
         result = subprocess.run(
-            [sys.executable, str(BATCH_CLI), "--payload", str(payload_path)],
+            (
+                [sys.executable, str(SHIM), str(BATCH_CLI), "--payload", str(payload_path)]
+                if SHIM.exists()
+                else [sys.executable, str(BATCH_CLI), "--payload", str(payload_path)]
+            ),
             capture_output=True, text=True, env=env,
         )
     if result.returncode != 0:

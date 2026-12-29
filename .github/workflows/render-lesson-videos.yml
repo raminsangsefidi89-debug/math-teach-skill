@@ -28,6 +28,10 @@ on:
         description: "موتور گویندگی: audio8 (پیش‌فرض سری) یا piper (پشتیبان اضطراری)"
         default: "audio8"
         required: false
+      chapters:
+        description: "فقط چند فصل از ویدیوی جامع (با کاما؛ خالی = همه)"
+        default: ""
+        required: false
 
 permissions:
   contents: write
@@ -47,6 +51,7 @@ jobs:
       STAGE: ${{ github.event.inputs.stage || 'final' }}
       TTS_ENGINE: ${{ github.event.inputs.engine || 'audio8' }}
       TTS_VOICE: ${{ vars.TTS_VOICE || 'voice1' }}
+      JAME_CHAPTERS: ${{ github.event.inputs.chapters || '' }}
       PIPER_VOICE: ${{ vars.PIPER_VOICE || 'fa_IR-gyro-medium' }}
     steps:
       - name: دریافت ریپو
@@ -87,7 +92,7 @@ jobs:
           python -m pip install --upgrade pip wheel setuptools
           pip install -r video/requirements.txt 2>&1 | tee /tmp/pip.log
           pip install --extra-index-url https://download.pytorch.org/whl/cpu torch torchaudio 2>&1 | tee -a /tmp/pip.log
-          pip install "transformers==4.46.3" safetensors soundfile huggingface_hub imageio-ffmpeg 2>&1 | tee -a /tmp/pip.log || true
+          pip install "transformers>=4.57,<5" safetensors soundfile huggingface_hub imageio-ffmpeg 2>&1 | tee -a /tmp/pip.log || true
           bash scripts/fetch_audio8.sh 2>&1 | tee -a /tmp/pip.log || true
           python scripts/install_audio8.py 2>&1 | tee -a /tmp/pip.log || true
           python -c "import manim, piper; print('manim', manim.__version__)"
@@ -105,6 +110,17 @@ jobs:
       - name: فهرست صداهای فارسی
         run: python -m video.tts.piper_engine voices | tee /tmp/voices.json || true
 
+      - name: بازیابی صداها و فصل‌های ساخته‌شدهٔ ویدیوی جامع
+        if: hashFiles('video/lessons/chem11-ch2-jame/chapters/*.py') != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            out/tts
+            out/chapters
+          key: jame-tts-${{ hashFiles('video/lessons/chem11-ch2-jame/chapters/*.py') }}
+          restore-keys: |
+            jame-tts-
+
       - name: رندر ویدیوی درس
         run: |
           set -o pipefail
@@ -112,6 +128,17 @@ jobs:
           python "video/lessons/$SLUG/build.py" --stage "$STAGE" --out out 2>&1 | tee /tmp/build.log
         env:
           PYTHONUNBUFFERED: "1"
+          JAME_REUSE_CHAPTERS: "1"
+
+      - name: ذخیرهٔ صداها و فصل‌های ساخته‌شدهٔ ویدیوی جامع
+        if: always() && hashFiles('out/tts/*.wav') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            out/tts
+            out/chapters
+          key: jame-tts-${{ hashFiles('video/lessons/chem11-ch2-jame/chapters/*.py') }}
 
       - name: نگه‌داشتن خروجی
         if: always()
@@ -149,7 +176,17 @@ jobs:
           cp /tmp/build.log out/logs/build.log 2>/dev/null || true
           cp /tmp/pip.log out/logs/pip.log 2>/dev/null || true
           cp /tmp/voices.json out/logs/voices.json 2>/dev/null || true
-          bash .github/scripts/publish-artifacts.sh "lesson-$SLUG-$STAGE" out 2>&1 | tee /tmp/publish.log
+          # فقط فایل‌های تحویلی منتشر می‌شوند؛ تصاویر و کلیپ‌های میانی روی شاخه نمی‌روند
+          stage="out/publish"
+          mkdir -p "$stage"
+          # فقط فایل‌های تحویلی؛ merged/mixed فایل‌های میانی‌اند و منتشر نمی‌شوند
+          for pattern in "$SLUG.mp4" "$SLUG.webm" "$SLUG.fa.vtt" "$SLUG-poster.webp" "poster.webp" "timing.json" "voice.txt" "report.json"; do
+            for file in out/$pattern; do
+              [ -f "$file" ] && cp "$file" "$stage/" || true
+            done
+          done
+          cp -R out/logs "$stage/logs" 2>/dev/null || true
+          bash .github/scripts/publish-artifacts.sh "lesson-$SLUG-$STAGE" "$stage" 2>&1 | tee /tmp/publish.log
           if [ "${PIPESTATUS[0]}" != "0" ]; then
             echo "::error title=publish::$(tail -c 700 /tmp/publish.log | tr '\n' '|' | sed 's/%/%25/g')"
             exit 1

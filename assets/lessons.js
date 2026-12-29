@@ -7,6 +7,22 @@
 
   window.MATH_LESSONS = [
     {
+      slug: "chem11-ch2-jame",
+      file: "lessons/chem11-ch2-jame.html",
+      title: "درس جامع فصل ۲ شیمی ۲ — در پی غذای سالم",
+      summary:
+        "درس جامع و کامل فصل ۲ شیمی یازدهم: ترموشیمی، دما و گرما، ظرفیت گرمایی، گرماده و گرماگیر، آنتالپی و پیوند، گروه‌های عاملی، قانون هس، سرعت واکنش و ردپای غذا — با هشت آزمایشگاه تعاملی، برگهٔ فرمول و ویدیوی ۲۰ دقیقه‌ای.",
+      topic: "شیمی ۲ — فصل ۲: در پی غذای سالم",
+      grade: "پایه یازدهم ریاضی و تجربی",
+      lessonType: "graphing",
+      lessonTypeLabel: "درس جامع + آزمایشگاه تعاملی",
+      hasGraph: false,
+      hasVideo: true,
+      sections: ["explain", "guide", "steps", "tip", "practice"],
+      tags: ["درس جامع", "شیمی یازدهم", "ترموشیمی", "آنتالپی", "قانون هس", "سرعت واکنش", "ردپای کربن", "شیمی ۲"],
+      updatedAt: "۱۴۰۵/۱۰/۰۷"
+    },
+    {
       slug: "hesaban1-final-mult6-sums",
       file: "lessons/hesaban1-final-mult6-sums.html",
       title: "مجموع اعداد دو رقمی مضرب ۶ چند است؟",

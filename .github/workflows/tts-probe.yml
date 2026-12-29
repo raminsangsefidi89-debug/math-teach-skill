@@ -1,0 +1,88 @@
+name: TTS probe
+
+# آزمایش سلامت گویندگی Audio8 روی رانر: چرا ویدیوها بی‌صدا منتشر می‌شوند؟
+# سه حالت را هم‌زمان می‌سنجد و WAV + لاگ را بالا می‌گذارد.
+on:
+  push:
+    paths:
+      - "scripts/tts_probe.py"
+      - "scripts/audio8_torch_shim.py"
+      - ".github/workflows/tts-probe.yml"
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "جمله‌ی آزمایشی (اعراب‌دار)"
+        default: ""
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [latest-plain, latest-shim, pin-2.6-shim]
+    env:
+      HF_HUB_CACHE: ${{ github.workspace }}/.cache/hf-audio8
+      HF_HOME: ${{ github.workspace }}/.cache/hf-audio8
+      HF_HUB_ENABLE_HF_TRANSFER: "0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: نصب ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: وابستگی‌های گویندگی
+        run: |
+          python -m pip install --upgrade pip wheel setuptools
+          pip install "numpy>=1.26,<3" soundfile "huggingface_hub>=0.25" safetensors "transformers>=4.57,<5" accelerate pyarrow num2fawords 2>&1 | tail -3
+          if [ "${{ matrix.variant }}" = "pin-2.6-shim" ]; then
+            pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.6.0" "torchaudio==2.6.0" 2>&1 | tail -3
+          else
+            pip install --extra-index-url https://download.pytorch.org/whl/cpu torch torchaudio 2>&1 | tail -3
+          fi
+          python -c "import torch;print('torch', torch.__version__, 'jit.script', hasattr(torch.jit,'script'))"
+
+      - name: کش وزن‌های مدل
+        uses: actions/cache@v4
+        with:
+          path: .cache/hf-audio8
+          key: tts-models-audio8-voice1-v3
+
+      - name: اجرای آزمون
+        id: run
+        continue-on-error: true
+        env:
+          TEXT: ${{ github.event.inputs.text }}
+        run: |
+          extra=""
+          if [ "${{ matrix.variant }}" = "latest-plain" ]; then extra="--plain"; fi
+          if [ -n "$TEXT" ]; then
+            python scripts/tts_probe.py --out "out/probe-${{ matrix.variant }}" $extra --text "$TEXT"
+          else
+            python scripts/tts_probe.py --out "out/probe-${{ matrix.variant }}" $extra
+          fi
+
+      - name: بالاگذاشتن نتیجه
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tts-probe-${{ matrix.variant }}
+          path: out/
+          if-no-files-found: error
+
+      - name: خلاصه در صفحه‌ی ران
+        if: always()
+        run: |
+          echo "### حالت ${{ matrix.variant }}" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat "out/probe-${{ matrix.variant }}/probe.txt" 2>/dev/null | tail -30 >> "$GITHUB_STEP_SUMMARY" || echo "(بدون خروجی)" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

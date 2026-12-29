@@ -1,0 +1,48 @@
+name: Render probe (Persian text orientation)
+
+# آزمون تشخیصی: آیا متن فارسی در رانر گیت‌هاب با همان ترتیبی که در سندباکس
+# رسم می‌شود کشیده می‌شود؟ خروجی: هنر اسکی از تصویر ۶۰×۱۴ در لاگ.
+
+on:
+  push:
+    branches:
+      - "arena/**"
+    paths:
+      - "scripts/render_probe.py"
+      - ".github/workflows/render-probe.yml"
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: نصب وابستگی‌ها
+        run: |
+          python -m pip install --quiet --upgrade pip
+          pip install --quiet pillow arabic-reshaper python-bidi fonttools brotli
+
+      - name: آزمون رسم متن فارسی
+        run: |
+          set +e
+          python scripts/render_probe.py > /tmp/art.txt 2>&1
+          cat /tmp/art.txt
+          # هنر اسکی را به‌صورت annotation می‌فرستیم تا از بیرون قابل خواندن باشد
+          python - <<'PY'
+          import pathlib
+          rows = pathlib.Path("/tmp/art.txt").read_text(encoding="utf-8").splitlines()
+          chunk = []
+          for row in rows:
+              chunk.append(row)
+              if len("|".join(chunk)) > 700:
+                  print("::error title=art::" + "|".join(chunk).replace("%", "%25"))
+                  chunk = []
+          if chunk:
+              print("::error title=art::" + "|".join(chunk).replace("%", "%25"))
+          PY

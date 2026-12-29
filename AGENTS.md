@@ -203,3 +203,21 @@
 - ویدیو: `python3 scripts/make_chem11_ch1_video.py` سه فایل `scenes.py` / `build.py` / `SCRIPT.md`
   را از قالب `video/lessons/chem11_scene_template.py` می‌سازد؛ فرمول‌ها نوشتاری‌اند (بدون LaTeX).
 - نقشهٔ درس‌ها و وضعیت رندر: `docs/chem11-ch1-plan.md`.
+
+## درس جامع شیمی ۲ (فصل ۲ — در پی غذای سالم)
+
+- این فصل یک **درس جامع** است: یک صفحهٔ بلند (`lessons/chem11-ch2-jame.html`) با یازده بخش،
+  هشت آزمایشگاه (`data-lab` ∈ `calorimetry · energy · bonds · fuel · hess · kinetics · food · carbon`)
+  و کوییز هشت‌پرسشی. موتور تعاملی `assets/jame.js` است و با `window.JameUI.init(document)` بالا
+  می‌آید؛ `assets/app.js` آن را تنبل بار می‌کند و در `runPageCleanups()` با `JameUI.destroy()` می‌بندد.
+- هر آزمایشگاه فقط داخل `[data-jame]` کار می‌کند؛ خروجی‌ها در `[data-out]` و امتیاز کوییز در
+  `[data-quiz-score]` نوشته می‌شود. هیچ درخواست شبکه‌ای در این صفحه نیست.
+- چک خودکار صفحه بدون مرورگر: `node .arena/jame-check.mjs` (jsdom؛ بررسی init، آزمایشگاه‌ها،
+  مقادیر محاسبه‌شده و چرخهٔ `destroy` → `init` دوباره). خطاهای `Could not load link/script` و
+  `CSS parse` مربوط به jsdom است و نادیده گرفته می‌شود.
+- ویدیوی جامع: `python video/lessons/chem11-ch2-jame/build.py --stage final --out out`
+  (یازده فصل، ۸۱ ضرب). فونت وزیرمتن در زمان اجرا از woff2 ساخته می‌شود و به `brotli` نیاز دارد؛
+  Pillow در رانر raqm ندارد، پس شکل‌دهی فارسی با `arabic_reshaper` + `python-bidi` انجام می‌شود.
+- در تصویرها، فرمول‌های لاتین را با `draw_sci` رسم کن (فونت جایگزین DejaVu برای Δ/Σ/°/·/↑) و
+  متن فارسی را با `draw_fa`؛ قاطی‌کردن این دو، ترتیب حروف را به‌هم می‌ریزد.
+- نقشهٔ فصل و گام‌های انتشار: `docs/chem11-ch2-plan.md`.

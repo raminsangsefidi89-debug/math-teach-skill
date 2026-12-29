@@ -466,7 +466,7 @@ async function runMediaProbe(browser) {
       const shouldPlay = !!(entry && entry.available);
       await page.goto(`${BASE}lessons/${file}`, { waitUntil: "load" });
       await page.waitForFunction(
-        () => document.body && document.body.dataset.page === "lesson",
+        () => document.body && ["lesson", "jame"].includes(document.body.dataset.page),
         null,
         { timeout: 20000 },
       );
@@ -475,7 +475,13 @@ async function runMediaProbe(browser) {
 
       const graph = await page.evaluate(() => {
         const host = document.querySelector("[data-graph]");
-        if (!host) return { none: true };
+        if (!host) {
+          /* صفحه‌های «درس جامع» میز نمودار ندارند؛ آزمایشگاه‌های تعاملی دارند. */
+          const jame = document.querySelector("[data-jame]");
+          return jame
+            ? { none: true, jame: true, labs: document.querySelectorAll("[data-lab]").length }
+            : { none: true };
+        }
         const svg = host.querySelector("svg");
         const loader = document.querySelector(".graph-loading");
         return {
@@ -486,7 +492,9 @@ async function runMediaProbe(browser) {
           loaderShown: loader ? getComputedStyle(loader).display !== "none" : null,
         };
       });
-      if (graph.none) {
+      if (graph.none && graph.jame) {
+        check(`${label}: آزمایشگاه‌های تعاملی بالا آمدند`, graph.labs >= 8, `آزمایشگاه‌ها ${graph.labs}`);
+      } else if (graph.none) {
         check(`${label}: تخته‌ی تعاملی رسم شد`, false, "میز نمودار پیدا نشد");
       } else {
         check(
