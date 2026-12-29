@@ -179,7 +179,8 @@ jobs:
           # فقط فایل‌های تحویلی منتشر می‌شوند؛ تصاویر و کلیپ‌های میانی روی شاخه نمی‌روند
           stage="out/publish"
           mkdir -p "$stage"
-          for pattern in "*.mp4" "*.webm" "*.vtt" "*-poster.webp" "poster.webp" "timing.json" "voice.txt" "report.json"; do
+          # فقط فایل‌های تحویلی؛ merged/mixed فایل‌های میانی‌اند و منتشر نمی‌شوند
+          for pattern in "$SLUG.mp4" "$SLUG.webm" "$SLUG.fa.vtt" "$SLUG-poster.webp" "poster.webp" "timing.json" "voice.txt" "report.json"; do
             for file in out/$pattern; do
               [ -f "$file" ] && cp "$file" "$stage/" || true
             done

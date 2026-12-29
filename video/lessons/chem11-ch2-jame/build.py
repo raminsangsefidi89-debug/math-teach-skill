@@ -219,6 +219,18 @@ def wrap_text(draw, text: str, font, max_width: int) -> list[str]:
     return lines
 
 
+def load_font(path, size):
+    """همیشه با موتور چیدمان BASIC بارگذاری می‌کند.
+
+    اگر Pillow با libraqm ساخته شده باشد (روی رانرهای گیت‌هاب این‌طور است)،
+    متن را دوباره شکل‌دهی و راست‌به‌چپ می‌کند؛ چون خودمان با
+    arabic_reshaper + python-bidi متن را آماده کرده‌ایم، نتیجه برعکس می‌شد.
+    """
+    from PIL import ImageFont  # noqa: PLC0415
+
+    return ImageFont.truetype(str(path), size, layout_engine=ImageFont.Layout.BASIC)
+
+
 def draw_fa(draw, xy, text, font, fill, anchor="ra", max_width=None, line_height=None, align="right") -> int:
     """نوشتن متن فارسی راست‌چین؛ ارتفاع مصرف‌شده را برمی‌گرداند."""
     if max_width:
@@ -260,17 +272,17 @@ def _runs(text: str):
 def sci_width(draw, text, size, fonts) -> float:
     from PIL import ImageFont  # noqa: PLC0415
 
-    main = ImageFont.truetype(str(fonts["bold"]), size)
-    fallback = ImageFont.truetype(str(DEJAVU), size) if DEJAVU.exists() else main
+    main = load_font(fonts["bold"], size)
+    fallback = load_font(DEJAVU, size) if DEJAVU.exists() else main
     return sum(draw.textlength(run, font=(fallback if flag else main)) for run, flag in _runs(text))
 
 
 def draw_sci(draw, xy, text, size, fonts, fill, anchor="la") -> None:
     """متن علمی چپ‌به‌راست با فونت جایگزین برای نمادهای گم‌شده."""
-    from PIL import ImageFont  # noqa: PLC0415
+    from PIL import ImageFont  # noqa: PLC0415,F401
 
-    main = ImageFont.truetype(str(fonts["bold"]), size)
-    fallback = ImageFont.truetype(str(DEJAVU), size) if DEJAVU.exists() else main
+    main = load_font(fonts["bold"], size)
+    fallback = load_font(DEJAVU, size) if DEJAVU.exists() else main
     runs = _runs(str(text))
     widths = [draw.textlength(run, font=(fallback if flag else main)) for run, flag in runs]
     total = sum(widths)
@@ -305,8 +317,8 @@ def visual_kpis(draw, fonts, area, items) -> None:
     count = max(1, len(items))
     gap = 22
     width = int((x1 - x0 - gap * (count - 1)) / count)
-    value_font = ImageFont.truetype(str(fonts["bold"]), 54)
-    label_font = ImageFont.truetype(str(fonts["regular"]), 22)
+    value_font = load_font(fonts["bold"], 54)
+    label_font = load_font(fonts["regular"], 22)
     size = 54
     for index, (value, label) in enumerate(items):
         left = x1 - width - index * (width + gap)
@@ -330,8 +342,8 @@ def visual_bars(draw, fonts, area, items, unit="") -> None:
     from PIL import ImageFont  # noqa: PLC0415
 
     x0, y0, x1, y1 = area
-    label_font = ImageFont.truetype(str(fonts["medium"]), 24)
-    value_font = ImageFont.truetype(str(fonts["semi"]), 24)
+    label_font = load_font(fonts["medium"], 24)
+    value_font = load_font(fonts["semi"], 24)
     rows = len(items)
     row_h = max(28, min(50, int((y1 - y0) / max(1, rows))))
     values = [abs(float(value)) for _, value in items]
@@ -361,8 +373,8 @@ def visual_energy(draw, fonts, area, delta_h, kind="exo") -> None:
     from PIL import ImageFont  # noqa: PLC0415
 
     x0, y0, x1, y1 = area
-    label_font = ImageFont.truetype(str(fonts["medium"]), 23)
-    value_font = ImageFont.truetype(str(fonts["semi"]), 28)
+    label_font = load_font(fonts["medium"], 23)
+    value_font = load_font(fonts["semi"], 28)
     span = y1 - y0
     if kind == "exo":
         react_y = y0 + int(span * 0.28)
@@ -393,8 +405,8 @@ def visual_heat(draw, fonts, area, q_value, delta_t) -> None:
     from PIL import ImageFont  # noqa: PLC0415
 
     x0, y0, x1, y1 = area
-    big = ImageFont.truetype(str(fonts["bold"]), 46)
-    small = ImageFont.truetype(str(fonts["medium"]), 24)
+    big = load_font(fonts["bold"], 46)
+    small = load_font(fonts["medium"], 24)
     tube_left = x1 - 120
     draw.rounded_rectangle((tube_left, y0, tube_left + 54, y1), radius=27, fill=(255, 255, 255, 22), outline=(255, 255, 255, 70), width=3)
     fill_top = y1 - int((y1 - y0) * max(0.08, min(1.0, delta_t / 90)))
@@ -411,8 +423,8 @@ def visual_bonds(draw, fonts, area, broken, formed) -> None:
     from PIL import ImageFont  # noqa: PLC0415
 
     x0, y0, x1, y1 = area
-    title_font = ImageFont.truetype(str(fonts["medium"]), 24)
-    value_font = ImageFont.truetype(str(fonts["bold"]), 44)
+    title_font = load_font(fonts["medium"], 24)
+    value_font = load_font(fonts["bold"], 44)
     box_w = int((x1 - x0 - 120) / 2)
     right_box = (x1 - box_w, y0, x1, y1)
     left_box = (x0, y0, x0 + box_w, y1)
@@ -436,8 +448,8 @@ def visual_hess(draw, fonts, area, r1, r2, result) -> None:
     from PIL import ImageFont  # noqa: PLC0415
 
     x0, y0, x1, y1 = area
-    node_font = ImageFont.truetype(str(fonts["semi"]), 22)
-    num_font = ImageFont.truetype(str(fonts["medium"]), 22)
+    node_font = load_font(fonts["semi"], 22)
+    num_font = load_font(fonts["medium"], 22)
     nodes = {
         "start": (x1 - 330, y0, x1 - 30, y0 + 70, "C(s) + O₂(g)"),
         "co2": (x0 + 30, y0, x0 + 300, y0 + 70, "CO₂(g)"),
@@ -460,7 +472,7 @@ def visual_curve(draw, fonts, area) -> None:
     from PIL import ImageFont  # noqa: PLC0415
 
     x0, y0, x1, y1 = area
-    label = ImageFont.truetype(str(fonts["medium"]), 22)
+    label = load_font(fonts["medium"], 22)
     draw.line([(x0 + 40, y1 - 10), (x0 + 40, y0 + 10)], fill=(120, 90, 160), width=2)
     draw.line([(x0 + 40, y1 - 10), (x1 - 30, y1 - 10)], fill=(120, 90, 160), width=2)
     pts = []
@@ -492,7 +504,7 @@ def visual_particles(draw, fonts, area, count=60, seed=7) -> None:
 
     x0, y0, x1, y1 = area
     rnd = random.Random(seed)
-    label = ImageFont.truetype(str(fonts["medium"]), 22)
+    label = load_font(fonts["medium"], 22)
     for index in range(count):
         cx = rnd.randint(x0 + 20, x1 - 20)
         cy = rnd.randint(y0 + 20, y1 - 20)
@@ -508,7 +520,7 @@ def visual_flow(draw, fonts, area, steps) -> None:
     from PIL import ImageFont  # noqa: PLC0415
 
     x0, y0, x1, y1 = area
-    label = ImageFont.truetype(str(fonts["medium"]), 22)
+    label = load_font(fonts["medium"], 22)
     count = len(steps)
     gap = 16
     width = int((x1 - x0 - gap * (count - 1)) / count)
@@ -530,7 +542,7 @@ def visual_timeline(draw, fonts, area, nodes) -> None:
     from PIL import ImageFont  # noqa: PLC0415
 
     x0, y0, x1, y1 = area
-    label = ImageFont.truetype(str(fonts["medium"]), 21)
+    label = load_font(fonts["medium"], 21)
     mid = (y0 + y1) // 2
     draw.line([(x0 + 40, mid), (x1 - 40, mid)], fill=(150, 110, 200), width=4)
     count = len(nodes)
@@ -539,7 +551,7 @@ def visual_timeline(draw, fonts, area, nodes) -> None:
         cx = int(x1 - 50 - index * step)
         color = MAGENTA if index == 0 else (VIOLET if index % 2 else CYAN)
         draw.ellipse([cx - 26, mid - 26, cx + 26, mid + 26], fill=_mix(PLUM_1, color, 0.55), outline=color, width=3)
-        draw_ltr(draw, (cx, mid - 14), node[0], ImageFont.truetype(str(fonts["bold"]), 18), INK, anchor="ma")
+        draw_ltr(draw, (cx, mid - 14), node[0], load_font(fonts["bold"], 18), INK, anchor="ma")
         draw_fa(draw, (cx, mid + 38), node[1], label, INK_SOFT, anchor="ma", max_width=120)
 
 
@@ -555,7 +567,7 @@ def visual_formula(draw, fonts, area, formula, note) -> None:
         while size > 20 and sci_width(draw, line, size, fonts) > width:
             size -= 3
         sizes.append(size)
-    small = ImageFont.truetype(str(fonts["medium"]), 24)
+    small = load_font(fonts["medium"], 24)
     rounded(draw, (x0, y0, x1, y1), 26, fill=(255, 255, 255, 16), outline=(255, 45, 120, 120), width=3)
     block = sum(size + 18 for size in sizes)
     top = y0 + max(14, (y1 - y0 - block - 46) // 2)
@@ -590,9 +602,9 @@ def render_still(background, fonts, chapter, beat, index, total, target: Path) -
     margin = 78
 
     # سربرگ
-    brand_font = ImageFont.truetype(str(fonts["medium"]), 22)
+    brand_font = load_font(fonts["medium"], 22)
     draw_fa(draw, (W - margin, 34), "درس جامع · شیمی ۲ یازدهم · فصل ۲", brand_font, INK_DIM, anchor="ra")
-    badge_font = ImageFont.truetype(str(fonts["semi"]), 21)
+    badge_font = load_font(fonts["semi"], 21)
     badge = chapter.get("badge", "")
     if badge:
         btext = fa_text(badge)
@@ -601,16 +613,16 @@ def render_still(background, fonts, chapter, beat, index, total, target: Path) -
         draw.text((margin + 21, 40), btext, font=badge_font, fill=(255, 217, 230, 255))
 
     # شمارهٔ فصل/بخش
-    counter_font = ImageFont.truetype(str(fonts["regular"]), 20)
+    counter_font = load_font(fonts["regular"], 20)
     draw_fa(draw, (W - margin, 62), f"{fa_num(index + 1)} از {fa_num(total)}", counter_font, (150, 128, 178), anchor="ra")
 
     # عنوان بزرگ
-    title_font = ImageFont.truetype(str(fonts["bold"]), 52)
+    title_font = load_font(fonts["bold"], 52)
     title = beat.get("title") or chapter.get("title", "")
     used = draw_fa(draw, (W - margin, 108), title, title_font, INK, anchor="ra", max_width=W - margin * 2, line_height=76)
 
     # زیرعنوان‌ها
-    sub_font = ImageFont.truetype(str(fonts["regular"]), 27)
+    sub_font = load_font(fonts["regular"], 27)
     y = 108 + used + 6
     for line in beat.get("lines", [])[:3]:
         if not re.search(r"[\u0600-\u06FF]", str(line)):
@@ -631,7 +643,7 @@ def render_still(background, fonts, chapter, beat, index, total, target: Path) -
     # نوار گویندگی (زیرنویس سوخته)
     caption = beat.get("narration", "")
     if caption:
-        cap_font = ImageFont.truetype(str(fonts["regular"]), 25)
+        cap_font = load_font(fonts["regular"], 25)
         lines = wrap_text(draw, caption, cap_font, W - margin * 2 - 48)[:2]
         box_h = 34 + len(lines) * 38
         box = (margin - 16, H - 62 - box_h, W - margin + 16, H - 62)
@@ -897,7 +909,8 @@ def write_vtt(timeline, target: Path) -> Path:
         return f"{h:02d}:{m:02d}:{s:02d}.{ms:03d}"
 
     lines = ["WEBVTT", ""]
-    for index, row in enumerate(timeline, start=1):
+    cue = 0
+    for row in timeline:
         text = row["narration"].strip()
         # شکستن در مکث‌های طبیعی برای خوانایی
         chunks = [piece.strip() for piece in re.split(r"(?<=[،؛:؟.])\s+", text) if piece.strip()]
@@ -906,9 +919,10 @@ def write_vtt(timeline, target: Path) -> Path:
         span = max(0.8, row["duration"] - 0.25)
         per = span / len(chunks)
         for position, chunk in enumerate(chunks):
+            cue += 1
             start = row["start"] + 0.15 + position * per
             end = min(row["start"] + row["duration"], start + per)
-            lines.append(str(index))
+            lines.append(str(cue))
             lines.append(f"{stamp(start)} --> {stamp(end)}")
             lines.append(chunk)
             lines.append("")
