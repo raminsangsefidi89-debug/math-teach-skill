@@ -186,3 +186,6 @@ video/lessons/chem11-ch2-jame/fonts/
 !media/chem11-ch2-jame.webm
 !media/chem11-ch2-jame.fa.vtt
 !media/chem11-ch2-jame-poster.webp
+!media/jame-loops/
+!media/jame-loops/*.webm
+!media/jame-loops/*.webp
