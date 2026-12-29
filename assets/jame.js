@@ -1257,12 +1257,20 @@
       video.playsInline = true;
       video.setAttribute("muted", "");
       video.setAttribute("playsinline", "");
+      /* پوستر به‌عنوان پس‌زمینهٔ میزبان: برای reduce-motion و نسخهٔ بدون ویدیو */
+      if (video.getAttribute("poster")) {
+        host.style.setProperty("--jame-loop-poster", 'url("' + video.getAttribute("poster") + '")');
+      }
       banners.push({ host: host, video: video, played: false });
 
       /* اگر مرورگر webm را نفهمد، پوستر می‌ماند — بدون پیام خطا */
       video.addEventListener("error", function (event) {
         var target = event.currentTarget;
-        if (target) target.setAttribute("data-loop-failed", "true");
+        if (target) {
+          target.setAttribute("data-loop-failed", "true");
+          var box = target.closest ? target.closest("[data-jame-loop]") : null;
+          if (box) box.setAttribute("data-loop-failed", "true");
+        }
       });
       /* کلیک کاربر روی حلقه = پخش/توقف (دسترس‌پذیری) */
       (function (item) {
@@ -1401,6 +1409,6 @@
   window.JameUI = {
     init: init,
     destroy: destroy,
-    version: "1.1.0"
+    version: "1.1.1"
   };
 })();
