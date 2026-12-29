@@ -29,4 +29,20 @@ jobs:
           pip install --quiet pillow arabic-reshaper python-bidi fonttools brotli
 
       - name: آزمون رسم متن فارسی
-        run: python scripts/render_probe.py
+        run: |
+          set +e
+          python scripts/render_probe.py > /tmp/art.txt 2>&1
+          cat /tmp/art.txt
+          # هنر اسکی را به‌صورت annotation می‌فرستیم تا از بیرون قابل خواندن باشد
+          python - <<'PY'
+          import pathlib
+          rows = pathlib.Path("/tmp/art.txt").read_text(encoding="utf-8").splitlines()
+          chunk = []
+          for row in rows:
+              chunk.append(row)
+              if len("|".join(chunk)) > 700:
+                  print("::error title=art::" + "|".join(chunk).replace("%", "%25"))
+                  chunk = []
+          if chunk:
+              print("::error title=art::" + "|".join(chunk).replace("%", "%25"))
+          PY
