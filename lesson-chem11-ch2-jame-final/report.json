@@ -1,0 +1,25 @@
+{
+ "slug": "chem11-ch2-jame",
+ "chapters": [
+  "intro",
+  "energy",
+  "heat",
+  "exo",
+  "bond",
+  "groups",
+  "hess",
+  "rate",
+  "enzyme",
+  "food",
+  "wrap"
+ ],
+ "beats": 81,
+ "total_seconds": 1280.1,
+ "duration": "21:20",
+ "voice": "audio8:voice1",
+ "sizes": {
+  "chem11-ch2-jame.mp4": 51109833,
+  "chem11-ch2-jame.webm": 42292332,
+  "chem11-ch2-jame-poster.webp": 35352
+ }
+}
