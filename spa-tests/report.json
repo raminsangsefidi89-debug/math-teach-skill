@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:8123/math-teach-skill/",
-  "startedAt": "2026-12-29T06:39:02.318Z",
+  "startedAt": "2026-12-29T17:49:50.184Z",
   "runs": [
     {
       "name": "desktop",
@@ -62,7 +62,7 @@
         {
           "label": "desktop: هیرو با کلیک روی دکمهٔ صدا نمی‌شکند (پخش صدا یا بازگشت به لوپ)",
           "pass": true,
-          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.35\"}"
+          "detail": "{\"missing\":false,\"beforeSrc\":\"hero-loop.webm\",\"afterSrc\":\"intro.webm\",\"fallback\":false,\"srcAttrCleared\":false,\"staticClass\":false,\"muted\":false,\"paused\":false,\"time\":\"2.33\"}"
         },
         {
           "label": "هیرو بی‌صدا و خودکار در حال پخش است",
@@ -333,7 +333,7 @@
         {
           "label": "absolute-value-geometry: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.55 dur=249s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2561,suspend@2561"
+          "detail": "error=none ready=4→4 t=1.55 dur=249s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/absolute-value-geometry.webm | events=progress@2476,suspend@2476"
         },
         {
           "label": "absolute-value-geometry: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -368,7 +368,7 @@
         {
           "label": "chem11-ch1-alkanes: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.53 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-alkanes.webm | events=progress@2426,suspend@2426,progress@2461,suspend@2461"
+          "detail": "error=none ready=4→4 t=1.47 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-alkanes.webm | events=progress@2463,suspend@2463,progress@2482,suspend@2482"
         },
         {
           "label": "chem11-ch1-alkanes: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -393,7 +393,7 @@
         {
           "label": "chem11-ch1-alkenes-alkynes: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.54 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-alkenes-alkynes.webm | events=progress@2490,suspend@2490,progress@2528,suspend@2528"
+          "detail": "error=none ready=4→4 t=1.54 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-alkenes-alkynes.webm | events=progress@2393,suspend@2393"
         },
         {
           "label": "chem11-ch1-alkenes-alkynes: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -418,7 +418,7 @@
         {
           "label": "chem11-ch1-atomic-radius: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.54 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-atomic-radius.webm | events=progress@2492,suspend@2492"
+          "detail": "error=none ready=4→4 t=1.54 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-atomic-radius.webm | events=progress@2416,suspend@2416"
         },
         {
           "label": "chem11-ch1-atomic-radius: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -443,7 +443,7 @@
         {
           "label": "chem11-ch1-d-block-colors: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.54 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-d-block-colors.webm | events=progress@2416,suspend@2416,progress@3046,suspend@3046"
+          "detail": "error=none ready=4→4 t=1.53 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-d-block-colors.webm | events=progress@2579,suspend@2579,progress@2599,suspend@2599"
         },
         {
           "label": "chem11-ch1-d-block-colors: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -468,7 +468,7 @@
         {
           "label": "chem11-ch1-minerals: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.53 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-minerals.webm | events=progress@2415,suspend@2415"
+          "detail": "error=none ready=4→4 t=1.54 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-minerals.webm | events=progress@2375,suspend@2375"
         },
         {
           "label": "chem11-ch1-minerals: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -493,7 +493,7 @@
         {
           "label": "chem11-ch1-periodic-trends: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.53 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-periodic-trends.webm | events=progress@2624,suspend@2624,progress@2633,suspend@2634"
+          "detail": "error=none ready=4→4 t=1.54 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-periodic-trends.webm | events=progress@2586,suspend@2586"
         },
         {
           "label": "chem11-ch1-periodic-trends: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -518,7 +518,7 @@
         {
           "label": "chem11-ch1-petroleum: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.53 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-petroleum.webm | events=progress@2437,suspend@2437"
+          "detail": "error=none ready=4→4 t=1.54 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-petroleum.webm | events=progress@2379,suspend@2379,progress@2404,suspend@2404"
         },
         {
           "label": "chem11-ch1-petroleum: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -543,7 +543,7 @@
         {
           "label": "chem11-ch1-purity-yield: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.54 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-purity-yield.webm | events=progress@2422,suspend@2422"
+          "detail": "error=none ready=4→4 t=1.54 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-purity-yield.webm | events=progress@2388,suspend@2388"
         },
         {
           "label": "chem11-ch1-purity-yield: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -568,7 +568,7 @@
         {
           "label": "chem11-ch1-reactivity: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.54 dur=37s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-reactivity.webm | events=progress@2422,suspend@2422"
+          "detail": "error=none ready=4→4 t=1.54 dur=37s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-reactivity.webm | events=progress@2374,suspend@2374"
         },
         {
           "label": "chem11-ch1-reactivity: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -593,7 +593,7 @@
         {
           "label": "chem11-ch1-stoichiometry: فایل ویدیو بار می‌شود و پخش می‌شود",
           "pass": true,
-          "detail": "error=none ready=4→4 t=1.53 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-stoichiometry.webm | events=progress@2437,suspend@2437,progress@2460,suspend@2460"
+          "detail": "error=none ready=4→4 t=1.54 dur=36s play=playing | net=1 buf=1 preload=none src=http://127.0.0.1:8123/math-teach-skill/media/chem11-ch1-stoichiometry.webm | events=progress@2390,suspend@2390"
         },
         {
           "label": "chem11-ch1-stoichiometry: آدرس ویدیو هم‌ریشه است (لینک ریلیز در <video> پخش نمی‌شود)",
@@ -607,7 +607,7 @@
         }
       ],
       "roundTrips": 0,
-      "consoleErrors": 16
+      "consoleErrors": 15
     }
   ],
   "errors": [
@@ -615,13 +615,8 @@
       "run": "media",
       "kind": "exception",
       "detail": "page.waitForFunction: Timeout 20000ms exceeded.\n    at runMediaProbe (/home/runner/work/math-teach-skill/math-teach-skill/tests/spa-navigation.mjs:468:18)\n    at async main (/home/runner/work/math-teach-skill/math-teach-skill/tests/spa-navigation.mjs:404:5)"
-    },
-    {
-      "run": "media",
-      "kind": "console",
-      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8123/math-teach-skill/media/chem11-ch2-jame-poster.webp"
     }
   ],
   "ok": false,
-  "finishedAt": "2026-12-29T06:40:42.553Z"
+  "finishedAt": "2026-12-29T17:51:27.572Z"
 }
