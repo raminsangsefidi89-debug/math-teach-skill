@@ -3,42 +3,42 @@
     "key": "s1",
     "text": "شیب منحنی در یک نقطه یعنی چه؟ سهمیِ ایکس مربع و نقطهٔ یک و یک را برداریم.",
     "start": 0.5,
-    "duration": 0.0,
-    "file": null
+    "duration": 6.327,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s1.wav"
   },
   {
     "key": "s2",
     "text": "یک نقطهٔ دوم می‌گذاریم و خط قاطع را از هر دو می‌کشیم، شیبش تغییر ارتفاع بر تغییر افق است.",
-    "start": 6.222,
-    "duration": 0.0,
-    "file": null
+    "start": 7.327,
+    "duration": 7.615,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s2.wav"
   },
   {
     "key": "s3",
     "text": "نقطهٔ دوم را نزدیک می‌آوریم، قاطع به منحنی می‌چسبد و در حد، خط مماس می‌شود.",
-    "start": 12.5,
-    "duration": 0.0,
-    "file": null
+    "start": 15.442,
+    "duration": 5.976,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s3.wav"
   },
   {
     "key": "s4",
     "text": "شیب قاطع دو ایکس به علاوهٔ اچ است، با صفر شدن اچ، شیب مماس دو ایکس می‌ماند.",
-    "start": 17.667,
-    "duration": 0.0,
-    "file": null
+    "start": 21.918,
+    "duration": 6.468,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s4.wav"
   },
   {
     "key": "s5",
     "text": "در نقطهٔ یک و یک شیب دو است، پس مماس می‌شود ایگرگ مساوی دو ایکس منهای یک.",
-    "start": 23.389,
-    "duration": 0.0,
-    "file": null
+    "start": 28.886,
+    "duration": 6.111,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s5.wav"
   },
   {
     "key": "s6",
     "text": "و این یعنی مشتق، همان شیب خط مماس.",
-    "start": 29.111,
-    "duration": 0.0,
-    "file": null
+    "start": 35.497,
+    "duration": 3.101,
+    "file": "/home/runner/work/math-teach-skill/math-teach-skill/out/tts/s6.wav"
   }
 ]

@@ -3,7 +3,7 @@ Collecting manim<0.23,>=0.19 (from -r video/requirements.txt (line 1))
 Collecting numpy<3,>=1.26 (from -r video/requirements.txt (line 2))
   Using cached numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
 Collecting piper-tts<2,>=1.9 (from -r video/requirements.txt (line 3))
-  Using cached piper_tts-1.9.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl.metadata (2.8 kB)
+  Downloading piper_tts-1.9.3-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl.metadata (2.8 kB)
 Collecting imageio-ffmpeg>=0.5 (from -r video/requirements.txt (line 4))
   Using cached imageio_ffmpeg-0.8.2-py3-none-manylinux_2_28_x86_64.whl.metadata (1.5 kB)
 Collecting fonttools>=4.50 (from fonttools[woff]>=4.50->-r video/requirements.txt (line 5))
@@ -83,7 +83,8 @@ Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=12.0.0->manim<0.23,>=0.
   Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
 Using cached manim-0.22.1-py3-none-any.whl (701 kB)
 Using cached numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
-Using cached piper_tts-1.9.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl (34.8 MB)
+Downloading piper_tts-1.9.3-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl (34.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.8/34.8 MB 104.5 MB/s  0:00:00
 Using cached moderngl-5.13.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (301 kB)
 Using cached onnxruntime-1.32.0-cp311-cp311-manylinux_2_28_x86_64.whl (27.8 MB)
 Using cached pathvalidate-3.3.1-py3-none-any.whl (24 kB)
@@ -121,7 +122,7 @@ Using cached zopfli-0.4.3-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.
 Using cached flatbuffers-26.12.11-py3-none-any.whl (30 kB)
 Installing collected packages: svgelements, pydub, glcontext, flatbuffers, brotli, zopfli, watchdog, typing-extensions, tqdm, srt, soupsieve, skia-pathops, screeninfo, pygments, pyglm, pyglet, pycairo, protobuf, pillow, pathvalidate, numpy, networkx, moderngl, mdurl, manimpango, imageio-ffmpeg, fonttools, decorator, click, av, scipy, onnxruntime, moderngl-window, markdown-it-py, mapbox-earcut, isosurfaces, cloup, beautifulsoup4, rich, piper-tts, manim
 
-Successfully installed av-18.1.1 beautifulsoup4-4.15.0 brotli-1.2.1 click-8.5.1 cloup-4.1.2 decorator-5.3.2 flatbuffers-26.12.11 fonttools-4.69.1 glcontext-3.3.0 imageio-ffmpeg-0.8.2 isosurfaces-0.1.2 manim-0.22.1 manimpango-0.7.1 mapbox-earcut-2.1.0 markdown-it-py-4.4.0 mdurl-0.1.2 moderngl-5.13.0 moderngl-window-3.1.1 networkx-3.6.1 numpy-2.4.6 onnxruntime-1.32.0 pathvalidate-3.3.1 pillow-13.0.0 piper-tts-1.9.2 protobuf-7.37.1 pycairo-1.29.2 pydub-0.25.1 pyglet-2.1.19 pyglm-2.8.5 pygments-2.21.1 rich-15.0.0 scipy-1.17.1 screeninfo-0.9.0 skia-pathops-0.9.2 soupsieve-4.1.6 srt-3.5.3 svgelements-1.9.6 tqdm-4.70.2 typing-extensions-4.16.0 watchdog-7.1.1 zopfli-0.4.3
+Successfully installed av-18.1.1 beautifulsoup4-4.15.0 brotli-1.2.1 click-8.5.1 cloup-4.1.2 decorator-5.3.2 flatbuffers-26.12.11 fonttools-4.69.1 glcontext-3.3.0 imageio-ffmpeg-0.8.2 isosurfaces-0.1.2 manim-0.22.1 manimpango-0.7.1 mapbox-earcut-2.1.0 markdown-it-py-4.4.0 mdurl-0.1.2 moderngl-5.13.0 moderngl-window-3.1.1 networkx-3.6.1 numpy-2.4.6 onnxruntime-1.32.0 pathvalidate-3.3.1 pillow-13.0.0 piper-tts-1.9.3 protobuf-7.37.1 pycairo-1.29.2 pydub-0.25.1 pyglet-2.1.19 pyglm-2.8.5 pygments-2.21.1 rich-15.0.0 scipy-1.17.1 screeninfo-0.9.0 skia-pathops-0.9.2 soupsieve-4.1.6 srt-3.5.3 svgelements-1.9.6 tqdm-4.70.2 typing-extensions-4.16.0 watchdog-7.1.1 zopfli-0.4.3
 Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cpu
 Collecting torch
   Using cached torch-2.16.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (29 kB)
@@ -153,8 +154,8 @@ Using cached markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x8
 Installing collected packages: mpmath, sympy, MarkupSafe, fsspec, filelock, jinja2, torch, torchaudio
 
 Successfully installed MarkupSafe-3.0.4 filelock-4.7.0 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 sympy-1.14.0 torch-2.16.0+cpu torchaudio-2.11.1+cpu
-Collecting transformers==4.46.3
-  Using cached transformers-4.46.3-py3-none-any.whl.metadata (44 kB)
+Collecting transformers<5,>=4.57
+  Downloading transformers-4.57.6-py3-none-any.whl.metadata (43 kB)
 Collecting safetensors
   Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
 Collecting soundfile
@@ -162,19 +163,19 @@ Collecting soundfile
 Collecting huggingface_hub
   Using cached huggingface_hub-2.8.0-py3-none-any.whl.metadata (16 kB)
 Requirement already satisfied: imageio-ffmpeg in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (0.8.2)
-Requirement already satisfied: filelock in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from transformers==4.46.3) (4.7.0)
+Requirement already satisfied: filelock in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from transformers<5,>=4.57) (4.7.0)
   Using cached huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
-Requirement already satisfied: numpy>=1.17 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from transformers==4.46.3) (2.4.6)
-Requirement already satisfied: packaging>=20.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from transformers==4.46.3) (26.4)
-Collecting pyyaml>=5.1 (from transformers==4.46.3)
+Requirement already satisfied: numpy>=1.17 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from transformers<5,>=4.57) (2.4.6)
+Requirement already satisfied: packaging>=20.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from transformers<5,>=4.57) (26.4)
+Collecting pyyaml>=5.1 (from transformers<5,>=4.57)
   Using cached pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
-Collecting regex!=2019.12.17 (from transformers==4.46.3)
+Collecting regex!=2019.12.17 (from transformers<5,>=4.57)
   Downloading regex-2026.12.31-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)
-Collecting requests (from transformers==4.46.3)
+Collecting requests (from transformers<5,>=4.57)
   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
-Collecting tokenizers<0.21,>=0.20 (from transformers==4.46.3)
-  Using cached tokenizers-0.20.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)
-Requirement already satisfied: tqdm>=4.27 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from transformers==4.46.3) (4.70.2)
+Collecting tokenizers<=0.23.0,>=0.22.0 (from transformers<5,>=4.57)
+  Using cached tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+Requirement already satisfied: tqdm>=4.27 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from transformers<5,>=4.57) (4.70.2)
 Requirement already satisfied: fsspec>=2023.5.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from huggingface_hub) (2026.9.0)
 Collecting hf-xet<2.0.0,>=1.1.3 (from huggingface_hub)
   Using cached hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
@@ -183,24 +184,25 @@ Collecting cffi>=1.0 (from soundfile)
   Using cached cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
 Collecting pycparser (from cffi>=1.0->soundfile)
   Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
-Collecting charset_normalizer<4,>=2 (from requests->transformers==4.46.3)
+Collecting charset_normalizer<4,>=2 (from requests->transformers<5,>=4.57)
   Using cached charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
-Collecting idna<4,>=2.5 (from requests->transformers==4.46.3)
+Collecting idna<4,>=2.5 (from requests->transformers<5,>=4.57)
   Using cached idna-3.22-py3-none-any.whl.metadata (7.2 kB)
-Collecting urllib3<3,>=1.26 (from requests->transformers==4.46.3)
+Collecting urllib3<3,>=1.26 (from requests->transformers<5,>=4.57)
   Using cached urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
-Collecting certifi>=2023.5.7 (from requests->transformers==4.46.3)
+Collecting certifi>=2023.5.7 (from requests->transformers<5,>=4.57)
   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
-Using cached transformers-4.46.3-py3-none-any.whl (10.0 MB)
+Downloading transformers-4.57.6-py3-none-any.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 146.5 MB/s  0:00:00
 Using cached huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
 Using cached hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
-Using cached tokenizers-0.20.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.0 MB)
+Using cached tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
 Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
 Using cached soundfile-0.14.0-py2.py3-none-manylinux_2_28_x86_64.whl (1.3 MB)
 Using cached cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
 Using cached pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
 Downloading regex-2026.12.31-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (974 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 974.1/974.1 kB 33.9 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 974.1/974.1 kB 237.5 MB/s  0:00:00
 Using cached pycparser-3.12-py3-none-any.whl (62 kB)
 Using cached requests-2.34.2-py3-none-any.whl (73 kB)
 Using cached charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
@@ -209,6 +211,6 @@ Using cached urllib3-2.8.1-py3-none-any.whl (137 kB)
 Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
 Installing collected packages: urllib3, safetensors, regex, pyyaml, pycparser, idna, hf-xet, charset_normalizer, certifi, requests, cffi, soundfile, huggingface_hub, tokenizers, transformers
 
-Successfully installed certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 hf-xet-1.8.2 huggingface_hub-0.36.2 idna-3.22 pycparser-3.12 pyyaml-6.0.5 regex-2026.12.31 requests-2.34.2 safetensors-0.8.0 soundfile-0.14.0 tokenizers-0.20.3 transformers-4.46.3 urllib3-2.8.1
+Successfully installed certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 hf-xet-1.8.2 huggingface_hub-0.36.2 idna-3.22 pycparser-3.12 pyyaml-6.0.5 regex-2026.12.31 requests-2.34.2 safetensors-0.8.0 soundfile-0.14.0 tokenizers-0.22.2 transformers-4.57.6 urllib3-2.8.1
 audio8 already present
 audio8: installed
