@@ -1237,6 +1237,104 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* حلقه‌های ویدیویی متحرک (webm)                                      */
+  /* ------------------------------------------------------------------ */
+
+  function setupLoops(root) {
+    var loops = root.querySelectorAll("[data-jame-loop]");
+    if (!loops.length) return null;
+    var banners = [];
+    var reduce =
+      document.documentElement.getAttribute("data-reduce-motion") === "true" ||
+      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    for (var i = 0; i < loops.length; i++) {
+      var host = loops[i];
+      var video = host.querySelector("video");
+      if (!video) continue;
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      /* پوستر به‌عنوان پس‌زمینهٔ میزبان: برای reduce-motion و نسخهٔ بدون ویدیو */
+      if (video.getAttribute("poster")) {
+        host.style.setProperty("--jame-loop-poster", 'url("' + video.getAttribute("poster") + '")');
+      }
+      banners.push({ host: host, video: video, played: false });
+
+      /* اگر مرورگر webm را نفهمد، پوستر می‌ماند — بدون پیام خطا */
+      video.addEventListener("error", function (event) {
+        var target = event.currentTarget;
+        if (target) {
+          target.setAttribute("data-loop-failed", "true");
+          var box = target.closest ? target.closest("[data-jame-loop]") : null;
+          if (box) box.setAttribute("data-loop-failed", "true");
+        }
+      });
+      /* کلیک کاربر روی حلقه = پخش/توقف (دسترس‌پذیری) */
+      (function (item) {
+        item.host.addEventListener("click", function () {
+          if (item.video.paused) {
+            item.video.play().catch(function () {});
+          } else {
+            item.video.pause();
+          }
+        });
+      })(banners[banners.length - 1]);
+    }
+
+    if (reduce) {
+      for (var r = 0; r < banners.length; r++) banners[r].video.pause();
+      return function () {};
+    }
+
+    function play(item) {
+      if (item.video.getAttribute("data-loop-failed") === "true") return;
+      var promise = item.video.play();
+      if (promise && promise.catch) promise.catch(function () {});
+    }
+
+    if (!("IntersectionObserver" in window)) {
+      for (var k = 0; k < banners.length; k++) play(banners[k]);
+      return function () {
+        for (var m = 0; m < banners.length; m++) banners[m].video.pause();
+      };
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          var video = entries[i].target.querySelector("video");
+          if (!video) continue;
+          if (entries[i].isIntersecting) {
+            play({ video: video });
+          } else {
+            video.pause();
+          }
+        }
+      },
+      { rootMargin: "160px 0px", threshold: 0.1 }
+    );
+    for (var j = 0; j < banners.length; j++) observer.observe(banners[j].host);
+
+    /* وقتی تب پنهان شد، پخش را نگه می‌داریم تا لپ‌تاپ/گوشی داغ نکند */
+    function onVisibility() {
+      for (var i = 0; i < banners.length; i++) {
+        if (document.hidden) banners[i].video.pause();
+        else if (banners[i].host.getBoundingClientRect().top < window.innerHeight) play(banners[i]);
+      }
+    }
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return function () {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+      for (var i = 0; i < banners.length; i++) banners[i].video.pause();
+    };
+  }
+
+  /* ------------------------------------------------------------------ */
   /* راه‌اندازی و پاک‌سازی                                              */
   /* ------------------------------------------------------------------ */
 
@@ -1304,11 +1402,13 @@
     if (navCleanup) cleanups.push(navCleanup);
     var revealCleanup = setupReveal(host);
     if (revealCleanup) cleanups.push(revealCleanup);
+    var loopCleanup = setupLoops(host);
+    if (loopCleanup) cleanups.push(loopCleanup);
   }
 
   window.JameUI = {
     init: init,
     destroy: destroy,
-    version: "1.0.0"
+    version: "1.1.1"
   };
 })();

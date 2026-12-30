@@ -216,7 +216,9 @@
   مقادیر محاسبه‌شده و چرخهٔ `destroy` → `init` دوباره). خطاهای `Could not load link/script` و
   `CSS parse` مربوط به jsdom است و نادیده گرفته می‌شود.
 - ویدیوی جامع: `python video/lessons/chem11-ch2-jame/build.py --stage final --out out`
-  (یازده فصل، ۸۱ ضرب). فونت وزیرمتن در زمان اجرا از woff2 ساخته می‌شود و به `brotli` نیاز دارد؛
+  (یازده فصل، ۸۱ ضرب، رندر فریم‌به‌فریم ۲۴fps و موازی با `JAME_WORKERS`). حلقه‌های صفحه با
+  `--loops-only --out media/jame-loops` ساخته می‌شوند و با `data-jame-loop` در صفحه می‌نشینند
+  (پخش فقط در دید، با احترام به `prefers-reduced-motion`). فونت وزیرمتن در زمان اجرا از woff2 ساخته می‌شود و به `brotli` نیاز دارد؛
   Pillow در رانر raqm ندارد، پس شکل‌دهی فارسی با `arabic_reshaper` + `python-bidi` انجام می‌شود.
 - در تصویرها، فرمول‌های لاتین را با `draw_sci` رسم کن (فونت جایگزین DejaVu برای Δ/Σ/°/·/↑) و
   متن فارسی را با `draw_fa`؛ قاطی‌کردن این دو، ترتیب حروف را به‌هم می‌ریزد.

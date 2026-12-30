@@ -3793,7 +3793,7 @@
     if (jameLoader) return jameLoader;
     jameLoader = new Promise(function (resolve) {
       var script = document.createElement("script");
-      script.src = jameRoot() + "assets/jame.js?v=1";
+      script.src = jameRoot() + "assets/jame.js?v=3";
       script.async = true;
       script.onload = function () {
         resolve(window.JameUI || null);

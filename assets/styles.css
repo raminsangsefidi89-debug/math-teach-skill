@@ -3826,6 +3826,121 @@ html[data-theme="dark"] .anim-caption {
   to { transform: rotate(360deg); }
 }
 
+/* ---------- حلقه‌های ویدیویی سینمایی ---------- */
+
+.jame-loop {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(120% 120% at 20% 0%, rgba(255, 45, 120, 0.16), transparent 55%),
+    #120421;
+  box-shadow:
+    0 26px 70px -34px rgba(255, 45, 120, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  isolation: isolate;
+}
+
+.jame-loop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(130% 100% at 50% 0%, transparent 40%, rgba(7, 2, 15, 0.62) 100%),
+    linear-gradient(to top, rgba(7, 2, 15, 0.55), transparent 45%);
+}
+
+.jame-loop__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 16 / 9;
+}
+
+.jame-loop__tag {
+  position: absolute;
+  inset-block-end: 0.85rem;
+  inset-inline-start: 0.95rem;
+  z-index: 2;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #fdf6ff;
+  background: rgba(12, 3, 22, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+}
+
+.jame-loop--hero {
+  width: min(100%, 34rem);
+  border-radius: 26px;
+  box-shadow:
+    0 40px 90px -40px rgba(255, 45, 120, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+}
+
+.jame-loop--reel {
+  margin: 0 0 1.15rem;
+  aspect-ratio: 16 / 7;
+  box-shadow:
+    0 22px 60px -36px rgba(139, 92, 246, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+.jame-loop--reel .jame-loop__video {
+  aspect-ratio: 16 / 7;
+}
+
+.jame-loop--scene {
+  margin: 1.35rem 0 0.75rem;
+  aspect-ratio: 21 / 8;
+  border-radius: 18px;
+}
+
+.jame-loop--scene .jame-loop__video {
+  aspect-ratio: 21 / 8;
+  filter: saturate(1.05) contrast(1.03);
+}
+
+.jame-loop[data-loop-failed="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--jame-loop-poster, transparent) center / cover no-repeat;
+}
+
+.jame-hero__art {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  min-height: 15rem;
+}
+
+.jame-orbit--badge {
+  width: min(52%, 11rem);
+  order: -1;
+}
+
+@media (max-width: 720px) {
+  .jame-orbit--badge { display: none; }
+  .jame-loop--reel,
+  .jame-loop--scene { aspect-ratio: 16 / 9; border-radius: 16px; }
+  .jame-loop--reel .jame-loop__video,
+  .jame-loop--scene .jame-loop__video { aspect-ratio: 16 / 9; }
+  .jame-loop__tag { font-size: 0.68rem; inset-block-end: 0.6rem; inset-inline-start: 0.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jame-loop__video { display: none; }
+  .jame-loop { background-image: var(--jame-loop-poster, none); background-size: cover; background-position: center; }
+}
+
 /* ---------- دکمه‌ها ---------- */
 
 .jame-btn {

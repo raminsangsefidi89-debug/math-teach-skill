@@ -110,16 +110,21 @@ jobs:
       - name: فهرست صداهای فارسی
         run: python -m video.tts.piper_engine voices | tee /tmp/voices.json || true
 
-      - name: بازیابی صداها و فصل‌های ساخته‌شدهٔ ویدیوی جامع
+      - name: بازیابی صداهای ساخته‌شدهٔ ویدیوی جامع
         if: hashFiles('video/lessons/chem11-ch2-jame/chapters/*.py') != ''
         uses: actions/cache/restore@v4
         with:
-          path: |
-            out/tts
-            out/chapters
+          path: out/tts
           key: jame-tts-${{ hashFiles('video/lessons/chem11-ch2-jame/chapters/*.py') }}
           restore-keys: |
             jame-tts-
+
+      - name: بازیابی فصل‌های ساخته‌شدهٔ ویدیوی جامع
+        if: hashFiles('video/lessons/chem11-ch2-jame/chapters/*.py') != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: out/chapters
+          key: jame-ch-${{ hashFiles('video/lessons/chem11-ch2-jame/chapters/*.py') }}-${{ hashFiles('video/lessons/chem11-ch2-jame/build.py') }}
 
       - name: رندر ویدیوی درس
         run: |
@@ -130,15 +135,21 @@ jobs:
           PYTHONUNBUFFERED: "1"
           JAME_REUSE_CHAPTERS: "1"
 
-      - name: ذخیرهٔ صداها و فصل‌های ساخته‌شدهٔ ویدیوی جامع
+      - name: ذخیرهٔ صداهای ساخته‌شدهٔ ویدیوی جامع
         if: always() && hashFiles('out/tts/*.wav') != ''
         continue-on-error: true
         uses: actions/cache/save@v4
         with:
-          path: |
-            out/tts
-            out/chapters
+          path: out/tts
           key: jame-tts-${{ hashFiles('video/lessons/chem11-ch2-jame/chapters/*.py') }}
+
+      - name: ذخیرهٔ فصل‌های ساخته‌شدهٔ ویدیوی جامع
+        if: always() && hashFiles('out/chapters/*.mp4') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: out/chapters
+          key: jame-ch-${{ hashFiles('video/lessons/chem11-ch2-jame/chapters/*.py') }}-${{ hashFiles('video/lessons/chem11-ch2-jame/build.py') }}
 
       - name: نگه‌داشتن خروجی
         if: always()

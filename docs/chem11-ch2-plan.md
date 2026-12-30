@@ -37,8 +37,12 @@
 
 `video/lessons/chem11-ch2-jame/build.py` یازده فصل و ۸۱ ضرب می‌سازد:
 
-- تصویر: پس‌زمینهٔ ثابت + یازده نوع ویژوال (`kpis`، `bars`، `energy`، `heat`، `bonds`، `hess`،
-  `curve`، `particles`، `flow`، `timeline`، `formula`)، حرکت آرام دوربین در ffmpeg.
+- تصویر: رندر **فریم‌به‌فریم** (۲۴ فریم بر ثانیه) با یازده نوع ویژوال (`kpis`، `bars`، `energy`،
+  `heat`، `bonds`، `hess`، `curve`، `particles`، `flow`، `timeline`، `formula`)؛ هر ویژوال
+  انیمیشن ورود/حرکت خودش را دارد و صحنه هالهٔ نفس‌کشنده، نوار نور، وینیت و دانهٔ فیلم دارد.
+- حلقه‌های کوتاه webm برای صفحه: `--loops-only` سیزده حلقهٔ ۶۴۰×۳۶۰ (ping-pong، بدون صدا،
+  مجموعاً ~۲ مگابایت) در `media/jame-loops/` می‌سازد و صفحه با `data-jame-loop` و
+  `IntersectionObserver` فقط وقتی دیده شوند پخش می‌کند.
 - فونت: وزیرمتن از `vendor/vazirmatn` (woff2 → ttf با brotli)؛ Pillow سندباکس raqm ندارد،
   پس شکل‌دهی فارسی با `arabic_reshaper` + `python-bidi` انجام می‌شود.
 - نمادهای یونانی/عملگر (Δ، Σ، °، ·، ↑، ↓) در وزیرمتن نیستند؛ `draw_sci` آن‌ها را با
